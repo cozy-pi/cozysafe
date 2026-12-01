@@ -36,9 +36,10 @@ Done:
 - France: encryption declaration filed with ANSSI 2026-11-17 (docs/export-compliance.md).
 
 To do:
-- [ ] Apple's answer on 1.0.9 (1192); then release it by hand.
+- [x] Apple's answer on 1.0.9 (1192): approved after an expedited-review request, released by
+      hand 2026-12-01 (173 countries).
 - [x] Play → App content: trader status form for the app (2026-11-19).
-- [ ] Both approved → step 6 (release, website `LIVE = True`).
+- [x] Both approved → step 6 (release, website `LIVE = True`), 2026-12-01.
 - [ ] France on the App Store (ANSSI accepted 2026-11-19): after Apple's answer, attestation to
       App Store Connect, `ITSAppUsesNonExemptEncryption` per docs/export-compliance.md, tick France.
 - [x] China mainland left out for good (owner 2026-11-19): no Security Assessment / AIGC filing.
@@ -127,8 +128,8 @@ Output `store/feature-graphic-<en|vi>.png` (Google Play, 1024x500).
 
 ## 6. After both are approved
 
-- [ ] Release on the App Store (manual release) and check the Play production rollout.
-- [ ] `website`: `LIVE = True` in `website/build.py`, `python3 website/build.py`, then
+- [x] Release on the App Store (manual release) and check the Play production rollout.
+- [x] `website`: `LIVE = True` in `website/build.py`, `python3 website/build.py`, then
       `npx wrangler deploy` from `website/`: the iPhone card links to the App Store,
       Android to Google Play, and the "Preview" note goes.
 - [ ] Cozy Safe Beta: rebase `beta` on `main`; new work is tried there first.

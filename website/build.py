@@ -29,8 +29,8 @@ UPDATED = '2026-11-16'  # privacy policy date
 # The app's pages on the stores. LIVE turns the site from "preview" to "on the stores":
 # set it the day both stores have approved 1.0.0 (docs/release-public.md), not before
 # (the links answer "not found" until then).
-LIVE = False
-# Google Play went public first (2026-11-22); the App Store is still in review.
+LIVE = True
+# Google Play went public first (2026-11-22); the App Store followed on 2026-12-01.
 PLAY_LIVE = True
 APP_STORE = 'https://apps.apple.com/app/id6824510222'
 GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.cozypi.cozysafe'
