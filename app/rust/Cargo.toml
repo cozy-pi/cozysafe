@@ -54,7 +54,7 @@ cpufeatures_0_2_17 = { package = "cpufeatures", path = "../../third_party/rust/c
 crypto-common = { path = "../../third_party/rust/crypto-common-0.2.2" }
 crypto-common_0_1_7 = { package = "crypto-common", path = "../../third_party/rust/crypto-common-0.1.7" }
 ctutils = { path = "../../third_party/rust/ctutils-0.4.8" }
-curve25519-dalek = { path = "../../third_party/rust/curve25519-dalek-5.0.0" }
+curve25519-dalek = { path = "../../third_party/rust/curve25519-dalek-5.1.0" }
 digest = { path = "../../third_party/rust/digest-0.11.3" }
 ed25519 = { path = "../../third_party/rust/ed25519-3.0.0" }
 ed25519-dalek = { path = "../../third_party/rust/ed25519-dalek-3.0.0" }

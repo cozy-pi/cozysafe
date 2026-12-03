@@ -101,6 +101,17 @@ RFC 8032 and RFC 7748 vectors run in core/cs-identity/tests/vectors_25519.rs, on
 Machine-assisted review of the copy in third_party/rust/ (2026-11-06).
 """
 
+[[audits.curve25519-dalek]]
+who = "Cozy Pi <dev@cozypi.com>"
+criteria = "safe-to-deploy"
+delta = "5.0.0 -> 5.1.0"
+notes = """
+Fixes RUSTSEC-2026-0620 (AVX-512 IFMA backend returns wrong points for some inputs). Not reachable here: .cargo/config.toml forces the serial backend on x86_64 and cs-identity refuses to build without it; other targets are serial by build.rs. Taken because tools/vendor-watch stops the release on an advisory against our version.
+Diff read in full for the compiled code (serial backend, features digest and zeroize). u64 field.rs: the squaring loop moved into square_limbs, same arithmetic, square and square2 call it instead of pow2k(1); sub and negate use SIXTEEN_P = p_times(16), the same limbs as before (2^55 - 304, 2^55 - 16). straus, precomputed_straus and vartime_double_base: the add-or-subtract-a-NAF-digit match moved into the add_naf_digit! macro (backend/util.rs), same branches. Added and not called by our code: CompressedEdwardsY::decompress_rfc8032 and decompress_nist_full, HalfWidthScalar, EdwardsPoint::vartime_triple_scalar_mul_basepoint (serial/scalar_mul/vartime_triple_base.rs) and its basepoint-128 tables in both constants files. No new normal dependency (dev only: hex-literal), no unsafe added, build.rs unchanged. lean/ (verification) is excluded from the package.
+RFC 8032 and RFC 7748 vectors in core/cs-identity/tests/vectors_25519.rs pass on the new copy.
+Machine-assisted review of the copy in third_party/rust/ (2026-12-03).
+"""
+
 [[audits.digest]]
 who = "Cozy Pi <dev@cozypi.com>"
 criteria = "safe-to-deploy"

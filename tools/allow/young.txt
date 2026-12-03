@@ -33,3 +33,4 @@ ml-dsa 0.1.2  # "Security": constant-time fixes, SHAKE state zeroized (0.1.1 lea
 ml-kem 0.3.4  # "Security": hardened reduction, equality and zeroization over 0.3.3; vault identity (ADR 0008); every compiled line reviewed, ACVP vectors, 2026-11-06
 module-lattice 0.2.4  # "Security": constant-time reduction, needed by ml-kem 0.3.4 and ml-dsa 0.1.2; reviewed 2026-11-06
 ctutils 0.4.8  # "Security": constant-time hardening; ml-dsa 0.1.2 and module-lattice 0.2.4 need >= 0.4.7; reviewed 2026-11-06
+curve25519-dalek 5.1.0  # RUSTSEC-2026-0620 (AVX-512 backend, not built here) fixed; vendor-watch stops releases on 5.0.0; diff reviewed 2026-12-03
