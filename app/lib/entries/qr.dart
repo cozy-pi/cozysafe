@@ -12,6 +12,7 @@ import '../src/rust/api/sync.dart' as rust;
 import '../screens/glass.dart' show GlassPill;
 import '../theme.dart';
 import '../top_secret_mode.dart';
+import 'migration.dart';
 import 'totp.dart';
 
 /// What a QR code held, for a two-factor setup (docs/adr/0009-secure-items.md, QR codes).
@@ -23,6 +24,12 @@ sealed class QrResult {
 final class QrTotp extends QrResult {
   const QrTotp(this.totp);
   final Totp totp;
+}
+
+/// Google Authenticator's "Transfer accounts" QR code: several codes at once.
+final class QrMigration extends QrResult {
+  const QrMigration(this.migration);
+  final Migration migration;
 }
 
 /// A QR code, but not a two-factor setup (a web link, a Wi-Fi code).
@@ -47,7 +54,8 @@ final class QrNoCamera extends QrResult {
 /// page over the app counted as leaving it). A photo: Vision on iOS and a Mac, the Rust
 /// decoder on Android (the picture turned to grey). Everything stays in memory: no frame
 /// or picture is written to a file, kept in the photo library or logged; only the code's
-/// text comes back, and only an `otpauth://totp/` link is taken.
+/// text comes back, and only an `otpauth://totp/` link (or Google Authenticator's export,
+/// `otpauth-migration://`) is taken.
 abstract final class QrCode {
   static const channel = MethodChannel('cozysafe/qr');
 
@@ -70,6 +78,10 @@ abstract final class QrCode {
   static QrResult read(String? text) {
     final t = text?.trim() ?? '';
     if (t.isEmpty) return const QrNone();
+    if (Migration.isLink(t)) {
+      final m = Migration.parse(t);
+      return m == null ? const QrNotTotp() : QrMigration(m);
+    }
     if (!t.toLowerCase().startsWith('otpauth://')) return const QrNotTotp();
     final totp = Totp.parse(t);
     return totp == null ? const QrNotTotp() : QrTotp(totp);

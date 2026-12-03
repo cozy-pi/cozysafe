@@ -292,6 +292,14 @@ class _Fake implements RustLibApi {
   dynamic noSuchMethod(Invocation call) {
     final n = call.memberName.toString();
     if (n.contains('MinPasswordScore')) return 3;
+    // A one-time code added (moving from Google Authenticator): kept for the shot only.
+    if (n.contains('AddEntry')) {
+      final kind = call.namedArguments[#kind] as String;
+      final now = _itemsNow ?? _items;
+      final it = _item('new${now.length}', kind, call.namedArguments[#name] as String, 160);
+      _itemsNow = [...now, it];
+      return Future<ItemInfo>.value(it);
+    }
     if (n.contains('MinPasswordLength')) return 12;
     if (n.contains('MinPinLength')) return 6;
     if (n.contains('PasswordProblem')) return _passwordProblem(call.namedArguments[#password] as String);
@@ -1067,7 +1075,6 @@ void main() {
     _screen(narrow ? 'steps-site-393' : 'steps-site', '${narrow ? 'iPhone 393 pt · ' : ''}Đăng nhập · bước 1: trang web nào?', wizard,
         size: narrow ? const Size(393, 852) : _phone,
         setup: withEntries,
-        change: 'BỎ danh sách “Phổ biến” (18 trang lẫn Việt Nam và thế giới): chỉ còn trang đã có trong két, gõ tên hoặc dán liên kết',
         act: toLogin);
   }
   _screen('steps-account', 'Đăng nhập · bước 2: tài khoản nào?', wizard, setup: withEntries,
@@ -1101,6 +1108,67 @@ void main() {
   _screen('steps-otp-review', 'Mã xác minh · sau khi quét: xem lại', wizard, setup: qrMock, act: (t) async {
     await tapStep(t, 'steps-kind-otp');
     await tapStep(t, 'steps-qr-scan');
+    await t.pump(const Duration(milliseconds: 300));
+  });
+  // Moving codes from Google Authenticator (owner 2026-12-03).
+  String gaLink(int index, int size, List<(String, String)> accounts, {bool hotp = false}) {
+    List<int> v(int x) => [for (; x >= 0x80; x >>= 7) (x & 0x7f) | 0x80, x];
+    List<int> b(int f, List<int> d) => [...v(f << 3 | 2), ...v(d.length), ...d];
+    List<int> n(int f, int x) => [...v(f << 3), ...v(x)];
+    List<int> acct(String issuer, String name, int i, {int type = 2}) => b(1, [
+          ...b(1, List.generate(20, (j) => (i * 31 + j * 7) & 0xff)),
+          ...b(2, utf8.encode(name)),
+          ...b(3, utf8.encode(issuer)),
+          ...n(4, 1), ...n(5, 1), ...n(6, type),
+        ]);
+    final data = [
+      for (final (i, (issuer, name)) in accounts.indexed) ...acct(issuer, name, i + index * 10),
+      if (hotp) ...acct('Ngân hàng cũ', 'an', 99, type: 1),
+      ...n(2, 1), ...n(3, size), ...n(4, index), ...n(5, 5),
+    ];
+    return 'otpauth-migration://offline?data=${Uri.encodeQueryComponent(base64.encode(data))}';
+  }
+  void gaMock() {
+    _itemsNow = [..._items, ..._entries, ..._codes];
+    QrCode.debugAvailable = (camera: true, photo: true);
+    QrCode.debugScan = () async => gaLink(0, 2, [
+          ('GitHub', 'nguyenvana'),
+          ('Microsoft', 'nguyenvana@outlook.com'),
+          ('Dropbox', 'nguyenvana@gmail.com'),
+          ('Amazon Web Services', 'root · an-prod'),
+          ('Discord', 'an#2026'),
+          ('Coinbase', 'an.nguyen@proton.me'),
+        ], hotp: true);
+    addTearDown(() {
+      QrCode.debugAvailable = null;
+      QrCode.debugScan = null;
+    });
+  }
+  _screen('steps-otp-source', 'Mã xác minh · bước 1: lấy mã từ đâu', wizard, setup: qrMock,
+      change: 'MỚI: thẻ “Từ Google Authenticator” — chuyển nhiều mã cùng lúc',
+      marks: [() => find.byKey(const ValueKey('steps-ga-import'))], act: (t) async {
+    await tapStep(t, 'steps-kind-otp');
+  });
+  _screen('ga-guide', 'Chuyển từ Google Authenticator · hướng dẫn 3 bước', wizard, setup: gaMock,
+      change: 'MỚI: 3 bước lấy mã QR trong Google Authenticator, rồi quét hoặc chọn ảnh', act: (t) async {
+    await tapStep(t, 'steps-kind-otp');
+    await tapStep(t, 'steps-ga-import');
+  });
+  for (final narrow in [false, true]) {
+    _screen(narrow ? 'ga-list-393' : 'ga-list', '${narrow ? 'iPhone 393 pt · ' : ''}Chuyển từ Google Authenticator · sau khi quét mã QR 1/2', wizard,
+        setup: gaMock, size: narrow ? const Size(393, 852) : _phone,
+        change: 'MỚI: danh sách tài khoản trong mã QR, tích sẵn; tài khoản đã có trong két (GitHub) bỏ tích; '
+            'mã theo bộ đếm (HOTP) báo không thêm được',
+        marks: [() => find.byKey(const ValueKey('ga-row-0'))], act: (t) async {
+      await tapStep(t, 'steps-kind-otp');
+      await tapStep(t, 'steps-qr-scan');
+    });
+  }
+  _screen('ga-next', 'Chuyển từ Google Authenticator · đã thêm mã QR 1, chờ mã QR 2', wizard, setup: gaMock,
+      change: 'MỚI: xuất nhiều mã QR — thêm xong mã đầu thì hỏi quét mã kế; “Xong” để dừng', act: (t) async {
+    await tapStep(t, 'steps-kind-otp');
+    await tapStep(t, 'steps-qr-scan');
+    await tapStep(t, 'ga-add');
     await t.pump(const Duration(milliseconds: 300));
   });
   _screen('steps-codes', 'Mã dự phòng · bước 2: dán mã', wizard, setup: () => clipboardHolds('7f3a-9k2q\n4mxv-2pl9\nwz8e-hs4r\nq2k7-rt5n\nb6cd-1zx8\nv9pl-3mn2\nt4ty-8ws1\nh5jk-6yu7'),

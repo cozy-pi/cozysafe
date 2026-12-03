@@ -4,6 +4,17 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.0.17 (2026-12-03)
+
+### Added
+- One-time codes: move them from Google Authenticator. Add › One-time code › From Google
+  Authenticator shows how to export them there, then scan its QR code (or pick a
+  screenshot). Every account in it is listed, ticked unless the vault already has it;
+  an export of several QR codes asks for the next one after each. Scanning such a QR
+  code at the one-time code step opens the same list. Counter-based codes (HOTP) are
+  not supported and are counted as left out. The QR code is read on the device; only
+  the codes are kept, in the vault.
+
 ## 1.0.16 (2026-12-03)
 
 ### Changed
