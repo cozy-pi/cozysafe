@@ -13,6 +13,7 @@ import 'package:cozysafe/lock_resume.dart';
 import 'package:cozysafe/entries/qr.dart';
 import 'package:cozysafe/screens/entry_editor.dart';
 import 'package:cozysafe/screens/entry_steps.dart';
+import 'package:cozysafe/screens/otp_import.dart';
 import 'package:cozysafe/widgets/code_row.dart';
 import 'package:cozysafe/widgets/secure_menu.dart';
 import 'package:cozysafe/widgets/vault_bar.dart' show debugVoice, entryKindColor;
@@ -33,6 +34,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show PlatformInt64Util;
 import 'package:flutter_test/flutter_test.dart';
+
+import 'ga_export.dart';
 
 ItemInfo _info(String id, String kind, String name, Map<String, Object?> doc) {
   final account = '${doc[kind == ItemKind.login ? 'username' : 'account'] ?? ''}';
@@ -632,6 +635,88 @@ void main() {
       final doc = _fake.docs.values.single;
       expect(doc['urls'], ['https://shop.example']);
       expect((doc['otp'] as Map)['secret'], 'JBSWY3DPEHPK3PXP');
+    });
+
+    testWidgets("Google Authenticator's export: ticked unless held, added as one-time codes, QR code after QR code", (t) async {
+      final key = List.filled(10, 9);
+      ({List<int> secret, String name, String issuer, int algo, int digits, int type}) acct(String name, String issuer) =>
+          (secret: key, name: name, issuer: issuer, algo: 1, digits: 1, type: 2);
+      _fake.put('held', ItemKind.otp, 'GitHub', {'issuer': 'GitHub', 'account': 'na', 'secret': 'JBSWY3DPEHPK3PXP'});
+      scans.addAll([
+        gaExport([acct('na', 'GitHub'), acct('Google:a@b.c', ''), (secret: key, name: 'old', issuer: 'Bank', algo: 1, digits: 1, type: 1)],
+            size: 2, index: 0),
+        gaExport([acct('me', 'Dropbox')], size: 2, index: 1),
+      ]);
+      await pushed(t, const EntryWizard());
+      await t.tap(find.byKey(const ValueKey('steps-kind-otp')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('steps-ga-import')));
+      await _settle(t, 2);
+      expect(find.text('Move from Google Authenticator'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('ga-scan')));
+      await _settle(t, 2);
+      expect(find.text('2 codes found'), findsOneWidget);
+      expect(find.text('QR code 1 of 2'), findsOneWidget);
+      expect(find.text('na · Already in the vault'), findsOneWidget);
+      expect(find.byKey(const ValueKey('ga-skipped')), findsOneWidget);
+      expect(find.text('Add 1 code'), findsOneWidget, reason: 'the one held starts unticked');
+      await t.tap(find.byKey(const ValueKey('ga-add')));
+      await _settle(t, 2);
+      expect(find.text('Next QR code'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('ga-scan')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('ga-add')));
+      await _settle(t);
+      expect(find.byType(EntryWizard), findsNothing, reason: 'all QR codes in: the steps leave');
+      final added = _fake.items.where((i) => i.id != 'held').toList();
+      expect([for (final i in added) (i.kind, i.name, i.account)],
+          [(ItemKind.otp, 'Google', 'a@b.c'), (ItemKind.otp, 'Dropbox', 'me')]);
+      expect(_fake.docs[added.first.id], containsPair('secret', 'BEEQSCIJBEEQSCIJ'));
+      await t.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('an export scanned at the one-time code step opens its list', (t) async {
+      final key = List.filled(10, 3);
+      final many = gaExport([
+        (secret: key, name: 'a', issuer: 'A', algo: 1, digits: 1, type: 2),
+        (secret: key, name: 'b', issuer: 'B', algo: 1, digits: 1, type: 2),
+      ]);
+      scans.addAll([many, many]);
+      await pushed(t, const EntryWizard());
+      await t.tap(find.byKey(const ValueKey('steps-kind-otp')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('steps-qr-scan')));
+      await _settle(t, 2);
+      expect(find.text('2 codes found'), findsOneWidget);
+      await t.tap(find.descendant(of: find.byType(OtpImportScreen), matching: find.byKey(const ValueKey('step-back'))));
+      await _settle(t, 2);
+      expect(find.byKey(const ValueKey('steps-otpSource')), findsOneWidget, reason: 'nothing added: back on the step');
+      expect(_fake.items, isEmpty);
+    });
+
+    testWidgets('a login takes the one code of a one-account export; many it turns down', (t) async {
+      final key = List.filled(10, 3);
+      ({List<int> secret, String name, String issuer, int algo, int digits, int type}) acct(String n) =>
+          (secret: key, name: n, issuer: 'Shop', algo: 1, digits: 1, type: 2);
+      scans.addAll([gaExport([acct('a'), acct('b')]), gaExport([acct('a')])]);
+      await pushed(t, const EntryWizard(debugPassword: 'gen-erated-1'));
+      await t.tap(find.byKey(const ValueKey('steps-kind-login')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('steps-skip')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('steps-skip')));
+      await _settle(t, 2);
+      await t.tap(find.byKey(const ValueKey('steps-password-make')));
+      await t.pump();
+      await t.tap(find.byKey(const ValueKey('steps-password-use')));
+      await _settle(t, 2);
+      expect(find.byKey(const ValueKey('steps-ga-import')), findsNothing, reason: 'only for one-time codes');
+      await t.tap(find.byKey(const ValueKey('steps-qr-scan')));
+      await _settle(t, 2);
+      expect(find.byKey(const ValueKey('steps-problem')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('steps-qr-scan')));
+      await _settle(t, 2);
+      expect(t.widget<Text>(find.byKey(const ValueKey('steps-review-2fa'))).data, 'Added');
     });
   });
 

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../entries/entry.dart';
+import '../entries/migration.dart';
 import '../entries/password_gen.dart';
 import '../entries/qr.dart';
 import '../entries/totp.dart';
@@ -25,6 +26,7 @@ import '../widgets/toast.dart';
 import '../widgets/vault_bar.dart' show entryKindColor;
 import 'common.dart';
 import 'entry_page.dart' show EntryField, EntryGroup, entryHost, groupedCode;
+import 'otp_import.dart';
 
 enum EntryStep { site, account, password, twoFactor, review, otpSource, otpReview, codes, codesReview }
 
@@ -400,6 +402,16 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
     switch (r) {
       case QrTotp(:final totp):
         _tookTotp(totp);
+      case QrMigration(:final migration):
+        // Google Authenticator's export: a one-time code takes them all, on their own
+        // page; a login takes the one code such a QR may hold.
+        if (_kind == ItemKind.otp) {
+          _importFromGa(migration);
+        } else if (migration.codes.length == 1 && migration.batchSize == 1) {
+          _tookTotp(migration.codes.single);
+        } else {
+          setState(() => _problem = l.qrMigrationMany);
+        }
       case QrNotTotp():
         setState(() => _problem = l.qrNotTotp);
       case QrNone():
@@ -407,6 +419,16 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
       case QrNoCamera():
         setState(() => _problem = l.qrCameraFailed);
     }
+  }
+
+  /// Codes moved from Google Authenticator ([OtpImportScreen]); once some are added the
+  /// steps leave too, as after a save.
+  Future<void> _importFromGa([Migration? first]) async {
+    setState(() => _problem = null);
+    final nav = Navigator.of(context);
+    final added = await nav.push<int>(MaterialPageRoute(
+        builder: (_) => OtpImportScreen(items: _items, tagId: widget.tagId, first: first)));
+    if ((added ?? 0) > 0 && mounted && !vaultLock.locked) nav.pop();
   }
 
   Future<void> _scan() async {
@@ -969,6 +991,8 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
           if (QrCode.canReadPhoto)
             card('steps-qr-photo', Sym.image, Theme.of(context).platform == TargetPlatform.macOS ? l.qrImageFile : l.qrPhoto, l.qrPhotoLine, _fromPhoto),
           card('steps-qr-paste', Sym.contentPaste, l.qrPaste, l.qrPasteLine, _pasteKey),
+          if (otp && (QrCode.canScan || QrCode.canReadPhoto))
+            card('steps-ga-import', Icons.move_down_rounded, l.importGaCard, l.importGaCardLine, () => _importFromGa()),
           if (_keyField) ...[
             const SizedBox(height: 4),
             SecureCopy(

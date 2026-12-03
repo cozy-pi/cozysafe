@@ -154,9 +154,10 @@ get hijacked, so this is checked on every build, in layers (details and limits:
   show the account and site without decrypting anything; a copied password or code is
   forgotten by the phone after 90 seconds (never sent to your other devices on
   iPhone; marked sensitive on Android). Adding one goes step by step, mostly taps: the
-  site from your vault or a list of common ones, an account used before, a strong
+  site from your vault or one typed or pasted, an account used before, a strong
   password already made. A two-factor code comes from its QR code (camera on iPhone and
-  Android, or a screenshot; read in memory, never saved) or a pasted setup key.
+  Android, or a screenshot; read in memory, never saved) or a pasted setup key; codes
+  in Google Authenticator move over all at once from its export QR codes.
   Format: [ADR 0009](docs/adr/0009-secure-items.md).
 - **Groups** (hidden for the beta, `app/lib/hidden_features.dart`; groups made before
   stay in the vault and in sync): put anything in one or more groups ("Passport": the
