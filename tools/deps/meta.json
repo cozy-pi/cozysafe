@@ -1926,8 +1926,8 @@
    "published": "2026-03-09",
    "published_by": ""
   },
-  "pin-project-lite@0.2.17": {
-   "published": "2026-02-27",
+  "pin-project-lite@0.2.19": {
+   "published": "2026-12-02",
    "published_by": ""
   },
   "pkg-config@0.3.34": {
@@ -2892,7 +2892,7 @@
    "native": false,
    "via": "password-hash"
   },
-  "pin-project-lite@0.2.17": {
+  "pin-project-lite@0.2.19": {
    "direct": false,
    "kind": "runtime",
    "native": false,

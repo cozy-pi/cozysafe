@@ -232,6 +232,14 @@ Every src/ file read (lib, macros, bounds, cast, float, identities, int, pow, re
 Machine-assisted review of the copy in third_party/rust/ (2026-11-06).
 """
 
+[[audits.pin-project-lite]]
+who = "Cozy Pi <dev@cozypi.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.17 -> 0.2.19"
+notes = """
+0.2.17 and 0.2.18 were yanked (cargo-deny stops on a yanked crate). Comes in through tokio (flutter_rust_bridge's runtime); a declarative macro, no build script, no dependency. src/lib.rs diff read: the macro now rejects project_replace together with PinnedDrop, a hand-written Drop when PinnedDrop is cfg'd out, PinnedDrop for another type and unknown traits in #[project(!Unpin)]; the new unsafe marker trait GeneratedDrop and the Pin::new_unchecked in the generated drop only enforce that at compile time. No other change outside tests. sha256 checked against the crates.io index (2026-12-03).
+"""
+
 [[audits.rand_core]]
 who = "Cozy Pi <dev@cozypi.com>"
 criteria = "safe-to-deploy"
