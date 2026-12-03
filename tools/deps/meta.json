@@ -1638,8 +1638,8 @@
    "published": "2023-10-31",
    "published_by": "rozbb"
   },
-  "curve25519-dalek@5.0.0": {
-   "published": "2026-07-06",
+  "curve25519-dalek@5.1.0": {
+   "published": "2026-11-29",
    "published_by": "rozbb"
   },
   "dart-sys@4.1.5": {
@@ -2460,7 +2460,7 @@
    "native": false,
    "via": ""
   },
-  "curve25519-dalek@5.0.0": {
+  "curve25519-dalek@5.1.0": {
    "direct": false,
    "kind": "runtime",
    "native": false,
