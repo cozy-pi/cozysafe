@@ -4,6 +4,13 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.0.16 (2026-12-03)
+
+### Changed
+- Adding a login or recovery codes: the "Common" list of well-known sites is gone; it
+  mixed local and global services and fit nobody. The step offers the sites already in
+  the vault, most used first, or a name or address you type or paste.
+
 ## 1.0.15 (2026-11-24)
 
 1.0.14 was a Cozy Safe Beta build of the same changes; 1.0.12 and 1.0.13 were Beta builds

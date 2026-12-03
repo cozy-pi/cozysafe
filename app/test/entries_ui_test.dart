@@ -482,7 +482,7 @@ void main() {
     await pushed(t, const EntryWizard(debugPassword: 'gen-erated-1'));
     await t.tap(find.byKey(const ValueKey('steps-kind-login')));
     await _settle(t, 2);
-    // The vault's own site first, then the common ones; letters, no logos.
+    // The vault's own sites, letters, no logos; no built-in list of common ones.
     expect(find.text('In this vault'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('steps-site-github.com')).first);
     await _settle(t, 2);
@@ -681,7 +681,9 @@ void main() {
     await pushed(t, const EntryWizard());
     await t.tap(find.byKey(const ValueKey('steps-kind-codes')));
     await _settle(t, 2);
-    await t.tap(find.byKey(const ValueKey('steps-site-google.com')));
+    await t.enterText(find.byKey(const ValueKey('steps-site-search')), 'google.com');
+    await t.pump();
+    await t.tap(find.byKey(const ValueKey('steps-site-typed')));
     await _settle(t, 2);
     await t.tap(find.byKey(const ValueKey('steps-codes-paste')));
     await _settle(t, 2);
@@ -807,11 +809,11 @@ void main() {
     await pushed(t, const EntryWizard(debugPassword: 'gen-erated-1'));
     await t.tap(find.byKey(const ValueKey('steps-kind-login')));
     await _settle(t, 2);
-    // Typing filters the list.
-    await t.enterText(find.byKey(const ValueKey('steps-site-search')), 'git');
+    // An empty vault offers no sites: one is typed, then used as typed.
+    expect(find.byKey(const ValueKey('steps-site-google.com')), findsNothing, reason: 'no built-in list');
+    await t.enterText(find.byKey(const ValueKey('steps-site-search')), 'github.com');
     await t.pump();
-    expect(find.byKey(const ValueKey('steps-site-google.com')), findsNothing);
-    await t.tap(find.byKey(const ValueKey('steps-site-github.com')));
+    await t.tap(find.byKey(const ValueKey('steps-site-typed')));
     await _settle(t, 2);
     await t.enterText(find.byKey(const ValueKey('steps-account-field')), 'na');
     await t.pump();

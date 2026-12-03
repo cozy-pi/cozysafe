@@ -813,7 +813,6 @@
   "stepSiteOther": "Другое: введите название или адрес",
   "stepSiteUse": "Использовать «{name}»",
   "stepSiteInVault": "В этом сейфе",
-  "stepSiteCommon": "Популярные",
   "stepNoLink": "Нет веб-адреса для вставки",
   "stepClipboardEmpty": "Нечего вставить",
   "stepSkip": "Пропустить",

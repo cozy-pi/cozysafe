@@ -813,7 +813,6 @@
   "stepSiteOther": "기타: 이름이나 주소 입력",
   "stepSiteUse": "\"{name}\" 사용",
   "stepSiteInVault": "이 금고에 있음",
-  "stepSiteCommon": "자주 쓰는 곳",
   "stepNoLink": "붙여넣을 웹 주소가 없습니다",
   "stepClipboardEmpty": "붙여넣을 복사된 내용이 없습니다",
   "stepSkip": "건너뛰기",

@@ -813,7 +813,6 @@
   "stepSiteOther": "Autre : saisir un nom ou une adresse",
   "stepSiteUse": "Utiliser « {name} »",
   "stepSiteInVault": "Dans ce coffre",
-  "stepSiteCommon": "Courants",
   "stepNoLink": "Aucune adresse web à coller",
   "stepClipboardEmpty": "Rien de copié à coller",
   "stepSkip": "Passer",
