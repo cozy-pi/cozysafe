@@ -525,7 +525,7 @@ version = "1.5.1"
 
 [[patch.unused]]
 name = "curve25519-dalek"
-version = "5.0.0"
+version = "5.1.0"
 
 [[patch.unused]]
 name = "ed25519"

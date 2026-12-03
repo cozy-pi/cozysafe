@@ -76,6 +76,7 @@ Last review: **2026-10-28**.
 | removed | Rust zxcvbn | 3.1.1 |
 | updated | Rust ctutils | 0.4.4 → 0.4.8 |
 | updated | Rust libsqlite3-sys | 0.38.2 → 0.39.1 |
+| updated | Rust pin-project-lite | 0.2.17 → 0.2.19 |
 | updated | Rust rand_core | 0.6.4 → 0.10.1, 0.6.4 |
 | updated | Rust rusqlite | 0.40.2 → 0.41.0 |
 | updated | Rust rustix | 1.1.5 → 1.1.6 |
@@ -338,7 +339,7 @@ Rust and Dart that ships in the app.
 | Rust [parking_lot_core](https://crates.io/crates/parking_lot_core/0.9.12) | 0.9.12 | 2025-10-03 | dashmap | Amanieu, faern |  |
 | Rust [password-hash](https://crates.io/crates/password-hash/0.6.1) | 0.6.1 | 2026-04-08 | argon2 | github:rustcrypto:traits, newpavlov |  |
 | Rust [phc](https://crates.io/crates/phc/0.6.1) | 0.6.1 | 2026-03-09 | password-hash | github:rustcrypto:formats, newpavlov |  |
-| Rust [pin-project-lite](https://crates.io/crates/pin-project-lite/0.2.17) | 0.2.17 | 2026-02-27 | tokio | taiki-e | cackle: unsafe |
+| Rust [pin-project-lite](https://crates.io/crates/pin-project-lite/0.2.19) | 0.2.19 | 2026-12-02 | tokio | taiki-e | cackle: unsafe |
 | Rust [poly1305](https://crates.io/crates/poly1305/0.8.0) | 0.8.0 | 2022-07-31 | chacha20poly1305 | github:rustcrypto:macs, newpavlov | cackle: unsafe |
 | Rust [portable-atomic](https://crates.io/crates/portable-atomic/1.15.0) | 1.15.0 | 2026-08-09 | flutter_rust_bridge | taiki-e | cackle: unsafe, process |
 | Rust [pxfm](https://crates.io/crates/pxfm/0.1.30) | 0.1.30 | 2026-07-06 | moxcms | awxkee | cackle: unsafe |
