@@ -1011,9 +1011,7 @@ void main() {
   ItemInfo entry(String id) => _entries.firstWhere((i) => i.id.startsWith(id));
   void withEntries() => _itemsNow = [..._items, ..._entries];
   _screen('passwords', 'Mật khẩu · danh sách', home, section: 'password', setup: withEntries);
-  _screen('password-login', 'Mật khẩu · mở một đăng nhập', () => EntryScreen(item: entry('pw1')),
-      change: 'Mã xác minh gắn trong một đăng nhập cũng màu xanh và có hình quạt',
-      marks: [() => find.byKey(const ValueKey('entry-code'))]);
+  _screen('password-login', 'Mật khẩu · mở một đăng nhập', () => EntryScreen(item: entry('pw1')));
   _screen('password-copied', 'Mật khẩu · vừa chép mật khẩu', () => EntryScreen(item: entry('pw1')),
       act: (t) async {
     // The toast a copy shows (copying itself leaves a 90-second timer behind the shot).
@@ -1043,9 +1041,15 @@ void main() {
     await t.tap(find.byKey(ValueKey(key)).first);
     await t.pumpAndSettle();
   }
+  // No built-in site list: a site not in the vault is typed, then used.
+  Future<void> pickSite(WidgetTester t, String site) async {
+    await t.enterText(find.byKey(const ValueKey('steps-site-search')), site);
+    await t.pump();
+    await tapStep(t, 'steps-site-typed');
+  }
   Future<void> toLogin(WidgetTester t, {int steps = 0}) async {
     await tapStep(t, 'steps-kind-login');
-    if (steps > 0) await tapStep(t, 'steps-site-github.com');
+    if (steps > 0) await pickSite(t, 'github.com');
     if (steps > 1) await tapStep(t, 'steps-account-0');
     if (steps > 2) {
       await tapStep(t, 'steps-password-make');
@@ -1063,6 +1067,7 @@ void main() {
     _screen(narrow ? 'steps-site-393' : 'steps-site', '${narrow ? 'iPhone 393 pt · ' : ''}Đăng nhập · bước 1: trang web nào?', wizard,
         size: narrow ? const Size(393, 852) : _phone,
         setup: withEntries,
+        change: 'BỎ danh sách “Phổ biến” (18 trang lẫn Việt Nam và thế giới): chỉ còn trang đã có trong két, gõ tên hoặc dán liên kết',
         act: toLogin);
   }
   _screen('steps-account', 'Đăng nhập · bước 2: tài khoản nào?', wizard, setup: withEntries,
@@ -1101,40 +1106,28 @@ void main() {
   _screen('steps-codes', 'Mã dự phòng · bước 2: dán mã', wizard, setup: () => clipboardHolds('7f3a-9k2q\n4mxv-2pl9\nwz8e-hs4r\nq2k7-rt5n\nb6cd-1zx8\nv9pl-3mn2\nt4ty-8ws1\nh5jk-6yu7'),
       act: (t) async {
     await tapStep(t, 'steps-kind-codes');
-    await tapStep(t, 'steps-site-google.com');
+    await pickSite(t, 'google.com');
     await tapStep(t, 'steps-codes-paste');
   });
   void withCodes() => _itemsNow = [..._items, ..._entries, ..._codes];
-  Finder codeRows() => find.byType(CodeRow);
-  _screen('codes-list', 'Mật khẩu · danh sách có nhiều mã xác minh', home, section: 'password', setup: withCodes,
-      change: 'MỚI: mã xác minh hiện ngay trong danh sách như Google Authenticator: tên và tài khoản ở trên, mã to màu xanh ở dưới, hình quạt bên phải vơi dần theo thời gian còn lại. Không phải mở từng mục nữa. Đăng nhập và mã dự phòng giữ nguyên',
-      marks: [codeRows]);
+  _screen('codes-list', 'Mật khẩu · danh sách có nhiều mã xác minh', home, section: 'password', setup: withCodes);
   _screen('codes-chip-otp', 'Mật khẩu · bấm chip “Mã xác minh”', home, section: 'password', setup: withCodes,
-      change: 'MỚI: hàng chip lọc theo loại trên trang Mật khẩu (Tất cả · Đăng nhập · Mã xác minh · Mã dự phòng), như ở Tệp và Thư viện. Chỉ hiện loại két đang có; két chỉ có một loại thì không có hàng chip. Bấm “Mã xác minh” là thành màn như Google Authenticator',
-      marks: [() => find.byKey(const ValueKey('entry-chips'))],
       act: (t) async {
     await t.tap(find.byKey(const ValueKey('entry-chip-otp')));
     await t.pumpAndSettle();
   });
   _screen('codes-chip-login', 'Mật khẩu · bấm chip “Đăng nhập”', home, section: 'password', setup: withCodes,
-      change: 'MỚI: chip “Đăng nhập” chỉ còn các đăng nhập',
-      marks: [() => find.byKey(const ValueKey('entry-chips'))],
       act: (t) async {
     await t.tap(find.byKey(const ValueKey('entry-chip-login')));
     await t.pumpAndSettle();
   });
-  _screen('codes-ending', 'Mật khẩu · mã còn 4 giây', home, section: 'password', setup: withCodes,
-      change: 'MỚI: 5 giây cuối, mã và hình quạt chuyển đỏ để biết mã sắp đổi, đừng gõ vội',
-      marks: [codeRows]);
+  _screen('codes-ending', 'Mật khẩu · mã còn 4 giây', home, section: 'password', setup: withCodes);
   _screen('codes-search', 'Mật khẩu · bấm kính lúp', home, section: 'password', setup: withCodes,
-      change: 'MỚI: đang ở trang Mật khẩu mà bấm tìm thì tìm trong mật khẩu luôn (chip Mật khẩu đứng đầu, chọn sẵn; bấm Tất cả để tìm cả két). Trước đây trang nào cũng mở ra tìm cả két',
       act: (t) async {
     await t.tap(find.byIcon(Icons.search).first);
     await t.pumpAndSettle();
   });
   _screen('codes-search-typed', 'Mật khẩu · tìm “git”', home, section: 'password', setup: withCodes,
-      change: 'MỚI: kết quả tìm cũng hiện mã xác minh, chạm để chép',
-      marks: [codeRows],
       act: (t) async {
     await t.tap(find.byIcon(Icons.search).first);
     await t.pumpAndSettle();
@@ -1142,14 +1135,11 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('codes-search-notes', 'Ghi chú · bấm kính lúp', home, section: 'note',
-      change: 'MỚI: trang nào cũng vậy, đang ở Ghi chú thì tìm trong ghi chú (Tệp, Thư viện, Ghi âm cũng thế). Chỉ Tổng quan là tìm cả két',
       act: (t) async {
     await t.tap(find.byIcon(Icons.search).first);
     await t.pumpAndSettle();
   });
   _screen('codes-copied', 'Mật khẩu · chạm vào một dòng mã', home, section: 'password', setup: withCodes,
-      change: 'MỚI: chạm vào dòng là chép mã luôn (trước đây chạm là mở trang của mục). Lời báo như khi chép mật khẩu',
-      marks: [_toast],
       act: (t) async {
     // The toast a copy shows (copying itself leaves a 90-second timer behind the shot).
     final at = t.element(find.byType(VaultHomeScreen));
@@ -1157,16 +1147,12 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
   });
   _screen('codes-menu', 'Mật khẩu · giữ lâu một dòng mã', home, section: 'password', setup: withCodes,
-      change: 'Muốn xem trang của mã (sửa, xoá, tài khoản) thì giữ lâu → Mở. Menu này có sẵn từ trước, không đổi',
       act: (t) async {
     await t.longPress(find.byType(CodeRow).first);
     await t.pumpAndSettle();
   });
-  _screen('ts-codes-list', 'Két Tuyệt mật · Mật khẩu: mã không hiện trong danh sách', home, section: 'password', setup: withCodes,
-      change: 'Két Tuyệt mật giữ như cũ: danh sách không đọc khoá của mã, chạm vào mới mở trang và thấy mã');
-  _screen('password-otp', 'Mật khẩu · mã xác minh', () => EntryScreen(item: entry('pw5')),
-      change: 'Trang của mã: số màu xanh, hình quạt thay cho vòng tròn có số giây, cho giống danh sách',
-      marks: [() => find.byKey(const ValueKey('entry-otp'))]);
+  _screen('ts-codes-list', 'Két Tuyệt mật · Mật khẩu: mã không hiện trong danh sách', home, section: 'password', setup: withCodes);
+  _screen('password-otp', 'Mật khẩu · mã xác minh', () => EntryScreen(item: entry('pw5')));
   _screen('password-codes', 'Mật khẩu · mã dự phòng', () => EntryScreen(item: entry('pw6')));
   _screen('password-codes-shown', 'Mật khẩu · mã dự phòng · bấm mắt', () => EntryScreen(item: entry('pw6')),
       act: (t) async {
@@ -2817,7 +2803,6 @@ void main() {
   _screen('biometric-not-on', 'Vừa tạo két · Face ID bị huỷ hoặc lỗi: két vẫn mở, có lời báo', home, section: 'home',
       act: (t) => over(t, VaultHomeScreen, (c) => showToast(c, AppLocalizations.of(c).biometricNotOn, icon: Icons.info_outline_rounded)));
   _screen('new-vault-cloud-saved', 'Vừa tạo két · bản sao 24 từ đã vào iCloud Keychain: báo một lần', home, section: 'home',
-      marks: [_toast],
       act: (t) => over(t, VaultHomeScreen, (c) {
             final l = AppLocalizations.of(c);
             showToast(c, l.keyBackupSavedFor('A1B2', '7F3A-9K2Q', 'iCloud Keychain', '${l.settings} → ${l.reopenTitle}'),

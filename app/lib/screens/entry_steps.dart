@@ -26,14 +26,6 @@ import '../widgets/vault_bar.dart' show entryKindColor;
 import 'common.dart';
 import 'entry_page.dart' show EntryField, EntryGroup, entryHost, groupedCode;
 
-/// Well-known services offered when adding a login or recovery codes: host names only,
-/// shown with a letter, never a logo (owner 2026-11-07).
-const commonSites = [
-  'google.com', 'apple.com', 'microsoft.com', 'facebook.com', 'instagram.com', 'zalo.me', 'tiktok.com',
-  'shopee.vn', 'lazada.vn', 'github.com', 'amazon.com', 'netflix.com', 'vietcombank.com.vn',
-  'techcombank.com.vn', 'mbbank.com.vn', 'bidv.com.vn', 'vpbank.com.vn', 'momo.vn',
-];
-
 enum EntryStep { site, account, password, twoFactor, review, otpSource, otpReview, codes, codesReview }
 
 /// Adding a secure item step by step (owner 2026-11-07: "lead me step by step, keep
@@ -695,13 +687,14 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
               style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: CsType.subhead, fontWeight: FontWeight.w600)),
         );
 
-  /// Which site or app: the vault's own first, then well-known ones, filtered as typed.
+  /// Which site or app: the vault's own, filtered as typed, or one typed or pasted. No
+  /// built-in list of well-known services (owner 2026-12-01: a mixed local/global list
+  /// fits nobody).
   Widget _sitePage(AppLocalizations l, List<EntryStep> steps) {
     final c = CsColors.of(context);
     final q = _search.text.trim().toLowerCase();
     bool match(String s) => q.isEmpty || s.toLowerCase().contains(q);
     final mine = _vaultSites.where(match).toList();
-    final common = commonSites.where((s) => match(s) && !mine.contains(s)).toList();
     final typed = _search.text.trim();
     Widget header(String text) => Padding(
           padding: const EdgeInsets.fromLTRB(4, 16, 4, 6),
@@ -758,10 +751,6 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
                 if (mine.isNotEmpty) ...[
                   header(l.stepSiteInVault),
                   for (final s in mine) _SiteRow(key: ValueKey('steps-site-$s'), label: s, onTap: () => _pickSite(s)),
-                ],
-                if (common.isNotEmpty) ...[
-                  header(l.stepSiteCommon),
-                  for (final s in common) _SiteRow(key: ValueKey('steps-site-$s'), label: s, onTap: () => _pickSite(s)),
                 ],
               ],
             ),

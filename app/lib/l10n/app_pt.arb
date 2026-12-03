@@ -813,7 +813,6 @@
   "stepSiteOther": "Outro: digite um nome ou endereço",
   "stepSiteUse": "Usar \"{name}\"",
   "stepSiteInVault": "Neste cofre",
-  "stepSiteCommon": "Comuns",
   "stepNoLink": "Nenhum endereço da web para colar",
   "stepClipboardEmpty": "Nada copiado para colar",
   "stepSkip": "Pular",

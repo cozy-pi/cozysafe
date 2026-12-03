@@ -813,7 +813,6 @@
   "stepSiteOther": "その他：名前やアドレスを入力",
   "stepSiteUse": "「{name}」を使う",
   "stepSiteInVault": "この金庫内",
-  "stepSiteCommon": "よく使われるもの",
   "stepNoLink": "貼り付けるウェブアドレスがありません",
   "stepClipboardEmpty": "貼り付けるものがコピーされていません",
   "stepSkip": "スキップ",

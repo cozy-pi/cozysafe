@@ -813,7 +813,6 @@
   "stepSiteOther": "其他：輸入名稱或網址",
   "stepSiteUse": "使用「{name}」",
   "stepSiteInVault": "此保險箱中",
-  "stepSiteCommon": "常用",
   "stepNoLink": "沒有可貼上的網址",
   "stepClipboardEmpty": "沒有複製可貼上的內容",
   "stepSkip": "略過",

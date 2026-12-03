@@ -1041,8 +1041,6 @@
   "@stepSiteUse": {"description": "First row of the site list while typing: uses exactly what was typed.", "placeholders": {"name": {"type": "String"}}},
   "stepSiteInVault": "In this vault",
   "@stepSiteInVault": {"description": "Header over the sites already used in this vault."},
-  "stepSiteCommon": "Common",
-  "@stepSiteCommon": {"description": "Header over the list of well-known services."},
   "stepNoLink": "No web address to paste",
   "@stepNoLink": {"description": "Paste link found no web address on the clipboard."},
   "stepClipboardEmpty": "Nothing copied to paste",

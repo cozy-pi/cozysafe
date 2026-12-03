@@ -813,7 +813,6 @@
   "stepSiteOther": "Otro: escribe un nombre o dirección",
   "stepSiteUse": "Usar \"{name}\"",
   "stepSiteInVault": "En esta caja fuerte",
-  "stepSiteCommon": "Habituales",
   "stepNoLink": "No hay ninguna dirección web para pegar",
   "stepClipboardEmpty": "No hay nada copiado para pegar",
   "stepSkip": "Omitir",
