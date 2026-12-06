@@ -2,14 +2,16 @@
  * Sends a build that is already on TestFlight to App Review, through the App Store Connect
  * API, as play-production.yml does for Google Play (docs/release-public.md, App Store):
  *
- *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit]
+ *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual]
  *
  * It makes (or reuses) the App Store version that matches the build's version, picks the
- * build, sets a manual release (so both stores can go out together), and writes "What's
+ * build, sets the release (automatic once approved, owner 2026-12-06; --manual waits for a
+ * press in App Store Connect), and writes "What's
  * New" from store/text/<lang>.json (whats_new) in every language the version has. Without
  * --submit it stops there and says what it would send; with --submit it sends the version
  * for review. The rest of the page (texts, screenshots, privacy, review contact) carries
- * over from the version before: store-text-asc.mjs changes texts.
+ * over from the version before: store-text-asc.mjs changes texts. When that version is
+ * already waiting for review, --submit only sets its release (automatic or manual).
  * Nothing but Node: no packages.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -26,6 +28,8 @@ const IN_FLIGHT = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE
 
 const build = process.argv[2];
 const submit = process.argv.includes('--submit');
+const releaseType = process.argv.includes('--manual') ? 'MANUAL' : 'AFTER_APPROVAL';
+const releaseWord = releaseType === 'MANUAL' ? 'manual release' : 'released once approved';
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
 if (!KEY_ID || !ISSUER || !KEY_B64 || !/^\d+$/.test(build ?? '')) {
   console.error('Usage: KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit]');
@@ -82,6 +86,19 @@ console.log(`${app.attributes.name} · build ${build} = version ${versionString}
 // Apple keeps one version in flight at a time.
 const versions = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
 const flying = versions.find((v) => IN_FLIGHT.includes(state(v)));
+// This very version, still with Apple: only its release can change.
+if (flying && flying.attributes.versionString === versionString && ['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(state(flying))) {
+  console.log(`Version ${versionString} is ${state(flying)} (release: ${flying.attributes.releaseType})`);
+  if (flying.attributes.releaseType === releaseType) {
+    console.log(`Already ${releaseWord}: nothing to change`);
+  } else if (submit) {
+    await api('PATCH', `/appStoreVersions/${flying.id}`, { data: { type: 'appStoreVersions', id: flying.id, attributes: { releaseType } } });
+    console.log(`✓ Now ${releaseWord}`);
+  } else {
+    console.log(`Would set: ${releaseWord}`);
+  }
+  process.exit(0);
+}
 if (flying) throw new Error(`Version ${flying.attributes.versionString} is ${state(flying)}: release or withdraw it first`);
 
 let version = versions.find((v) => EDITABLE.includes(state(v)));
@@ -92,7 +109,7 @@ if (!version) {
     version = (await api('POST', '/appStoreVersions', {
       data: {
         type: 'appStoreVersions',
-        attributes: { platform: 'IOS', versionString, releaseType: 'MANUAL' },
+        attributes: { platform: 'IOS', versionString, releaseType },
         relationships: { app: { data: { type: 'apps', id: app.id } } },
       },
     })).data;
@@ -104,10 +121,10 @@ if (!version) {
 
 if (version && submit) {
   await api('PATCH', `/appStoreVersions/${version.id}`, {
-    data: { type: 'appStoreVersions', id: version.id, attributes: { versionString, releaseType: 'MANUAL', copyright: `${new Date().getFullYear()} Cozy Pi` } },
+    data: { type: 'appStoreVersions', id: version.id, attributes: { versionString, releaseType, copyright: `${new Date().getFullYear()} Cozy Pi` } },
   });
   await api('PATCH', `/appStoreVersions/${version.id}/relationships/build`, { data: { type: 'builds', id: b.id } });
-  console.log(`✓ Version ${versionString}, build ${build}, manual release`);
+  console.log(`✓ Version ${versionString}, build ${build}, ${releaseWord}`);
 }
 
 // What's New, in every language the version has (a new version copies them from the last).
@@ -156,4 +173,4 @@ try {
   if (!/already|RELATIONSHIP\.UNIQUE|duplicate/i.test(String(e))) throw e;
 }
 await api('PATCH', `/reviewSubmissions/${sub.id}`, { data: { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } } });
-console.log(`✓ SENT FOR REVIEW: ${versionString} (build ${build}), manual release`);
+console.log(`✓ SENT FOR REVIEW: ${versionString} (build ${build}), ${releaseWord}`);

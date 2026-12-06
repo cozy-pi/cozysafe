@@ -1,5 +1,7 @@
-# App Store: send a build that is already on TestFlight to App Review (manual release),
-# as play-production.yml does for Google Play. Run by hand, only after the owner says so
+# App Store: send a build that is already on TestFlight to App Review, released as soon
+# as Apple approves it (owner 2026-12-06; release=manual waits for a press), as
+# play-production.yml does for Google Play. On a version already waiting for review it only
+# changes the release. Run by hand, only after the owner says so
 # (docs/release-public.md):
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204                    (dry run)
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204 -f confirm=submit  (sends it)
@@ -16,6 +18,11 @@ on:
         description: "Type submit to send it for review (empty: dry run)"
         type: string
         default: ""
+      release:
+        description: "auto: on the App Store once approved; manual: wait for a press in App Store Connect"
+        type: choice
+        options: [auto, manual]
+        default: auto
 permissions:
   contents: read
 concurrency:
@@ -43,7 +50,9 @@ jobs:
           KEY_B64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
           BUILD: ${{ inputs.build }}
           CONFIRM: ${{ inputs.confirm }}
+          RELEASE: ${{ inputs.release }}
         run: |
           set -o pipefail
-          node tools/appstore-submit.mjs "$BUILD" ${CONFIRM:+--submit} | tee submit.log
+          MANUAL=""; [ "$RELEASE" = manual ] && MANUAL=--manual
+          node tools/appstore-submit.mjs "$BUILD" ${CONFIRM:+--submit} $MANUAL | tee submit.log
           { echo '```'; cat submit.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

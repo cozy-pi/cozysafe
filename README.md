@@ -214,16 +214,23 @@ and what is listed in [`docs/backlog.md`](docs/backlog.md).
 
 ## Install
 
+<a href="https://apps.apple.com/app/id6824510222"><img alt="Download on the App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40"></a>
+<a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="58"></a>
+
 | Platform | How |
 |---|---|
+| iPhone, iPad | [App Store](https://apps.apple.com/app/id6824510222) |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.cozypi.cozysafe), or [CozySafe-android.apk](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-android.apk) |
 | macOS | [CozySafe-macos.dmg](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-macos.dmg), signed and notarized |
 | Windows | [CozySafe-windows-x64.zip](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-windows-x64.zip), not signed yet (SmartScreen: More info → Run anyway) |
 | Linux | [CozySafe-linux-x64.tar.gz](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-linux-x64.tar.gz), needs GTK 3 and libsecret |
-| Android | [CozySafe-android.apk](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-android.apk), or Google Play |
-| iPhone | TestFlight (invite only for now) |
 
 Every file has a GitHub build-provenance attestation:
 `gh attestation verify <file> -R cozy-pi/cozysafe`.
+
+Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other
+countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo
+are trademarks of Google LLC.
 
 ## How your data is protected
 
