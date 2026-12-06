@@ -123,6 +123,13 @@ Output `store/feature-graphic-<en|vi>.png` (Google Play, 1024x500).
 - [x] App Review Information: contact, notes from `store/README.md`, "Sign-in required" off.
 - [x] Build: pick the build (1180). Release: manually, so both stores can go out together.
 - [x] Owner says go → Add for Review → Submit. Apple usually answers in 1 to 2 days.
+      Since 1.0.17 (2026-12-06) from CI, no web page: update `whats_new` in `store/text/`,
+      then a dry run and the real one (makes the version, picks the build, manual release,
+      What's New, sends it):
+
+      gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=<N>
+      gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=<N> -f confirm=submit
+
       Add for Review is refused while China mainland is ticked without its two documents
       (Security Assessment, AIGC declaration); ticking it again after submitting is allowed.
 

@@ -1,0 +1,49 @@
+# App Store: send a build that is already on TestFlight to App Review (manual release),
+# as play-production.yml does for Google Play. Run by hand, only after the owner says so
+# (docs/release-public.md):
+#   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204                    (dry run)
+#   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204 -f confirm=submit  (sends it)
+# "What's New" comes from store/text/<lang>.json (whats_new): update it before.
+name: appstore-submit
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Build number already on TestFlight (the release run's summary names it)"
+        type: string
+        required: true
+      confirm:
+        description: "Type submit to send it for review (empty: dry run)"
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: appstore-submit
+  cancel-in-progress: false
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Asked for on purpose
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          case "$CONFIRM" in ''|submit) ;; *) echo "::error::confirm must be empty or: submit"; exit 1;; esac
+          case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: App Store Connect
+        env:
+          KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_B64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
+          BUILD: ${{ inputs.build }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -o pipefail
+          node tools/appstore-submit.mjs "$BUILD" ${CONFIRM:+--submit} | tee submit.log
+          { echo '```'; cat submit.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
