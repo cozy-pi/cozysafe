@@ -109,7 +109,7 @@ Runs in the app and parses data that does not come from our own code: files the 
 | Rust [rqrr](https://crates.io/crates/rqrr/0.11.0) | 0.11.0 | 2026-09-02 | direct | WanzenBug | decodes QR codes from camera frames when pairing |
 | Rust [rustls](https://crates.io/crates/rustls/0.23.46) | 0.23.46 | 2026-10-14 | direct | ctz, djc, github:rustls:publishers | TLS: reads what the network sends (Google Drive); cackle: unsafe |
 | Rust [rustls-webpki](https://crates.io/crates/rustls-webpki/0.103.16) | 0.103.16 | 2026-10-20 | rustls | ctz, djc, github:rustls:publishers | parses the server's certificates (Google Drive) |
-| Rust [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | 2026-12-07 | direct | dtolnay, github:serde-rs:publish | parses Google Drive's answers and sync messages from the other device; cackle: unsafe |
+| Rust [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | 2026-12-07 | direct | dtolnay, github:serde-rs:publish | parses Google Drive's answers and sync messages from the other device; cackle: unsafe, build: fs |
 
 ## Tier 2: Native code in the app
 
