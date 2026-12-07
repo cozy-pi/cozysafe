@@ -275,6 +275,14 @@ Build-time only (via rustc_version), parses rustc's own version string. Every sr
 Machine-assisted review of the copy in third_party/rust/ (2026-11-06).
 """
 
+[[audits.serde_json]]
+who = "Cozy Pi <dev@cozypi.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.154 -> 1.0.157"
+notes = """
+Fixes RUSTSEC-2026-0649 (RawValue from a Map skipped JSON validation) and RUSTSEC-2026-0650 (stack overflow on deeply nested untrusted input past the depth limit). src diff read: depth checks in de.rs and read.rs, RawValue validation in raw.rs, Display of Value reworked (its one unsafe from_utf8_unchecked moved, not added: 16 unsafe before and after). build.rs now also writes a private re-export module into OUT_DIR (no network, nothing outside OUT_DIR). No new dependency. sha256 checked against the crates.io index (2026-12-08).
+"""
+
 [[audits.sha2]]
 who = "Cozy Pi <dev@cozypi.com>"
 criteria = "safe-to-deploy"

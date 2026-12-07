@@ -2050,8 +2050,8 @@
    "published": "2026-07-18",
    "published_by": "dtolnay"
   },
-  "serde_json@1.0.154": {
-   "published": "2026-10-11",
+  "serde_json@1.0.157": {
+   "published": "2026-12-07",
    "published_by": "dtolnay"
   },
   "sha2@0.11.1": {
@@ -3078,7 +3078,7 @@
    "native": false,
    "via": "serde"
   },
-  "serde_json@1.0.154": {
+  "serde_json@1.0.157": {
    "direct": true,
    "kind": "runtime",
    "native": false,
