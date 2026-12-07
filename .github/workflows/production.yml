@@ -6,6 +6,8 @@
 #   on the store as soon as Apple approves. A platform without that build is skipped.
 # - Microsoft Store: not yet here (its first submission is made in Partner Center; then
 #   its submission API).
+# The screenshots: the newest `store-shots` artifact (shots.yml, after every release)
+# replaces the App Store's (iPhone, iPad, Mac) and Google Play's (shots=keep: left as they are).
 # Before: store/text/<lang>.json whats_new says what is new (the App Store shows it).
 name: production
 on:
@@ -19,8 +21,14 @@ on:
         description: "Type production to go ahead"
         type: string
         required: true
+      shots:
+        description: "new: the newest rendered screenshots; keep: leave the stores' as they are"
+        type: choice
+        options: [new, keep]
+        default: new
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -31,12 +39,26 @@ jobs:
         run: |
           [ "$CONFIRM" = production ] || { echo "::error::confirm must be: production"; exit 1; }
           case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
+      # The run holding the newest store-shots artifact.
+      - id: shots
+        if: inputs.shots == 'new'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=store-shots&per_page=20" \
+            -q '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+          [ -n "$RUN" ] || { echo "::error::No store-shots artifact: run shots.yml first, or shots=keep"; exit 1; }
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "Screenshots from run $RUN" >> "$GITHUB_STEP_SUMMARY"
+    outputs:
+      shots_run: ${{ steps.shots.outputs.run }}
   google-play:
     needs: check
     uses: ./.github/workflows/play-production.yml
     with:
       build: ${{ inputs.build }}
       confirm: production
+      shots_run: ${{ needs.check.outputs.shots_run }}
     secrets:
       PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
   app-store:
@@ -46,6 +68,7 @@ jobs:
       build: ${{ inputs.build }}
       confirm: submit
       platform: ios
+      shots_run: ${{ needs.check.outputs.shots_run }}
     secrets:
       ASC_ADMIN_KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -58,6 +81,7 @@ jobs:
       confirm: submit
       platform: macos
       if_built: true
+      shots_run: ${{ needs.check.outputs.shots_run }}
     secrets:
       ASC_ADMIN_KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

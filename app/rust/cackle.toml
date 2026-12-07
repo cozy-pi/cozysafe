@@ -343,6 +343,9 @@ allow_proc_macro = true
 
 [pkg.serde_json]
 allow_unsafe = true
+# Since 1.0.157 its build script writes a private re-export module into OUT_DIR
+# (fs::write of private.rs and private_test.rs; read in the delta audit, 2026-12-08).
+build.allow_apis = ["fs"]
 
 [pkg.sha2]
 allow_unsafe = true
