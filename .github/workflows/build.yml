@@ -256,6 +256,30 @@ jobs:
         with:
           name: windows
           path: CozySafe-windows-x64.zip
+      # Microsoft Store package (owner 2026-12-08): the same Release folder with
+      # app/windows/msix/ (manifest and logos), packed by the Windows SDK's makeappx. Not
+      # signed here: the Store signs it. Only for a release, which has a version.
+      - name: Microsoft Store package (.msix)
+        if: inputs.version != ''
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = "$env:RUNNER_TEMP\msix"
+          Copy-Item -Recurse app/build/windows/x64/runner/Release $dir
+          Copy-Item -Recurse app/windows/msix/Assets "$dir\Assets"
+          (Get-Content app/windows/msix/AppxManifest.xml -Raw).Replace('__VERSION__', "$env:VERSION.0") |
+            Set-Content -Encoding utf8 "$dir\AppxManifest.xml"
+          $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          & $makeappx.FullName pack /d $dir /p CozySafe-windows-x64.msix /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx failed" }
+      - if: inputs.version != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-msix
+          path: CozySafe-windows-x64.msix
 
   macos:
     runs-on: macos-latest
@@ -564,7 +588,9 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           merge-multiple: true
-      - run: rm -f CozySafe-*.aab && sha256sum CozySafe-* > SHA256SUMS.txt   # the .aab is for Google Play only
+      # The .aab is for Google Play, the .msix for the Microsoft Store (signed by the store) and
+      # the .pkg for the Mac App Store: none installs from a download.
+      - run: rm -f CozySafe-*.aab CozySafe-*.msix CozySafe-*-appstore.pkg && sha256sum CozySafe-* > SHA256SUMS.txt
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: CozySafe-*
