@@ -14,6 +14,17 @@ on:
         description: "Type production to go ahead"
         type: string
         required: true
+  # From production.yml: every store at once.
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        required: true
+      confirm:
+        type: string
+        required: true
+    secrets:
+      PLAY_SERVICE_ACCOUNT_JSON:
 
 permissions:
   contents: read

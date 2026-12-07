@@ -1,8 +1,8 @@
 # App Store: send a build that is already on TestFlight to App Review, released as soon
 # as Apple approves it (owner 2026-12-06; release=manual waits for a press), as
 # play-production.yml does for Google Play. On a version already waiting for review it only
-# changes the release. Run by hand, only after the owner says so
-# (docs/release-public.md):
+# changes the release. platform=macos: the Mac App Store version (same app, same page).
+# Run by hand, or through production.yml, only after the owner says so (docs/release-public.md):
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204                    (dry run)
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204 -f confirm=submit  (sends it)
 # "What's New" comes from store/text/<lang>.json (whats_new): update it before.
@@ -23,10 +23,37 @@ on:
         type: choice
         options: [auto, manual]
         default: auto
+      platform:
+        description: "ios: iPhone and iPad; macos: the Mac App Store"
+        type: choice
+        options: [ios, macos]
+        default: ios
+  workflow_call:
+    inputs:
+      build:
+        type: string
+        required: true
+      confirm:
+        type: string
+        default: ""
+      release:
+        type: string
+        default: auto
+      platform:
+        type: string
+        default: ios
+      # production.yml sends both platforms: a platform with no build of that number is skipped.
+      if_built:
+        type: boolean
+        default: false
+    secrets:
+      ASC_ADMIN_KEY_ID:
+      ASC_ISSUER_ID:
+      ASC_ADMIN_KEY_P8_BASE64:
 permissions:
   contents: read
 concurrency:
-  group: appstore-submit
+  group: appstore-submit-${{ inputs.platform }}
   cancel-in-progress: false
 jobs:
   submit:
@@ -37,9 +64,11 @@ jobs:
         env:
           CONFIRM: ${{ inputs.confirm }}
           BUILD: ${{ inputs.build }}
+          PLATFORM: ${{ inputs.platform }}
         run: |
           case "$CONFIRM" in ''|submit) ;; *) echo "::error::confirm must be empty or: submit"; exit 1;; esac
           case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
+          case "$PLATFORM" in ios|macos) ;; *) echo "::error::platform must be ios or macos"; exit 1;; esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -51,8 +80,14 @@ jobs:
           BUILD: ${{ inputs.build }}
           CONFIRM: ${{ inputs.confirm }}
           RELEASE: ${{ inputs.release }}
+          PLATFORM: ${{ inputs.platform }}
+          IF_BUILT: ${{ inputs.if_built && 'yes' || '' }}
         run: |
           set -o pipefail
-          MANUAL=""; [ "$RELEASE" = manual ] && MANUAL=--manual
-          node tools/appstore-submit.mjs "$BUILD" ${CONFIRM:+--submit} $MANUAL | tee submit.log
-          { echo '```'; cat submit.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          FLAGS=()
+          [ -n "$CONFIRM" ] && FLAGS+=(--submit)
+          [ "$RELEASE" = manual ] && FLAGS+=(--manual)
+          [ "$PLATFORM" = macos ] && FLAGS+=(--mac)
+          [ -n "$IF_BUILT" ] && FLAGS+=(--if-built)
+          node tools/appstore-submit.mjs "$BUILD" "${FLAGS[@]}" | tee submit.log
+          { echo "### App Store · $PLATFORM"; echo '```'; cat submit.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

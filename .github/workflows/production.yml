@@ -1,0 +1,64 @@
+# Every store at once (owner 2026-12-08: one command to release): a build that testers
+# already have goes to everyone. Run by hand, only after the owner says so:
+#   gh workflow run production.yml -R cozy-pi/cozysafe -f build=1210 -f confirm=production
+# - Google Play: production (play-production.yml); Google reviews it first.
+# - App Store, iPhone and iPad, and the Mac App Store (appstore-submit.yml): sent for review,
+#   on the store as soon as Apple approves. A platform without that build is skipped.
+# - Microsoft Store: not yet here (its first submission is made in Partner Center; then
+#   its submission API).
+# Before: store/text/<lang>.json whats_new says what is new (the App Store shows it).
+name: production
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "Build number of the release (its run's summary names it)"
+        type: string
+        required: true
+      confirm:
+        description: "Type production to go ahead"
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CONFIRM: ${{ inputs.confirm }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          [ "$CONFIRM" = production ] || { echo "::error::confirm must be: production"; exit 1; }
+          case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
+  google-play:
+    needs: check
+    uses: ./.github/workflows/play-production.yml
+    with:
+      build: ${{ inputs.build }}
+      confirm: production
+    secrets:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+  app-store:
+    needs: check
+    uses: ./.github/workflows/appstore-submit.yml
+    with:
+      build: ${{ inputs.build }}
+      confirm: submit
+      platform: ios
+    secrets:
+      ASC_ADMIN_KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_ADMIN_KEY_P8_BASE64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
+  mac-app-store:
+    needs: check
+    uses: ./.github/workflows/appstore-submit.yml
+    with:
+      build: ${{ inputs.build }}
+      confirm: submit
+      platform: macos
+      if_built: true
+    secrets:
+      ASC_ADMIN_KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_ADMIN_KEY_P8_BASE64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
