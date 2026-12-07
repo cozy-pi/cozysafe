@@ -34,6 +34,11 @@ LIVE = True
 PLAY_LIVE = True
 APP_STORE = 'https://apps.apple.com/app/id6824510222'
 GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.cozypi.cozysafe'
+# The desktop stores (owner 2026-12-08): turn on once the app is live there. Then the
+# macOS and Windows cards show the store's badge first and the file below it, as Android does.
+MAC_STORE_LIVE = False
+MS_STORE_LIVE = False
+MICROSOFT_STORE = 'https://apps.microsoft.com/detail/9NZHG0HD85G2'
 
 # Same list and order as Flip Match (lib/i18n.ts NGON_NGU); cozypi.com uses the same codes.
 LANGS = [
@@ -202,6 +207,13 @@ def page(lang, texts, css):
             return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t["andr_store"]}</p>'
                     f'<a class="badge" href="{GOOGLE_PLAY}"><img class="gp" src="{gp_badge}" alt="Get it on Google Play" height="70"></a>'
                     f'<small><a class="apk" href="{BASE}{f}" title="{f}">{ic("download", 14)}{t["apk"]}</a></small></div>')
+        store = {'mac': (MAC_STORE_LIVE, APP_STORE, f'{root}img/badges/mac-app-store.svg', 'Download on the Mac App Store', ''),
+                 'win': (MS_STORE_LIVE, MICROSOFT_STORE, f'{root}img/badges/microsoft-{lang}.svg', 'Get it from Microsoft', ' ms')}.get(key)
+        if store and store[0]:  # the store first, the signed file as the second way
+            live, url, img, alt, cls = store
+            return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key]}</p>'
+                    f'<a class="badge" href="{url}"><img class="{cls.strip()}" src="{img}" alt="{alt}" height="48"></a>'
+                    f'<small><a class="apk" href="{BASE}{f}" title="{f}">{ic("download", 14)}{f}</a></small></div>')
         return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key]}</p>'
                 f'<a class="get" href="{BASE}{f}">{ic(icon, 20)}{t["get"]}</a><small title="{f}">{f}</small></div>')
     # iPhone, Android, then the computers (owner 2026-11-17).
@@ -266,7 +278,7 @@ def page(lang, texts, css):
     <p class="section-lead">{t['p_dl']}</p>
     <div class="downloads">{cards}</div>
     <p class="verify">{t['verify']}</p>
-    <p class="tm">Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="tm">Apple, iPhone{", iPad and Mac" if MAC_STORE_LIVE else " and iPad"} are trademarks of Apple Inc., registered in the U.S. and other countries; App Store{" and Mac App Store are service marks" if MAC_STORE_LIVE else " is a service mark"} of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.{" Microsoft and the Microsoft Store logo are trademarks of the Microsoft group of companies." if MS_STORE_LIVE else ""}</p>
   </section>
   <section class="block" id="tour" aria-labelledby="h-see">
     <h2 id="h-see">{t['h_see']}</h2>
