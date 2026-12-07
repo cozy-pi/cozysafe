@@ -4,6 +4,21 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.11.0 (2026-12-08)
+
+The version jumps from 1.0.17 to 1.11.0; 1.0.18 was a release run stopped before it was
+published.
+
+### Added
+- Mac: Cozy Safe comes to the Mac App Store, on the same App Store page as the iPhone app.
+  The signed disk image from the website and GitHub stays.
+- Windows: Cozy Safe comes to the Microsoft Store, which installs it without SmartScreen
+  warnings. The zip from the website and GitHub stays.
+
+### Fixed
+- Security updates of two libraries the app uses: serde_json 1.0.157 (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650) and pin-project-lite 0.2.19 (the earlier versions were withdrawn).
+
 ## 1.0.17 (2026-12-03)
 
 ### Added
