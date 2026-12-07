@@ -162,6 +162,13 @@ h2 { margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; l
 .dl .apk:hover { text-decoration: underline; }
 .dl .apk svg { color: var(--muted); }
 .verify { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+/* The stores' badges (owner 2026-12-08): the same height as the buttons beside them. Google
+   Play's picture has clear space around its black box (about a sixth on each side), hence
+   the taller picture pulled back by negative margins. */
+.dl .badge { margin-top: 6px; display: flex; align-items: center; justify-content: center; min-height: 48px; }
+.dl .badge img { height: 48px; width: auto; display: block; }
+.dl .badge img.gp { height: 70px; margin: -11px 0; }
+.tm { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 2px 6px; border-radius: 6px; overflow-wrap: anywhere; }
 
 footer { margin-top: 96px; background: var(--night); color: rgba(255,255,255,.75); }
