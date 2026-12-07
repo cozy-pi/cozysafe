@@ -1,0 +1,49 @@
+# The Mac App Store's pieces on App Store Connect (tools/asc-mac.mjs), run by hand:
+#   gh workflow run asc-mac.yml -R cozy-pi/cozysafe                        (status, changes nothing)
+#   gh workflow run asc-mac.yml -R cozy-pi/cozysafe -f do=profile           (Mac App Store profile)
+#   gh workflow run asc-mac.yml -R cozy-pi/cozysafe -f do=installer-cert -f csr="$(base64 < req.csr)"
+# The certificate request's private key stays on the owner's computer; the certificate and
+# the profile come back as artifacts (neither is a secret).
+name: asc-mac
+on:
+  workflow_dispatch:
+    inputs:
+      do:
+        type: choice
+        options: [status, profile, installer-cert]
+        default: status
+      csr:
+        description: "installer-cert: the certificate request, base 64"
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  asc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      - env:
+          KEY_ID: ${{ secrets.ASC_ADMIN_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_B64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
+          DO: ${{ inputs.do }}
+          CSR: ${{ inputs.csr }}
+        run: |
+          mkdir out
+          case "$DO" in
+            status) node tools/asc-mac.mjs status ;;
+            profile) node tools/asc-mac.mjs profile out/macos-appstore.provisionprofile ;;
+            installer-cert)
+              echo "$CSR" | base64 --decode > req.csr
+              node tools/asc-mac.mjs installer-cert req.csr out/mac-installer.cer ;;
+          esac
+      - if: inputs.do != 'status'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: asc-mac-${{ inputs.do }}
+          path: out/
