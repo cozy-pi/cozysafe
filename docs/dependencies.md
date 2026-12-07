@@ -80,6 +80,7 @@ Last review: **2026-10-28**.
 | updated | Rust rand_core | 0.6.4 → 0.10.1, 0.6.4 |
 | updated | Rust rusqlite | 0.40.2 → 0.41.0 |
 | updated | Rust rustix | 1.1.5 → 1.1.6 |
+| updated | Rust serde_json | 1.0.154 → 1.0.157 |
 | updated | Rust windows-sys | 0.52.0, 0.61.2 → 0.52.0 |
 | owners changed | Rust bitflags | KodrAus, rust-lang-owner → KodrAus |
 | owners changed | Rust pkg-config | joshtriplett, rust-lang-owner, sdroege → rust-lang-owner |
@@ -108,7 +109,7 @@ Runs in the app and parses data that does not come from our own code: files the 
 | Rust [rqrr](https://crates.io/crates/rqrr/0.11.0) | 0.11.0 | 2026-09-02 | direct | WanzenBug | decodes QR codes from camera frames when pairing |
 | Rust [rustls](https://crates.io/crates/rustls/0.23.46) | 0.23.46 | 2026-10-14 | direct | ctz, djc, github:rustls:publishers | TLS: reads what the network sends (Google Drive); cackle: unsafe |
 | Rust [rustls-webpki](https://crates.io/crates/rustls-webpki/0.103.16) | 0.103.16 | 2026-10-20 | rustls | ctz, djc, github:rustls:publishers | parses the server's certificates (Google Drive) |
-| Rust [serde_json](https://crates.io/crates/serde_json/1.0.154) | 1.0.154 | 2026-10-11 | direct | dtolnay, github:serde-rs:publish | parses Google Drive's answers and sync messages from the other device; cackle: unsafe |
+| Rust [serde_json](https://crates.io/crates/serde_json/1.0.157) | 1.0.157 | 2026-12-07 | direct | dtolnay, github:serde-rs:publish | parses Google Drive's answers and sync messages from the other device; cackle: unsafe |
 
 ## Tier 2: Native code in the app
 
