@@ -2,8 +2,11 @@
  * Sends a build that is already on TestFlight to App Review, through the App Store Connect
  * API, as play-production.yml does for Google Play (docs/release-public.md, App Store):
  *
- *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual]
+ *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual] [--mac] [--if-built]
  *
+ * --mac: the Mac App Store version (the same app and page, platform macOS; since
+ * 2026-12-08) instead of the iPhone one. --if-built: no build of that number on that
+ * platform is not an error, only said (production.yml sends both platforms at once).
  * It makes (or reuses) the App Store version that matches the build's version, picks the
  * build, sets the release (automatic once approved, owner 2026-12-06; --manual waits for a
  * press in App Store Connect), and writes "What's
@@ -29,6 +32,8 @@ const IN_FLIGHT = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE
 const build = process.argv[2];
 const submit = process.argv.includes('--submit');
 const releaseType = process.argv.includes('--manual') ? 'MANUAL' : 'AFTER_APPROVAL';
+const PLATFORM = process.argv.includes('--mac') ? 'MAC_OS' : 'IOS';
+const ifBuilt = process.argv.includes('--if-built');
 const releaseWord = releaseType === 'MANUAL' ? 'manual release' : 'released once approved';
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
 if (!KEY_ID || !ISSUER || !KEY_B64 || !/^\d+$/.test(build ?? '')) {
@@ -73,18 +78,22 @@ const app = (await api('GET', `/apps?filter[bundleId]=${BUNDLE_ID}`)).data.find(
 if (!app) throw new Error(`No app ${BUNDLE_ID}`);
 
 // The build, processed, and the version it carries (1.0.17 for build 1204).
-const found = await api('GET', `/builds?filter[app]=${app.id}&filter[version]=${build}&filter[preReleaseVersion.platform]=IOS&include=preReleaseVersion&limit=5`);
+const found = await api('GET', `/builds?filter[app]=${app.id}&filter[version]=${build}&filter[preReleaseVersion.platform]=${PLATFORM}&include=preReleaseVersion&limit=5`);
 const b = found.data?.[0];
-if (!b) throw new Error(`No iOS build ${build} on App Store Connect`);
+if (!b && ifBuilt) {
+  console.log(`No ${PLATFORM} build ${build} on App Store Connect: nothing to send for this platform`);
+  process.exit(0);
+}
+if (!b) throw new Error(`No ${PLATFORM} build ${build} on App Store Connect`);
 if (b.attributes.processingState !== 'VALID') throw new Error(`Build ${build} is ${b.attributes.processingState}, not VALID yet`);
 if (b.attributes.expired) throw new Error(`Build ${build} has expired`);
 const pre = found.included?.find((i) => i.type === 'preReleaseVersions' && i.id === b.relationships?.preReleaseVersion?.data?.id);
 const versionString = pre?.attributes.version;
 if (!versionString) throw new Error(`Build ${build}: no version found`);
-console.log(`${app.attributes.name} · build ${build} = version ${versionString}${submit ? '' : ' · dry run'}`);
+console.log(`${app.attributes.name} · ${PLATFORM} · build ${build} = version ${versionString}${submit ? '' : ' · dry run'}`);
 
 // Apple keeps one version in flight at a time.
-const versions = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data;
+const versions = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=${PLATFORM}&limit=20`)).data;
 const flying = versions.find((v) => IN_FLIGHT.includes(state(v)));
 // This very version, still with Apple: only its release can change.
 if (flying && flying.attributes.versionString === versionString && ['WAITING_FOR_REVIEW', 'IN_REVIEW'].includes(state(flying))) {
@@ -109,7 +118,7 @@ if (!version) {
     version = (await api('POST', '/appStoreVersions', {
       data: {
         type: 'appStoreVersions',
-        attributes: { platform: 'IOS', versionString, releaseType },
+        attributes: { platform: PLATFORM, versionString, releaseType },
         relationships: { app: { data: { type: 'apps', id: app.id } } },
       },
     })).data;
@@ -154,9 +163,9 @@ if (!submit) {
 }
 
 // Into one review submission, then sent.
-const open = (await api('GET', `/reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES`)).data?.[0];
+const open = (await api('GET', `/reviewSubmissions?filter[app]=${app.id}&filter[platform]=${PLATFORM}&filter[state]=READY_FOR_REVIEW,UNRESOLVED_ISSUES`)).data?.[0];
 const sub = open ?? (await api('POST', '/reviewSubmissions', {
-  data: { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: { data: { type: 'apps', id: app.id } } } },
+  data: { type: 'reviewSubmissions', attributes: { platform: PLATFORM }, relationships: { app: { data: { type: 'apps', id: app.id } } } },
 })).data;
 try {
   await api('POST', '/reviewSubmissionItems', {

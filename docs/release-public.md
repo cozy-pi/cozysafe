@@ -3,6 +3,26 @@
 Version 1.0.0, from `main`, to the App Store and Google Play production. Nothing here
 is sent to a store without the owner saying so on the day. Listing text: `store/` (store/README.md).
 
+
+## Every store at once (2026-12-08)
+
+A release (`release.yml`) puts the build on the testing tracks by itself: TestFlight
+(iPhone and Mac), Google Play internal, the Microsoft Store package (`.msix`, an artifact),
+and the GitHub release with the desktop files. When testers are happy and the owner says
+so, one command sends that build to everyone:
+
+    gh workflow run production.yml -R cozy-pi/cozysafe -f build=<N> -f confirm=production
+
+It runs `play-production.yml` (Google reviews, then production) and `appstore-submit.yml`
+for the iPhone and the Mac (released as soon as Apple approves; a platform without that
+build is skipped). Update `whats_new` in `store/text/` before. The Microsoft Store is not
+in it yet: its first submission is made in Partner Center (Cozy Safe, Store ID
+9NZHG0HD85G2), later ones through its submission API.
+
+The website deploys itself when `website/` changes on main (`website.yml`), with a
+Cloudflare token made for that alone (secrets `CLOUDFLARE_API_TOKEN`,
+`CLOUDFLARE_ACCOUNT_ID`); without it the job only says so.
+
 ## Where it stands (2026-11-17)
 
 Done:
