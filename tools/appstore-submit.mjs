@@ -2,8 +2,14 @@
  * Sends a build that is already on TestFlight to App Review, through the App Store Connect
  * API, as play-production.yml does for Google Play (docs/release-public.md, App Store):
  *
- *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual] [--mac] [--if-built]
+ *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual] [--mac] [--if-built] [--shots <dir>]
  *
+ * --shots <dir>: the store screenshots rendered by tools/store-shots (app/test/store, or
+ * the `store-shots` artifact of a release, shots.yml) replace the version's (owner
+ * 2026-12-08): English for en-US, Vietnamese for vi; every other language's sets are
+ * removed, so it shows the English ones (Apple's fallback to the primary language).
+ * iPhone 6.3", iPad 13" (or the Mac, with --mac), in store/README.md's order. iPhone Duo's
+ * stay as they are.
  * --mac: the Mac App Store version (the same app and page, platform macOS; since
  * 2026-12-08) instead of the iPhone one. --if-built: no build of that number on that
  * platform is not an error, only said (production.yml sends both platforms at once).
@@ -17,8 +23,9 @@
  * already waiting for review, --submit only sets its release (automatic or manual).
  * Nothing but Node: no packages.
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import { createPrivateKey, sign } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash, createPrivateKey, sign } from 'node:crypto';
 
 const BUNDLE_ID = 'com.cozypi.cozysafe';
 // store/text file name → App Store locale (as in store-text-asc.mjs).
@@ -34,6 +41,8 @@ const submit = process.argv.includes('--submit');
 const releaseType = process.argv.includes('--manual') ? 'MANUAL' : 'AFTER_APPROVAL';
 const PLATFORM = process.argv.includes('--mac') ? 'MAC_OS' : 'IOS';
 const ifBuilt = process.argv.includes('--if-built');
+const shotsAt = process.argv.indexOf('--shots');
+const shotsDir = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 const releaseWord = releaseType === 'MANUAL' ? 'manual release' : 'released once approved';
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
 if (!KEY_ID || !ISSUER || !KEY_B64 || !/^\d+$/.test(build ?? '')) {
@@ -155,6 +164,64 @@ if (version) {
   if (!review) console.log('  MISSING App Review Information on this version');
 } else {
   console.log(`Would write What's New in ${Object.keys(whatsNew).length} languages`);
+}
+
+// The screenshots (store/README.md's order; the Mac has no voice memos).
+const SCREENS = ['notes', 'files', 'voice', 'library', 'lock', 'settings'];
+const SETS = PLATFORM === 'MAC_OS'
+  ? [['mac', 'APP_DESKTOP']]
+  : [['iphone', 'APP_IPHONE_61'], ['ipad', 'APP_IPAD_PRO_3GEN_129']];
+const SHOT_MODE = 'light';
+async function putShots(loc, device, displayType, lang) {
+  const files = SCREENS.filter((n) => !(device === 'mac' && n === 'voice'))
+    .map((n) => join(shotsDir, `${device}-${n}-${lang}-${SHOT_MODE}.png`))
+    .filter((f) => existsSync(f));
+  if (!files.length) throw new Error(`No ${device} screenshots in ${shotsDir}`);
+  if (!submit) return console.log(`  would put ${files.length} ${displayType} screenshots on ${loc.attributes.locale}`);
+  const sets = (await api('GET', `/appStoreVersionLocalizations/${loc.id}/appScreenshotSets`)).data;
+  let set = sets.find((x) => x.attributes.screenshotDisplayType === displayType);
+  if (!set) {
+    set = (await api('POST', '/appScreenshotSets', {
+      data: { type: 'appScreenshotSets', attributes: { screenshotDisplayType: displayType }, relationships: { appStoreVersionLocalization: { data: { type: 'appStoreVersionLocalizations', id: loc.id } } } },
+    })).data;
+  }
+  for (const old of (await api('GET', `/appScreenshotSets/${set.id}/appScreenshots?limit=50`)).data) await api('DELETE', `/appScreenshots/${old.id}`);
+  for (const f of files) {
+    const buf = readFileSync(f);
+    const name = f.split('/').pop();
+    const shot = (await api('POST', '/appScreenshots', {
+      data: { type: 'appScreenshots', attributes: { fileName: name, fileSize: buf.length }, relationships: { appScreenshotSet: { data: { type: 'appScreenshotSets', id: set.id } } } },
+    })).data;
+    for (const op of shot.attributes.uploadOperations) {
+      const headers = Object.fromEntries((op.requestHeaders ?? []).map((h) => [h.name, h.value]));
+      const r = await fetch(op.url, { method: op.method, headers, body: buf.subarray(op.offset, op.offset + op.length) });
+      if (!r.ok) throw new Error(`Upload of ${name} → ${r.status}`);
+    }
+    await api('PATCH', `/appScreenshots/${shot.id}`, {
+      data: { type: 'appScreenshots', id: shot.id, attributes: { uploaded: true, sourceFileChecksum: createHash('md5').update(buf).digest('hex') } },
+    });
+  }
+  console.log(`✓ ${files.length} ${displayType} screenshots on ${loc.attributes.locale}`);
+}
+async function dropShots(loc, displayType) {
+  const sets = (await api('GET', `/appStoreVersionLocalizations/${loc.id}/appScreenshotSets`)).data
+    .filter((x) => x.attributes.screenshotDisplayType === displayType);
+  for (const set of sets) {
+    if (submit) await api('DELETE', `/appScreenshotSets/${set.id}`);
+    console.log(`${submit ? '✓ removed' : '  would remove'} ${displayType} on ${loc.attributes.locale} (shows en-US's)`);
+  }
+}
+if (shotsDir && version) {
+  const locs = (await api('GET', `/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=50`)).data;
+  for (const loc of locs) {
+    const lang = loc.attributes.locale === 'en-US' ? 'en' : loc.attributes.locale === 'vi' ? 'vi' : null;
+    for (const [device, displayType] of SETS) {
+      if (lang) await putShots(loc, device, displayType, lang);
+      else await dropShots(loc, displayType);
+    }
+  }
+} else if (shotsDir) {
+  console.log('Would put the screenshots on the new version');
 }
 
 if (!submit) {

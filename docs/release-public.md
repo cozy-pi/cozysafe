@@ -24,7 +24,11 @@ Screenshots are rendered again after every release (`shots.yml`, or by hand with
 deployed when they changed, and every store's sizes (iPhone, iPad, iPhone Duo, Google
 Play, Mac App Store 2880x1800, Microsoft Store 1920x1080) come out as the `store-shots`
 artifact. The sample photos are fetched from picsum.photos and checked byte for byte
-(`tools/sample-photos`).
+(`tools/sample-photos`). `production.yml` puts the newest ones on the stores as it sends the build
+(`-f shots=keep` leaves them): the App Store's iPhone 6.3", iPad 13" and Mac sets
+(`appstore-submit.mjs --shots`) and Google Play's phone and 10-inch tablet ones
+(`tools/play-shots.mjs`), light mode, English on en-US and Vietnamese on vi; the other
+languages' sets are removed so they show the English ones. iPhone Duo's are not touched.
 
 The website deploys itself when `website/` changes on main (`website.yml`), with a
 Cloudflare token made for that alone (secrets `CLOUDFLARE_API_TOKEN`,

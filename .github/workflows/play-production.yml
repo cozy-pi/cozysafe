@@ -14,6 +14,10 @@ on:
         description: "Type production to go ahead"
         type: string
         required: true
+      shots_run:
+        description: "Run id whose store-shots artifact replaces the listing's screenshots (empty: keep them)"
+        type: string
+        default: ""
   # From production.yml: every store at once.
   workflow_call:
     inputs:
@@ -23,11 +27,15 @@ on:
       confirm:
         type: string
         required: true
+      shots_run:
+        type: string
+        default: ""
     secrets:
       PLAY_SERVICE_ACCOUNT_JSON:
 
 permissions:
   contents: read
+  actions: read # the store-shots artifact of another run
 
 concurrency:
   group: play-production
@@ -59,3 +67,20 @@ jobs:
           trap 'rm -f "$RUNNER_TEMP/sa.json"' EXIT
           node tools/play-track.mjs "$RUNNER_TEMP/sa.json" "$BUILD" production | tee play.log
           { echo "### Google Play"; echo '```'; cat play.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - if: inputs.shots_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-shots
+          path: store-shots
+          run-id: ${{ inputs.shots_run }}
+          github-token: ${{ github.token }}
+      - name: Google Play, the listing's screenshots
+        if: inputs.shots_run != ''
+        env:
+          SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -o pipefail
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
+          trap 'rm -f "$RUNNER_TEMP/sa.json"' EXIT
+          node tools/play-shots.mjs "$RUNNER_TEMP/sa.json" store-shots --write | tee shots.log
+          { echo "### Google Play screenshots"; echo '```'; cat shots.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
