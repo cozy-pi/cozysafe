@@ -6,7 +6,8 @@
 // website/shots.sh turns them into the site's WebP files.
 // The same screens in the sizes the stores ask for (add --dart-define=STORE=true):
 //   test/store/<device>-<screen>-<lang>-<light|dark>.png (not committed)
-//   iphone 1206x2622 (App Store 6.3"), ipad 2064x2752 (App Store 13"), play 1080x1920 (Google Play, 9:16).
+//   iphone 1206x2622 (App Store 6.3"), ipad 2064x2752 (App Store 13"), play 1080x1920 (Google Play, 9:16),
+//   mac 2880x1800 (Mac App Store), windows 1920x1080 (Microsoft Store), since 2026-12-08.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -44,6 +45,8 @@ const _devices = _store
         'duo-outer': (Size(466, 678), 54.0, 34.0, 3.0),
         'duo-inner': (Size(669, 951), 54.0, 34.0, 3.0),
         'play': (Size(360, 640), 24.0, 16.0, 3.0),
+        'mac': (Size(1440, 900), 0.0, 0.0, 2.0),
+        'windows': (Size(1920, 1080), 0.0, 0.0, 1.0),
       }
     : {
         'iphone': (Size(390, 844), 47.0, 34.0, 2.0),
@@ -233,7 +236,7 @@ void main() {
             Prefs.write(blurThumbsPref, '0');
             Prefs.write('blur-tip-seen', '1');
             VaultHomeScreen.debugReveal = false;
-            debugVoice = device != 'mac'; // voice memos: phones and tablets only
+            debugVoice = device != 'mac' && device != 'windows'; // voice memos: phones and tablets only
             BiometricUnlock.debugKind = device == 'android' || device == 'play' ? BiometricKind.fingerprint : BiometricKind.face;
             debugDisableShadows = false;
             try {

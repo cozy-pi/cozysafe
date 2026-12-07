@@ -19,6 +19,13 @@ build is skipped). Update `whats_new` in `store/text/` before. The Microsoft Sto
 in it yet: its first submission is made in Partner Center (Cozy Safe, Store ID
 9NZHG0HD85G2), later ones through its submission API.
 
+Screenshots are rendered again after every release (`shots.yml`, or by hand with
+`gh workflow run shots.yml -R cozy-pi/cozysafe`): the website's pictures are committed and
+deployed when they changed, and every store's sizes (iPhone, iPad, iPhone Duo, Google
+Play, Mac App Store 2880x1800, Microsoft Store 1920x1080) come out as the `store-shots`
+artifact. The sample photos are fetched from picsum.photos and checked byte for byte
+(`tools/sample-photos`).
+
 The website deploys itself when `website/` changes on main (`website.yml`), with a
 Cloudflare token made for that alone (secrets `CLOUDFLARE_API_TOKEN`,
 `CLOUDFLARE_ACCOUNT_ID`); without it the job only says so.

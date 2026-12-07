@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The twelve sample photos the screenshots show (app/test/preview_assets/, not in git):
+# free photos from picsum.photos (Unsplash licence), fetched and checked byte for byte,
+# so CI renders the same pictures as a computer that has them.
+#   tools/sample-photos
+set -euo pipefail
+cd "$(dirname "$0")/../app/test"
+mkdir -p preview_assets
+while read -r name id sum; do
+  f="preview_assets/$name"
+  [ -f "$f" ] || curl -fsSL --retry 3 -o "$f" "https://picsum.photos/id/$id/1200/1200.jpg"
+  echo "$sum  $f" | shasum -a 256 -c --quiet - || { rm -f "$f"; echo "sample photo $name changed upstream" >&2; exit 1; }
+done <<'LIST'
+01-picsum-10.jpg 10 0a914fe8c6fd9e8c738280a6612b5377a3bbc9efe41102d7d321ad7b680eb260
+02-picsum-15.jpg 15 65fc6b47ec145dbe28fb9ec7516c2ea0818adaad0a0d8f6d8d04203c4d22de7e
+03-picsum-16.jpg 16 904d4dadb590a71199b927a0a8141b1b6d5742049399d9b8017c307548c66d25
+04-picsum-28.jpg 28 d06e589dfb5dbad7939ba90058729696631b817422f9a030f05f05a927cd92d7
+05-picsum-29.jpg 29 e07ebdbcca457ecb09fc463f9be0c911a2e4cf816a0843338c0ba77eb8dd57f3
+06-picsum-37.jpg 37 6a6e35fbef2f7cc65a2908d90ee7dd4378d79787e0c61ed73cd2ec721aa0bb61
+07-picsum-40.jpg 40 a49d3874345817c7bcd10ad63b5d5d48dfe16ff9dd667776515c4a52b207aade
+08-picsum-43.jpg 43 a90b0004e8f7811a30eeb7bb683368d035601110e95c829ae19fd70cef99a0d1
+09-picsum-57.jpg 57 61017ddfcf7960680c17e9b72a6e28fbf677935ee2b4e1452af75025a8d40346
+10-picsum-74.jpg 74 6ccf041bf1be2d01e96f54d35ec4afa9e56b05cb5bbb294d6ff0b642ebc0f642
+11-picsum-82.jpg 82 5b8a5b4dfe841b32e7ebe2c67ef927031675bff443b27ba23cc0ed5147e6b0d6
+12-picsum-119.jpg 119 e6f96635a8541e081d6bf475ffd45fa7b03de40a2ee579b8aee1ada92dc2cbaa
+LIST
+ls preview_assets/*.jpg | wc -l | xargs echo "sample photos:"

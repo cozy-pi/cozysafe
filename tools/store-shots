@@ -10,5 +10,6 @@ ls test/preview_assets/*.jpg >/dev/null 2>&1 || { echo "No photos in app/test/pr
 flutter gen-l10n >/dev/null
 rm -rf test/store
 flutter test test/website_shots_test.dart --update-goldens --dart-define=SHOTS=true --dart-define=STORE=true
-for f in test/store/*.png; do magick "$f" -background white -alpha remove -alpha off "PNG24:$f"; done
+IM=$(command -v magick || command -v convert)  # ImageMagick 7 (a Mac) or 6 (Ubuntu)
+for f in test/store/*.png; do "$IM" "$f" -background white -alpha remove -alpha off "PNG24:$f"; done
 ls test/store | wc -l | xargs echo "pictures:"

@@ -156,3 +156,13 @@ jobs:
       # Optional (empty when not set: computers then hide Google Drive).
       DRIVE_DESKTOP_CLIENT_ID: ${{ secrets.DRIVE_DESKTOP_CLIENT_ID }}
       DRIVE_DESKTOP_CLIENT_SECRET: ${{ secrets.DRIVE_DESKTOP_CLIENT_SECRET }}
+
+  # Screenshots rendered again from this release (website and every store's sizes): the
+  # site's pictures are committed and deployed when they changed. Not for test builds.
+  shots:
+    needs: builds
+    if: ${{ !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
+    uses: ./.github/workflows/shots.yml
+    permissions:
+      contents: write
+      actions: write
