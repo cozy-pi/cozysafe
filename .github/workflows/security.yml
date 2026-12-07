@@ -15,8 +15,11 @@ on:
 permissions:
   contents: read
 
+# Per calling workflow: a push to main must not cancel the security run a release is
+# waiting on (2026-12-08: 1.11.0 was cancelled that way). In a called workflow
+# github.workflow is the caller's name.
 concurrency:
-  group: security-${{ github.ref }}
+  group: security-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
