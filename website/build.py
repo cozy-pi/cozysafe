@@ -111,8 +111,10 @@ I = {
     'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
     'code': '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
     'faceid': '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9v1M15 9v1M12 9v4h-1M9 15.5a4 4 0 0 0 6 0"/>',
-    'apple': '<path d="M16 3c-1.5.2-3 1.3-3.3 3 1.5.1 3-1 3.3-3zM12.5 7.5c-1 0-2-.7-3.2-.7C7 6.8 5 8.7 5 12c0 3.3 2.2 7.5 4 7.5 1 0 1.6-.6 3-.6s1.9.6 3 .6c1.6 0 3.3-3 3.9-5-1.9-.8-2.8-2.4-2.8-4.2 0-1.5.8-2.8 2-3.5-.8-1.2-2.1-1.8-3.3-1.8-1.3 0-2.2.8-3.3.8z"/>',
-    'windows': '<path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/>',
+    # A laptop and a desktop screen, not Apple's or Microsoft's logos: neither may be used
+    # without their permission (2026-12-08). Linux's penguin and Android's robot are free to use.
+    'laptop': '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+    'monitor': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
     'linux': '<path d="M12 3c-2.5 0-3.5 2.5-3.5 5 0 1.5-1.5 3-2.5 5-1 2-1 4 .5 5s2.5 0 3.5 1c.7.6 1.3 1 2 1s1.3-.4 2-1c1-1 2-.1 3.5-1s1.5-3 .5-5-2.5-3.5-2.5-5c0-2.5-1-5-3.5-5z"/><path d="M10.5 8h.01M13.5 8h.01"/>',
     'android': '<path d="M5 10h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 10a4 4 0 0 1 8 0M8 5l1.5 2.5M16 5l-1.5 2.5M3 11v5M21 11v5"/>',
     'iphone': '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
@@ -127,10 +129,6 @@ I = {
     'image': '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8.5 9"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
 }
-
-# The Google Play mark in one colour (the store link's button); filled, unlike the line icons above.
-PLAY_MARK = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.450.195a1.466 1.466 0 0 0-.946-.179l11.040 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.540-3.230-3.210z"/></svg>')
-
 
 def ic(name, size=24, sw=2):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
@@ -168,8 +166,8 @@ def shot(device, screen, lang, alt, width):
 # bigger.
 PLATFORMS = [
     ('android', 'Android', 'CozySafe-android.apk', 'andr'),
-    ('apple', 'macOS', 'CozySafe-macos.dmg', 'mac'),
-    ('windows', 'Windows', 'CozySafe-windows-x64.zip', 'win'),
+    ('laptop', 'macOS', 'CozySafe-macos.dmg', 'mac'),
+    ('monitor', 'Windows', 'CozySafe-windows-x64.zip', 'win'),
     ('linux', 'Linux', 'CozySafe-linux-x64.tar.gz', 'lin'),
 ]
 
@@ -188,17 +186,22 @@ def page(lang, texts, css):
         f'{shot(d, s, lang, plain(t["d_" + d]), w)}</div><figcaption>{t["d_" + d]}</figcaption></figure>'
         for d, s, w in SHOTS if d != 'iphone')
     li = lambda items: ''.join(f'<li>{x}</li>' for x in items)
+    # The stores' own badges (owner 2026-12-08), as Apple and Google allow: unchanged, linking
+    # to this app, with their trademark line under the cards. Google Play's in the page's
+    # language; Apple's English one (its localized ones are no longer published).
+    gp_badge = f'{root}img/badges/google-play-{lang}.png'
     def card(icon, name, f, key):
         if (LIVE or PLAY_LIVE) and key == 'andr':  # Google Play first, the signed APK as the second way
             return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t["andr_store"]}</p>'
-                    f'<a class="get" href="{GOOGLE_PLAY}">{PLAY_MARK}Google Play</a>'
+                    f'<a class="badge" href="{GOOGLE_PLAY}"><img class="gp" src="{gp_badge}" alt="Get it on Google Play" height="70"></a>'
                     f'<small><a class="apk" href="{BASE}{f}" title="{f}">{ic("download", 14)}{t["apk"]}</a></small></div>')
         return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key]}</p>'
-                f'<a class="get" href="{BASE}{f}">{ic("download", 18)}{t["get"]}</a><small title="{f}">{f}</small></div>')
+                f'<a class="get" href="{BASE}{f}">{ic(icon, 20)}{t["get"]}</a><small title="{f}">{f}</small></div>')
     # iPhone, Android, then the computers (owner 2026-11-17).
     if LIVE:
         cards = (f'<div class="dl"><div class="os">{ic("iphone", 30)}iPhone</div><p>{t["ios_store"]}</p>'
-                 f'<a class="get" href="{APP_STORE}">{ic("download", 18)}App Store</a><small aria-hidden="true">&nbsp;</small></div>')
+                 f'<a class="badge" href="{APP_STORE}"><img src="{root}img/badges/app-store.svg" alt="Download on the App Store" height="48"></a>'
+                 f'<small aria-hidden="true">&nbsp;</small></div>')
     else:
         cards = (f'<div class="dl soon"><div class="os">{ic("iphone", 30)}iPhone</div><p>{t["ios"]}</p>'
                  f'<span class="get">{t["soon"]}</span><small aria-hidden="true">&nbsp;</small></div>')
@@ -251,6 +254,13 @@ def page(lang, texts, css):
   </div>
 </header>
 <main class="wrap">
+  <section class="block" id="download" aria-labelledby="h-dl">
+    <h2 id="h-dl">{t['h_dl']}</h2>
+    <p class="section-lead">{t['p_dl']}</p>
+    <div class="downloads">{cards}</div>
+    <p class="verify">{t['verify']}</p>
+    <p class="tm">Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </section>
   <section class="block" id="tour" aria-labelledby="h-see">
     <h2 id="h-see">{t['h_see']}</h2>
     <p class="section-lead">{t['p_see']}</p>
@@ -276,12 +286,6 @@ def page(lang, texts, css):
       <div class="limit"><h3>{t['l1h']}</h3><ul>{li(t['l1'])}</ul></div>
       <div class="limit"><h3>{t['l2h']}</h3><ul>{li(t['l2'])}</ul></div>
     </div>
-  </section>
-  <section class="block" id="download" aria-labelledby="h-dl">
-    <h2 id="h-dl">{t['h_dl']}</h2>
-    <p class="section-lead">{t['p_dl']}</p>
-    <div class="downloads">{cards}</div>
-    <p class="verify">{t['verify']}</p>
   </section>
 </main>
 <footer>
