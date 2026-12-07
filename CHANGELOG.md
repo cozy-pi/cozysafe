@@ -4,10 +4,11 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
-## 1.11.0 (2026-12-08)
+## 1.11.1 (2026-12-08)
 
-The version jumps from 1.0.17 to 1.11.0; 1.0.18 was a release run stopped before it was
-published.
+The version jumps from 1.0.17 to 1.11; 1.0.18 was a release run stopped before it was
+published, and 1.11.0 reached only Google Play's internal testers (its Windows build
+failed and the Apple builds were never started).
 
 ### Added
 - Mac: Cozy Safe comes to the Mac App Store, on the same App Store page as the iPhone app.
