@@ -130,6 +130,13 @@ I = {
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
 }
 
+# GitHub's mark (Octicons, MIT), filled, on the links to the source on GitHub: GitHub lets
+# its logo point to a project on GitHub (owner 2026-12-08).
+def gh(size=18):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'
+            '<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
+
+
 def ic(name, size=24, sw=2):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[name]}</svg>')
@@ -232,7 +239,7 @@ def page(lang, texts, css):
   <div class="wrap">
     <div class="top">
       <a class="brand" href="./"><img src="{root}icon-512.png" alt="" width="32" height="32">Cozy Safe</a>
-      <nav><a class="hide-sm" href="#how">{t['nav_how']}</a><a href="#download">{t['nav_dl']}</a><a class="hide-sm" href="{REPO}">{t['nav_src']}</a></nav>{lang_menu(lang, 'home', texts[lang]['lang_label'])}
+      <nav><a class="hide-sm" href="#how">{t['nav_how']}</a><a href="#download">{t['nav_dl']}</a><a class="hide-sm gh" href="{REPO}">{gh(16)}{t['nav_src']}</a></nav>{lang_menu(lang, 'home', texts[lang]['lang_label'])}
     </div>
     <div class="hero-grid">
       <div>
@@ -240,7 +247,7 @@ def page(lang, texts, css):
         <p class="lead">{t['lead']}</p>
         <div class="cta">
           <a class="btn btn-gold" id="primary" href="#download">{ic('download', 20)}<span>{t['btn']}</span></a>
-          <a class="btn btn-ghost" href="{REPO}">{ic('code', 20)}{t['btn_src']}</a>
+          <a class="btn btn-ghost" href="{REPO}">{gh(20)}{t['btn_src']}</a>
         </div>
       </div>
       <div class="unlock" role="img" aria-label="{t['unlock']}">
@@ -292,7 +299,7 @@ def page(lang, texts, css):
   <div class="wrap">
     <a class="brand" href="./"><img src="{root}icon-512.png" alt="" width="28" height="28">Cozy Safe</a>
     <span>{t['f_by']} <a href="{studio}">Cozy Pi</a></span>
-    <a href="{REPO}">{t['f_src']}</a>
+    <a class="gh" href="{REPO}">{gh(15)}{t['f_src']}</a>
     <span>{t['f_lic']}</span>
     <a href="privacy">{t['f_priv']}</a>
     <a href="feedback">{t['f_fb']}</a>
@@ -411,7 +418,7 @@ def feedback(lang, texts, css):
   <div class="wrap">
     <a class="brand" href="./"><img src="{root}icon-512.png" alt="" width="28" height="28">Cozy Safe</a>
     <span>{h['f_by']} <a href="{studio}">Cozy Pi</a></span>
-    <a href="{REPO}">{h['f_src']}</a>
+    <a class="gh" href="{REPO}">{gh(15)}{h['f_src']}</a>
     <span>{h['f_lic']}</span>
     <a href="privacy">{h['f_priv']}</a>
   </div>

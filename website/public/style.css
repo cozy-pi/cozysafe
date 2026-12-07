@@ -275,3 +275,5 @@ footer { background: #000; border-top: 1px solid var(--border); }
   footer .wrap > .brand { flex-basis: 100%; }
 }
 .fb section.ways { padding-top: 0; }
+/* The GitHub mark before "Source" (owner 2026-12-08). */
+a.gh { display: inline-flex; align-items: center; gap: 6px; }
