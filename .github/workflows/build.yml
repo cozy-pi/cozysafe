@@ -259,8 +259,11 @@ jobs:
       # Microsoft Store package (owner 2026-12-08): the same Release folder with
       # app/windows/msix/ (manifest and logos), packed by the Windows SDK's makeappx. Not
       # signed here: the Store signs it. Only for a release, which has a version.
+      # A broken Store package must not hold back the files everyone downloads (1.11.0's
+      # GitHub release was lost that way): it fails on its own, the job goes on.
       - name: Microsoft Store package (.msix)
         if: inputs.version != ''
+        continue-on-error: true
         shell: pwsh
         env:
           VERSION: ${{ inputs.version }}
@@ -275,7 +278,7 @@ jobs:
             Sort-Object FullName -Descending | Select-Object -First 1
           & $makeappx.FullName pack /d $dir /p CozySafe-windows-x64.msix /o
           if ($LASTEXITCODE -ne 0) { throw "makeappx failed" }
-      - if: inputs.version != ''
+      - if: inputs.version != '' && hashFiles('CozySafe-windows-x64.msix') != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-msix
