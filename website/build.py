@@ -104,11 +104,26 @@ def head_common(lang, page, css):
 
 
 def lang_menu(lang, page, label):
-    opts = ''.join(f'<option value="{path(c, page)}{"?lang=en" if c == "en" else ""}" data-l="{c}"'
-                   f'{" selected" if c == lang else ""}>{n}</option>' for c, n in LANGS)
-    return (f'<label class="lang"><span class="sr">{label}</span><select onchange="'
-            f"try{{localStorage.setItem('cs.lang',this.options[this.selectedIndex].dataset.l)}}catch(e){{}}"
-            f'location.href=this.value">{opts}</select></label>')
+    """The language menu (owner 2026-12-08: the system's list looked bad): a button that
+    drops a panel of links under it, the page's colours, the current language ticked.
+    <details> opens it without JavaScript; the script only closes it on a click elsewhere
+    or Esc, and remembers the choice (cs.lang) as the old <select> did."""
+    cur = dict(LANGS).get(lang, lang)
+    items = ''.join(
+        f'<li><a href="{path(c, page)}{"?lang=en" if c == "en" else ""}" hreflang="{HTML_LANG.get(c, c)}" lang="{HTML_LANG.get(c, c)}"'
+        f' data-l="{c}"{" aria-current=page" if c == lang else ""}>{n}</a></li>' for c, n in LANGS)
+    globe = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+             '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')
+    chev = ('<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" '
+            'stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')
+    return (f'<details class="lang"><summary aria-label="{label}: {cur}">{globe}<span>{cur}</span>{chev}</summary>'
+            f'<ul role="list">{items}</ul></details>'
+            '<script>(function(){var d=document.currentScript.previousElementSibling;'
+            "d.addEventListener('click',function(e){var a=e.target.closest('a[data-l]');"
+            "if(a){try{localStorage.setItem('cs.lang',a.dataset.l)}catch(x){}}});"
+            "document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});"
+            "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})"
+            '})()</script>')
 
 # Stroke icons (24×24)
 I = {
