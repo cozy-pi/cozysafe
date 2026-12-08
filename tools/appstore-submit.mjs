@@ -148,7 +148,10 @@ if (version && submit) {
 // What's New, in every language the version has (a new version copies them from the last).
 if (version) {
   const locs = (await api('GET', `/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=50`)).data;
-  for (const l of locs) {
+  // Apple takes no What's New on a platform's first version.
+  const firstOnPlatform = !versions.some((v) => ['READY_FOR_SALE', 'REPLACED_WITH_NEW_VERSION', 'DEVELOPER_REMOVED_FROM_SALE', 'REMOVED_FROM_SALE'].includes(state(v)));
+  if (firstOnPlatform) console.log(`  First ${PLATFORM} version: no What's New`);
+  for (const l of firstOnPlatform ? [] : locs) {
     const text = whatsNew[l.attributes.locale];
     if (!text) {
       console.log(`  ${l.attributes.locale}: no whats_new in store/text`);
@@ -160,8 +163,29 @@ if (version) {
   }
   const missing = Object.keys(whatsNew).filter((loc) => !locs.some((l) => l.attributes.locale === loc));
   if (missing.length) console.log(`  Languages not on the version (left as they are): ${missing.join(', ')}`);
+  // A platform's first version (the Mac's, 2026-12-08) starts without App Review
+  // Information: the iPhone version's is copied (contact and notes are the same app's).
   const review = (await api('GET', `/appStoreVersions/${version.id}/appStoreReviewDetail`).catch(() => null))?.data;
-  if (!review) console.log('  MISSING App Review Information on this version');
+  if (!review) {
+    const ios = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data;
+    let from = null;
+    for (const v of ios) {
+      from = (await api('GET', `/appStoreVersions/${v.id}/appStoreReviewDetail`).catch(() => null))?.data;
+      if (from) break;
+    }
+    if (!from) {
+      console.log('  MISSING App Review Information on this version, and none to copy');
+    } else {
+      const keep = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail', 'demoAccountRequired', 'notes'];
+      const attributes = Object.fromEntries(keep.filter((k) => from.attributes[k] != null).map((k) => [k, from.attributes[k]]));
+      if (submit) {
+        await api('POST', '/appStoreReviewDetails', {
+          data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } },
+        });
+      }
+      console.log(`${submit ? '✓ copied' : '  would copy'} App Review Information from the iPhone version`);
+    }
+  }
 } else {
   console.log(`Would write What's New in ${Object.keys(whatsNew).length} languages`);
 }

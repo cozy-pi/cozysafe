@@ -8,6 +8,8 @@
  * subtitle and privacy policy URL (app information), description, keywords,
  * promotional text and the two URLs (the version). Nothing is sent for review.
  * A language without its own screenshots shows the English ones.
+ * --mac: the Mac App Store version instead (same app, same app information), with the
+ * description's lines about what a Mac does not do left out (2026-12-08).
  * Nothing but Node: no packages.
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -27,6 +29,11 @@ const LOCALE = {
 const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'];
 
 const write = process.argv.includes('--write');
+const mac = process.argv.includes('--mac');
+// Lines of store/text's description (same in every language) that a Mac does not do:
+// the app's own camera, recording voice memos, blocking screenshots (Top Secret Mode).
+const MAC_DROP = new Set([3, 6, 15]);
+const describe = (d) => (mac ? d.split('\n').filter((_, i) => !MAC_DROP.has(i)).join('\n') : d);
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
 if (!KEY_ID || !ISSUER || !KEY_B64) {
   console.error('Usage: KEY_ID=… ISSUER=… KEY_B64=… node tools/store-text-asc.mjs [--write]');
@@ -67,7 +74,7 @@ if (!app) throw new Error(`No app ${BUNDLE_ID}`);
 // The app information and the version that can still be edited.
 const state = (x) => x.attributes.appStoreState ?? x.attributes.state ?? x.attributes.appVersionState;
 const info = (await api('GET', `/apps/${app.id}/appInfos`)).data.find((i) => EDITABLE.includes(state(i)));
-const version = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=20`)).data
+const version = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=${mac ? 'MAC_OS' : 'IOS'}&limit=20`)).data
   .find((v) => EDITABLE.includes(state(v)));
 if (!info || !version) throw new Error('No app information or version being prepared: nothing to edit');
 console.log(`${app.attributes.name} · version ${version.attributes.versionString} (${state(version)})${write ? '' : ' · dry run'}`);
@@ -95,5 +102,5 @@ async function sync(kind, listPath, parent, parentType, fieldsOf) {
 await sync('appInfoLocalizations', `/appInfos/${info.id}/appInfoLocalizations`, 'appInfo', 'appInfos',
   (t) => ({ name: t.name, subtitle: t.subtitle, privacyPolicyUrl: URLS.privacyPolicyUrl }));
 await sync('appStoreVersionLocalizations', `/appStoreVersions/${version.id}/appStoreVersionLocalizations`, 'appStoreVersion', 'appStoreVersions',
-  (t) => ({ description: t.description, keywords: t.keywords, promotionalText: t.promo, supportUrl: URLS.supportUrl, marketingUrl: URLS.marketingUrl }));
+  (t) => ({ description: describe(t.description), keywords: t.keywords, promotionalText: t.promo, supportUrl: URLS.supportUrl, marketingUrl: URLS.marketingUrl }));
 console.log(write ? 'Written. Nothing was sent for review.' : 'Dry run: nothing written (add --write).');
