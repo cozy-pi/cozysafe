@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="website/public/icon-512.png" alt="Cozy Safe" width="112" height="112">
+  <img src="docs/badges/icon-rounded.png" alt="Cozy Safe" width="112" height="112">
 </p>
 
 <h1 align="center">Cozy Safe</h1>
