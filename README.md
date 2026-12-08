@@ -1,15 +1,36 @@
-# Cozy Safe
+<p align="center">
+  <img src="website/public/icon-512.png" alt="Cozy Safe" width="112" height="112">
+</p>
 
-An open-source, cross-platform encrypted vault for photos, documents, files, notes,
-passwords and two-factor codes. Everything is encrypted on your device before it is
-saved.
+<h1 align="center">Cozy Safe</h1>
 
-**Website: <https://safe.cozypi.com>**
+<p align="center">
+  An open-source, cross-platform encrypted vault for photos, documents, files, notes,
+  passwords and two-factor codes. Everything is encrypted on your device before it is saved.
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="230">
+      <a href="https://apps.apple.com/app/id6824510222"><img src="docs/badges/app-store.svg" alt="Download on the App Store" height="44"></a><br>
+      <b>iPhone · iPad</b>
+    </td>
+    <td align="center" width="230">
+      <a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img src="docs/badges/google-play.png" alt="Get it on Google Play" height="50"></a><br>
+      <b>Android</b> · <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-android.apk">APK</a>
+    </td>
+    <td align="center" width="230">
+      <a href="https://safe.cozypi.com/#download"><img src="docs/badges/computer.svg" alt="Download for your computer" height="44"></a><br>
+      <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-macos.dmg">Mac</a> ·
+      <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-windows-x64.zip">Windows</a> ·
+      <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-linux-x64.tar.gz">Linux</a>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><b>Website: <a href="https://safe.cozypi.com">safe.cozypi.com</a></b></p>
 
 ## Install
-
-<a href="https://apps.apple.com/app/id6824510222"><img alt="Download on the App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40" align="middle"></a>
-<a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="58" align="middle"></a>
 
 | Platform | How |
 |---|---|
