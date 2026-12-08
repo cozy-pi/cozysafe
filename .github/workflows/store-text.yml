@@ -11,6 +11,11 @@ on:
         description: "Write to App Store Connect (off: only say what would change)"
         type: boolean
         default: false
+      platform:
+        description: "ios: iPhone and iPad; macos: the Mac App Store version"
+        type: choice
+        options: [ios, macos]
+        default: ios
 
 permissions:
   contents: read
@@ -35,7 +40,8 @@ jobs:
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
           KEY_B64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
           WRITE: ${{ inputs.write && '--write' || '' }}
+          MAC: ${{ inputs.platform == 'macos' && '--mac' || '' }}
         run: |
           set -o pipefail # tee must not hide a failure
-          node tools/store-text-asc.mjs $WRITE | tee asc.log
+          node tools/store-text-asc.mjs $WRITE $MAC | tee asc.log
           { echo "### App Store text"; echo '```'; cat asc.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
