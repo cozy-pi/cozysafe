@@ -4,7 +4,11 @@
  *   KEY_ID=… ISSUER=… KEY_B64=… node tools/asc-mac.mjs status
  *   KEY_ID=… ISSUER=… KEY_B64=… node tools/asc-mac.mjs installer-cert <csr.pem> <out.cer>
  *   KEY_ID=… ISSUER=… KEY_B64=… node tools/asc-mac.mjs profile <out.provisionprofile>
+ *   KEY_ID=… ISSUER=… KEY_B64=… node tools/asc-mac.mjs mac-version <x.y.z>
  *
+ * mac-version: gives the app its macOS platform, by making its first Mac App Store version
+ * (altool refuses a Mac upload until the app has one: "Cannot determine the Apple ID from
+ * Bundle ID … and platform MAC_OS", 1.1.0).
  * status: how com.cozypi.cozysafe is registered (iOS only, or iOS and macOS), the team's
  * signing certificates, the Mac App Store profile, the app's platforms. Changes nothing.
  * installer-cert: makes a "Mac Installer Distribution" certificate (signs the .pkg sent to
@@ -22,7 +26,7 @@ const PROFILE_NAME = 'Cozy Safe Mac App Store (CI)';
 
 const [cmd, a1, a2] = process.argv.slice(2);
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
-if (!KEY_ID || !ISSUER || !KEY_B64 || !['status', 'installer-cert', 'profile'].includes(cmd)) {
+if (!KEY_ID || !ISSUER || !KEY_B64 || !['status', 'installer-cert', 'profile', 'mac-version'].includes(cmd)) {
   console.error('Usage: KEY_ID=… ISSUER=… KEY_B64=… node tools/asc-mac.mjs status | installer-cert <csr> <out.cer> | profile <out>');
   process.exit(2);
 }
@@ -66,6 +70,21 @@ if (cmd === 'status') {
     const versions = (await api('GET', `/apps/${app.id}/appStoreVersions?limit=20`)).data;
     const platforms = [...new Set(versions.map((v) => v.attributes.platform))];
     console.log(`App ${app.attributes.name}: versions on ${platforms.join(', ')}`);
+  }
+} else if (cmd === 'mac-version') {
+  const app = (await api('GET', `/apps?filter[bundleId]=${BUNDLE_ID}`)).data.find((x) => x.attributes.bundleId === BUNDLE_ID);
+  const have = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=MAC_OS&limit=5`)).data;
+  if (have.length) {
+    console.log(`The app has macOS already: ${have.map((v) => `${v.attributes.versionString} ${v.attributes.appStoreState}`).join(', ')}`);
+  } else {
+    const v = (await api('POST', '/appStoreVersions', {
+      data: {
+        type: 'appStoreVersions',
+        attributes: { platform: 'MAC_OS', versionString: a1, releaseType: 'AFTER_APPROVAL' },
+        relationships: { app: { data: { type: 'apps', id: app.id } } },
+      },
+    })).data;
+    console.log(`Made Mac App Store version ${v.attributes.versionString} (${v.attributes.appStoreState}): the app now has macOS`);
   }
 } else if (cmd === 'installer-cert') {
   const csr = readFileSync(a1, 'utf8');

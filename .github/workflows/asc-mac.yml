@@ -10,10 +10,14 @@ on:
     inputs:
       do:
         type: choice
-        options: [status, profile, installer-cert]
+        options: [status, profile, installer-cert, mac-version]
         default: status
       csr:
         description: "installer-cert: the certificate request, base 64"
+        type: string
+        default: ""
+      version:
+        description: "mac-version: the version name (1.1.0)"
         type: string
         default: ""
 permissions:
@@ -33,16 +37,18 @@ jobs:
           KEY_B64: ${{ secrets.ASC_ADMIN_KEY_P8_BASE64 }}
           DO: ${{ inputs.do }}
           CSR: ${{ inputs.csr }}
+          VERSION: ${{ inputs.version }}
         run: |
           mkdir out
           case "$DO" in
             status) node tools/asc-mac.mjs status ;;
+            mac-version) node tools/asc-mac.mjs mac-version "$VERSION" ;;
             profile) node tools/asc-mac.mjs profile out/macos-appstore.provisionprofile ;;
             installer-cert)
               echo "$CSR" | base64 --decode > req.csr
               node tools/asc-mac.mjs installer-cert req.csr out/mac-installer.cer ;;
           esac
-      - if: inputs.do != 'status'
+      - if: inputs.do == 'profile' || inputs.do == 'installer-cert'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: asc-mac-${{ inputs.do }}
