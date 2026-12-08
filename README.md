@@ -16,7 +16,7 @@
       <b>iPhone · iPad</b>
     </td>
     <td align="center" width="230">
-      <a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img src="docs/badges/google-play.png" alt="Get it on Google Play" height="44"></a><br>
+      <a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img src="docs/badges/google-play.png" alt="Get it on Google Play" height="50"></a><br>
       <b>Android</b> · <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-android.apk">APK</a>
     </td>
     <td align="center" width="230">
