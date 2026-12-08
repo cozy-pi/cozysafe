@@ -161,7 +161,9 @@ jobs:
   # site's pictures are committed and deployed when they changed. Not for test builds.
   shots:
     needs: builds
-    if: ${{ !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
+    # Even when one store's job failed (1.1.0: the Mac App Store upload): the pictures
+    # depend on the code, not on the uploads.
+    if: ${{ !cancelled() && !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
     uses: ./.github/workflows/shots.yml
     permissions:
       contents: write
