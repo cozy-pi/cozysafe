@@ -950,5 +950,11 @@
   "importGaNextTitle": "Mã QR tiếp theo",
   "importGaNextLead": "Đã thêm {done}/{total}. Trong Google Authenticator bấm Tiếp theo, rồi quét mã kế.",
   "importGaNotExport": "Mã QR này không phải mã xuất từ Google Authenticator",
-  "qrMigrationMany": "Mã QR này chứa nhiều tài khoản. Thêm chúng ở Mã xác minh › Từ Google Authenticator."
+  "qrMigrationMany": "Mã QR này chứa nhiều tài khoản. Thêm chúng ở Mã xác minh › Từ Google Authenticator.",
+  "feedbackDesktop": "Viết cho chúng tôi qua email, hoặc mở trang góp ý trong trình duyệt.",
+  "copyEmail": "Chép email",
+  "copyLink": "Chép đường dẫn",
+  "backupNudgeTitle": "Két này chưa có bản sao ở nơi khác",
+  "backupNudge": "Mất máy là mất hết những gì trong két. Lưu một tệp sao lưu ở nơi khác, hoặc bật đồng bộ.",
+  "backupNudgeLater": "Để sau"
 }

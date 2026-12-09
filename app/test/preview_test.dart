@@ -508,6 +508,8 @@ void _screen(String name, String caption, Widget Function() home,
       if (section != null) Prefs.write('vault-section', section);
       Prefs.write('add-column-hint', '3'); // the drag hint has been seen; no mid-nudge shots
       Prefs.write('blur-tip-seen', '1'); // the Library's one-off tip too (its own shot: blur-tip)
+      Prefs.write('last-backup', '$_now'); // backed up today: no backup reminder (its own shots: backup-nudge*)
+      Links.debugCanOpen = true; // phone links; mac-feedback turns it off
       debugCamera = false;
       CameraView.debugPreview = null;
       CameraView.debugLast = null;
@@ -1145,27 +1147,24 @@ void main() {
     });
   }
   _screen('steps-otp-source', 'Mã xác minh · bước 1: lấy mã từ đâu', wizard, setup: qrMock,
-      change: 'MỚI: thẻ “Từ Google Authenticator” — chuyển nhiều mã cùng lúc',
-      marks: [() => find.byKey(const ValueKey('steps-ga-import'))], act: (t) async {
+      act: (t) async {
     await tapStep(t, 'steps-kind-otp');
   });
   _screen('ga-guide', 'Chuyển từ Google Authenticator · hướng dẫn 3 bước', wizard, setup: gaMock,
-      change: 'MỚI: 3 bước lấy mã QR trong Google Authenticator, rồi quét hoặc chọn ảnh', act: (t) async {
+      act: (t) async {
     await tapStep(t, 'steps-kind-otp');
     await tapStep(t, 'steps-ga-import');
   });
   for (final narrow in [false, true]) {
     _screen(narrow ? 'ga-list-393' : 'ga-list', '${narrow ? 'iPhone 393 pt · ' : ''}Chuyển từ Google Authenticator · sau khi quét mã QR 1/2', wizard,
         setup: gaMock, size: narrow ? const Size(393, 852) : _phone,
-        change: 'MỚI: danh sách tài khoản trong mã QR, tích sẵn; tài khoản đã có trong két (GitHub) bỏ tích; '
-            'mã theo bộ đếm (HOTP) báo không thêm được',
-        marks: [() => find.byKey(const ValueKey('ga-row-0'))], act: (t) async {
+        act: (t) async {
       await tapStep(t, 'steps-kind-otp');
       await tapStep(t, 'steps-qr-scan');
     });
   }
   _screen('ga-next', 'Chuyển từ Google Authenticator · đã thêm mã QR 1, chờ mã QR 2', wizard, setup: gaMock,
-      change: 'MỚI: xuất nhiều mã QR — thêm xong mã đầu thì hỏi quét mã kế; “Xong” để dừng', act: (t) async {
+      act: (t) async {
     await tapStep(t, 'steps-kind-otp');
     await tapStep(t, 'steps-qr-scan');
     await tapStep(t, 'ga-add');
@@ -2034,12 +2033,30 @@ void main() {
   _screen('lock-sync', 'Két tự khoá giữa lúc đồng bộ Google Drive: màn khoá như thường, thêm dòng "Đang đồng bộ 40%", màn hình vẫn sáng, đồng bộ chạy tiếp', lock,
       setup: () => syncStatus.value = const SyncStatus(drive: true, kind: SyncStep.receiving, done: 40, total: 100));
   _screen('report-problem', 'Cài đặt → Báo lỗi: các lỗi gần đây (chỉ mã và giờ), Góp ý, Sao chép chi tiết', () => page('Báo lỗi', const ErrorReportScreen()),
+      change: 'MỚI: lỗi app không lường trước (dòng “crash-ui”) giờ cũng được ghi, chỉ tên loại lỗi, không nội dung',
       setup: () => ErrorReportScreen.debugEntries = [
+            (DateTime.fromMillisecondsSinceEpoch(_now - 600000), 'crash-ui', 'stateerror'),
             (DateTime.fromMillisecondsSinceEpoch(_now - 3600000), 'sync', 'drive-rate-limited'),
             (DateTime.fromMillisecondsSinceEpoch(_now - 3700000), 'sync', 'drive-server-error'),
             (DateTime.fromMillisecondsSinceEpoch(_now - 86400000), 'drive-sign-in', 'canceled'),
             (DateTime.fromMillisecondsSinceEpoch(_now - 2 * 86400000), 'vault', 'io-timed-out'),
           ]);
+  _screen('mac-feedback', 'MacBook · Báo lỗi → Góp ý', () => page('Báo lỗi', const ErrorReportScreen()), size: const Size(1440, 900),
+      change: 'MỚI: trên máy tính, Góp ý hiện địa chỉ email và trang góp ý để chép (trước: bấm không có gì xảy ra)',
+      marks: [() => find.byKey(const ValueKey('feedback-card'))], setup: () => Links.debugCanOpen = false, act: (t) async {
+    await t.tap(find.byKey(const ValueKey('error-feedback')));
+    await t.pumpAndSettle();
+  });
+  _screen('backup-nudge', 'Tổng quan · két dùng đã vài ngày, chưa sao lưu lần nào, không đồng bộ', home, section: 'home',
+      change: 'MỚI: dải nhắc sao lưu — “Sao lưu ngay” hoặc “Để sau” (ẩn 7 ngày)',
+      marks: [() => find.byKey(const ValueKey('backup-nudge'))], setup: () => Prefs.write('last-backup', ''));
+  _screen('backup-nudge-old', 'Thư viện · lần sao lưu cuối đã 45 ngày, không đồng bộ', home, section: 'library',
+      change: 'MỚI: dải nhắc khi bản sao lưu cuối đã quá 30 ngày',
+      marks: [() => find.byKey(const ValueKey('backup-nudge'))],
+      setup: () => Prefs.write('last-backup', '${_now - 45 * 86400000}'));
+  _screen('mac-backup-nudge', 'MacBook · Tổng quan · chưa sao lưu lần nào', home, section: 'home', size: const Size(1440, 900),
+      change: 'MỚI: dải nhắc sao lưu trên máy tính',
+      marks: [() => find.byKey(const ValueKey('backup-nudge'))], setup: () => Prefs.write('last-backup', ''));
   _screen('settings-vault-code', 'Cài đặt · nhóm khoá: dòng Mở lại két này', () => settings(vault),
       act: (t) async {
     await t.scrollUntilVisible(find.byKey(const ValueKey('reopen-row')), 200, scrollable: find.byType(Scrollable).first);

@@ -950,5 +950,11 @@
   "importGaNextTitle": "Kode QR berikutnya",
   "importGaNextLead": "{done} dari {total} ditambahkan. Di Google Authenticator ketuk Berikutnya, lalu pindai yang berikutnya.",
   "importGaNotExport": "Kode QR ini bukan ekspor Google Authenticator",
-  "qrMigrationMany": "Kode QR ini berisi beberapa akun. Tambahkan di Kode sekali pakai › Dari Google Authenticator."
+  "qrMigrationMany": "Kode QR ini berisi beberapa akun. Tambahkan di Kode sekali pakai › Dari Google Authenticator.",
+  "feedbackDesktop": "Kirim email kepada kami, atau buka halaman masukan di browser.",
+  "copyEmail": "Salin email",
+  "copyLink": "Salin tautan",
+  "backupNudgeTitle": "Brankas ini belum punya salinan di tempat lain",
+  "backupNudge": "Kehilangan perangkat ini berarti kehilangan semua isinya. Simpan file cadangan di tempat lain, atau aktifkan sinkronisasi.",
+  "backupNudgeLater": "Nanti"
 }

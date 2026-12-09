@@ -31,4 +31,15 @@ void main() {
     expect(text, startsWith('Cozy Safe 0.1.76 (1290)'));
     expect(text, contains('sync drive-rate-limited'));
   });
+
+  test('an uncaught error is logged by its kind only, once for a burst', () {
+    for (var i = 0; i < 30; i++) {
+      ErrorLog.uncaught('crash-ui', StateError('note "Thuốc của mẹ" not found'));
+    }
+    ErrorLog.uncaught('crash', const FormatException('secret text'));
+    final all = ErrorLog.entries();
+    expect(all.map((e) => '${e.$2} ${e.$3}'), ['crash formatexception', 'crash-ui stateerror']);
+    expect(ErrorLog.report(version: '1'), isNot(contains('Thuốc')));
+    expect(ErrorLog.report(version: '1'), isNot(contains('secret')));
+  });
 }

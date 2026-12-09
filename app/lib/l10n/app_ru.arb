@@ -950,5 +950,11 @@
   "importGaNextTitle": "Следующий QR-код",
   "importGaNextLead": "Добавлено {done} из {total}. В Google Authenticator нажмите «Далее» и отсканируйте следующий.",
   "importGaNotExport": "Этот QR-код не является экспортом из Google Authenticator",
-  "qrMigrationMany": "В этом QR-коде несколько аккаунтов. Добавьте их в разделе «Одноразовый код» › «Из Google Authenticator»."
+  "qrMigrationMany": "В этом QR-коде несколько аккаунтов. Добавьте их в разделе «Одноразовый код» › «Из Google Authenticator».",
+  "feedbackDesktop": "Напишите нам по почте или откройте страницу отзывов в браузере.",
+  "copyEmail": "Скопировать почту",
+  "copyLink": "Скопировать ссылку",
+  "backupNudgeTitle": "У этого сейфа нет копии в другом месте",
+  "backupNudge": "Потеряете устройство — потеряете всё, что в нём. Сохраните файл резервной копии в другом месте или включите синхронизацию.",
+  "backupNudgeLater": "Позже"
 }

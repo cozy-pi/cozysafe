@@ -235,6 +235,7 @@ void main() {
             // The photos themselves, as after a tap on the eye, and no first-time tip over them.
             Prefs.write(blurThumbsPref, '0');
             Prefs.write('blur-tip-seen', '1');
+            Prefs.write('last-backup', '${DateTime.now().millisecondsSinceEpoch}'); // no backup reminder
             VaultHomeScreen.debugReveal = false;
             debugVoice = device != 'mac' && device != 'windows'; // voice memos: phones and tablets only
             BiometricUnlock.debugKind = device == 'android' || device == 'play' ? BiometricKind.fingerprint : BiometricKind.face;

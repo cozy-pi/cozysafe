@@ -950,5 +950,11 @@
   "importGaNextTitle": "Codice QR successivo",
   "importGaNextLead": "{done} di {total} aggiunti. In Google Authenticator tocca Avanti, poi scansiona il successivo.",
   "importGaNotExport": "Questo codice QR non è un’esportazione di Google Authenticator",
-  "qrMigrationMany": "Questo codice QR contiene più account. Aggiungili in Codice monouso › Da Google Authenticator."
+  "qrMigrationMany": "Questo codice QR contiene più account. Aggiungili in Codice monouso › Da Google Authenticator.",
+  "feedbackDesktop": "Scrivici via email o apri la pagina dei commenti nel browser.",
+  "copyEmail": "Copia email",
+  "copyLink": "Copia link",
+  "backupNudgeTitle": "Nessuna copia di questa cassaforte altrove",
+  "backupNudge": "Se perdi questo dispositivo, perdi tutto ciò che contiene. Salva un file di backup altrove o attiva la sincronizzazione.",
+  "backupNudgeLater": "Più tardi"
 }

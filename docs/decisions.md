@@ -6,6 +6,16 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-09 — Ready for real users: feedback on computers, crashes logged, backup nudge (1.1.2, mockup approved)
+
+**Owner:** before inviting real users, review the app; the top three were approved from a
+mockup. Feedback on a computer opens a card with the address and page to copy (the app has
+no browser door there, docs/security.md); copying them sets no clearing timer, as they are
+not secrets. Uncaught errors (`FlutterError.onError`, `PlatformDispatcher.onError`) go to
+the error log as the error's type only (`crash`, `crash-ui`), the same one not again within
+5 s; nothing from the vault. The backup nudge: thresholds 3 days in use, 30 days without a
+backup or sync, 7 days after Later.
+
 ## 2026-11-24 — One-time codes show in the list, as an authenticator app
 
 **Owner:** the Passwords page is to be redone, the two-factor codes first, like Google

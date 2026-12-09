@@ -950,5 +950,11 @@
   "importGaNextTitle": "下一个二维码",
   "importGaNextLead": "已添加 {done}/{total}。在 Google Authenticator 中点按“下一步”，然后扫描下一个。",
   "importGaNotExport": "此二维码不是 Google Authenticator 的导出",
-  "qrMigrationMany": "此二维码包含多个帐号。请在“一次性验证码”›“从 Google Authenticator”中添加。"
+  "qrMigrationMany": "此二维码包含多个帐号。请在“一次性验证码”›“从 Google Authenticator”中添加。",
+  "feedbackDesktop": "请发邮件给我们，或在浏览器中打开反馈页面。",
+  "copyEmail": "复制邮箱",
+  "copyLink": "复制链接",
+  "backupNudgeTitle": "此保险箱在别处没有副本",
+  "backupNudge": "丢了这台设备，里面的一切也会丢失。请把备份文件存到别处，或开启同步。",
+  "backupNudgeLater": "稍后"
 }

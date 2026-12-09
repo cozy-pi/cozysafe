@@ -950,5 +950,11 @@
   "importGaNextTitle": "Nächster QR-Code",
   "importGaNextLead": "{done} von {total} hinzugefügt. Tippe in Google Authenticator auf Weiter und scanne den nächsten.",
   "importGaNotExport": "Dieser QR-Code ist kein Export aus Google Authenticator",
-  "qrMigrationMany": "Dieser QR-Code enthält mehrere Konten. Füge sie unter Einmalcode › Aus Google Authenticator hinzu."
+  "qrMigrationMany": "Dieser QR-Code enthält mehrere Konten. Füge sie unter Einmalcode › Aus Google Authenticator hinzu.",
+  "feedbackDesktop": "Schreib uns per E-Mail oder öffne die Feedback-Seite im Browser.",
+  "copyEmail": "E-Mail kopieren",
+  "copyLink": "Link kopieren",
+  "backupNudgeTitle": "Von diesem Tresor gibt es keine Kopie anderswo",
+  "backupNudge": "Geht dieses Gerät verloren, ist alles darin weg. Speichere eine Sicherungsdatei an einem anderen Ort oder schalte die Synchronisierung ein.",
+  "backupNudgeLater": "Später"
 }

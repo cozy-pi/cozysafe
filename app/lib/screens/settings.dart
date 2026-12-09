@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import '../widgets/feedback_card.dart';
 import '../widgets/ask.dart';
 import '../widgets/cs_switch.dart';
 import '../widgets/item_menu.dart';
@@ -16,7 +17,6 @@ import '../l10n/app_localizations.dart';
 import 'reopen_vault.dart';
 import '../appearance.dart';
 import '../language.dart';
-import '../links.dart';
 import '../platform.dart';
 import '../src/rust/api/sync.dart' as sync;
 import '../src/rust/api/vault.dart' as rust;
@@ -1255,13 +1255,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: l.securityTitle,
               onTap: _showSecurity,
             ),
-            // Feedback lives on the website; the app only opens it (owner 2026-10-21).
+            // Feedback lives on the website; the app only opens it (owner 2026-10-21), or on a
+            // computer gives the address to copy (2026-12-09).
             SettingsRow(
               key: const ValueKey('feedback-row'),
               icon: Icons.chat_bubble_rounded,
               color: SettingsHue.blue,
               title: l.feedback,
-              onTap: Links.canOpen ? () => Links.open(Links.feedback(_langCode(context))) : null,
+              onTap: () => openFeedback(context),
             ),
             // What went wrong, as codes to copy (owner 2026-10-26).
             SettingsRow(
@@ -1656,11 +1657,6 @@ class _LanguageList extends StatelessWidget {
   }
 }
 
-/// The app's language as the arb code ("zh_Hant" for Traditional Chinese).
-String _langCode(BuildContext context) {
-  final l = Localizations.localeOf(context);
-  return l.scriptCode == 'Hant' ? 'zh_Hant' : l.languageCode;
-}
 
 
 /// What the card asked before the cloud copy of the 24 words goes answered.

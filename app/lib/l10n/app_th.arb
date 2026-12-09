@@ -950,5 +950,11 @@
   "importGaNextTitle": "คิวอาร์โค้ดถัดไป",
   "importGaNextLead": "เพิ่มแล้ว {done} จาก {total} ใน Google Authenticator แตะ ถัดไป แล้วสแกนอันต่อไป",
   "importGaNotExport": "คิวอาร์โค้ดนี้ไม่ใช่การส่งออกจาก Google Authenticator",
-  "qrMigrationMany": "คิวอาร์โค้ดนี้มีหลายบัญชี เพิ่มได้ที่ รหัสใช้ครั้งเดียว › จาก Google Authenticator"
+  "qrMigrationMany": "คิวอาร์โค้ดนี้มีหลายบัญชี เพิ่มได้ที่ รหัสใช้ครั้งเดียว › จาก Google Authenticator",
+  "feedbackDesktop": "เขียนถึงเราทางอีเมล หรือเปิดหน้าส่งความคิดเห็นในเบราว์เซอร์",
+  "copyEmail": "คัดลอกอีเมล",
+  "copyLink": "คัดลอกลิงก์",
+  "backupNudgeTitle": "ตู้นิรภัยนี้ยังไม่มีสำเนาที่อื่น",
+  "backupNudge": "หากอุปกรณ์นี้หาย ทุกอย่างในตู้จะหายไปด้วย บันทึกไฟล์สำรองไว้ที่อื่น หรือเปิดการซิงค์",
+  "backupNudgeLater": "ไว้ทีหลัง"
 }

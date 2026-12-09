@@ -950,5 +950,11 @@
   "importGaNextTitle": "下一個 QR 碼",
   "importGaNextLead": "已新增 {done}/{total}。在 Google Authenticator 中點按「下一步」，然後掃描下一個。",
   "importGaNotExport": "此 QR 碼不是 Google Authenticator 的匯出",
-  "qrMigrationMany": "此 QR 碼包含多個帳戶。請在「一次性驗證碼」›「從 Google Authenticator」中新增。"
+  "qrMigrationMany": "此 QR 碼包含多個帳戶。請在「一次性驗證碼」›「從 Google Authenticator」中新增。",
+  "feedbackDesktop": "請寄電子郵件給我們，或在瀏覽器中開啟意見回饋頁面。",
+  "copyEmail": "複製電子郵件",
+  "copyLink": "複製連結",
+  "backupNudgeTitle": "這個保險箱在別處沒有副本",
+  "backupNudge": "遺失這台裝置，裡面的一切也會不見。請把備份檔案存到別處，或開啟同步。",
+  "backupNudgeLater": "稍後"
 }

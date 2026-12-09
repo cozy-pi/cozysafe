@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cozysafe/l10n/app_localizations.dart';
+import 'package:cozysafe/prefs.dart';
 import 'package:cozysafe/screens/new_vault.dart';
 import 'package:cozysafe/screens/unlock.dart';
 import 'package:cozysafe/screens/vault_home.dart';
@@ -87,6 +88,8 @@ void main() {
   setUpAll(() async {
     RustLib.initMock(api: _FakeRust());
     EditableText.debugDeterministicCursor = true;
+    Prefs.dir = Directory.systemTemp.createTempSync('prefs').path;
+    Prefs.write('last-backup', '${DateTime.now().millisecondsSinceEpoch}'); // no backup reminder
     await _loadFonts();
   });
 

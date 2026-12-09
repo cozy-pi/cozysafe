@@ -132,6 +132,7 @@ void main() {
     Prefs.dir = Directory.systemTemp.createTempSync('prefs').path;
     Prefs.write('vault-section', 'file');
     Prefs.write('add-column-hint', '3'); // the drag hint has been seen
+    Prefs.write('last-backup', '${DateTime.now().millisecondsSinceEpoch}'); // no backup reminder
     _fake.thumbnails = 0;
   });
   tearDown(() => TopSecretMode.on = false);
