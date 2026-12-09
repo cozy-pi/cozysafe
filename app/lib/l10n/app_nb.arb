@@ -529,7 +529,7 @@
   "keyBackupRow": "Ha de 24 ordene i iCloud-nøkkelring",
   "keyBackupTitle": "Ha de 24 ordene i iCloud-nøkkelring?",
   "keyBackupBody": "En ny iPhone med Apple-kontoen din trenger da bare hvelvpassordet, ikke ordene, for å åpne en sikkerhetskopi eller en synkronisert kopi av dette hvelvet.",
-  "keyBackupOn": "Behold",
+  "keyBackupOn": "Lagre",
   "keyBackupFound": "Fylt inn fra iCloud-nøkkelring.",
   "formatUndo": "Angre",
   "formatRedo": "Gjør om",
