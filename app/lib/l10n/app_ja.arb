@@ -950,5 +950,11 @@
   "importGaNextTitle": "次の QR コード",
   "importGaNextLead": "{done}/{total} 件を追加しました。Google Authenticator で「次へ」をタップし、次をスキャンしてください。",
   "importGaNotExport": "この QR コードは Google Authenticator のエクスポートではありません",
-  "qrMigrationMany": "この QR コードには複数のアカウントが含まれています。「ワンタイムコード」›「Google Authenticator から」で追加してください。"
+  "qrMigrationMany": "この QR コードには複数のアカウントが含まれています。「ワンタイムコード」›「Google Authenticator から」で追加してください。",
+  "feedbackDesktop": "メールでご連絡いただくか、ブラウザでフィードバックページを開いてください。",
+  "copyEmail": "メールアドレスをコピー",
+  "copyLink": "リンクをコピー",
+  "backupNudgeTitle": "この金庫のコピーが他の場所にありません",
+  "backupNudge": "このデバイスをなくすと、中身もすべて失われます。バックアップファイルを別の場所に保存するか、同期をオンにしてください。",
+  "backupNudgeLater": "後で"
 }

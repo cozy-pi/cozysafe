@@ -18,6 +18,40 @@ abstract final class ErrorLog {
   /// digits and '-' (what a code is made of), so nothing else can slip in.
   static void add(String place, String code) => _append([_line(DateTime.now().millisecondsSinceEpoch, place, code)]);
 
+  /// Failures nobody caught (owner 2026-12-09: a crash left nothing to report): the
+  /// kind of error only, as Dart names it ("StateError", "RangeError"), never its message
+  /// or stack, which can hold what was on the screen. Flutter still reports them as before.
+  static void watchUncaught() {
+    final before = FlutterError.onError;
+    FlutterError.onError = (details) {
+      _uncaught('crash-ui', details.exception);
+      before?.call(details);
+    };
+    PlatformDispatcher.instance.onError = (error, _) {
+      _uncaught('crash', error);
+      return false; // not handled here: the default report still happens
+    };
+  }
+
+  static String _lastUncaught = '';
+  static int _lastUncaughtMs = 0;
+
+  /// The same error again within [_repeat] is one line, not one per frame.
+  static const _repeat = Duration(seconds: 5);
+
+  @visibleForTesting
+  static void uncaught(String place, Object error) => _uncaught(place, error);
+
+  static void _uncaught(String place, Object error) {
+    final code = error.runtimeType.toString().replaceAll(RegExp(r'^_+'), '');
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final key = '$place|$code';
+    if (key == _lastUncaught && now - _lastUncaughtMs < _repeat.inMilliseconds) return;
+    _lastUncaught = key;
+    _lastUncaughtMs = now;
+    add(place, code);
+  }
+
   static String _word(String s) {
     final w = s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9-]+'), '-').replaceAll(RegExp(r'-+'), '-');
     final t = w.length > 60 ? w.substring(0, 60) : w;

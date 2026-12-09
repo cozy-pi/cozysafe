@@ -4,6 +4,22 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.2 (2026-12-09)
+
+1.1.1 was a release run stopped before it was published.
+
+### Added
+- A reminder to make a backup. A vault with a password, in use for three days or more,
+  with no backup file and no sync in the last 30 days, shows a banner above its items:
+  Back up now, or Later (asks again in a week).
+- Crashes the app catches on its own are now kept in the error log (Settings › Report a
+  problem), as a short code with no content from the vault, so a report can say what
+  went wrong.
+
+### Fixed
+- Mac, Windows and Linux: Feedback (in Settings and in Report a problem) did nothing. It
+  now shows the address and the feedback page, with buttons to copy either.
+
 ## 1.1.0 (2026-12-08)
 
 The first version of the 1.1 line. 1.0.18 was a release run stopped before it was

@@ -5,8 +5,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../error_log.dart';
 import '../l10n/app_localizations.dart';
-import '../links.dart';
 import '../theme.dart';
+import '../widgets/feedback_card.dart';
 import '../widgets/toast.dart';
 
 /// Settings → Report a problem: the error log (codes and times only), Copy details and
@@ -81,18 +81,14 @@ class _ErrorReportScreenState extends State<ErrorReportScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(Ui.groupSide, 4, Ui.groupSide, 12),
           child: Row(children: [
-            if (Links.canOpen) ...[
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {
-                    final loc = Localizations.localeOf(context);
-                    Links.open(Links.feedback(loc.scriptCode == 'Hant' ? 'zh_Hant' : loc.languageCode));
-                  },
-                  child: Text(l.feedback),
-                ),
+            Expanded(
+              child: OutlinedButton(
+                key: const ValueKey('error-feedback'),
+                onPressed: () => openFeedback(context),
+                child: Text(l.feedback),
               ),
-              const SizedBox(width: 12),
-            ],
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: FilledButton(
                 key: const ValueKey('error-copy'),

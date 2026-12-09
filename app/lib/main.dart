@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'appearance.dart';
 import 'debug_log.dart';
+import 'error_log.dart';
 import 'l10n/app_localizations.dart';
 import 'language.dart';
 import 'offline.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
   // Each vault has its own mode (ADR 0007); the run is Top secret until one opens.
   final libraryDir = TopSecretMode.start(support.path);
   Prefs.dir = support.path;
+  ErrorLog.watchUncaught(); // needs Prefs.dir: the log is a file beside the preferences
   Settings.apply(); // Android: honour "block screenshots" off
   PrivacyCover.listen(); // iOS: screenshots taken (they cannot be stopped there)
   await clearTemp(); // plain copies a crash or a kill left: an import, a share, a video

@@ -1301,5 +1301,15 @@
   "@importGaNextLead": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "importGaNotExport": "This QR code is not a Google Authenticator export",
   "qrMigrationMany": "This QR code holds several accounts. Add them under One-time code › From Google Authenticator.",
-  "@qrMigrationMany": {"description": "Adding a login, a Google Authenticator export QR with many accounts was scanned."}
+  "@qrMigrationMany": {"description": "Adding a login, a Google Authenticator export QR with many accounts was scanned."},
+  "feedbackDesktop": "Write to us by email, or open the feedback page in your browser.",
+  "@feedbackDesktop": {"description": "Feedback card on a computer, above the support email address and the page's address, which can be copied."},
+  "copyEmail": "Copy email",
+  "copyLink": "Copy link",
+  "backupNudgeTitle": "No copy of this vault anywhere else",
+  "@backupNudgeTitle": {"description": "Reminder banner title: the vault has no backup file and no sync."},
+  "backupNudge": "Lose this device and everything in it goes too. Save a backup file somewhere else, or turn on sync.",
+  "@backupNudge": {"description": "Reminder banner text under the title, with Back up now and Later buttons."},
+  "backupNudgeLater": "Later",
+  "@backupNudgeLater": {"description": "Button that hides the backup reminder for a week."}
 }

@@ -233,7 +233,10 @@ before they are built (the usual rule).
 12. **Big imports show only "Encrypting…".** A progress bar with a count (3 of 12)
     and Cancel; nothing half-imported appears.
 13. **Last backup is unknown.** Shown in the menu and Settings; a nudge after 30 days
-    with new items.
+    with new items. *Done 1.1.2:* a banner above the items when the vault has a
+    password, its oldest item is 3+ days old, and neither a backup file nor a sync
+    succeeded in 30 days; Later hides it for 7 days. Nearby sync leaves no date, so it
+    does not count.
 
 Worth saying, not changing: photos taken with the in-app camera never touch the
 photo library (one line on the camera screen the first time); a second vault with

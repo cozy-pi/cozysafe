@@ -1055,6 +1055,32 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     if (mounted) setState(() {});
   }
 
+  /// The reminder to keep a copy somewhere else (owner 2026-12-09, before inviting real
+  /// people): a vault in use for a few days, with a password (one without gets the
+  /// password banner instead), and no backup file or Drive sync in the last month.
+  /// "Later" quiets it for a week. Nearby sync leaves no date here, so it is not counted.
+  static const _nudgeLaterKey = 'backup-nudge-later';
+  static const _nudgeInUse = Duration(days: 3);
+  static const _nudgeCopyAge = Duration(days: 30);
+  static const _nudgeLater = Duration(days: 7);
+
+  bool get _backupNudge {
+    final items = _items;
+    if (!_vault.hasPassword || items == null || items.isEmpty) return false;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final oldest = items.map((i) => i.createdMs.toInt()).reduce(math.min);
+    if (now - oldest < _nudgeInUse.inMilliseconds) return false;
+    final copies = [int.tryParse(Prefs.read(_lastBackupKey) ?? ''), AutoSync.lastOk.value?.millisecondsSinceEpoch];
+    if (copies.any((ms) => ms != null && now - ms < _nudgeCopyAge.inMilliseconds)) return false;
+    final later = int.tryParse(Prefs.read(_nudgeLaterKey) ?? '');
+    return later == null || now - later >= _nudgeLater.inMilliseconds;
+  }
+
+  void _backupNudgeLater() {
+    Prefs.write(_nudgeLaterKey, '${DateTime.now().millisecondsSinceEpoch}');
+    setState(() {});
+  }
+
   String _lastBackupText(AppLocalizations l) {
     final ms = int.tryParse(Prefs.read(_lastBackupKey) ?? '');
     if (ms == null) return l.lastBackupNever;
@@ -3174,7 +3200,46 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
               ),
             ),
           )
-        : null;
+        : !selecting && _backupNudge
+            ? Padding(
+                key: const ValueKey('backup-nudge'),
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                // Same place and colours as the password banner: one banner at a time.
+                child: Material(
+                  color: c.warnBg,
+                  borderRadius: BorderRadius.circular(Ui.groupRadius),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                            int.tryParse(Prefs.read(_lastBackupKey) ?? '') == null ? l.backupNudgeTitle : _lastBackupText(l),
+                            style: TextStyle(color: c.warnInk, fontSize: CsType.footnote, fontWeight: FontWeight.w700)),
+                        Text(l.backupNudge, style: TextStyle(color: c.warnInk, fontSize: CsType.footnote)),
+                        const SizedBox(height: 8),
+                        Row(children: [
+                          FilledButton(
+                            key: const ValueKey('backup-nudge-now'),
+                            onPressed: _backup,
+                            // The theme's buttons fill the width; two side by side here.
+                            style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, minimumSize: const Size(0, 40)),
+                            child: Text(l.backupNow),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            key: const ValueKey('backup-nudge-later'),
+                            onPressed: _backupNudgeLater,
+                            style: TextButton.styleFrom(visualDensity: VisualDensity.compact, minimumSize: const Size(0, 40), foregroundColor: c.warnInk),
+                            child: Text(l.backupNudgeLater),
+                          ),
+                        ]),
+                      ],
+                    ),
+                  ),
+                ),
+              )
+            : null;
 
     final inTag = _tagId != null;
     _wide = isWide(context);

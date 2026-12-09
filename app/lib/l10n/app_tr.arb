@@ -950,5 +950,11 @@
   "importGaNextTitle": "Sonraki QR kod",
   "importGaNextLead": "{total} QR koddan {done} tanesi eklendi. Google Authenticator'da İleri'ye dokun, sonra sıradakini tara.",
   "importGaNotExport": "Bu QR kod bir Google Authenticator dışa aktarımı değil",
-  "qrMigrationMany": "Bu QR kod birkaç hesap içeriyor. Bunları Tek kullanımlık kod › Google Authenticator'dan ile ekle."
+  "qrMigrationMany": "Bu QR kod birkaç hesap içeriyor. Bunları Tek kullanımlık kod › Google Authenticator'dan ile ekle.",
+  "feedbackDesktop": "Bize e-postayla yazın veya geri bildirim sayfasını tarayıcınızda açın.",
+  "copyEmail": "E-postayı kopyala",
+  "copyLink": "Bağlantıyı kopyala",
+  "backupNudgeTitle": "Bu kasanın başka yerde kopyası yok",
+  "backupNudge": "Bu cihazı kaybederseniz içindeki her şey de gider. Bir yedek dosyasını başka bir yere kaydedin veya eşitlemeyi açın.",
+  "backupNudgeLater": "Sonra"
 }
