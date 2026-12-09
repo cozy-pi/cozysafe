@@ -131,7 +131,7 @@
   "securityTitle": "Kako je ovaj trezor zaštićen",
   "settingsSecurity": "Sigurnost",
   "change": "Promijeni",
-  "backupNow": "Kopiraj sada",
+  "backupNow": "Sigurnosno kopiraj sada",
   "backupToFile": "Sigurnosna kopija u datoteku",
   "backupPasswordLabel": "Lozinka trezora",
   "isSet": "Postavljena",

@@ -237,7 +237,7 @@
   "secAutoLock": "অটো-লক",
   "secHidden": "লুকানো",
   "secClipboard": "ক্লিপবোর্ড মুছে ফেলা হয়",
-  "secNoCapture": "ছবি তোলা বন্ধ",
+  "secNoCapture": "স্ক্রিন ক্যাপচার বন্ধ",
   "language": "ভাষা",
   "languageSystem": "ডিভাইসের মতোই",
   "appearance": "চেহারা",
