@@ -44,6 +44,8 @@
   "ios": "Đang thử nghiệm qua TestFlight, hiện chỉ theo lời mời.",
   "ios_store": "Cho iPhone và iPad, cài từ App Store.",
   "andr_store": "Cài từ Google Play. Bản dạng tệp của cùng app này, ký bằng khoá của Cozy Pi, nằm ở dưới.",
+  "win_store": "Cài từ Microsoft Store. Bản dạng tệp của cùng app này (chưa ký) nằm ở dưới.",
+  "mac_store": "Cài từ Mac App Store. Bản .dmg của cùng app này, đã ký và được Apple chứng thực, nằm ở dưới.",
   "apk": "Tệp APK",
   "get": "Cài đặt",
   "soon": "Sắp có",

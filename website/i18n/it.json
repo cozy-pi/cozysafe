@@ -44,6 +44,8 @@
   "ios": "In test su TestFlight, per ora solo su invito.",
   "ios_store": "Per iPhone e iPad, dall'App Store.",
   "andr_store": "Da Google Play. La stessa app come file, firmata con la chiave di Cozy Pi, è qui sotto.",
+  "win_store": "Installala dal Microsoft Store. La stessa app come file (non ancora firmata) è qui sotto.",
+  "mac_store": "Installala dal Mac App Store. La stessa app come .dmg, firmata e autenticata da Apple, è qui sotto.",
   "apk": "File APK",
   "get": "Installa",
   "soon": "Presto disponibile",

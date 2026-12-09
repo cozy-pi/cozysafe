@@ -25,6 +25,10 @@
       <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-windows-x64.zip">Windows</a> ·
       <a href="https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-linux-x64.tar.gz">Linux</a>
     </td>
+    <td align="center" width="230">
+      <a href="https://apps.microsoft.com/detail/9NZHG0HD85G2"><img src="docs/badges/microsoft-store.svg" alt="Get it from Microsoft" height="44"></a><br>
+      <b>Windows</b>
+    </td>
   </tr>
 </table>
 
@@ -37,7 +41,7 @@
 | iPhone, iPad | [App Store](https://apps.apple.com/app/id6824510222) |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=com.cozypi.cozysafe), or [CozySafe-android.apk](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-android.apk) |
 | macOS | [CozySafe-macos.dmg](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-macos.dmg), signed and notarized |
-| Windows | [CozySafe-windows-x64.zip](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-windows-x64.zip), not signed yet (SmartScreen: More info → Run anyway) |
+| Windows | [Microsoft Store](https://apps.microsoft.com/detail/9NZHG0HD85G2), or [CozySafe-windows-x64.zip](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-windows-x64.zip), not signed yet (SmartScreen: More info → Run anyway) |
 | Linux | [CozySafe-linux-x64.tar.gz](https://github.com/cozy-pi/cozysafe/releases/latest/download/CozySafe-linux-x64.tar.gz), needs GTK 3 and libsecret |
 
 Every file has a GitHub build-provenance attestation:
@@ -45,7 +49,8 @@ Every file has a GitHub build-provenance attestation:
 
 Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other
 countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo
-are trademarks of Google LLC.
+are trademarks of Google LLC. Microsoft and the Microsoft Store logo are trademarks of the
+Microsoft group of companies.
 
 ## Top Secret Mode
 

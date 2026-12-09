@@ -44,6 +44,8 @@
   "ios": "TestFlight でテスト中です。現在は招待制です。",
   "ios_store": "iPhone と iPad 向け。App Store から入手できます。",
   "andr_store": "Google Play から入手できます。同じアプリのファイル版（Cozy Pi の鍵で署名済み）は下にあります。",
+  "win_store": "Microsoft Store からインストールできます。同じアプリのファイル版（未署名）は下にあります。",
+  "mac_store": "Mac App Store からインストールできます。同じアプリの .dmg 版（署名済み・Apple による公証済み）は下にあります。",
   "apk": "APK ファイル",
   "get": "インストール",
   "soon": "近日公開",

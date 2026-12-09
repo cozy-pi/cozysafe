@@ -37,7 +37,7 @@ GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.cozypi.cozysafe
 # The desktop stores (owner 2026-12-08): turn on once the app is live there. Then the
 # macOS and Windows cards show the store's badge first and the file below it, as Android does.
 MAC_STORE_LIVE = False
-MS_STORE_LIVE = False
+MS_STORE_LIVE = True
 MICROSOFT_STORE = 'https://apps.microsoft.com/detail/9NZHG0HD85G2'
 
 # Same list and order as Flip Match (lib/i18n.ts NGON_NGU); cozypi.com uses the same codes.
@@ -226,7 +226,7 @@ def page(lang, texts, css):
                  'win': (MS_STORE_LIVE, MICROSOFT_STORE, f'{root}img/badges/microsoft-{lang}.svg', 'Get it from Microsoft', ' ms')}.get(key)
         if store and store[0]:  # the store first, the signed file as the second way
             live, url, img, alt, cls = store
-            return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key]}</p>'
+            return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key + "_store"]}</p>'
                     f'<a class="badge" href="{url}"><img class="{cls.strip()}" src="{img}" alt="{alt}" height="48"></a>'
                     f'<small><a class="apk" href="{BASE}{f}" title="{f}">{ic("download", 14)}{f}</a></small></div>')
         return (f'<div class="dl"><div class="os">{ic(icon, 30)}{name}</div><p>{t[key]}</p>'
