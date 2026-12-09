@@ -247,6 +247,8 @@ class _SyncScreenState extends State<SyncScreen> {
                 alert: true,
                 onTap: _account == null ? () => _once(_drive) : _openDrive),
           ]),
+          // One line under each way, which to pick (2026-12-09 review: two bare rows).
+          _Footer(l.syncDriveNote, key: const ValueKey('sync-drive-note')),
           const SizedBox(height: 24),
         ],
         // Both ways over the Wi-Fi behind one row (owner 2026-11-01): a device that has
@@ -254,6 +256,7 @@ class _SyncScreenState extends State<SyncScreen> {
         _Card(children: [
           _Action(key: const ValueKey('sync-local'), icon: Icons.wifi_rounded, color: const Color(0xFF007AFF), title: l.syncLocalRow, onTap: _local),
         ]),
+        _Footer(l.syncLocalNote, key: const ValueKey('sync-local-note')),
         const SizedBox(height: 24),
         // The log behind one row (owner 2026-10-26): most people never need it.
         _Card(children: [
@@ -449,6 +452,18 @@ class _Card extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// A muted line under a group, as the iPhone's Settings explain a choice.
+class _Footer extends StatelessWidget {
+  const _Footer(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 6, 14, 0),
+        child: Text(text, style: TextStyle(color: CsColors.of(context).muted, fontSize: CsType.footnote, height: 1.35)),
+      );
 }
 
 class _Action extends StatelessWidget {

@@ -32,6 +32,7 @@ const BUNDLE_ID = 'com.cozypi.cozysafe';
 const LOCALE = {
   en: 'en-US', vi: 'vi', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', id: 'id', it: 'it', ja: 'ja', ko: 'ko',
   pt: 'pt-BR', ru: 'ru', th: 'th', tr: 'tr', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant',
+  nl: 'nl-NL', sv: 'sv', pl: 'pl', cs: 'cs', ro: 'ro', hu: 'hu', el: 'el', uk: 'uk', hi: 'hi', ms: 'ms',
 };
 const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'];
 const IN_FLIGHT = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE', 'PROCESSING_FOR_DISTRIBUTION'];

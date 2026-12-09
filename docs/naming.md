@@ -69,8 +69,11 @@ including commit and merge messages, docs, the changelog, code comments and rele
 (owner, 2026-10-21). Text people see in the app goes through the translations
 (`app/lib/l10n`), never hard-coded in one language.
 
-The app speaks 15 languages (2026-10-21), the same as the website: en, es, pt (Brazil),
-fr, de, it, tr, ru, id, th, ja, ko, zh (Simplified), zh_Hant (Traditional), vi. The list
+The app speaks 25 languages, the same as the website: en, es, pt (Brazil), fr, de, it,
+nl, sv, pl, cs, ro, hu, el, tr, uk, ru, hi, ms, id, th, ja, ko, zh (Simplified), zh_Hant
+(Traditional), vi (15 from 2026-10-21; the ten after it from 1.1.3, Flip Match's list
+without its right-to-left ones). Each also has `ios/Runner/<tag>.lproj/InfoPlist.strings`
+(the permission questions), `website/i18n/<code>.json` and `store/text/<code>.json`. The list
 lives in `app/lib/language.dart`; each language has `app/lib/l10n/app_<code>.arb`, a tag
 in `ios/Runner/Info.plist` (`CFBundleLocalizations`) and in
 `android/app/src/main/res/xml/locales_config.xml` — `test/language_test.dart` checks all

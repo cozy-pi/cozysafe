@@ -42,8 +42,14 @@ abstract final class ErrorLog {
   @visibleForTesting
   static void uncaught(String place, Object error) => _uncaught(place, error);
 
+  /// A failure caught but not shown where it happened (a save while locking, a save
+  /// while typing): kept the same way, its kind only.
+  static void failed(String place, Object error) => _uncaught(place, error);
+
   static void _uncaught(String place, Object error) {
-    final code = error.runtimeType.toString().replaceAll(RegExp(r'^_+'), '');
+    // An enum's value says which (VaultError.storage); any other error only its type.
+    final type = error.runtimeType.toString().replaceAll(RegExp(r'^_+'), '');
+    final code = error is Enum ? '$type-${error.name}' : type;
     final now = DateTime.now().millisecondsSinceEpoch;
     final key = '$place|$code';
     if (key == _lastUncaught && now - _lastUncaughtMs < _repeat.inMilliseconds) return;

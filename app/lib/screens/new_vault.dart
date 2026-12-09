@@ -106,9 +106,11 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
   bool get _forcedOwn => !widget.first && _topSecret == true && _deviceInCloud;
 
   /// The mode chosen on [_Step.mode]: this vault's own (ADR 0007).
-  /// Nothing chosen at first (owner 2026-11-03: the person picks; none is lit up). With
-  /// the mode step skipped (tests), the run's own mode.
-  bool? _topSecret = NewVaultScreen.debugSkipMode ? TopSecretMode.on : null;
+  /// Private chosen at first (owner 2026-12-09, from the review before real users: a
+  /// technical question with nothing chosen stopped people; Private is the everyday
+  /// default, Top secret one tap away). Before: none lit up (owner 2026-11-03). With the
+  /// mode step skipped (tests), the run's own mode.
+  bool? _topSecret = NewVaultScreen.debugSkipMode ? TopSecretMode.on : false;
   /// Face ID opens one vault per device; while another vault has it, making this one does
   /// not ask (owner 2026-10-31: asking took it from the other). Settings can move it.
   late final bool _bioTaken = rust.hasBiometricUnlock(dir: widget.libraryDir);

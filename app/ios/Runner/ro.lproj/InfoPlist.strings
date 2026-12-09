@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Fotografiile pe care le faceți ajung direct în seiful dvs. criptat. Camera citește și coduri QR pentru autentificarea în doi pași.";
+"NSFaceIDUsageDescription" = "Deblocați seiful cu Face ID.";
+"NSLocalNetworkUsageDescription" = "Sincronizați seiful cu celălalt dispozitiv din aceeași rețea Wi‑Fi, doar când porniți dvs. sincronizarea. Celălalt dispozitiv se poate alătura doar dacă are acest seif și cunoaște codul unic pe care i-l arătați. Tot ce se trimite este criptat.";
+"NSMicrophoneUsageDescription" = "Notițele vocale pe care le înregistrați ajung direct în seiful dvs. criptat.";
+"NSPhotoLibraryUsageDescription" = "Mutați fotografii și videoclipuri în seiful criptat și, la cerere, ștergeți originalele din Poze.";

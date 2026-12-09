@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Az elkészített fotók egyenesen a titkosított széfjébe kerülnek. A kamera a kétlépcsős azonosítás QR-kódjait is beolvassa.";
+"NSFaceIDUsageDescription" = "Nyissa fel a széfet Face ID-val.";
+"NSLocalNetworkUsageDescription" = "Szinkronizálja a széfet a másik eszközével ugyanazon a Wi‑Fi-n, csak amikor Ön elindítja. A másik eszköz csak akkor csatlakozhat, ha megvan rajta ez a széf, és ismeri az Ön által mutatott egyszeri kódot. Minden elküldött adat titkosított.";
+"NSMicrophoneUsageDescription" = "A felvett hangjegyzetek egyenesen a titkosított széfjébe kerülnek.";
+"NSPhotoLibraryUsageDescription" = "Helyezzen át fotókat és videókat a titkosított széfbe, és kérésére törölje az eredetieket a Fotók appból.";

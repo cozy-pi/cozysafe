@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Zdjęcia, które robisz, trafiają prosto do Twojego zaszyfrowanego sejfu. Aparat odczytuje też kody QR do weryfikacji dwuetapowej.";
+"NSFaceIDUsageDescription" = "Odblokuj sejf za pomocą Face ID.";
+"NSLocalNetworkUsageDescription" = "Synchronizuj sejf z innym urządzeniem w tej samej sieci Wi‑Fi, tylko gdy to uruchomisz. Drugie urządzenie może dołączyć tylko wtedy, gdy ma ten sejf i zna jednorazowy kod, który mu pokażesz. Wszystko, co jest wysyłane, jest zaszyfrowane.";
+"NSMicrophoneUsageDescription" = "Notatki głosowe, które nagrywasz, trafiają prosto do Twojego zaszyfrowanego sejfu.";
+"NSPhotoLibraryUsageDescription" = "Przenoś zdjęcia i filmy do zaszyfrowanego sejfu i na Twoją prośbę usuwaj oryginały ze Zdjęć.";

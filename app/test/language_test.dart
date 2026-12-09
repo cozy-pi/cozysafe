@@ -52,7 +52,7 @@ void main() {
     expect(r(const Locale('zh', 'CN')), const Locale('zh'));
     expect(r(const Locale('pt', 'PT')), const Locale('pt'));
     expect(r(const Locale('vi', 'VN')), const Locale('vi'));
-    expect(r(const Locale('pl')), const Locale('en'));
+    expect(r(const Locale('fi')), const Locale('en'));
   });
 
   test('system tags map back to our codes', () {
@@ -60,6 +60,7 @@ void main() {
     expect(AppLanguage.codeOfTag('zh-Hans'), 'zh');
     expect(AppLanguage.codeOfTag('pt-BR'), 'pt');
     expect(AppLanguage.codeOfTag('vi'), 'vi');
-    expect(AppLanguage.codeOfTag('pl'), isNull);
+    expect(AppLanguage.codeOfTag('pl'), 'pl');
+    expect(AppLanguage.codeOfTag('fi'), isNull);
   });
 }

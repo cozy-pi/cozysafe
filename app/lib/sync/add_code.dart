@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
+import '../platform.dart';
 import '../theme.dart';
 import 'progress.dart' show SyncLink;
 
@@ -51,21 +54,62 @@ class AddCodeWaiting extends StatelessWidget {
   }
 }
 
-/// The new device while it knocks on the Wi-Fi for the old one.
-class AddCodeSearching extends StatelessWidget {
+/// The new device while it knocks on the Wi-Fi for the old one: what to do on the old
+/// one, and after a while what usually stops them finding each other (2026-12-09
+/// review: the page showed only a picture and Cancel).
+class AddCodeSearching extends StatefulWidget {
   const AddCodeSearching({super.key});
 
+  /// Mockups: the hints that come after [late].
+  static bool debugLate = false;
+  static const late = Duration(seconds: 20);
+
   @override
-  Widget build(BuildContext context) => Column(
-        key: const ValueKey('add-code-searching'),
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const SyncLink(),
-          const SizedBox(height: 22),
-          Text(AppLocalizations.of(context).addCodeSearching,
-              textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w700, height: 1.3)),
+  State<AddCodeSearching> createState() => _AddCodeSearchingState();
+}
+
+class _AddCodeSearchingState extends State<AddCodeSearching> {
+  Timer? _timer;
+  bool _late = AddCodeSearching.debugLate;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_late) _timer = Timer(AddCodeSearching.late, () => mounted ? setState(() => _late = true) : null);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = CsColors.of(context);
+    final hint = TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.4);
+    return Column(
+      key: const ValueKey('add-code-searching'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SyncLink(),
+        const SizedBox(height: 22),
+        Text(l.addCodeSearching,
+            textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w700, height: 1.3)),
+        const SizedBox(height: 8),
+        Text(l.restoreFromDeviceInviteNote, key: const ValueKey('add-code-how'), textAlign: TextAlign.center, style: hint),
+        if (_late) ...[
+          const SizedBox(height: 14),
+          Text(l.syncNearbyNone, key: const ValueKey('add-code-late'), textAlign: TextAlign.center, style: hint),
+          if (Device.iOS) ...[
+            const SizedBox(height: 6),
+            Text(l.syncFindLocalNetwork, textAlign: TextAlign.center, style: hint),
+          ],
         ],
-      );
+      ],
+    );
+  }
 }
 
 /// The new device once it found the old one: the code to type there.

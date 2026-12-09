@@ -87,7 +87,7 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver, 
     for (final c in _all) {
       c.addListener(_changed);
     }
-    LockGuard.beforeLock = _saveOnLock;
+    LockGuard.saveOnLock(_saveOnLock);
   }
 
   void _fill(String name) {
@@ -105,7 +105,7 @@ class _EntryEditorState extends State<EntryEditor> with WidgetsBindingObserver, 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    if (LockGuard.beforeLock == _saveOnLock) LockGuard.beforeLock = null;
+    LockGuard.forgetOnLock(_saveOnLock);
     for (final c in _all) {
       c.dispose();
     }

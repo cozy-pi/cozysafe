@@ -279,7 +279,7 @@ that offers either checks its switch.
 - [ ] Looked at the mockup in light **and** dark, on the iPhone frame (430 wide). A bar
       or row of buttons is also shot at 393 wide (iPhone 15/16): the note's format bar
       overflowed there unseen (2026-11-05).
-- [ ] Any new word is in all 15 languages.
+- [ ] Any new word is in all 25 languages.
 - [ ] Mockup approved by the owner before release.
 
 ## 7. Names

@@ -1,0 +1,171 @@
+{
+ "lang_label": "Jazyk",
+ "home": {
+  "title": "Cozy Safe: šifrovaný trezor s otevřeným zdrojovým kódem",
+  "desc": "Cozy Safe uchovává vaše poznámky, fotky, videa, hlasové poznámky, soubory, hesla a dvoufázové kódy zašifrované přímo ve vašem zařízení. Žádný účet a žádný server Cozy Pi. Zdarma a s otevřeným zdrojovým kódem.",
+  "nav_how": "Jak to funguje",
+  "nav_dl": "Instalace",
+  "nav_src": "Zdrojový kód",
+  "h1": "Šifrovaný trezor pro vaše soubory, poznámky a hesla.",
+  "lead": "Poznámky, fotky, dokumenty, hesla a dvoufázové kódy, zašifrované ve vašem zařízení. Není tu žádný účet ani server: Cozy Pi nemá kopii vašich dat ani klíč k nim.",
+  "btn": "Nainstalovat",
+  "btn_for": "Nainstalovat na {p}",
+  "btn_src": "Zobrazit zdrojový kód",
+  "unlock": "Odemknout",
+  "unlock_bio": "Odemknout pomocí Face ID",
+  "note": "<strong>Předběžná verze.</strong> Aplikace je nová: často používejte <em>Zálohovat do souboru</em> a neuchovávejte tu jedinou kopii ničeho důležitého.",
+  "note_live": "Aplikace je nová: často používejte <em>Zálohovat do souboru</em> a neuchovávejte tu jedinou kopii ničeho důležitého.",
+  "h_how": "Jak jsou vaše data chráněna",
+  "p_how": "Zálohy a synchronizace přenášejí jen zašifrovaná data. Zdrojový kód je veřejný.",
+  "c1h": "Šifrováno ve vašem zařízení",
+  "c1p": "Položky se zašifrují ve vašem zařízení dřív, než se uloží do trezoru. Zálohy a synchronizovaná data obsahují jen zašifrovaná data.",
+  "c2h": "Heslo trezoru a Klíč pro obnovení",
+  "c2p": "Trezor je zašifrován vaším heslem trezoru a náhodným Klíčem pro obnovení o 24 slovech. Bez Klíče pro obnovení nelze kopii vašich souborů použít k hádání hesla.",
+  "c3h": "Otevřený zdrojový kód",
+  "c3p": "Kód si může kdokoli přečíst a zkontrolovat (GPL-3.0). Instalační soubory se sestavují na GitHub Actions a nesou ověřitelné potvrzení původu.",
+  "h_lim": "Než se na něj spolehnete",
+  "l1h": "Obnovení neexistuje",
+  "l1": [
+   "Když ztratíte heslo trezoru, nebo zařízení i Klíč pro obnovení zároveň, nikdo vám data nevrátí.",
+   "Zvolte heslo, které si zapamatujete, třeba krátkou větu."
+  ],
+  "l2h": "Co neumí",
+  "l2": [
+   "Aplikace je nová a zatím neprošla nezávislým bezpečnostním auditem. Často zálohujte do souboru.",
+   "Nedokáže ochránit zařízení, které už obsahuje malware.",
+   "Kdo zná heslo, trezor otevře."
+  ],
+  "h_dl": "Instalace",
+  "p_dl": "Zdarma, bez účtu.",
+  "mac": "Podepsáno a notarizováno společností Apple. Otevřete obraz disku a přetáhněte Cozy Safe do Aplikací.",
+  "win": "Zatím nepodepsáno: pokud vás SmartScreen varuje, zvolte Další informace a pak Přesto spustit.",
+  "lin": "Rozbalte a spusťte <code>./cozysafe</code>. Vyžaduje GTK 3 a libsecret.",
+  "andr": "Podepsáno klíčem Cozy Pi. Když se Android zeptá, povolte prohlížeči instalovat aplikace.",
+  "ios": "Testuje se na TestFlightu, zatím jen na pozvánku.",
+  "ios_store": "Pro iPhone a iPad, z App Storu.",
+  "andr_store": "Z Google Play. Stejná aplikace jako soubor, podepsaná klíčem Cozy Pi, je níže.",
+  "win_store": "Instalace z Microsoft Storu. Stejná aplikace jako soubor (zatím nepodepsaná) je níže.",
+  "mac_store": "Instalace z Mac App Storu. Stejná aplikace jako .dmg, podepsaná a notarizovaná společností Apple, je níže.",
+  "apk": "Soubor APK",
+  "get": "Nainstalovat",
+  "soon": "Již brzy",
+  "verify": "Stažený soubor ověříte porovnáním se <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> nebo příkazem <code>gh attestation verify &lt;soubor&gt; -R cozy-pi/cozysafe</code>. Starší verze najdete na <a href=\"{REPO}/releases\">stránce vydání</a>.",
+  "f_by": "Vytvořil",
+  "f_src": "Zdrojový kód",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Soukromí",
+  "h_see": "Co trezor uchovává",
+  "p_see": "Poznámky, fotky, videa, hlasové poznámky a jakýkoli soubor. Toto jsou skutečné obrazovky aplikace s ukázkovým obsahem.",
+  "s_lock": "<strong>Otevírá se pomocí Face ID, otisku prstu nebo hesla.</strong> Zamykací obrazovka neukazuje nic z obsahu.",
+  "s_library": "<strong>Fotky a videa.</strong> Pořízené fotoaparátem aplikace se neukládají do vaší galerie.",
+  "s_notes": "<strong>Poznámky.</strong> Seznamy a vyhledávání ve výchozím stavu ukazují jen názvy; text se zobrazí, až poznámku otevřete.",
+  "s_voice": "<strong>Hlasové poznámky,</strong> zašifrované, jakmile nahrávání zastavíte.",
+  "s_files": "<strong>Soubory.</strong> PDF, skeny a jakékoli další soubory, zašifrované ve stejném trezoru.",
+  "s_group": "<strong>Skupiny.</strong> Fotka pasu, jeho sken a poznámka pohromadě, dostupné z kterékoli sekce.",
+  "s_settings": "<strong>Nastavení, která oslabují ochranu, vyžadují Face ID, otisk prstu nebo kód telefonu.</strong> Najdete tu i využití úložiště.",
+  "h_dev": "Na telefonu i tabletu",
+  "d_mac": "<strong>macOS</strong> · také Windows a Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Žádný server Cozy Pi",
+  "c4p": "Synchronizujte přímo s druhým zařízením ve stejné Wi‑Fi, nebo přes svůj vlastní Google Drive. Aplikace nemá účet, reklamy ani analytiku.",
+  "c5h": "Soukromí na obrazovce",
+  "c5p": "Hesla a Klíč pro obnovení zůstávají skryté, dokud neklepnete na Zobrazit. Zkopírovaný text se vymaže po 60 sekundách, hesla a kódy po 90. Ve výchozím stavu se trezor zamkne, když aplikaci opustíte.",
+  "c6h": "Zálohovat do souboru",
+  "c6p": "Zálohujte do jednoho zašifrovaného souboru a uložte ho, kam chcete. V novém zařízení ho otevřete Klíčem pro obnovení a heslem.",
+  "f_fb": "Zpětná vazba"
+ },
+ "privacy": {
+  "title": "Zásady ochrany soukromí · Cozy Safe",
+  "h1": "Zásady ochrany soukromí",
+  "updated": "Naposledy aktualizováno {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Stručně",
+    [
+     "Cozy Safe neshromažďuje, neodesílá ani neprodává žádná vaše data. V aplikaci není žádný účet, analytika, reklama ani sledování.",
+     "Vše, co do trezoru vložíte, se zašifruje ve vašem zařízení. Nemůžeme to číst a nemáme toho kopii."
+    ]
+   ],
+   [
+    "Co zůstává ve vašem zařízení",
+    [
+     "Vaše trezory, poznámky, soubory a fotky, vždy zašifrované klíči odvozenými z vašeho hesla trezoru a Klíče pro obnovení.",
+     "Nastavení aplikace, například jazyk a světlý nebo tmavý režim."
+    ]
+   ],
+   [
+    "Kam mohou vaše data jít, jen pokud to zvolíte",
+    [
+     "Záloha je jeden zašifrovaný soubor uložený tam, kam zvolíte (například iCloud Drive, Google Drive nebo Dropbox). Zapisují se tam jen zašifrovaná data; zvolený poskytovatel je nemůže číst.",
+     "Synchronizace s druhým zařízením: když ji spustíte a povolíte, zašifrovaná data trezoru jdou přes vaši Wi-Fi přímo do vašeho vlastního zařízení. Nic neprochází přes nás ani přes žádný server.",
+     "Synchronizace přes Google Drive: jen pokud připojíte svůj účet Google. Aplikace pak uchovává zašifrovaná data trezoru ve složce „Cozy Safe“ na vašem vlastním Disku a vidí jen soubory, které tam sama vytvořila. Pokud povolíte automatickou synchronizaci (můžete ji vypnout nebo omezit na Wi-Fi), aktualizuje tuto složku, když je trezor otevřený. Google vidí zašifrované soubory s jejich velikostí a časy, nikdy názvy ani obsah vašich položek; nic neprochází přes nás.",
+     "Kopie vašeho Klíče pro obnovení (24 slov): když vytvoříte trezor, aplikace nabídne uložit kopii do Klíčenky na iCloudu (iPhone) nebo u Googlu (Android), aby ji nové zařízení přihlášené k vašemu účtu mohlo získat zpět. Je zapnutá, dokud ji nevypnete, a u trezoru v režimu Přísně tajné se nikdy neukládá. Apple nebo Google ji uchovává koncově zašifrovanou pod vaším vlastním účtem; nikdy se nedostane k nám a samotná slova trezor neotevřou: je potřeba i heslo trezoru. Pokud necháte správce hesel v telefonu uložit heslo trezoru, uchovává se tam podle podmínek tohoto správce.",
+     "Když položku sdílíte, exportujete nebo otevřete v jiné aplikaci, tato aplikace dostane nešifrovanou kopii a nakládá s ní podle svých vlastních podmínek."
+    ]
+   ],
+   [
+    "Oprávnění",
+    [
+     "Fotoaparát: jen když ho otevřete, abyste fotili a natáčeli rovnou do trezoru nebo naskenovali QR kód pro dvoufázové ověření. Fotky a videa se neukládají do vaší galerie.",
+     "Galerie fotek: jen když z ní přidáváte fotky nebo videa do trezoru, a k odstranění originálů, pokud o to požádáte.",
+     "Mikrofon: jen když v aplikaci nahráváte hlasovou poznámku nebo video. Nahrávky jdou rovnou do trezoru.",
+     "Biometrie: jen pokud zapnete odemykání pomocí Face ID, Touch ID nebo otisku prstu. Vaše biometrické údaje nikdy neopustí zabezpečený hardware zařízení a aplikace k nim nemá přístup.",
+     "Místní síť (iPhone) / internet (Android) / síť (macOS): jen pro synchronizaci s druhým zařízením ve stejné Wi-Fi, když ji spustíte.",
+     "Internet (Google Drive): jen pokud připojíte Google Drive, k přihlášení přes Google a přístupu k vašemu Disku."
+    ]
+   ],
+   [
+    "Tento web",
+    [
+     "safe.cozypi.com je sada statických stránek, které poskytuje Cloudflare. Nenastavuje žádné cookies a nespouští žádnou analytiku. Cloudflare může z bezpečnostních důvodů uchovávat běžné technické záznamy (například IP adresu) podle svých vlastních zásad ochrany soukromí. Soubory ke stažení poskytuje GitHub."
+    ]
+   ],
+   [
+    "Děti",
+    [
+     "Cozy Safe není určen dětem mladším 13 let a neshromažďuje data od nikoho."
+    ]
+   ],
+   [
+    "Změny a kontakt",
+    [
+     "Pokud se tyto zásady změní, nová verze bude zveřejněna na této stránce s novým datem.",
+     "Dotazy: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe vytváří Cozy Pi, nezávislé studio, a jeho zdrojový kód je veřejný na <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Zpětná vazba · Cozy Safe",
+  "h1": "Zpětná vazba",
+  "intro": "Pošlete nám nápady, hlášení chyb nebo cokoli, co se vám špatně používalo, e-mailem nebo přes GitHub.",
+  "email_h": "E-mail",
+  "email_p": "Pište v jakémkoli jazyce.",
+  "copy": "Kopírovat",
+  "copied": "Zkopírováno",
+  "write": "Napsat e-mail",
+  "gh_h": "GitHub",
+  "gh_p": "Pokud máte účet na GitHubu, můžete chybu nahlásit veřejně.",
+  "gh_link": "Nahlásit na GitHubu",
+  "tips_h": "Co se hodí uvést",
+  "tips": [
+   "Verzi aplikace (řádek Verze v Nastavení) a vaše zařízení.",
+   "Co jste udělali a co se stalo.",
+   "Pokud aplikace ukázala chybu: Nastavení → Nahlásit problém → Kopírovat podrobnosti, a pak to vložte do e-mailu. Obsahuje jen kódy chyb, nic z vašeho trezoru."
+  ],
+  "shot_h": "Jak poslat snímek obrazovky",
+  "shot_steps": [
+   "Otevřete svůj trezor.",
+   "Pokud je v Nastavení zapnuté „Blokovat snímky obrazovky“, vypněte ho (vyžádá si Face ID, otisk prstu nebo kód telefonu).",
+   "Pořiďte snímek obrazovky.",
+   "Zkontrolujte ho a ořízněte vše soukromé.",
+   "Pokud jste „Blokovat snímky obrazovky“ vypnuli, zase ho zapněte."
+  ],
+  "shot_after": "Až budete hotovi, zase ho zapněte a zkontrolujte, že snímek neukazuje nic soukromého.",
+  "never": "Nikdy neposílejte heslo trezoru, Klíč pro obnovení ani nic z trezoru. Nikdy o ně nežádáme.",
+  "back": "Cozy Safe",
+  "switch": "Blokovat snímky obrazovky"
+ }
+}

@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Foton du tar hamnar direkt i ditt krypterade valv. Kameran läser också QR-koder för tvåstegsverifiering.";
+"NSFaceIDUsageDescription" = "Lås upp ditt valv med Face ID.";
+"NSLocalNetworkUsageDescription" = "Synka ditt valv med din andra enhet på samma wifi, bara när du startar det. Den andra enheten kan bara ansluta om den har det här valvet och engångskoden du visar den. Allt som skickas är krypterat.";
+"NSMicrophoneUsageDescription" = "Röstmemon du spelar in hamnar direkt i ditt krypterade valv.";
+"NSPhotoLibraryUsageDescription" = "Flytta foton och videor till ditt krypterade valv och ta bort originalen från Bilder när du ber om det.";

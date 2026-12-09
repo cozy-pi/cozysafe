@@ -4,6 +4,38 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.3 (2026-12-09)
+
+### Added
+- Ten more languages: Dutch, Swedish, Polish, Czech, Romanian, Hungarian, Greek,
+  Ukrainian, Hindi and Malay (25 in all), in the app, on the website and on the store pages.
+- Setting up a second device: the new device says what to do on the old one, and after
+  20 seconds without finding it, what usually stops them (the same Wi‑Fi; on iPhone, the
+  Local Network permission).
+- The Sync page says in one line when to choose Google Drive and when the local network.
+- A forgotten password on a device without Face ID or a fingerprint (Windows, Linux): after
+  two wrong tries the lock screen says where it may have been saved, and plainly that
+  nobody can reset it.
+
+### Changed
+- The 24 words are called the Recovery Key when a vault is made, and the page says they
+  are the key to the vault, not a copy of it: a new phone or a reinstalled app also needs
+  a backup file, Google Drive or another device. The same in the iCloud Keychain and
+  Google account settings.
+- A vault never backed up or synced is reminded from its first item, not after three days.
+- Making a vault starts with Private chosen; Top Secret is one tap away.
+- The lock screen's menu says "Restore a vault", as the welcome screen does.
+- The first-run tips mention passwords and two-factor codes, and no longer teach picking
+  many items with a drag (hidden for now).
+
+### Fixed
+- Note previews in the list kept old text after a sync or after bringing back an older
+  version; the decrypted text is now also dropped when the vault locks.
+- Reopening a video while it was still being decrypted could say it cannot be played.
+- With two editors open at once (a tablet or computer), locking saved only one of them;
+  a save that fails while typing is now said, not dropped.
+- Two-factor codes in a list change together, on the second.
+
 ## 1.1.2 (2026-12-09)
 
 1.1.1 was a release run stopped before it was published.

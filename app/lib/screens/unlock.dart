@@ -546,10 +546,13 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
                     ),
                     // Said where it is needed, from the second wrong password entered:
                     // with Face ID or a fingerprint set, a forgotten password is not the end.
-                    if (_wrongEntered >= 2 && _bioOn && _bioKind != null) ...[
+                    // Without them (a computer, or never turned on), where it may have
+                    // been saved, and plainly that nobody can reset it (2026-12-09 review:
+                    // Windows and Linux said nothing at all).
+                    if (_wrongEntered >= 2) ...[
                       const SizedBox(height: 8),
                       Text(
-                        l.forgotPasswordHint,
+                        _bioOn && _bioKind != null ? l.forgotPasswordHint : l.forgotPasswordNoBio,
                         key: const ValueKey('lock-forgot-hint'),
                         textAlign: TextAlign.center,
                         style: TextStyle(color: ink.withValues(alpha: .7), fontSize: CsType.footnote),
@@ -750,7 +753,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
                 : () => Navigator.of(context).push(MaterialPageRoute<void>(
                       builder: (_) => Readable(child: RestorePickScreen(libraryDir: widget.libraryDir, offerNew: false)),
                     )),
-            child: Text(l.restoreFromBackup),
+            child: Text(l.welcomeRestore),
           ),
         ],
         builder: (context, controller, _) => _RoundButton(

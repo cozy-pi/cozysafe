@@ -1,0 +1,171 @@
+{
+ "lang_label": "Język",
+ "home": {
+  "title": "Cozy Safe: zaszyfrowany sejf o otwartym kodzie",
+  "desc": "Cozy Safe przechowuje twoje notatki, zdjęcia, filmy, notatki głosowe, pliki, hasła i kody dwuetapowe zaszyfrowane na twoim własnym urządzeniu. Bez konta i bez serwera Cozy Pi. Darmowy i o otwartym kodzie.",
+  "nav_how": "Jak to działa",
+  "nav_dl": "Zainstaluj",
+  "nav_src": "Kod źródłowy",
+  "h1": "Zaszyfrowany sejf na twoje pliki, notatki i hasła.",
+  "lead": "Notatki, zdjęcia, dokumenty, hasła i kody dwuetapowe, zaszyfrowane na twoim urządzeniu. Nie ma konta ani serwera: Cozy Pi nie ma kopii twoich danych ani klucza do nich.",
+  "btn": "Zainstaluj",
+  "btn_for": "Zainstaluj na {p}",
+  "btn_src": "Zobacz kod źródłowy",
+  "unlock": "Odblokuj",
+  "unlock_bio": "Odblokuj przez Face ID",
+  "note": "<strong>Wersja wstępna.</strong> Aplikacja jest nowa: często używaj opcji <em>Kopia zapasowa do pliku</em> i nie trzymaj tu jedynej kopii niczego ważnego.",
+  "note_live": "Aplikacja jest nowa: często używaj opcji <em>Kopia zapasowa do pliku</em> i nie trzymaj tu jedynej kopii niczego ważnego.",
+  "h_how": "Jak chronione są twoje dane",
+  "p_how": "Kopie zapasowe i synchronizacja przenoszą tylko zaszyfrowane dane. Kod źródłowy jest publiczny.",
+  "c1h": "Szyfrowane na twoim urządzeniu",
+  "c1p": "Elementy są szyfrowane na twoim urządzeniu, zanim trafią do sejfu. Kopie zapasowe i synchronizowane dane zawierają tylko zaszyfrowane dane.",
+  "c2h": "Hasło sejfu plus klucz odzyskiwania",
+  "c2p": "Sejf jest szyfrowany twoim hasłem sejfu i losowym kluczem odzyskiwania z 24 słów. Bez klucza odzyskiwania kopii twoich plików nie da się użyć do odgadnięcia hasła.",
+  "c3h": "Otwarty kod",
+  "c3p": "Każdy może przeczytać i sprawdzić kod (GPL-3.0). Instalatory są budowane w GitHub Actions i mają poświadczenie pochodzenia, które możesz zweryfikować.",
+  "h_lim": "Zanim mu zaufasz",
+  "l1h": "Nie ma odzyskiwania",
+  "l1": [
+   "Jeśli stracisz hasło sejfu albo jednocześnie urządzenie i klucz odzyskiwania, nikt nie odzyska twoich danych.",
+   "Wybierz hasło, które zapamiętasz, na przykład krótkie zdanie."
+  ],
+  "l2h": "Czego nie potrafi",
+  "l2": [
+   "Aplikacja jest nowa i nie przeszła jeszcze niezależnego audytu bezpieczeństwa. Często rób kopię zapasową do pliku.",
+   "Nie ochroni urządzenia, na którym już jest złośliwe oprogramowanie.",
+   "Każdy, kto zna hasło, może otworzyć sejf."
+  ],
+  "h_dl": "Zainstaluj",
+  "p_dl": "Za darmo, bez konta.",
+  "mac": "Podpisany i notaryzowany przez Apple. Otwórz obraz dysku i przeciągnij Cozy Safe do Aplikacji.",
+  "win": "Jeszcze niepodpisany: jeśli SmartScreen ostrzega, wybierz Więcej informacji, a potem Uruchom mimo to.",
+  "lin": "Rozpakuj i uruchom <code>./cozysafe</code>. Wymaga GTK 3 i libsecret.",
+  "andr": "Podpisany kluczem Cozy Pi. Gdy Android zapyta, zezwól przeglądarce na instalowanie aplikacji.",
+  "ios": "Testowany w TestFlight, na razie tylko na zaproszenie.",
+  "ios_store": "Na iPhone'a i iPada, z App Store.",
+  "andr_store": "Z Google Play. Ta sama aplikacja jako plik, podpisana kluczem Cozy Pi, jest poniżej.",
+  "win_store": "Zainstaluj ze Sklepu Microsoft. Ta sama aplikacja jako plik (jeszcze niepodpisana) jest poniżej.",
+  "mac_store": "Zainstaluj z Mac App Store. Ta sama aplikacja jako .dmg, podpisana i notaryzowana przez Apple, jest poniżej.",
+  "apk": "Plik APK",
+  "get": "Zainstaluj",
+  "soon": "Wkrótce",
+  "verify": "Aby sprawdzić pobrany plik, porównaj go z <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> lub uruchom <code>gh attestation verify &lt;plik&gt; -R cozy-pi/cozysafe</code>. Starsze wersje są na <a href=\"{REPO}/releases\">stronie wydań</a>.",
+  "f_by": "Twórca",
+  "f_src": "Kod źródłowy",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Prywatność",
+  "h_see": "Co mieści sejf",
+  "p_see": "Notatki, zdjęcia, filmy, notatki głosowe i dowolne pliki. To prawdziwe ekrany aplikacji z przykładową zawartością.",
+  "s_lock": "<strong>Otwiera się przez Face ID, odcisk palca lub hasło.</strong> Ekran blokady nie pokazuje nic z zawartości.",
+  "s_library": "<strong>Zdjęcia i filmy.</strong> Zrobione aparatem aplikacji nie trafiają do twojej biblioteki zdjęć.",
+  "s_notes": "<strong>Notatki.</strong> Domyślnie listy i wyszukiwanie pokazują tylko tytuły; tekst pojawia się po otwarciu notatki.",
+  "s_voice": "<strong>Notatki głosowe,</strong> szyfrowane, gdy przestajesz nagrywać.",
+  "s_files": "<strong>Pliki.</strong> PDF-y, skany i każdy inny plik, zaszyfrowane w tym samym sejfie.",
+  "s_group": "<strong>Grupy.</strong> Zdjęcie paszportu, jego skan i notatka razem, do otwarcia z każdej sekcji.",
+  "s_settings": "<strong>Ustawienia osłabiające ochronę wymagają Face ID, odcisku palca lub kodu telefonu.</strong> Tu widać też zajęte miejsce.",
+  "h_dev": "Na telefonie i tablecie",
+  "d_mac": "<strong>macOS</strong> · także Windows i Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Bez serwera Cozy Pi",
+  "c4p": "Synchronizuj bezpośrednio z drugim urządzeniem w tej samej sieci Wi-Fi albo przez własny Dysk Google. Aplikacja nie ma konta, reklam ani analityki.",
+  "c5h": "Prywatnie na ekranie",
+  "c5p": "Hasła i klucz odzyskiwania pozostają ukryte, dopóki nie stukniesz Pokaż. Skopiowany tekst jest czyszczony po 60 sekundach, hasła i kody po 90. Domyślnie sejf blokuje się, gdy wychodzisz z aplikacji.",
+  "c6h": "Kopia zapasowa do pliku",
+  "c6p": "Zrób kopię zapasową do jednego zaszyfrowanego pliku i trzymaj go, gdzie chcesz. Na nowym urządzeniu otworzysz go kluczem odzyskiwania i hasłem.",
+  "f_fb": "Opinie"
+ },
+ "privacy": {
+  "title": "Polityka prywatności · Cozy Safe",
+  "h1": "Polityka prywatności",
+  "updated": "Ostatnia aktualizacja: {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "W skrócie",
+    [
+     "Cozy Safe nie zbiera, nie wysyła i nie sprzedaje żadnych twoich danych. W aplikacji nie ma konta, analityki, reklam ani śledzenia.",
+     "Wszystko, co umieszczasz w sejfie, jest szyfrowane na twoim urządzeniu. Nie możemy tego odczytać i nie mamy tego kopii."
+    ]
+   ],
+   [
+    "Co zostaje na twoim urządzeniu",
+    [
+     "Twoje sejfy, notatki, pliki i zdjęcia, zawsze zaszyfrowane kluczami wyprowadzonymi z hasła sejfu i klucza odzyskiwania.",
+     "Ustawienia aplikacji, takie jak język oraz tryb jasny lub ciemny."
+    ]
+   ],
+   [
+    "Dokąd mogą trafić twoje dane, tylko jeśli tak wybierzesz",
+    [
+     "Kopia zapasowa to jeden zaszyfrowany plik zapisany tam, gdzie wybierzesz (na przykład iCloud Drive, Dysk Google lub Dropbox). Zapisywane są tam tylko zaszyfrowane dane; wybrany dostawca nie może ich odczytać.",
+     "Synchronizacja z drugim urządzeniem: gdy ją uruchomisz i zezwolisz, zaszyfrowane dane sejfu idą przez twoje Wi-Fi prosto na twoje własne urządzenie. Nic nie przechodzi przez nas ani przez żaden serwer.",
+     "Synchronizacja przez Dysk Google: tylko jeśli połączysz konto Google. Aplikacja trzyma wtedy zaszyfrowane dane sejfu w folderze „Cozy Safe” na twoim własnym Dysku i widzi tylko pliki, które sama tam utworzyła. Jeśli zezwolisz na automatyczną synchronizację (możesz ją wyłączyć lub ograniczyć do Wi-Fi), aktualizuje ten folder, gdy sejf jest otwarty. Google widzi zaszyfrowane pliki z ich rozmiarem i czasem, nigdy nazw ani treści twoich elementów; nic nie przechodzi przez nas.",
+     "Kopia twojego klucza odzyskiwania (24 słowa): przy tworzeniu sejfu aplikacja proponuje zapisanie kopii w pęku kluczy iCloud (iPhone) lub w Google (Android), aby nowe urządzenie zalogowane na twoje konto mogło odzyskać słowa. Jest to włączone, dopóki tego nie wyłączysz, i nigdy nie dotyczy sejfu w trybie ściśle tajnym. Apple lub Google przechowuje ją z szyfrowaniem end-to-end na twoim własnym koncie; nigdy nie trafia do nas, a same słowa nie otwierają sejfu: potrzebne jest też hasło sejfu. Jeśli pozwolisz menedżerowi haseł w telefonie zapisać hasło sejfu, jest ono tam przechowywane na warunkach tego menedżera.",
+     "Gdy udostępniasz, eksportujesz lub otwierasz element w innej aplikacji, ta aplikacja dostaje niezaszyfrowaną kopię i obchodzi się z nią na własnych warunkach."
+    ]
+   ],
+   [
+    "Uprawnienia",
+    [
+     "Aparat: tylko gdy go otworzysz, aby robić zdjęcia i filmy prosto do sejfu lub zeskanować kod QR do logowania dwuetapowego. Nie są zapisywane w twojej bibliotece zdjęć.",
+     "Biblioteka zdjęć: tylko gdy dodajesz z niej zdjęcia lub filmy do sejfu, oraz aby potem usunąć oryginały, jeśli o to poprosisz.",
+     "Mikrofon: tylko podczas nagrywania notatki głosowej lub filmu w aplikacji. Nagrania trafiają prosto do sejfu.",
+     "Biometria: tylko jeśli włączysz odblokowanie przez Face ID, Touch ID lub odcisk palca. Twoje dane biometryczne nigdy nie opuszczają zabezpieczonego sprzętu urządzenia i nigdy nie są dostępne dla aplikacji.",
+     "Sieć lokalna (iPhone) / internet (Android) / sieć (macOS): tylko do synchronizacji z drugim urządzeniem w tej samej sieci Wi-Fi, gdy ją uruchomisz.",
+     "Internet (Dysk Google): tylko jeśli połączysz Dysk Google, aby zalogować się przez Google i dotrzeć do twojego Dysku."
+    ]
+   ],
+   [
+    "Ta strona",
+    [
+     "safe.cozypi.com to zestaw statycznych stron udostępnianych przez Cloudflare. Nie ustawia plików cookie i nie używa analityki. Cloudflare może przechowywać standardowe dzienniki techniczne (np. adres IP) ze względów bezpieczeństwa, zgodnie z własną polityką prywatności. Pliki do pobrania udostępnia GitHub."
+    ]
+   ],
+   [
+    "Dzieci",
+    [
+     "Cozy Safe nie jest przeznaczony dla dzieci poniżej 13 lat i nie zbiera danych od nikogo."
+    ]
+   ],
+   [
+    "Zmiany i kontakt",
+    [
+     "Jeśli ta polityka się zmieni, nowa wersja zostanie opublikowana na tej stronie z nową datą.",
+     "Pytania: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe tworzy Cozy Pi, niezależne studio, a kod źródłowy jest publiczny na <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Opinie · Cozy Safe",
+  "h1": "Opinie",
+  "intro": "Wysyłaj pomysły, zgłoszenia błędów lub wszystko, czego trudno było używać, e-mailem lub przez GitHub.",
+  "email_h": "E-mail",
+  "email_p": "Pisz w dowolnym języku.",
+  "copy": "Kopiuj",
+  "copied": "Skopiowano",
+  "write": "Napisz e-mail",
+  "gh_h": "GitHub",
+  "gh_p": "Jeśli masz konto GitHub, możesz zgłosić błąd publicznie.",
+  "gh_link": "Zgłoś na GitHub",
+  "tips_h": "Warto dołączyć",
+  "tips": [
+   "Wersję aplikacji (wiersz Wersja w Ustawieniach) i swoje urządzenie.",
+   "Co zrobiono i co się stało.",
+   "Jeśli aplikacja pokazała błąd: Ustawienia → Zgłoś problem → Kopiuj szczegóły, a potem wklej to do e-maila. Zawiera tylko kody błędów, nic z twojego sejfu."
+  ],
+  "shot_h": "Wysyłanie zrzutu ekranu",
+  "shot_steps": [
+   "Otwórz swój sejf.",
+   "Jeśli w Ustawieniach włączone jest „Blokuj zrzuty ekranu”, wyłącz je (wymaga Face ID, odcisku palca lub kodu telefonu).",
+   "Zrób zrzut ekranu.",
+   "Obejrzyj go i wytnij wszystko, co prywatne.",
+   "Jeśli wyłączono „Blokuj zrzuty ekranu”, włącz je ponownie."
+  ],
+  "shot_after": "Gdy skończysz, włącz je ponownie i sprawdź, czy zrzut ekranu nie pokazuje nic prywatnego.",
+  "never": "Nigdy nie wysyłaj hasła sejfu, klucza odzyskiwania ani niczego z sejfu. Nigdy o nie nie poprosimy.",
+  "back": "Cozy Safe",
+  "switch": "Blokuj zrzuty ekranu"
+ }
+}

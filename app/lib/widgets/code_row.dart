@@ -51,7 +51,7 @@ class _CodeRowState extends State<CodeRow> with VaultLockAware {
   Totp? _totp;
   /// Read and found without a usable key: the row opens the page instead of copying.
   bool _failed = false;
-  Timer? _tick;
+  StreamSubscription<void>? _tick;
 
   @override
   void initState() {
@@ -92,7 +92,7 @@ class _CodeRowState extends State<CodeRow> with VaultLockAware {
     });
     _tick?.cancel();
     if (totp != null) {
-      _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      _tick = codeSeconds.stream.listen((_) {
         if (mounted) setState(() {});
       });
     }

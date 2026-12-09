@@ -95,7 +95,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
   bool _shown = false;
   Timer? _hide;
   /// Ticks once a second while a one-time code shows.
-  Timer? _tick;
+  StreamSubscription<void>? _tick;
   bool _busy = false;
 
   @override
@@ -132,7 +132,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
       });
       _tick?.cancel();
       if (entry.totp != null) {
-        _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+        _tick = codeSeconds.stream.listen((_) {
           if (mounted) setState(() {});
         });
       }

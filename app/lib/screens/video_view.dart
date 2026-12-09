@@ -44,18 +44,21 @@ class VideoViewScreen extends StatefulWidget {
 }
 
 const _playDir = 'play';
+var _copies = 0;
 
 Future<Directory> _playbackDir() async =>
     Directory('${(await privateTemp()).path}${Platform.pathSeparator}$_playDir');
 
 /// Decrypt an item into the private playback folder for a player that needs a file.
 /// The caller deletes it when done; [clearPlaybackCopies] sweeps whatever is left.
+/// Each call has its own file: an opening left behind (the viewer closed, or the vault
+/// locked, while it decrypted) deletes its own copy, never one a later opening plays.
 Future<File> playbackCopy(rust.ItemInfo item, {String fallbackExt = '.mp4'}) async {
   final dir = await _playbackDir();
   await dir.create(recursive: true);
   final dot = item.name.lastIndexOf('.');
   final ext = dot < 0 ? fallbackExt : item.name.substring(dot);
-  final copy = File('${dir.path}${Platform.pathSeparator}${item.id}$ext');
+  final copy = File('${dir.path}${Platform.pathSeparator}${item.id}-${++_copies}$ext');
   await rust.exportItem(id: item.id, path: copy.path);
   return copy;
 }

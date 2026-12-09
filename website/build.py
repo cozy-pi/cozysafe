@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build safe.cozypi.com in 15 languages, the same way as Flip Match's public pages.
+"""Build safe.cozypi.com in 25 languages, the same way as Flip Match's public pages.
 
 English lives at / and /privacy.html; every other language at /<code>/ and
 /<code>/privacy.html, so search engines can read each version. Each page lists
@@ -43,9 +43,11 @@ MICROSOFT_STORE = 'https://apps.microsoft.com/detail/9NZHG0HD85G2'
 # Same list and order as Flip Match (lib/i18n.ts NGON_NGU); cozypi.com uses the same codes.
 LANGS = [
     ('en', 'English'), ('es', 'Español'), ('pt', 'Português (Brasil)'), ('fr', 'Français'),
-    ('de', 'Deutsch'), ('it', 'Italiano'), ('tr', 'Türkçe'), ('ja', '日本語'), ('ko', '한국어'),
-    ('zh', '简体中文'), ('zh-TW', '繁體中文'), ('ru', 'Русский'),
-    ('id', 'Bahasa Indonesia'), ('th', 'ไทย'), ('vi', 'Tiếng Việt'),
+    ('de', 'Deutsch'), ('it', 'Italiano'), ('nl', 'Nederlands'), ('sv', 'Svenska'), ('pl', 'Polski'),
+    ('cs', 'Čeština'), ('ro', 'Română'), ('hu', 'Magyar'), ('el', 'Ελληνικά'), ('tr', 'Türkçe'),
+    ('uk', 'Українська'), ('ru', 'Русский'), ('hi', 'हिन्दी'), ('ms', 'Bahasa Melayu'),
+    ('id', 'Bahasa Indonesia'), ('th', 'ไทย'), ('ja', '日本語'), ('ko', '한국어'),
+    ('zh', '简体中文'), ('zh-TW', '繁體中文'), ('vi', 'Tiếng Việt'),
 ]
 IDS = [c for c, _ in LANGS]
 HTML_LANG = {'pt': 'pt-BR', 'zh': 'zh-CN'}  # hreflang / <html lang>

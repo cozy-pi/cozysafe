@@ -1,0 +1,171 @@
+{
+ "lang_label": "Bahasa",
+ "home": {
+  "title": "Cozy Safe: peti besi disulitkan sumber terbuka",
+  "desc": "Cozy Safe menyimpan nota, foto, video, memo suara, fail, kata laluan dan kod dua faktor anda secara disulitkan pada peranti anda sendiri. Tiada akaun dan tiada pelayan Cozy Pi. Percuma dan sumber terbuka.",
+  "nav_how": "Cara ia berfungsi",
+  "nav_dl": "Pasang",
+  "nav_src": "Kod sumber",
+  "h1": "Peti besi disulitkan untuk fail, nota dan kata laluan anda.",
+  "lead": "Nota, foto, dokumen, kata laluan dan kod dua faktor, disulitkan pada peranti anda. Tiada akaun dan tiada pelayan: Cozy Pi tidak menyimpan sebarang salinan data anda dan tiada kunci kepadanya.",
+  "btn": "Pasang",
+  "btn_for": "Pasang pada {p}",
+  "btn_src": "Lihat kod sumber",
+  "unlock": "Buka kunci",
+  "unlock_bio": "Buka kunci dengan Face ID",
+  "note": "<strong>Pratonton.</strong> Aplikasi ini masih baharu: kerap gunakan <em>Sandarkan ke fail</em>, dan jangan simpan satu-satunya salinan apa-apa yang penting di sini.",
+  "note_live": "Aplikasi ini masih baharu: kerap gunakan <em>Sandarkan ke fail</em>, dan jangan simpan satu-satunya salinan apa-apa yang penting di sini.",
+  "h_how": "Cara data anda dilindungi",
+  "p_how": "Sandaran dan segerak hanya membawa data yang disulitkan. Kod sumber terbuka kepada umum.",
+  "c1h": "Disulitkan pada peranti anda",
+  "c1p": "Item disulitkan pada peranti anda sebelum disimpan dalam peti besi. Sandaran dan data yang disegerakkan hanya mengandungi data yang disulitkan.",
+  "c2h": "Kata laluan peti besi serta Kunci Pemulihan",
+  "c2p": "Peti besi disulitkan dengan kata laluan peti besi anda dan Kunci Pemulihan rawak 24 perkataan. Tanpa Kunci Pemulihan, salinan fail anda tidak boleh digunakan untuk meneka kata laluan.",
+  "c3h": "Sumber terbuka",
+  "c3p": "Sesiapa sahaja boleh membaca dan menyemak kod (GPL-3.0). Pemasang dibina di GitHub Actions dan disertakan pengesahan asal usul yang boleh anda semak.",
+  "h_lim": "Sebelum anda bergantung padanya",
+  "l1h": "Tiada pemulihan",
+  "l1": [
+   "Jika kata laluan peti besi hilang, atau kedua-dua peranti dan Kunci Pemulihan hilang, tiada siapa boleh mendapatkan semula data anda.",
+   "Pilih kata laluan yang anda boleh ingat, seperti ayat pendek."
+  ],
+  "l2h": "Apa yang ia tidak boleh lakukan",
+  "l2": [
+   "Aplikasi ini masih baharu dan belum diaudit keselamatannya secara bebas. Kerap sandarkan ke fail.",
+   "Ia tidak dapat melindungi peranti yang sudah dijangkiti perisian hasad.",
+   "Sesiapa yang tahu kata laluan boleh membuka peti besi."
+  ],
+  "h_dl": "Pasang",
+  "p_dl": "Percuma, tanpa akaun.",
+  "mac": "Ditandatangani dan dinotarikan oleh Apple. Buka imej cakera dan seret Cozy Safe ke dalam Applications.",
+  "win": "Belum ditandatangani: jika SmartScreen memberi amaran, pilih More info, kemudian Run anyway.",
+  "lin": "Ekstrak dan jalankan <code>./cozysafe</code>. Memerlukan GTK 3 dan libsecret.",
+  "andr": "Ditandatangani dengan kunci Cozy Pi. Apabila Android bertanya, benarkan pelayar anda memasang aplikasi.",
+  "ios": "Sedang diuji di TestFlight, buat masa ini dengan jemputan sahaja.",
+  "ios_store": "Untuk iPhone dan iPad, dari App Store.",
+  "andr_store": "Dari Google Play. Aplikasi yang sama dalam bentuk fail, ditandatangani dengan kunci Cozy Pi, ada di bawah.",
+  "win_store": "Pasang dari Microsoft Store. Aplikasi yang sama dalam bentuk fail (belum ditandatangani) ada di bawah.",
+  "mac_store": "Pasang dari Mac App Store. Aplikasi yang sama dalam bentuk .dmg, ditandatangani dan dinotarikan oleh Apple, ada di bawah.",
+  "apk": "Fail APK",
+  "get": "Pasang",
+  "soon": "Akan datang",
+  "verify": "Untuk menyemak muat turun, bandingkan dengan <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> atau jalankan <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Versi lama ada di <a href=\"{REPO}/releases\">halaman keluaran</a>.",
+  "f_by": "Dibuat oleh",
+  "f_src": "Kod sumber",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privasi",
+  "h_see": "Apa yang disimpan dalam peti besi",
+  "p_see": "Nota, foto, video, memo suara dan apa-apa fail. Ini ialah skrin sebenar aplikasi, dengan kandungan contoh.",
+  "s_lock": "<strong>Dibuka dengan Face ID, cap jari atau kata laluan.</strong> Skrin kunci tidak menunjukkan apa-apa yang ada di dalam.",
+  "s_library": "<strong>Foto dan video.</strong> Yang diambil dengan kamera aplikasi tidak disimpan ke pustaka foto anda.",
+  "s_notes": "<strong>Nota.</strong> Secara lalai, senarai dan carian hanya menunjukkan tajuk; teks muncul apabila anda membuka nota.",
+  "s_voice": "<strong>Memo suara,</strong> disulitkan sebaik sahaja anda berhenti merakam.",
+  "s_files": "<strong>Fail.</strong> PDF, imbasan dan apa-apa fail lain, disulitkan dalam peti besi yang sama.",
+  "s_group": "<strong>Kumpulan.</strong> Foto pasport, imbasannya dan nota bersama-sama, boleh dibuka dari mana-mana bahagian.",
+  "s_settings": "<strong>Tetapan yang melemahkan perlindungan meminta Face ID, cap jari atau kod laluan telefon.</strong> Penggunaan storan juga disenaraikan di sini.",
+  "h_dev": "Pada telefon dan tablet anda",
+  "d_mac": "<strong>macOS</strong> · juga Windows dan Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Tiada pelayan Cozy Pi",
+  "c4p": "Segerak terus dengan peranti anda yang lain pada Wi‑Fi yang sama, atau melalui Google Drive anda sendiri. Aplikasi ini tiada akaun, iklan atau analitik.",
+  "c5h": "Peribadi pada skrin",
+  "c5p": "Kata laluan dan Kunci Pemulihan kekal tersembunyi sehingga anda mengetik Tunjuk. Teks yang disalin dikosongkan selepas 60 saat, kata laluan dan kod selepas 90 saat. Secara lalai, peti besi terkunci apabila anda keluar dari aplikasi.",
+  "c6h": "Sandarkan ke fail",
+  "c6p": "Sandarkan ke satu fail yang disulitkan dan simpan di mana sahaja anda suka. Pada peranti baharu, bukanya dengan Kunci Pemulihan dan kata laluan anda.",
+  "f_fb": "Maklum balas"
+ },
+ "privacy": {
+  "title": "Dasar privasi · Cozy Safe",
+  "h1": "Dasar privasi",
+  "updated": "Kemas kini terakhir {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Secara ringkas",
+    [
+     "Cozy Safe tidak mengumpul, menghantar atau menjual sebarang data anda. Tiada akaun, tiada analitik, tiada pengiklanan dan tiada penjejakan dalam aplikasi.",
+     "Semua yang anda simpan dalam peti besi disulitkan pada peranti anda. Kami tidak dapat membacanya dan kami tiada salinannya."
+    ]
+   ],
+   [
+    "Apa yang kekal pada peranti anda",
+    [
+     "Peti besi, nota, fail dan foto anda, sentiasa disulitkan dengan kunci yang diterbitkan daripada kata laluan peti besi dan Kunci Pemulihan anda.",
+     "Tetapan aplikasi seperti bahasa dan mod cerah atau gelap."
+    ]
+   ],
+   [
+    "Ke mana data anda boleh pergi, hanya jika anda memilih",
+    [
+     "Sandaran ialah satu fail yang disulitkan, disimpan di tempat pilihan anda (contohnya iCloud Drive, Google Drive atau Dropbox). Hanya data yang disulitkan ditulis di sana; penyedia yang anda pilih tidak dapat membacanya.",
+     "Segerak dengan peranti anda yang lain: apabila anda memulakan dan membenarkannya, data peti besi yang disulitkan dihantar melalui Wi-Fi anda terus ke peranti anda sendiri. Tiada apa-apa melalui kami atau mana-mana pelayan.",
+     "Segerak melalui Google Drive: hanya jika anda menyambungkan akaun Google anda. Aplikasi kemudian menyimpan data peti besi yang disulitkan dalam folder “Cozy Safe” dalam Drive anda sendiri dan hanya dapat melihat fail yang dibuatnya di sana. Jika anda membenarkan segerak automatik (anda boleh mematikannya, atau mengehadkannya kepada Wi-Fi), ia mengemas kini folder itu semasa peti besi terbuka. Google melihat fail yang disulitkan berserta saiz dan masanya, tidak sekali-kali nama atau kandungan item anda; tiada apa-apa melalui kami.",
+     "Salinan Kunci Pemulihan anda (24 perkataan): apabila anda mencipta peti besi, aplikasi menawarkan untuk menyimpan salinan dalam Rantai Kunci iCloud anda (iPhone) atau dengan Google (Android), supaya peranti baharu yang log masuk ke akaun anda boleh mendapatkan semula perkataan itu. Ia dihidupkan melainkan anda mematikannya, dan tidak sekali-kali disimpan untuk peti besi dalam Mod Sangat Rahsia. Apple atau Google menyimpannya dengan penyulitan hujung ke hujung di bawah akaun anda sendiri; ia tidak pernah sampai kepada kami, dan perkataan itu sahaja tidak membuka peti besi: kata laluan peti besi juga diperlukan. Jika anda membenarkan pengurus kata laluan telefon anda menyimpan kata laluan peti besi, ia disimpan di sana di bawah terma pengurus itu.",
+     "Apabila anda berkongsi, mengeksport atau membuka item dalam aplikasi lain, aplikasi itu menerima salinan yang tidak disulitkan dan mengendalikannya di bawah termanya sendiri."
+    ]
+   ],
+   [
+    "Kebenaran",
+    [
+     "Kamera: hanya apabila anda membukanya, untuk mengambil foto dan video terus ke dalam peti besi atau untuk mengimbas kod QR dua faktor. Ia tidak disimpan ke pustaka foto anda.",
+     "Pustaka foto: hanya apabila anda menambah foto atau video daripadanya ke peti besi, dan untuk membuang fail asal selepas itu jika anda minta.",
+     "Mikrofon: hanya semasa anda merakam memo suara atau video dalam aplikasi. Rakaman terus masuk ke peti besi.",
+     "Biometrik: hanya jika anda menghidupkan buka kunci Face ID, Touch ID atau cap jari. Data biometrik anda tidak pernah meninggalkan perkakasan selamat peranti dan tidak pernah tersedia kepada aplikasi.",
+     "Rangkaian setempat (iPhone) / internet (Android) / rangkaian (macOS): hanya untuk menyegerak dengan peranti anda yang lain pada Wi-Fi yang sama, apabila anda memulakannya.",
+     "Internet (Google Drive): hanya jika anda menyambungkan Google Drive, untuk log masuk dengan Google dan mencapai Drive anda."
+    ]
+   ],
+   [
+    "Laman web ini",
+    [
+     "safe.cozypi.com ialah satu set halaman statik yang disediakan oleh Cloudflare. Ia tidak menetapkan kuki dan tidak menjalankan analitik. Cloudflare mungkin menyimpan log teknikal biasa (seperti alamat IP) untuk keselamatan, di bawah dasar privasinya sendiri. Muat turun disediakan oleh GitHub."
+    ]
+   ],
+   [
+    "Kanak-kanak",
+    [
+     "Cozy Safe tidak ditujukan kepada kanak-kanak di bawah 13 tahun dan tidak mengumpul data daripada sesiapa pun."
+    ]
+   ],
+   [
+    "Perubahan dan hubungan",
+    [
+     "Jika dasar ini berubah, versi baharu akan diterbitkan di halaman ini dengan tarikh baharu.",
+     "Soalan: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe dibuat oleh Cozy Pi, sebuah studio bebas, dan kod sumbernya terbuka kepada umum di <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Maklum balas · Cozy Safe",
+  "h1": "Maklum balas",
+  "intro": "Hantar idea, laporan pepijat atau apa-apa yang sukar digunakan, melalui e-mel atau di GitHub.",
+  "email_h": "E-mel",
+  "email_p": "Tulis dalam apa-apa bahasa.",
+  "copy": "Salin",
+  "copied": "Disalin",
+  "write": "Tulis e-mel",
+  "gh_h": "GitHub",
+  "gh_p": "Jika anda mempunyai akaun GitHub, anda boleh melaporkan pepijat secara terbuka.",
+  "gh_link": "Laporkan di GitHub",
+  "tips_h": "Elok disertakan",
+  "tips": [
+   "Versi aplikasi anda (baris Versi dalam Tetapan) dan peranti anda.",
+   "Apa yang anda lakukan, dan apa yang berlaku.",
+   "Jika aplikasi menunjukkan ralat: Tetapan → Laporkan masalah → Salin butiran, kemudian tampalkannya ke dalam e-mel. Ia hanya mengandungi kod ralat, tiada apa-apa daripada peti besi anda."
+  ],
+  "shot_h": "Menghantar tangkapan skrin",
+  "shot_steps": [
+   "Buka peti besi anda.",
+   "Jika “Sekat tangkapan skrin” dihidupkan dalam Tetapan, matikannya (ia akan meminta Face ID, cap jari atau kod laluan telefon).",
+   "Ambil tangkapan skrin.",
+   "Semak dan potong apa-apa yang peribadi.",
+   "Jika anda mematikan “Sekat tangkapan skrin”, hidupkannya semula."
+  ],
+  "shot_after": "Hidupkannya semula setelah selesai, dan pastikan tangkapan skrin tidak menunjukkan apa-apa yang peribadi.",
+  "never": "Jangan sekali-kali hantar kata laluan peti besi, Kunci Pemulihan anda atau apa-apa daripada peti besi anda. Kami tidak akan sekali-kali memintanya.",
+  "back": "Cozy Safe",
+  "switch": "Sekat tangkapan skrin"
+ }
+}
