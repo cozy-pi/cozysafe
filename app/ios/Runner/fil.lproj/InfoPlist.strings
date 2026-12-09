@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Diretsong napupunta sa iyong naka-encrypt na vault ang mga larawang kinukuha mo. Binabasa rin ng camera ang mga QR code para sa two-factor na pag-sign in.";
+"NSFaceIDUsageDescription" = "Buksan ang iyong vault gamit ang Face ID.";
+"NSLocalNetworkUsageDescription" = "I-sync ang iyong vault sa iyong ibang device sa iisang Wi-Fi, kapag sinimulan mo lang. Makakasali lang ang kabilang device kung nasa kanya ang vault na ito at alam nito ang one-time code na ipapakita mo. Naka-encrypt ang lahat ng ipinapadala.";
+"NSMicrophoneUsageDescription" = "Diretsong napupunta sa iyong naka-encrypt na vault ang mga voice memo na nire-record mo.";
+"NSPhotoLibraryUsageDescription" = "Ilipat ang mga larawan at video sa iyong naka-encrypt na vault at, kung gusto mo, alisin ang mga orihinal sa Photos.";

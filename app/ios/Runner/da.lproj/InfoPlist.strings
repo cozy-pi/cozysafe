@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Billeder, du tager, går direkte i din krypterede boks. Kameraet læser også QR-koder til tofaktorlogin.";
+"NSFaceIDUsageDescription" = "Lås din boks op med Face ID.";
+"NSLocalNetworkUsageDescription" = "Synkronisér din boks med din anden enhed på samme Wi-Fi, kun når du starter det. Den anden enhed kan kun deltage, hvis den har denne boks og kender den engangskode, du viser den. Alt, hvad der sendes, er krypteret.";
+"NSMicrophoneUsageDescription" = "Lydnotater, du optager, går direkte i din krypterede boks.";
+"NSPhotoLibraryUsageDescription" = "Flyt billeder og videoer ind i din krypterede boks, og fjern originalerne fra Fotos, når du beder om det.";

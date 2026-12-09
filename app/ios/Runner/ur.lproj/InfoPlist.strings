@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "آپ کی لی ہوئی تصویریں سیدھی آپ کی انکرپٹ شدہ تجوری میں جاتی ہیں۔ کیمرہ دو مرحلہ تصدیق کے QR کوڈ بھی پڑھتا ہے۔";
+"NSFaceIDUsageDescription" = "اپنی تجوری Face ID سے کھولیں۔";
+"NSLocalNetworkUsageDescription" = "اسی Wi-Fi پر اپنی تجوری اپنی دوسری ڈیوائس کے ساتھ سنک کریں، صرف جب آپ اسے شروع کریں۔ دوسری ڈیوائس صرف تب جڑ سکتی ہے جب اس میں یہی تجوری ہو اور اس کے پاس وہ ایک بار کا کوڈ ہو جو آپ اسے دکھاتے ہیں۔ جو کچھ بھیجا جاتا ہے وہ انکرپٹ شدہ ہوتا ہے۔";
+"NSMicrophoneUsageDescription" = "آپ کے ریکارڈ کیے ہوئے آواز کے نوٹس سیدھے آپ کی انکرپٹ شدہ تجوری میں جاتے ہیں۔";
+"NSPhotoLibraryUsageDescription" = "تصویریں اور ویڈیوز اپنی انکرپٹ شدہ تجوری میں منتقل کریں، اور آپ کے کہنے پر اصل Photos سے ہٹا دیں۔";

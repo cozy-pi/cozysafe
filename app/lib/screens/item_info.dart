@@ -80,7 +80,7 @@ Future<void> showItemInfo(BuildContext context, rust.ItemInfo item, {List<String
     closeButton: true,
     builder: (context) => Padding(
       key: const ValueKey('item-info'),
-      padding: const EdgeInsets.fromLTRB(22, 4, 22, 20),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 20),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -719,7 +719,7 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
     final mine = _vaultSites.where(match).toList();
     final typed = _search.text.trim();
     Widget header(String text) => Padding(
-          padding: const EdgeInsets.fromLTRB(4, 16, 4, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 16, 4, 6),
           child: Text(text, style: TextStyle(color: c.muted, fontSize: CsType.footnote, fontWeight: FontWeight.w600)),
         );
     return _page(
@@ -856,7 +856,7 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
         valueListenable: _shown,
         builder: (context, on, _) => Container(
           key: const ValueKey('steps-password-card'),
-          padding: const EdgeInsets.fromLTRB(18, 8, 6, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 8, 6, 8),
           decoration: BoxDecoration(color: ink.withValues(alpha: .06), borderRadius: BorderRadius.circular(Ui.radius)),
           child: Row(children: [
             Expanded(
@@ -1167,7 +1167,7 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
         else if (has)
           Container(
             key: const ValueKey('steps-codes-list'),
-            padding: const EdgeInsets.fromLTRB(16, 6, 6, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 6, 12),
             decoration: BoxDecoration(color: ink.withValues(alpha: .06), borderRadius: BorderRadius.circular(Ui.radius)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
@@ -1293,7 +1293,7 @@ class _LiveCodeState extends State<_LiveCode> {
     final c = CsColors.of(context);
     final color = entryKindColor(ItemKind.otp);
     return Container(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 18, 14),
       decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(Ui.radius)),
       child: Row(children: [
         Icon(entryIcon(ItemKind.otp), color: color, size: 30),

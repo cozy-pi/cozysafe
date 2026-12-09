@@ -28,7 +28,7 @@ class CodeRow extends StatefulWidget {
     required this.selecting,
     required this.onOpen,
     this.onLongPress,
-    this.padding = const EdgeInsets.fromLTRB(14, 10, 12, 10),
+    this.padding = const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
     this.badge,
   });
   final rust.ItemInfo item;
@@ -169,7 +169,7 @@ class _CodeRowState extends State<CodeRow> with VaultLockAware {
           ),
           if (totp != null && left != null)
             Padding(
-              padding: const EdgeInsets.only(left: 12, right: 6),
+              padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
               child: CodeRing(left: left, period: totp.period),
             ),
         ],

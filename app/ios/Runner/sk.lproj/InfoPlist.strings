@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Fotky, ktoré zachytíte, idú priamo do vášho šifrovaného trezora. Fotoaparát číta aj QR kódy na dvojfaktorové prihlásenie.";
+"NSFaceIDUsageDescription" = "Odomykajte svoj trezor pomocou Face ID.";
+"NSLocalNetworkUsageDescription" = "Synchronizujte trezor s druhým zariadením v rovnakej sieti Wi-Fi, len keď to spustíte. Druhé zariadenie sa môže pripojiť, len ak má tento trezor a jednorazový kód, ktorý mu ukážete. Všetko odoslané je šifrované.";
+"NSMicrophoneUsageDescription" = "Hlasové poznámky, ktoré nahráte, idú priamo do vášho šifrovaného trezora.";
+"NSPhotoLibraryUsageDescription" = "Presúvajte fotky a videá do svojho šifrovaného trezora a na požiadanie odstráňte originály z Fotiek.";

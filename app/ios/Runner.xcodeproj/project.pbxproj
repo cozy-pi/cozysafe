@@ -85,6 +85,26 @@
 		C0FE00031500000000000001 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "uk"; path = "uk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		C0FE00031600000000000001 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "hi"; path = "hi.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		C0FE00031700000000000001 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ms"; path = "ms.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031800000000000001 /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ca"; path = "ca.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031900000000000001 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "da"; path = "da.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031A00000000000001 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "nb"; path = "nb.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031B00000000000001 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fi"; path = "fi.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031C00000000000001 /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "sk"; path = "sk.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031D00000000000001 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "sl"; path = "sl.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031E00000000000001 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "hr"; path = "hr.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00031F00000000000001 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ar"; path = "ar.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032000000000000001 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "he"; path = "he.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032100000000000001 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ur"; path = "ur.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032200000000000001 /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "mr"; path = "mr.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032300000000000001 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "bn"; path = "bn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032400000000000001 /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pa"; path = "pa.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032500000000000001 /* gu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "gu"; path = "gu.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032600000000000001 /* or */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "or"; path = "or.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032700000000000001 /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ta"; path = "ta.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032800000000000001 /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "te"; path = "te.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032900000000000001 /* kn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "kn"; path = "kn.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032A00000000000001 /* ml */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "ml"; path = "ml.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0FE00032B00000000000001 /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "fil"; path = "fil.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		C0FE00011F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -251,6 +271,26 @@
 				uk,
 				hi,
 				ms,
+				ca,
+				da,
+				nb,
+				fi,
+				sk,
+				sl,
+				hr,
+				ar,
+				he,
+				ur,
+				mr,
+				bn,
+				pa,
+				gu,
+				"or",
+				ta,
+				te,
+				kn,
+				ml,
+				fil,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			packageReferences = (
@@ -396,6 +436,26 @@
 				C0FE00031500000000000001 /* uk */,
 				C0FE00031600000000000001 /* hi */,
 				C0FE00031700000000000001 /* ms */,
+				C0FE00031800000000000001 /* ca */,
+				C0FE00031900000000000001 /* da */,
+				C0FE00031A00000000000001 /* nb */,
+				C0FE00031B00000000000001 /* fi */,
+				C0FE00031C00000000000001 /* sk */,
+				C0FE00031D00000000000001 /* sl */,
+				C0FE00031E00000000000001 /* hr */,
+				C0FE00031F00000000000001 /* ar */,
+				C0FE00032000000000000001 /* he */,
+				C0FE00032100000000000001 /* ur */,
+				C0FE00032200000000000001 /* mr */,
+				C0FE00032300000000000001 /* bn */,
+				C0FE00032400000000000001 /* pa */,
+				C0FE00032500000000000001 /* gu */,
+				C0FE00032600000000000001 /* or */,
+				C0FE00032700000000000001 /* ta */,
+				C0FE00032800000000000001 /* te */,
+				C0FE00032900000000000001 /* kn */,
+				C0FE00032A00000000000001 /* ml */,
+				C0FE00032B00000000000001 /* fil */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

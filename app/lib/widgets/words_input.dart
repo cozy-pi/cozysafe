@@ -279,7 +279,7 @@ class _WordsInputState extends State<WordsInput> with WidgetsBindingObserver, Va
         // same row of three in the same places as Copy, Save and the cloud where the
         // words are shown (owner 2026-11-18: loading mirrors saving).
         Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: IconButton(
             key: const ValueKey('words-show'),
             visualDensity: VisualDensity.compact,
@@ -337,7 +337,7 @@ class _WordsInputState extends State<WordsInput> with WidgetsBindingObserver, Va
     return Container(
       key: ValueKey('words-cell-$i'),
       height: 36,
-      padding: const EdgeInsets.only(left: 8, right: 6),
+      padding: const EdgeInsetsDirectional.only(start: 8, end: 6),
       decoration: BoxDecoration(
         color: _open(i) ? theme.cardColor : c.soft,
         borderRadius: BorderRadius.circular(9),
@@ -362,7 +362,7 @@ class _WordsInputState extends State<WordsInput> with WidgetsBindingObserver, Va
         Expanded(
           child: !_open(i)
               ? Text('•••••', style: word.copyWith(color: c.muted))
-              : Stack(alignment: Alignment.centerLeft, children: [
+              : Stack(alignment: AlignmentDirectional.centerStart, children: [
                   Semantics(
                     label: l.wordNumber(i + 1),
                     child: TextField(

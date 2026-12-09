@@ -891,7 +891,7 @@ class _SyncProgressState extends State<SyncProgress>
         if (!didPop) _stop();
       },
       child: Padding(
-      padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 12, 24, 16),
       child: Column(
         children: [
           Expanded(child: Center(child: SingleChildScrollView(child: body))),

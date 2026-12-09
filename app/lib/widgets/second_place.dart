@@ -79,7 +79,7 @@ class _SecondPlaceNudgeState extends State<SecondPlaceNudge> {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Ui.groupRadius),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 4, 12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
               width: 40,

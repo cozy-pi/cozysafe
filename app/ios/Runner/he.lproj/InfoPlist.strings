@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "תמונות שאתם מצלמים נכנסות ישר לכספת המוצפנת שלכם. המצלמה גם קוראת קודי QR של אימות דו-שלבי.";
+"NSFaceIDUsageDescription" = "פתיחת הכספת שלכם עם Face ID.";
+"NSLocalNetworkUsageDescription" = "סנכרון הכספת שלכם עם המכשיר השני שלכם באותה רשת Wi-Fi, רק כשאתם מתחילים אותו. המכשיר השני יכול להצטרף רק אם יש בו את הכספת הזו ואת הקוד החד-פעמי שאתם מציגים לו. כל מה שנשלח מוצפן.";
+"NSMicrophoneUsageDescription" = "הקלטות קוליות שאתם מקליטים נכנסות ישר לכספת המוצפנת שלכם.";
+"NSPhotoLibraryUsageDescription" = "העברת תמונות וסרטונים לכספת המוצפנת שלכם, והסרת המקורות מ״תמונות״ כשתבקשו.";

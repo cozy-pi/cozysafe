@@ -69,10 +69,14 @@ including commit and merge messages, docs, the changelog, code comments and rele
 (owner, 2026-10-21). Text people see in the app goes through the translations
 (`app/lib/l10n`), never hard-coded in one language.
 
-The app speaks 25 languages, the same as the website: en, es, pt (Brazil), fr, de, it,
-nl, sv, pl, cs, ro, hu, el, tr, uk, ru, hi, ms, id, th, ja, ko, zh (Simplified), zh_Hant
-(Traditional), vi (15 from 2026-10-21; the ten after it from 1.1.3, Flip Match's list
-without its right-to-left ones). Each also has `ios/Runner/<tag>.lproj/InfoPlist.strings`
+The app speaks 45 languages, the same as the website and Flip Match: en, es, pt (Brazil),
+ca, fr, de, it, nl, sv, da, nb, fi, pl, cs, sk, sl, hr, ro, hu, el, tr, uk, ru, ar, he, ur,
+hi, mr, bn, pa, gu, or, ta, te, kn, ml, ms, fil, id, th, ja, ko, zh (Simplified), zh_Hant
+(Traditional), vi (15 from 2026-10-21; ten more in 1.1.3; the last twenty in 1.1.4).
+ar, he and ur read right to left: Flutter mirrors the layout, so sides are written as
+start/end (`EdgeInsetsDirectional`, `AlignmentDirectional`, `PositionedDirectional`).
+Older system codes are mapped (`iw`→he, `in`→id, `no`/`nn`→nb, `tl`→fil). The App Store
+has no Filipino, so `fil` has no App Store page (Play and the website have it). Each also has `ios/Runner/<tag>.lproj/InfoPlist.strings`
 (the permission questions), `website/i18n/<code>.json` and `store/text/<code>.json`. The list
 lives in `app/lib/language.dart`; each language has `app/lib/l10n/app_<code>.arb`, a tag
 in `ios/Runner/Info.plist` (`CFBundleLocalizations`) and in

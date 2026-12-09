@@ -289,7 +289,7 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
                         ),
                 )
               : Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 6, 24, 12),
+                  padding: const EdgeInsetsDirectional.fromSTEB(24, 6, 24, 12),
                   child: TextField(
                     controller: _text,
                     undoController: _undo,
@@ -320,7 +320,7 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
               // Done typing, which puts the keyboard away.
               if (_ready && _focus.hasFocus)
                 Padding(
-                  padding: EdgeInsets.fromLTRB(10, 0, 10, 8 + MediaQuery.paddingOf(context).bottom),
+                  padding: EdgeInsetsDirectional.fromSTEB(10, 0, 10, 8 + MediaQuery.paddingOf(context).bottom),
                   child: Row(children: [
                     Expanded(
                       child: Center(child: NoteFormatBar(controller: _text, undo: _undo, onDoneTyping: _focus.unfocus)),

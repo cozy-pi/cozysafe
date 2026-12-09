@@ -122,7 +122,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final versions = _versions;
     if (versions == null) return const SizedBox.shrink();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 16, Ui.groupSide, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 16, Ui.groupSide, 24),
       children: [
         if (versions.isEmpty)
           Padding(
@@ -153,7 +153,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 10, 4, 0),
             child: Text(l.historyNote, style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.35)),
           ),
           const SizedBox(height: 28),
@@ -204,7 +204,7 @@ class _VersionRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
         child: Row(
           children: [
             Expanded(
@@ -332,7 +332,7 @@ class _VersionPageState extends State<_VersionPage> {
       children: [
         Expanded(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(Ui.groupSide, 16, Ui.groupSide, 16),
+            padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 16, Ui.groupSide, 16),
             children: [
               Text(v.item.name, style: const TextStyle(fontSize: CsType.body, fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
@@ -349,7 +349,7 @@ class _VersionPageState extends State<_VersionPage> {
         SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(Ui.groupSide, 4, Ui.groupSide, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 4, Ui.groupSide, 12),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -480,7 +480,7 @@ class _HistorySettingsScreenState extends State<HistorySettingsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 6),
           child: Text(title, style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
         ),
         Material(
@@ -523,7 +523,7 @@ class _HistorySettingsScreenState extends State<HistorySettingsScreen> {
     final c = CsColors.of(context);
     final used = _used;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 20, Ui.groupSide, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 20, Ui.groupSide, 24),
       children: [
         // One choice (owner 2026-10-27): how much; how long follows from it.
         _group(context, l.historyKeepUntil, [
@@ -533,7 +533,7 @@ class _HistorySettingsScreenState extends State<HistorySettingsScreen> {
           _choice(context, 'history-days-0', l.historyOff, _days == 0, () => _set(0, _max)),
         ]),
         Padding(
-          padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 10, 4, 0),
           child: Text(
             [if (used != null) l.historyUsing(fileSize(used)), l.historyRule].join(' '),
             style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.35),

@@ -125,10 +125,10 @@ class _DriveCheckScreenState extends State<DriveCheckScreen> {
     String withSize(int n, int bytes) => bytes > 0 ? '$n · ${fileSize(BigInt.from(bytes))}' : '$n';
     final red = recordRed(context);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32),
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
           child: Text(driveAccount == null ? l.debugDriveNoAccount : l.debugDriveCheckBody,
               style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
         ),
@@ -163,7 +163,7 @@ class _DriveCheckScreenState extends State<DriveCheckScreen> {
         ],
         if (_failure != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 16, 4, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 16, 4, 0),
             child: Text(withCode(l, l.debugDriveFailed, _failure!), style: TextStyle(color: red, fontSize: CsType.footnote)),
           ),
         SettingsGroup(rows: [

@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Bilder du tar, går rett inn i det krypterte hvelvet ditt. Kameraet leser også QR-koder for tofaktorpålogging.";
+"NSFaceIDUsageDescription" = "Lås opp hvelvet ditt med Face ID.";
+"NSLocalNetworkUsageDescription" = "Synkroniser hvelvet ditt med den andre enheten din på samme Wi-Fi, bare når du starter det. Den andre enheten kan bare bli med hvis den har dette hvelvet og kjenner engangskoden du viser den. Alt som sendes, er kryptert.";
+"NSMicrophoneUsageDescription" = "Talenotater du tar opp, går rett inn i det krypterte hvelvet ditt.";
+"NSPhotoLibraryUsageDescription" = "Flytt bilder og videoer inn i det krypterte hvelvet ditt, og fjern originalene fra Bilder når du ber om det.";

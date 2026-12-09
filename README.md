@@ -252,7 +252,7 @@ get hijacked, so this is checked on every build, in layers (details and limits:
 - **See or change the Recovery Key:** behind Face ID **and** the vault password. Change it
   to new 24 words (also from the older `CS1-` key) without touching any item; earlier
   backups keep needing the old key. Deleting the last vault forgets its words too.
-- **25 languages**, light and dark. Pick one in Settings → Language, or in the
+- **45 languages** (Arabic, Hebrew and Urdu right to left), light and dark. Pick one in Settings → Language, or in the
   system's settings for the app (iPhone, Android 13+); the two stay the same.
 
 Not yet: keeping a sync going with an Android phone locked (waiting for Google Play),

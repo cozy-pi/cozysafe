@@ -82,7 +82,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _searching(BuildContext context, AppLocalizations l) => Center(
         key: const ValueKey('search-searching'),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(32, 0, 32, 80),
+          padding: const EdgeInsetsDirectional.fromSTEB(32, 0, 32, 80),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const SizedBox.square(dimension: 26, child: CircularProgressIndicator(strokeWidth: 2.5)),
             const SizedBox(height: 14),
@@ -144,7 +144,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: SafeArea(
           bottom: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 8),
             child: Row(
               children: [
                 const RoundBack(),
@@ -178,7 +178,7 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           if (!browsing && (counts.isNotEmpty || _kind != null)) _chips(context, l, hits.length, counts),
           Padding(
-            padding: EdgeInsets.fromLTRB(10, 0, 10, Ui.edge + MediaQuery.paddingOf(context).bottom),
+            padding: EdgeInsetsDirectional.fromSTEB(10, 0, 10, Ui.edge + MediaQuery.paddingOf(context).bottom),
             child: _field(context, l),
           ),
         ],
@@ -237,7 +237,7 @@ class _SearchScreenState extends State<SearchScreen> {
     Widget chip(String label, int? n, bool on, VoidCallback tap, {Key? key}) {
       final cs = Theme.of(context).colorScheme;
       return Padding(
-        padding: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsetsDirectional.only(end: 8),
         child: Material(
           key: key,
           color: on ? cs.onSurface : cs.onSurface.withValues(alpha: .07),
@@ -261,7 +261,7 @@ class _SearchScreenState extends State<SearchScreen> {
       height: Ui.chip + 12,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(Ui.groupSide, 2, 6, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 2, 6, 8),
         children: [
           chip(l.searchAll, _query.text.trim().isEmpty ? null : all, _kind == null, () => setState(() => _kind = null)),
           // The section the search was opened from comes first, where the eye is.
@@ -277,7 +277,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final c = CsColors.of(context);
     return Center(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(32, 0, 32, 80),
+        padding: const EdgeInsetsDirectional.fromSTEB(32, 0, 32, 80),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -300,11 +300,11 @@ class _SearchScreenState extends State<SearchScreen> {
     final rest = shown.where((i) => sectionOf(i) != VaultSection.library).toList();
     final c = CsColors.of(context);
     Widget title(String t) => Padding(
-          padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 10, 6, 8),
           child: Text(t, style: TextStyle(fontSize: CsType.footnote, fontWeight: FontWeight.w700, color: c.muted)),
         );
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 0, Ui.groupSide, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 0, Ui.groupSide, 24),
       children: [
         if (groups.isNotEmpty) ...[
           title(l.searchGroups),
@@ -364,7 +364,7 @@ class _SearchScreenState extends State<SearchScreen> {
   /// More matches than are drawn: how many, and to type more.
   Widget _more(BuildContext context, AppLocalizations l, int total) => Padding(
         key: const ValueKey('search-more'),
-        padding: const EdgeInsets.fromLTRB(6, 8, 6, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(6, 8, 6, 0),
         child: Text(l.searchMore(searchCap, total),
             style: TextStyle(fontSize: CsType.footnote, color: CsColors.of(context).muted)),
       );
@@ -404,7 +404,7 @@ class _SearchScreenState extends State<SearchScreen> {
         selecting: false,
         onOpen: () => Navigator.of(context).pop(it),
         onLongPress: () => Navigator.of(context).pop(SearchMenu(it)),
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
         badge: 46,
       );
     }
@@ -412,7 +412,7 @@ class _SearchScreenState extends State<SearchScreen> {
       onTap: () => Navigator.of(context).pop(it),
       onLongPress: () => Navigator.of(context).pop(SearchMenu(it)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
         child: Row(
           children: [
             SizedBox.square(

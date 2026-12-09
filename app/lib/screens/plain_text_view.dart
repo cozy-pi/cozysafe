@@ -50,7 +50,7 @@ class _PlainText extends StatelessWidget {
     return Scrollbar(
       child: SingleChildScrollView(
         key: const ValueKey('plain-text'),
-        padding: const EdgeInsets.fromLTRB(Ui.side, 12, Ui.side, 40),
+        padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 12, Ui.side, 40),
         child: text.isEmpty
             ? Text(l.plainTextEmpty, style: TextStyle(color: ink.withValues(alpha: .6)))
             : SelectableText(

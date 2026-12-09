@@ -1,0 +1,171 @@
+{
+ "lang_label": "Sprog",
+ "home": {
+  "title": "Cozy Safe: en krypteret boks med åben kildekode",
+  "desc": "Cozy Safe holder dine noter, billeder, videoer, lydnotater, filer, adgangskoder og tofaktorkoder krypteret på din egen enhed. Ingen konto og ingen Cozy Pi-server. Gratis og open source.",
+  "nav_how": "Sådan virker det",
+  "nav_dl": "Installer",
+  "nav_src": "Kildekode",
+  "h1": "En krypteret boks til dine filer, noter og adgangskoder.",
+  "lead": "Noter, billeder, dokumenter, adgangskoder og tofaktorkoder, krypteret på din enhed. Der er ingen konto og ingen server: Cozy Pi har ingen kopi af dine data og ingen nøgle til dem.",
+  "btn": "Installer",
+  "btn_for": "Installer på {p}",
+  "btn_src": "Se kildekoden",
+  "unlock": "Lås op",
+  "unlock_bio": "Lås op med Face ID",
+  "note": "<strong>Forhåndsvisning.</strong> Appen er ny: brug <em>Sikkerhedskopiér til en fil</em> ofte, og gem ikke den eneste kopi af noget vigtigt her.",
+  "note_live": "Appen er ny: brug <em>Sikkerhedskopiér til en fil</em> ofte, og gem ikke den eneste kopi af noget vigtigt her.",
+  "h_how": "Sådan beskyttes dine data",
+  "p_how": "Sikkerhedskopier og synkronisering indeholder kun krypterede data. Kildekoden er offentlig.",
+  "c1h": "Krypteret på din enhed",
+  "c1p": "Elementer krypteres på din enhed, før de gemmes i boksen. Sikkerhedskopier og synkroniserede data indeholder kun krypterede data.",
+  "c2h": "Boksens adgangskode plus gendannelsesnøgle",
+  "c2p": "En boks krypteres med din adgangskode og en tilfældig gendannelsesnøgle på 24 ord. Uden gendannelsesnøglen kan en kopi af dine filer ikke bruges til at gætte adgangskoden.",
+  "c3h": "Open source",
+  "c3p": "Alle kan læse og tjekke koden (GPL-3.0). Installationsfilerne bygges på GitHub Actions og har en oprindelsesattestering, du kan bekræfte.",
+  "h_lim": "Før du stoler på den",
+  "l1h": "Der er ingen gendannelse",
+  "l1": [
+   "Mister du boksens adgangskode, eller både din enhed og gendannelsesnøglen, kan ingen få dine data tilbage.",
+   "Vælg en adgangskode, du kan huske, f.eks. en kort sætning."
+  ],
+  "l2h": "Hvad den ikke kan",
+  "l2": [
+   "Appen er ny og har ikke haft en uafhængig sikkerhedsrevision. Sikkerhedskopiér ofte til en fil.",
+   "Den kan ikke beskytte en enhed, der allerede har malware.",
+   "Alle, der kender adgangskoden, kan åbne boksen."
+  ],
+  "h_dl": "Installer",
+  "p_dl": "Gratis, ingen konto nødvendig.",
+  "mac": "Signeret og notariseret af Apple. Åbn diskbilledet, og træk Cozy Safe til Programmer.",
+  "win": "Endnu ikke signeret: hvis SmartScreen advarer dig, så vælg Flere oplysninger og derefter Kør alligevel.",
+  "lin": "Pak ud og kør <code>./cozysafe</code>. Kræver GTK 3 og libsecret.",
+  "andr": "Signeret med Cozy Pi-nøglen. Når Android spørger, så tillad din browser at installere apps.",
+  "ios": "Testes på TestFlight, kun med invitation indtil videre.",
+  "ios_store": "Til iPhone og iPad, fra App Store.",
+  "andr_store": "Fra Google Play. Den samme app som fil, signeret med Cozy Pi-nøglen, findes nedenfor.",
+  "win_store": "Installer fra Microsoft Store. Den samme app som fil (endnu ikke signeret) findes nedenfor.",
+  "mac_store": "Installer fra Mac App Store. Den samme app som .dmg, signeret og notariseret af Apple, findes nedenfor.",
+  "apk": "APK-fil",
+  "get": "Installer",
+  "soon": "Kommer snart",
+  "verify": "For at tjekke en download kan du sammenligne den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller køre <code>gh attestation verify &lt;fil&gt; -R cozy-pi/cozysafe</code>. Ældre versioner findes på <a href=\"{REPO}/releases\">udgivelsessiden</a>.",
+  "f_by": "Lavet af",
+  "f_src": "Kildekode",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privatliv",
+  "h_see": "Hvad en boks rummer",
+  "p_see": "Noter, billeder, videoer, lydnotater og alle slags filer. Det er appens rigtige skærme, med eksempelindhold.",
+  "s_lock": "<strong>Åbnes med Face ID, et fingeraftryk eller adgangskoden.</strong> Låseskærmen viser intet af det, der er indeni.",
+  "s_library": "<strong>Billeder og videoer.</strong> Taget med appens kamera gemmes de ikke i dit fotobibliotek.",
+  "s_notes": "<strong>Noter.</strong> Som standard viser lister og søgning kun titler; teksten vises, når du åbner en note.",
+  "s_voice": "<strong>Lydnotater,</strong> krypteret, når du stopper optagelsen.",
+  "s_files": "<strong>Filer.</strong> PDF'er, scanninger og alle andre filer, krypteret i den samme boks.",
+  "s_group": "<strong>Grupper.</strong> Pasbilledet, scanningen af det og noten samlet, kan åbnes fra alle sektioner.",
+  "s_settings": "<strong>Indstillinger, der svækker beskyttelsen, kræver Face ID, et fingeraftryk eller telefonens kode.</strong> Brug af lagerplads vises også her.",
+  "h_dev": "På din telefon og tablet",
+  "d_mac": "<strong>macOS</strong> · også Windows og Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Ingen Cozy Pi-server",
+  "c4p": "Synkronisér direkte med din anden enhed på samme Wi‑Fi, eller via dit eget Google Drive. Appen har ingen konto, reklamer eller analyse.",
+  "c5h": "Privat på skærmen",
+  "c5p": "Adgangskoder og gendannelsesnøglen forbliver skjulte, til du trykker på Vis. Kopieret tekst ryddes efter 60 sekunder, adgangskoder og koder efter 90. Som standard låses boksen, når du forlader appen.",
+  "c6h": "Sikkerhedskopiér til en fil",
+  "c6p": "Sikkerhedskopiér til én krypteret fil, og gem den, hvor du vil. På en ny enhed åbner du den med din gendannelsesnøgle og adgangskode.",
+  "f_fb": "Feedback"
+ },
+ "privacy": {
+  "title": "Privatlivspolitik · Cozy Safe",
+  "h1": "Privatlivspolitik",
+  "updated": "Senest opdateret {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Kort fortalt",
+    [
+     "Cozy Safe indsamler, sender eller sælger ingen af dine data. Der er ingen konto, ingen analyse, ingen reklamer og ingen sporing i appen.",
+     "Alt, hvad du lægger i en boks, krypteres på din enhed. Vi kan ikke læse det, og vi har ingen kopi af det."
+    ]
+   ],
+   [
+    "Hvad der bliver på din enhed",
+    [
+     "Dine bokse, noter, filer og billeder, altid krypteret med nøgler afledt af boksens adgangskode og gendannelsesnøglen.",
+     "Appindstillinger som sprog og lyst eller mørkt udseende."
+    ]
+   ],
+   [
+    "Hvor dine data kan komme hen, kun hvis du vælger det",
+    [
+     "En sikkerhedskopi er én krypteret fil, gemt hvor du vælger (for eksempel iCloud Drive, Google Drive eller Dropbox). Kun krypterede data skrives dertil; den udbyder, du vælger, kan ikke læse dem.",
+     "Synkronisering med din anden enhed: når du starter og tillader den, sendes boksens krypterede data over dit Wi-Fi direkte til din egen enhed. Intet går gennem os eller nogen server.",
+     "Synkronisering via Google Drive: kun hvis du forbinder din Google-konto. Appen gemmer så boksens krypterede data i en mappe ved navn »Cozy Safe« i dit eget Drive og kan kun se de filer, den selv har lavet der. Hvis du tillader automatisk synkronisering (du kan slå den fra eller begrænse den til Wi-Fi), opdaterer den mappen, mens boksen er åben. Google ser krypterede filer med deres størrelse og tidspunkt, aldrig dine elementers navne eller indhold; intet går gennem os.",
+     "En kopi af din gendannelsesnøgle (de 24 ord): når du opretter en boks, tilbyder appen at gemme en kopi i din iCloud-nøglering (iPhone) eller hos Google (Android), så en ny enhed, der er logget ind på din konto, kan få ordene tilbage. Det er slået til, medmindre du slår det fra, og gemmes aldrig for en boks i Tophemmelig tilstand. Apple eller Google opbevarer den end-to-end-krypteret under din egen konto; den kommer aldrig til os, og ordene alene åbner ikke en boks: boksens adgangskode skal også bruges. Hvis du lader telefonens adgangskodeadministrator gemme boksens adgangskode, opbevares den der på den administrators vilkår.",
+     "Når du deler, eksporterer eller åbner et element i en anden app, modtager den app en ukrypteret kopi og håndterer den på sine egne vilkår."
+    ]
+   ],
+   [
+    "Tilladelser",
+    [
+     "Kamera: kun når du åbner det, for at tage billeder og videoer direkte ind i en boks eller scanne en QR-kode til tofaktor. De gemmes ikke i dit fotobibliotek.",
+     "Fotobibliotek: kun når du tilføjer billeder eller videoer derfra til en boks, og for at fjerne originalerne bagefter, hvis du beder om det.",
+     "Mikrofon: kun mens du optager et lydnotat eller en video i appen. Optagelser går direkte i boksen.",
+     "Biometri: kun hvis du slår oplåsning med Face ID, Touch ID eller fingeraftryk til. Dine biometriske data forlader aldrig enhedens sikre hardware og er aldrig tilgængelige for appen.",
+     "Lokalt netværk (iPhone) / internet (Android) / netværk (macOS): kun til synkronisering med din anden enhed på samme Wi-Fi, når du starter den.",
+     "Internet (Google Drive): kun hvis du forbinder Google Drive, for at logge ind med Google og nå dit Drive."
+    ]
+   ],
+   [
+    "Dette websted",
+    [
+     "safe.cozypi.com er en samling statiske sider leveret af Cloudflare. Det sætter ingen cookies og kører ingen analyse. Cloudflare kan gemme almindelige tekniske logs (såsom IP-adresse) af sikkerhedshensyn under sin egen privatlivspolitik. Downloads leveres af GitHub."
+    ]
+   ],
+   [
+    "Børn",
+    [
+     "Cozy Safe er ikke rettet mod børn under 13 år og indsamler ingen data fra nogen."
+    ]
+   ],
+   [
+    "Ændringer og kontakt",
+    [
+     "Hvis denne politik ændres, offentliggøres den nye version på denne side med en ny dato.",
+     "Spørgsmål: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe er lavet af Cozy Pi, et uafhængigt studie, og kildekoden er offentlig på <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Feedback · Cozy Safe",
+  "h1": "Feedback",
+  "intro": "Send idéer, fejlrapporter eller noget, der var svært at bruge, på e-mail eller på GitHub.",
+  "email_h": "E-mail",
+  "email_p": "Skriv på et hvilket som helst sprog.",
+  "copy": "Kopiér",
+  "copied": "Kopieret",
+  "write": "Skriv en e-mail",
+  "gh_h": "GitHub",
+  "gh_p": "Hvis du har en GitHub-konto, kan du rapportere en fejl offentligt.",
+  "gh_link": "Rapportér på GitHub",
+  "tips_h": "Godt at have med",
+  "tips": [
+   "Din appversion (linjen Version i Indstillinger) og din enhed.",
+   "Hvad du gjorde, og hvad der skete.",
+   "Hvis appen viste en fejl: Indstillinger → Rapportér et problem → Kopiér detaljer, og indsæt det så i e-mailen. Det indeholder kun fejlkoder, intet fra din boks."
+  ],
+  "shot_h": "Send et skærmbillede",
+  "shot_steps": [
+   "Åbn din boks.",
+   "Hvis »Bloker skærmbilleder« er slået til i Indstillinger, så slå det fra (det kræver Face ID, fingeraftryk eller telefonens kode).",
+   "Tag skærmbilledet.",
+   "Tjek det, og beskær alt privat væk.",
+   "Hvis du slog »Bloker skærmbilleder« fra, så slå det til igen."
+  ],
+  "shot_after": "Slå det til igen, når du er færdig, og tjek, at skærmbilledet ikke viser noget privat.",
+  "never": "Send aldrig din boks' adgangskode, din gendannelsesnøgle eller noget fra din boks. Vi beder dig aldrig om dem.",
+  "back": "Cozy Safe",
+  "switch": "Bloker skærmbilleder"
+ }
+}

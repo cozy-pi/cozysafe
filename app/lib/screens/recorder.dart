@@ -252,7 +252,7 @@ class RecorderViewState extends State<RecorderView> {
       );
     }
     return ListView(
-      padding: EdgeInsets.fromLTRB(12, 4, 12, widget.bottomPad),
+      padding: EdgeInsetsDirectional.fromSTEB(12, 4, 12, widget.bottomPad),
       children: [
         Material(
           color: Theme.of(context).cardColor,
@@ -289,7 +289,7 @@ class RecorderViewState extends State<RecorderView> {
     return SelectableRow(
       selected: chosen,
       selecting: selecting,
-      padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 14, 10),
       onTap: selecting && select != null
           ? () => select(it.id)
           : () => open?.call(it),

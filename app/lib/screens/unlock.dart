@@ -488,7 +488,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
         margin: const EdgeInsets.only(top: 46),
         // Room under the field (owner 2026-10-30: the card was too low, out of
         // balance; then more room still under the field).
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 44),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 44),
         decoration: BoxDecoration(
           color: cardColor,
           borderRadius: BorderRadius.circular(Ui.radius),
@@ -651,15 +651,15 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
                 SafeArea(
                   top: false,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(28, 8, 28, 16),
+                    padding: const EdgeInsetsDirectional.fromSTEB(28, 8, 28, 16),
                     // A labelled button, not a bare glyph: a lone fingerprint looked like
                     // the system's own sensor prompt (owner 2026-10-21).
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Align(alignment: Alignment.centerLeft, child: _moreMenu(l)),
+                        Align(alignment: AlignmentDirectional.centerStart, child: _moreMenu(l)),
                         // Cozy Safe Beta only: which of the two apps this is.
-                        const Align(alignment: Alignment.centerRight, child: BetaTag()),
+                        const Align(alignment: AlignmentDirectional.centerEnd, child: BetaTag()),
                         if (bio != null)
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 60),
@@ -892,7 +892,7 @@ class _SyncBehindLock extends StatelessWidget {
             child: Container(
               key: const ValueKey('lock-sync'),
               width: 230,
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 12),
               decoration: BoxDecoration(
                 color: solidTint(context, ink.withValues(alpha: .08)),
                 borderRadius: BorderRadius.circular(18),

@@ -15,21 +15,41 @@
 <link rel="alternate" hreflang="en" href="https://safe.cozypi.com/">
 <link rel="alternate" hreflang="es" href="https://safe.cozypi.com/es/">
 <link rel="alternate" hreflang="pt-BR" href="https://safe.cozypi.com/pt/">
+<link rel="alternate" hreflang="ca" href="https://safe.cozypi.com/ca/">
 <link rel="alternate" hreflang="fr" href="https://safe.cozypi.com/fr/">
 <link rel="alternate" hreflang="de" href="https://safe.cozypi.com/de/">
 <link rel="alternate" hreflang="it" href="https://safe.cozypi.com/it/">
 <link rel="alternate" hreflang="nl" href="https://safe.cozypi.com/nl/">
 <link rel="alternate" hreflang="sv" href="https://safe.cozypi.com/sv/">
+<link rel="alternate" hreflang="da" href="https://safe.cozypi.com/da/">
+<link rel="alternate" hreflang="nb" href="https://safe.cozypi.com/nb/">
+<link rel="alternate" hreflang="fi" href="https://safe.cozypi.com/fi/">
 <link rel="alternate" hreflang="pl" href="https://safe.cozypi.com/pl/">
 <link rel="alternate" hreflang="cs" href="https://safe.cozypi.com/cs/">
+<link rel="alternate" hreflang="sk" href="https://safe.cozypi.com/sk/">
+<link rel="alternate" hreflang="sl" href="https://safe.cozypi.com/sl/">
+<link rel="alternate" hreflang="hr" href="https://safe.cozypi.com/hr/">
 <link rel="alternate" hreflang="ro" href="https://safe.cozypi.com/ro/">
 <link rel="alternate" hreflang="hu" href="https://safe.cozypi.com/hu/">
 <link rel="alternate" hreflang="el" href="https://safe.cozypi.com/el/">
 <link rel="alternate" hreflang="tr" href="https://safe.cozypi.com/tr/">
 <link rel="alternate" hreflang="uk" href="https://safe.cozypi.com/uk/">
 <link rel="alternate" hreflang="ru" href="https://safe.cozypi.com/ru/">
+<link rel="alternate" hreflang="ar" href="https://safe.cozypi.com/ar/">
+<link rel="alternate" hreflang="he" href="https://safe.cozypi.com/he/">
+<link rel="alternate" hreflang="ur" href="https://safe.cozypi.com/ur/">
 <link rel="alternate" hreflang="hi" href="https://safe.cozypi.com/hi/">
+<link rel="alternate" hreflang="mr" href="https://safe.cozypi.com/mr/">
+<link rel="alternate" hreflang="bn" href="https://safe.cozypi.com/bn/">
+<link rel="alternate" hreflang="pa" href="https://safe.cozypi.com/pa/">
+<link rel="alternate" hreflang="gu" href="https://safe.cozypi.com/gu/">
+<link rel="alternate" hreflang="or" href="https://safe.cozypi.com/or/">
+<link rel="alternate" hreflang="ta" href="https://safe.cozypi.com/ta/">
+<link rel="alternate" hreflang="te" href="https://safe.cozypi.com/te/">
+<link rel="alternate" hreflang="kn" href="https://safe.cozypi.com/kn/">
+<link rel="alternate" hreflang="ml" href="https://safe.cozypi.com/ml/">
 <link rel="alternate" hreflang="ms" href="https://safe.cozypi.com/ms/">
+<link rel="alternate" hreflang="fil" href="https://safe.cozypi.com/fil/">
 <link rel="alternate" hreflang="id" href="https://safe.cozypi.com/id/">
 <link rel="alternate" hreflang="th" href="https://safe.cozypi.com/th/">
 <link rel="alternate" hreflang="ja" href="https://safe.cozypi.com/ja/">
@@ -40,7 +60,7 @@
 <link rel="alternate" hreflang="x-default" href="https://safe.cozypi.com/">
 <script>
 (function () {
-  var ids = ["en", "es", "pt", "fr", "de", "it", "nl", "sv", "pl", "cs", "ro", "hu", "el", "tr", "uk", "ru", "hi", "ms", "id", "th", "ja", "ko", "zh", "zh-TW", "vi"], q = new URLSearchParams(location.search).get('lang'), want = null;
+  var ids = ["en", "es", "pt", "ca", "fr", "de", "it", "nl", "sv", "da", "nb", "fi", "pl", "cs", "sk", "sl", "hr", "ro", "hu", "el", "tr", "uk", "ru", "ar", "he", "ur", "hi", "mr", "bn", "pa", "gu", "or", "ta", "te", "kn", "ml", "ms", "fil", "id", "th", "ja", "ko", "zh", "zh-TW", "vi"], q = new URLSearchParams(location.search).get('lang'), want = null;
   try { if (q && ids.indexOf(q) >= 0) localStorage.setItem('cs.lang', q); want = localStorage.getItem('cs.lang'); } catch (e) {}
   if (q === 'en') return;
   if (!want || ids.indexOf(want) < 0) {
@@ -58,7 +78,7 @@
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=c809cb63">
+<link rel="stylesheet" href="style.css?v=781fc286">
 </head>
 <body>
 <header class="hero">
@@ -67,7 +87,7 @@
   <div class="wrap">
     <div class="top">
       <a class="brand" href="./"><img src="icon-512.png" alt="" width="32" height="32">Cozy Safe</a>
-      <nav><a class="hide-sm" href="#how">How it works</a><a href="#download">Install</a><a class="hide-sm gh" href="https://github.com/cozy-pi/cozysafe"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source code</a></nav><details class="lang"><summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul role="list"><li><a href="/?lang=en" hreflang="en" lang="en" data-l="en" aria-current=page>English</a></li><li><a href="/es/" hreflang="es" lang="es" data-l="es">Español</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt">Português (Brasil)</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-l="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl" data-l="nl">Nederlands</a></li><li><a href="/sv/" hreflang="sv" lang="sv" data-l="sv">Svenska</a></li><li><a href="/pl/" hreflang="pl" lang="pl" data-l="pl">Polski</a></li><li><a href="/cs/" hreflang="cs" lang="cs" data-l="cs">Čeština</a></li><li><a href="/ro/" hreflang="ro" lang="ro" data-l="ro">Română</a></li><li><a href="/hu/" hreflang="hu" lang="hu" data-l="hu">Magyar</a></li><li><a href="/el/" hreflang="el" lang="el" data-l="el">Ελληνικά</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/uk/" hreflang="uk" lang="uk" data-l="uk">Українська</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-l="hi">हिन्दी</a></li><li><a href="/ms/" hreflang="ms" lang="ms" data-l="ms">Bahasa Melayu</a></li><li><a href="/id/" hreflang="id" lang="id" data-l="id">Bahasa Indonesia</a></li><li><a href="/th/" hreflang="th" lang="th" data-l="th">ไทย</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-l="ko">한국어</a></li><li><a href="/zh/" hreflang="zh-CN" lang="zh-CN" data-l="zh">简体中文</a></li><li><a href="/zh-TW/" hreflang="zh-TW" lang="zh-TW" data-l="zh-TW">繁體中文</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></details><script>(function(){var d=document.currentScript.previousElementSibling;d.addEventListener('click',function(e){var a=e.target.closest('a[data-l]');if(a){try{localStorage.setItem('cs.lang',a.dataset.l)}catch(x){}}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})()</script>
+      <nav><a class="hide-sm" href="#how">How it works</a><a href="#download">Install</a><a class="hide-sm gh" href="https://github.com/cozy-pi/cozysafe"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Source code</a></nav><details class="lang"><summary aria-label="Language: English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>English</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul role="list"><li><a href="/?lang=en" hreflang="en" lang="en" data-l="en" aria-current=page>English</a></li><li><a href="/es/" hreflang="es" lang="es" data-l="es">Español</a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt">Português (Brasil)</a></li><li><a href="/ca/" hreflang="ca" lang="ca" data-l="ca">Català</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de" data-l="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it" data-l="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl" data-l="nl">Nederlands</a></li><li><a href="/sv/" hreflang="sv" lang="sv" data-l="sv">Svenska</a></li><li><a href="/da/" hreflang="da" lang="da" data-l="da">Dansk</a></li><li><a href="/nb/" hreflang="nb" lang="nb" data-l="nb">Norsk</a></li><li><a href="/fi/" hreflang="fi" lang="fi" data-l="fi">Suomi</a></li><li><a href="/pl/" hreflang="pl" lang="pl" data-l="pl">Polski</a></li><li><a href="/cs/" hreflang="cs" lang="cs" data-l="cs">Čeština</a></li><li><a href="/sk/" hreflang="sk" lang="sk" data-l="sk">Slovenčina</a></li><li><a href="/sl/" hreflang="sl" lang="sl" data-l="sl">Slovenščina</a></li><li><a href="/hr/" hreflang="hr" lang="hr" data-l="hr">Hrvatski</a></li><li><a href="/ro/" hreflang="ro" lang="ro" data-l="ro">Română</a></li><li><a href="/hu/" hreflang="hu" lang="hu" data-l="hu">Magyar</a></li><li><a href="/el/" hreflang="el" lang="el" data-l="el">Ελληνικά</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr">Türkçe</a></li><li><a href="/uk/" hreflang="uk" lang="uk" data-l="uk">Українська</a></li><li><a href="/ru/" hreflang="ru" lang="ru" data-l="ru">Русский</a></li><li><a href="/ar/" hreflang="ar" lang="ar" data-l="ar">العربية</a></li><li><a href="/he/" hreflang="he" lang="he" data-l="he">עברית</a></li><li><a href="/ur/" hreflang="ur" lang="ur" data-l="ur">اردو</a></li><li><a href="/hi/" hreflang="hi" lang="hi" data-l="hi">हिन्दी</a></li><li><a href="/mr/" hreflang="mr" lang="mr" data-l="mr">मराठी</a></li><li><a href="/bn/" hreflang="bn" lang="bn" data-l="bn">বাংলা</a></li><li><a href="/pa/" hreflang="pa" lang="pa" data-l="pa">ਪੰਜਾਬੀ</a></li><li><a href="/gu/" hreflang="gu" lang="gu" data-l="gu">ગુજરાતી</a></li><li><a href="/or/" hreflang="or" lang="or" data-l="or">ଓଡ଼ିଆ</a></li><li><a href="/ta/" hreflang="ta" lang="ta" data-l="ta">தமிழ்</a></li><li><a href="/te/" hreflang="te" lang="te" data-l="te">తెలుగు</a></li><li><a href="/kn/" hreflang="kn" lang="kn" data-l="kn">ಕನ್ನಡ</a></li><li><a href="/ml/" hreflang="ml" lang="ml" data-l="ml">മലയാളം</a></li><li><a href="/ms/" hreflang="ms" lang="ms" data-l="ms">Bahasa Melayu</a></li><li><a href="/fil/" hreflang="fil" lang="fil" data-l="fil">Filipino</a></li><li><a href="/id/" hreflang="id" lang="id" data-l="id">Bahasa Indonesia</a></li><li><a href="/th/" hreflang="th" lang="th" data-l="th">ไทย</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-l="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-l="ko">한국어</a></li><li><a href="/zh/" hreflang="zh-CN" lang="zh-CN" data-l="zh">简体中文</a></li><li><a href="/zh-TW/" hreflang="zh-TW" lang="zh-TW" data-l="zh-TW">繁體中文</a></li><li><a href="/vi/" hreflang="vi" lang="vi" data-l="vi">Tiếng Việt</a></li></ul></details><script>(function(){var d=document.currentScript.previousElementSibling;d.addEventListener('click',function(e){var a=e.target.closest('a[data-l]');if(a){try{localStorage.setItem('cs.lang',a.dataset.l)}catch(x){}}});document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})()</script>
     </div>
     <div class="hero-grid">
       <div>

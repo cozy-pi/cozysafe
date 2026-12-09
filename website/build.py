@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build safe.cozypi.com in 25 languages, the same way as Flip Match's public pages.
+"""Build safe.cozypi.com in 45 languages, the same way as Flip Match's public pages.
 
 English lives at / and /privacy.html; every other language at /<code>/ and
 /<code>/privacy.html, so search engines can read each version. Each page lists
@@ -42,15 +42,20 @@ MICROSOFT_STORE = 'https://apps.microsoft.com/detail/9NZHG0HD85G2'
 
 # Same list and order as Flip Match (lib/i18n.ts NGON_NGU); cozypi.com uses the same codes.
 LANGS = [
-    ('en', 'English'), ('es', 'Español'), ('pt', 'Português (Brasil)'), ('fr', 'Français'),
-    ('de', 'Deutsch'), ('it', 'Italiano'), ('nl', 'Nederlands'), ('sv', 'Svenska'), ('pl', 'Polski'),
-    ('cs', 'Čeština'), ('ro', 'Română'), ('hu', 'Magyar'), ('el', 'Ελληνικά'), ('tr', 'Türkçe'),
-    ('uk', 'Українська'), ('ru', 'Русский'), ('hi', 'हिन्दी'), ('ms', 'Bahasa Melayu'),
-    ('id', 'Bahasa Indonesia'), ('th', 'ไทย'), ('ja', '日本語'), ('ko', '한국어'),
-    ('zh', '简体中文'), ('zh-TW', '繁體中文'), ('vi', 'Tiếng Việt'),
+    ('en', 'English'), ('es', 'Español'), ('pt', 'Português (Brasil)'), ('ca', 'Català'),
+    ('fr', 'Français'), ('de', 'Deutsch'), ('it', 'Italiano'), ('nl', 'Nederlands'),
+    ('sv', 'Svenska'), ('da', 'Dansk'), ('nb', 'Norsk'), ('fi', 'Suomi'), ('pl', 'Polski'),
+    ('cs', 'Čeština'), ('sk', 'Slovenčina'), ('sl', 'Slovenščina'), ('hr', 'Hrvatski'),
+    ('ro', 'Română'), ('hu', 'Magyar'), ('el', 'Ελληνικά'), ('tr', 'Türkçe'),
+    ('uk', 'Українська'), ('ru', 'Русский'), ('ar', 'العربية'), ('he', 'עברית'), ('ur', 'اردو'),
+    ('hi', 'हिन्दी'), ('mr', 'मराठी'), ('bn', 'বাংলা'), ('pa', 'ਪੰਜਾਬੀ'), ('gu', 'ગુજરાતી'),
+    ('or', 'ଓଡ଼ିଆ'), ('ta', 'தமிழ்'), ('te', 'తెలుగు'), ('kn', 'ಕನ್ನಡ'), ('ml', 'മലയാളം'),
+    ('ms', 'Bahasa Melayu'), ('fil', 'Filipino'), ('id', 'Bahasa Indonesia'), ('th', 'ไทย'),
+    ('ja', '日本語'), ('ko', '한국어'), ('zh', '简体中文'), ('zh-TW', '繁體中文'), ('vi', 'Tiếng Việt'),
 ]
 IDS = [c for c, _ in LANGS]
 HTML_LANG = {'pt': 'pt-BR', 'zh': 'zh-CN'}  # hreflang / <html lang>
+RTL = {'ar', 'he', 'ur'}  # <html dir="rtl">; style.css uses logical sides (inline-start/end)
 # Public URL of each page. Cloudflare serves privacy.html at /privacy (it 307s the .html form),
 # so canonical, hreflang and the sitemap use the final address.
 PAGES = {'home': '', 'privacy': 'privacy', 'feedback': 'feedback'}
@@ -247,7 +252,7 @@ def page(lang, texts, css):
     ios_to = f"p = 'iPhone'; to = '{APP_STORE}';" if LIVE else 'return;'
     studio = 'https://cozypi.com/' + ('' if lang == 'en' else f'{lang}/')
     return f'''<!doctype html>
-<html lang="{HTML_LANG.get(lang, lang)}">
+<html lang="{HTML_LANG.get(lang, lang)}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -357,7 +362,7 @@ def privacy(lang, texts, css):
     root = '' if lang == 'en' else '../'
     secs = ''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in t['body'])
     return f'''<!doctype html>
-<html lang="{HTML_LANG.get(lang, lang)}">
+<html lang="{HTML_LANG.get(lang, lang)}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -393,7 +398,7 @@ def feedback(lang, texts, css):
     tips = ''.join(f'<div class="feat"><div class="ic">{ic(k)}</div><p>{x}</p></div>'
                    for k, x in zip(('iphone', 'list', 'bug'), t['tips']))
     return f"""<!doctype html>
-<html lang="{HTML_LANG.get(lang, lang)}">
+<html lang="{HTML_LANG.get(lang, lang)}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

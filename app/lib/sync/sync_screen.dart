@@ -133,7 +133,7 @@ class _SyncScreenState extends State<SyncScreen> {
     await pushPage<void>(context,
         title: l.syncLocalRow,
         builder: (_) => ListView(
-              padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 28),
+              padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 28),
               children: [
                 const Padding(padding: EdgeInsets.only(top: 12), child: SyncLink(moving: false)),
                 const SizedBox(height: 24),
@@ -221,7 +221,7 @@ class _SyncScreenState extends State<SyncScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 28),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 28),
       children: [
         // A picture instead of the explanations (owner 2026-10-26: people need to know
         // only that the data is safe): this device, the lock on the way, the other.
@@ -276,7 +276,7 @@ class _SyncScreenState extends State<SyncScreen> {
               final l = AppLocalizations.of(context);
               final account = _account;
               return ListView(
-                padding: const EdgeInsets.fromLTRB(Ui.groupSide, 12, Ui.groupSide, 28),
+                padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 12, Ui.groupSide, 28),
                 children: [
                   // Whose Drive, under its logo, as an account page on the iPhone (owner
                   // 2026-10-27). No "Sign in again": to change account, remove it and sync
@@ -412,7 +412,7 @@ class _SyncScreenState extends State<SyncScreen> {
         final l = AppLocalizations.of(context);
         final c = CsColors.of(context);
         return ListView(
-          padding: const EdgeInsets.fromLTRB(Ui.groupSide, 16, Ui.groupSide, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 16, Ui.groupSide, 28),
           children: [
             const SyncLink(moving: false),
             const SizedBox(height: 24),
@@ -424,7 +424,7 @@ class _SyncScreenState extends State<SyncScreen> {
             else
               _Card(indent: 46, children: [for (final line in _log) _LogRow(line: line)]),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
               child: Text(l.syncLogNote, style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
             ),
           ],
@@ -461,7 +461,7 @@ class _Footer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(14, 6, 14, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 0),
         child: Text(text, style: TextStyle(color: CsColors.of(context).muted, fontSize: CsType.footnote, height: 1.35)),
       );
 }
@@ -489,7 +489,7 @@ class _Action extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 8, 12, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
         child: Row(children: [
           Container(
             width: 30,
@@ -509,7 +509,7 @@ class _Action extends StatelessWidget {
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 190),
               child: Padding(
-                padding: const EdgeInsets.only(left: 8, right: 2),
+                padding: const EdgeInsetsDirectional.only(start: 8, end: 2),
                 child: Text(d, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.muted, fontSize: CsType.body)),
               ),
             ),
@@ -556,7 +556,7 @@ class _LogRow extends StatelessWidget {
     };
     // Compact (owner 2026-10-26): one line each, the outcome at the end.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 14, 8),
       child: Row(children: [
         Icon(ok ? Icons.check_circle_rounded : Icons.remove_circle_rounded,
             color: ok ? const Color(0xFF34C759) : c.muted, size: 20),

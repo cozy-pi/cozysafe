@@ -143,7 +143,7 @@ class _ConfirmSheet extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
+                  padding: const EdgeInsetsDirectional.fromSTEB(20, 22, 20, 14),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,

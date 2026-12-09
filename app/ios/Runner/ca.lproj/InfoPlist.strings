@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Les fotos que fas van directament a la teva caixa forta xifrada. La càmera també llegeix codis QR de doble factor.";
+"NSFaceIDUsageDescription" = "Desbloqueja la caixa forta amb Face ID.";
+"NSLocalNetworkUsageDescription" = "Sincronitza la caixa forta amb l'altre dispositiu a la mateixa Wi-Fi, només quan tu ho inicies. L'altre dispositiu només s'hi pot unir si té aquesta caixa forta i el codi d'un sol ús que li mostres. Tot el que s'envia està xifrat.";
+"NSMicrophoneUsageDescription" = "Les notes de veu que graves van directament a la teva caixa forta xifrada.";
+"NSPhotoLibraryUsageDescription" = "Mou fotos i vídeos a la teva caixa forta xifrada i, si ho demanes, elimina els originals de Fotos.";

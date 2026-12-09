@@ -1,0 +1,171 @@
+{
+ "lang_label": "Jezik",
+ "home": {
+  "title": "Cozy Safe: šifriran trezor z odprto kodo",
+  "desc": "Cozy Safe hrani vaše zapiske, fotografije, videe, glasovne zapiske, datoteke, gesla in dvofaktorske kode šifrirane v vaši lastni napravi. Brez računa in brez strežnika Cozy Pi. Brezplačno in odprtokodno.",
+  "nav_how": "Kako deluje",
+  "nav_dl": "Namestitev",
+  "nav_src": "Izvorna koda",
+  "h1": "Šifriran trezor za vaše datoteke, zapiske in gesla.",
+  "lead": "Zapiski, fotografije, dokumenti, gesla in dvofaktorske kode, šifrirani v vaši napravi. Ni računa in ni strežnika: Cozy Pi nima nobene kopije vaših podatkov in nobenega ključa zanje.",
+  "btn": "Namesti",
+  "btn_for": "Namesti za {p}",
+  "btn_src": "Oglejte si izvorno kodo",
+  "unlock": "Odkleni",
+  "unlock_bio": "Odkleni s Face ID",
+  "note": "<strong>Predogled.</strong> Aplikacija je nova: pogosto uporabljajte <em>Varnostno kopiraj v datoteko</em> in tu ne hranite edine kopije ničesar pomembnega.",
+  "note_live": "Aplikacija je nova: pogosto uporabljajte <em>Varnostno kopiraj v datoteko</em> in tu ne hranite edine kopije ničesar pomembnega.",
+  "h_how": "Kako so vaši podatki zaščiteni",
+  "p_how": "Varnostne kopije in sinhronizacija prenašajo samo šifrirane podatke. Izvorna koda je javna.",
+  "c1h": "Šifrirano v vaši napravi",
+  "c1p": "Elementi se šifrirajo v vaši napravi, preden se shranijo v trezor. Varnostne kopije in sinhronizirani podatki vsebujejo samo šifrirane podatke.",
+  "c2h": "Geslo trezorja in obnovitveni ključ",
+  "c2p": "Trezor je šifriran z vašim geslom trezorja in naključnim obnovitvenim ključem iz 24 besed. Brez obnovitvenega ključa kopije vaših datotek ni mogoče uporabiti za ugibanje gesla.",
+  "c3h": "Odprta koda",
+  "c3p": "Kodo lahko kdor koli prebere in preveri (GPL-3.0). Namestitveni paketi so zgrajeni v GitHub Actions in imajo potrdilo o izvoru, ki ga lahko preverite.",
+  "h_lim": "Preden se zanesete nanj",
+  "l1h": "Obnovitve ni",
+  "l1": [
+   "Če izgubite geslo trezorja ali pa hkrati napravo in obnovitveni ključ, vaših podatkov nihče ne more vrniti.",
+   "Izberite geslo, ki si ga lahko zapomnite, na primer kratek stavek."
+  ],
+  "l2h": "Česa ne zmore",
+  "l2": [
+   "Aplikacija je nova in še ni imela neodvisne varnostne revizije. Pogosto varnostno kopirajte v datoteko.",
+   "Ne more zaščititi naprave, ki že ima zlonamerno programsko opremo.",
+   "Kdor pozna geslo, lahko odpre trezor."
+  ],
+  "h_dl": "Namestitev",
+  "p_dl": "Brezplačno, račun ni potreben.",
+  "mac": "Podpisano in overjeno pri Applu. Odprite sliko diska in povlecite Cozy Safe v Aplikacije.",
+  "win": "Še ni podpisano: če vas SmartScreen opozori, izberite Več informacij, nato Vseeno zaženi.",
+  "lin": "Razširite in zaženite <code>./cozysafe</code>. Potrebuje GTK 3 in libsecret.",
+  "andr": "Podpisano s ključem Cozy Pi. Ko Android vpraša, dovolite brskalniku nameščanje aplikacij.",
+  "ios": "V preizkušanju v TestFlightu, zaenkrat samo na povabilo.",
+  "ios_store": "Za iPhone in iPad, iz trgovine App Store.",
+  "andr_store": "Iz Google Play. Ista aplikacija kot datoteka, podpisana s ključem Cozy Pi, je spodaj.",
+  "win_store": "Namestite iz trgovine Microsoft Store. Ista aplikacija kot datoteka (še ni podpisana) je spodaj.",
+  "mac_store": "Namestite iz trgovine Mac App Store. Ista aplikacija kot .dmg, podpisana in overjena pri Applu, je spodaj.",
+  "apk": "Datoteka APK",
+  "get": "Namesti",
+  "soon": "Kmalu",
+  "verify": "Za preverjanje prenosa ga primerjajte z <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ali zaženite <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Starejše različice so na <a href=\"{REPO}/releases\">strani z izdajami</a>.",
+  "f_by": "Izdelal",
+  "f_src": "Izvorna koda",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Zasebnost",
+  "h_see": "Kaj hrani trezor",
+  "p_see": "Zapiske, fotografije, videe, glasovne zapiske in katero koli datoteko. To so pravi zasloni aplikacije, z vzorčno vsebino.",
+  "s_lock": "<strong>Odpre se s Face ID, prstnim odtisom ali geslom.</strong> Zaklenjeni zaslon ne pokaže ničesar od vsebine.",
+  "s_library": "<strong>Fotografije in videi.</strong> Posneti s kamero aplikacije se ne shranijo v vašo knjižnico fotografij.",
+  "s_notes": "<strong>Zapiski.</strong> Privzeto seznami in iskanje prikazujejo samo naslove; besedilo se prikaže, ko odprete zapisek.",
+  "s_voice": "<strong>Glasovni zapiski,</strong> šifrirani, ko ustavite snemanje.",
+  "s_files": "<strong>Datoteke.</strong> PDF-ji, skeni in katera koli druga datoteka, šifrirani v istem trezorju.",
+  "s_group": "<strong>Skupine.</strong> Fotografija za potni list, njen sken in zapisek skupaj, dostopni iz katerega koli razdelka.",
+  "s_settings": "<strong>Nastavitve, ki oslabijo zaščito, zahtevajo Face ID, prstni odtis ali kodo telefona.</strong> Tu je naveden tudi porabljeni prostor.",
+  "h_dev": "V telefonu in tablici",
+  "d_mac": "<strong>macOS</strong> · tudi Windows in Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Brez strežnika Cozy Pi",
+  "c4p": "Sinhronizirajte neposredno z drugo napravo v istem omrežju Wi‑Fi ali prek lastnega Google Drive. Aplikacija nima računa, oglasov ali analitike.",
+  "c5h": "Zasebno na zaslonu",
+  "c5p": "Gesla in obnovitveni ključ ostanejo skriti, dokler ne tapnete Pokaži. Kopirano besedilo se počisti po 60 sekundah, gesla in kode po 90. Privzeto se trezor zaklene, ko zapustite aplikacijo.",
+  "c6h": "Varnostno kopiranje v datoteko",
+  "c6p": "Varnostno kopirajte v eno šifrirano datoteko in jo hranite, kjer želite. V novi napravi jo odprete z obnovitvenim ključem in geslom.",
+  "f_fb": "Povratne informacije"
+ },
+ "privacy": {
+  "title": "Pravilnik o zasebnosti · Cozy Safe",
+  "h1": "Pravilnik o zasebnosti",
+  "updated": "Zadnja posodobitev: {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Na kratko",
+    [
+     "Cozy Safe ne zbira, ne pošilja in ne prodaja nobenih vaših podatkov. V aplikaciji ni računa, analitike, oglasov in sledenja.",
+     "Vse, kar shranite v trezor, je šifrirano v vaši napravi. Tega ne moremo prebrati in nimamo nobene kopije."
+    ]
+   ],
+   [
+    "Kaj ostane v vaši napravi",
+    [
+     "Vaši trezorji, zapiski, datoteke in fotografije, vedno šifrirani s ključi, izpeljanimi iz gesla trezorja in obnovitvenega ključa.",
+     "Nastavitve aplikacije, kot sta jezik ter svetli ali temni način."
+    ]
+   ],
+   [
+    "Kam lahko gredo vaši podatki, samo če se tako odločite",
+    [
+     "Varnostna kopija je ena šifrirana datoteka, shranjena tam, kjer izberete (na primer iCloud Drive, Google Drive ali Dropbox). Tja se zapišejo samo šifrirani podatki; ponudnik, ki ga izberete, jih ne more prebrati.",
+     "Sinhronizacija z drugo napravo: ko jo zaženete in dovolite, gredo šifrirani podatki trezorja prek vašega omrežja Wi-Fi naravnost v vašo lastno napravo. Nič ne gre prek nas ali katerega koli strežnika.",
+     "Sinhronizacija prek Google Drive: samo če povežete svoj Google račun. Aplikacija nato hrani šifrirane podatke trezorja v mapi »Cozy Safe« v vašem lastnem Drivu in vidi samo datoteke, ki jih je tam ustvarila. Če dovolite samodejno sinhronizacijo (lahko jo izklopite ali omejite na Wi-Fi), posodablja to mapo, medtem ko je trezor odprt. Google vidi šifrirane datoteke z njihovimi velikostmi in časi, nikoli imen ali vsebine vaših elementov; nič ne gre prek nas.",
+     "Kopija vašega obnovitvenega ključa (24 besed): ko ustvarite trezor, aplikacija ponudi, da kopijo hrani v vašem iCloud Keychain (iPhone) ali pri Googlu (Android), da lahko nova naprava, prijavljena v vaš račun, besede dobi nazaj. Vklopljeno je, razen če to izklopite, in se nikoli ne hrani za trezor v načinu Strogo zaupno. Apple ali Google jo hrani s šifriranjem od konca do konca pod vašim lastnim računom; nikoli ne pride do nas, same besede pa ne odprejo trezorja: potrebno je tudi geslo trezorja. Če dovolite upravitelju gesel v telefonu, da shrani geslo trezorja, se tam hrani pod pogoji tega upravitelja.",
+     "Ko element delite, izvozite ali odprete v drugi aplikaciji, ta aplikacija prejme nešifrirano kopijo in z njo ravna pod svojimi pogoji."
+    ]
+   ],
+   [
+    "Dovoljenja",
+    [
+     "Kamera: samo ko jo odprete, za fotografiranje in snemanje videov naravnost v trezor ali za skeniranje dvofaktorske kode QR. Ne shranijo se v vašo knjižnico fotografij.",
+     "Knjižnica fotografij: samo ko iz nje dodate fotografije ali videe v trezor in za odstranitev izvirnikov pozneje, če to zahtevate.",
+     "Mikrofon: samo med snemanjem glasovnega zapiska ali videa v aplikaciji. Posnetki gredo naravnost v trezor.",
+     "Biometrija: samo če vklopite odklepanje s Face ID, Touch ID ali prstnim odtisom. Vaši biometrični podatki nikoli ne zapustijo varne strojne opreme naprave in aplikaciji nikoli niso dostopni.",
+     "Lokalno omrežje (iPhone) / internet (Android) / omrežje (macOS): samo za sinhronizacijo z drugo napravo v istem omrežju Wi-Fi, ko jo zaženete.",
+     "Internet (Google Drive): samo če povežete Google Drive, za prijavo z Googlom in dostop do vašega Driva."
+    ]
+   ],
+   [
+    "Ta spletna stran",
+    [
+     "safe.cozypi.com je niz statičnih strani, ki jih streže Cloudflare. Ne nastavlja piškotkov in ne izvaja analitike. Cloudflare lahko zaradi varnosti hrani običajne tehnične dnevnike (na primer naslov IP) v skladu s svojim pravilnikom o zasebnosti. Prenose streže GitHub."
+    ]
+   ],
+   [
+    "Otroci",
+    [
+     "Cozy Safe ni namenjen otrokom, mlajšim od 13 let, in ne zbira podatkov od nikogar."
+    ]
+   ],
+   [
+    "Spremembe in stik",
+    [
+     "Če se ta pravilnik spremeni, bo nova različica objavljena na tej strani z novim datumom.",
+     "Vprašanja: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe izdeluje Cozy Pi, neodvisen studio, njegova izvorna koda pa je javna na <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Povratne informacije · Cozy Safe",
+  "h1": "Povratne informacije",
+  "intro": "Pošljite ideje, prijave napak ali karkoli, kar je bilo težko uporabljati, po e-pošti ali na GitHubu.",
+  "email_h": "E-pošta",
+  "email_p": "Pišite v katerem koli jeziku.",
+  "copy": "Kopiraj",
+  "copied": "Kopirano",
+  "write": "Napišite e-pošto",
+  "gh_h": "GitHub",
+  "gh_p": "Če imate račun GitHub, lahko napako prijavite javno.",
+  "gh_link": "Prijavi na GitHubu",
+  "tips_h": "Vredno je navesti",
+  "tips": [
+   "Različico aplikacije (vrstica Različica v Nastavitvah) in svojo napravo.",
+   "Kaj ste naredili in kaj se je zgodilo.",
+   "Če je aplikacija pokazala napako: Nastavitve → Prijavi težavo → Kopiraj podrobnosti, nato prilepite v e-pošto. Vsebuje samo kode napak, nič iz vašega trezorja."
+  ],
+  "shot_h": "Pošiljanje posnetka zaslona",
+  "shot_steps": [
+   "Odprite trezor.",
+   "Če je v Nastavitvah vklopljeno »Prepreči posnetke zaslona«, to izklopite (zahteva Face ID, prstni odtis ali kodo telefona).",
+   "Naredite posnetek zaslona.",
+   "Preverite ga in izrežite vse zasebno.",
+   "Če ste izklopili »Prepreči posnetke zaslona«, to znova vklopite."
+  ],
+  "shot_after": "Ko končate, to znova vklopite in preverite, da posnetek zaslona ne prikazuje ničesar zasebnega.",
+  "never": "Nikoli ne pošiljajte gesla trezorja, obnovitvenega ključa ali česar koli iz trezorja. Nikoli vas ne bomo prosili zanje.",
+  "back": "Cozy Safe",
+  "switch": "Prepreči posnetke zaslona"
+ }
+}

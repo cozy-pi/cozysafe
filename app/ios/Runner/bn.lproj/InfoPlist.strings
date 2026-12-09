@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "আপনার তোলা ছবি সরাসরি আপনার এনক্রিপ্ট করা ভল্টে যায়। ক্যামেরা টু-ফ্যাক্টর QR কোডও পড়ে।";
+"NSFaceIDUsageDescription" = "Face ID দিয়ে আপনার ভল্ট আনলক করুন।";
+"NSLocalNetworkUsageDescription" = "একই Wi-Fi-তে আপনার অন্য ডিভাইসের সাথে ভল্ট সিঙ্ক করুন, শুধু আপনি শুরু করলে। অন্য ডিভাইসটি তখনই যুক্ত হতে পারে যখন তাতে এই ভল্টটি আছে এবং আপনার দেখানো এককালীন কোডটি তার কাছে আছে। যা পাঠানো হয় সবই এনক্রিপ্ট করা।";
+"NSMicrophoneUsageDescription" = "আপনার রেকর্ড করা ভয়েস মেমো সরাসরি আপনার এনক্রিপ্ট করা ভল্টে যায়।";
+"NSPhotoLibraryUsageDescription" = "ছবি ও ভিডিও আপনার এনক্রিপ্ট করা ভল্টে সরিয়ে নিন, আর আপনি চাইলে Photos থেকে আসলগুলো সরিয়ে দিন।";

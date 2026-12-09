@@ -590,7 +590,7 @@ class _TabsState extends State<_Tabs> {
                     child: ListView(
                       key: const ValueKey('tab-scroll'),
                       scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.only(right: 12),
+                      padding: const EdgeInsetsDirectional.only(end: 12),
                       children: [for (final s in rest) tab(s)],
                     ),
                   ),
@@ -1161,7 +1161,7 @@ class _AddCardState extends State<AddCard> with SingleTickerProviderStateMixin {
     if (way == null) WidgetsBinding.instance.addPostFrameCallback((_) => _measureWays());
     return SingleChildScrollView(
       key: ValueKey('add-card-page-${way?.name ?? 'ways'}'),
-      padding: const EdgeInsets.fromLTRB(0, 18, 0, 10),
+      padding: const EdgeInsetsDirectional.fromSTEB(0, 18, 0, 10),
       child: way == null ? KeyedSubtree(key: _waysPage, child: _page(rows, way, titleStyle, l))
           : ConstrainedBox(
               // The padding above and below is outside the measured page.
@@ -1177,10 +1177,10 @@ class _AddCardState extends State<AddCard> with SingleTickerProviderStateMixin {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (way == null)
-            Padding(padding: const EdgeInsets.fromLTRB(22, 0, 22, 6), child: Text(l.addToVault, style: titleStyle))
+            Padding(padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 6), child: Text(l.addToVault, style: titleStyle))
           else
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 0, 22, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 22, 6),
               child: Row(children: [
                 IconButton(
                   key: const ValueKey('add-card-back'),
@@ -1208,7 +1208,7 @@ class _AddCardState extends State<AddCard> with SingleTickerProviderStateMixin {
     final a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
     final back = widget.way == null;
     return Align(
-      alignment: widget.drop ? Alignment.topLeft : Alignment.bottomCenter,
+      alignment: widget.drop ? AlignmentDirectional.topStart : Alignment.bottomCenter,
       child: FadeTransition(
         opacity: a,
         child: SlideTransition(
@@ -1643,7 +1643,7 @@ class _AddWay extends StatelessWidget {
           padding: EdgeInsets.only(left: right ? 0 : (Ui.primary - Ui.bar) / 2, right: right ? (Ui.primary - Ui.bar) / 2 : 0),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 120),
-            padding: EdgeInsets.only(left: right ? 18 : 0, right: right ? 0 : 18),
+            padding: EdgeInsetsDirectional.only(start: right ? 18 : 0, end: right ? 0 : 18),
             decoration: BoxDecoration(
               color: hovered ? ink.withValues(alpha: .12) : Colors.transparent,
               borderRadius: BorderRadius.circular(Ui.bar / 2),
@@ -1724,7 +1724,7 @@ class _LoopMark extends StatelessWidget {
           child: Container(
             width: 96,
             height: 1.5,
-            margin: EdgeInsets.only(left: right ? 0 : 6, right: right ? 6 : 0, top: 10),
+            margin: EdgeInsetsDirectional.only(start: right ? 0 : 6, end: right ? 6 : 0, top: 10),
             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .22),
           ),
         ),
@@ -1783,7 +1783,7 @@ Future<T?> showCard<T>(BuildContext context,
             ),
             Center(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(16, 0, 16, keyboard),
+                padding: EdgeInsetsDirectional.fromSTEB(16, 0, 16, keyboard),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: 440, maxHeight: (size.height - keyboard) * .8),
                   child: Material(
@@ -1798,14 +1798,14 @@ Future<T?> showCard<T>(BuildContext context,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(22, 20, 22, 10),
+                          padding: const EdgeInsetsDirectional.fromSTEB(22, 20, 22, 10),
                           child: Text(title ?? '',
                               style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w800, letterSpacing: -.2)),
                         ),
                         Flexible(child: builder(context)),
                         if (closeButton)
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(22, 0, 22, 18),
+                            padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 18),
                             child: OutlinedButton(
                               key: const ValueKey('card-close'),
                               onPressed: () => Navigator.of(context).pop(),

@@ -1,0 +1,171 @@
+{
+ "lang_label": "Idioma",
+ "home": {
+  "title": "Cozy Safe: una caixa forta xifrada de codi obert",
+  "desc": "Cozy Safe guarda xifrats al teu dispositiu les notes, fotos, vídeos, notes de veu, fitxers, contrasenyes i codis de doble factor. Sense compte i sense cap servidor de Cozy Pi. Gratuïta i de codi obert.",
+  "nav_how": "Com funciona",
+  "nav_dl": "Instal·la",
+  "nav_src": "Codi font",
+  "h1": "Una caixa forta xifrada per als teus fitxers, notes i contrasenyes.",
+  "lead": "Notes, fotos, documents, contrasenyes i codis de doble factor, xifrats al teu dispositiu. No hi ha compte ni servidor: Cozy Pi no té cap còpia de les teves dades ni cap clau per obrir-les.",
+  "btn": "Instal·la",
+  "btn_for": "Instal·la per a {p}",
+  "btn_src": "Mira el codi font",
+  "unlock": "Desbloqueja",
+  "unlock_bio": "Desbloqueja amb Face ID",
+  "note": "<strong>Versió preliminar.</strong> L'app és nova: fes servir sovint <em>Fes una còpia en un fitxer</em>, i no hi guardis l'única còpia de res important.",
+  "note_live": "L'app és nova: fes servir sovint <em>Fes una còpia en un fitxer</em>, i no hi guardis l'única còpia de res important.",
+  "h_how": "Com es protegeixen les teves dades",
+  "p_how": "Les còpies de seguretat i la sincronització només transporten dades xifrades. El codi font és públic.",
+  "c1h": "Xifrat al teu dispositiu",
+  "c1p": "Els elements es xifren al teu dispositiu abans de desar-se a la caixa forta. Les còpies de seguretat i les dades sincronitzades només contenen dades xifrades.",
+  "c2h": "Contrasenya de la caixa forta i Clau de recuperació",
+  "c2p": "Una caixa forta es xifra amb la contrasenya de la caixa forta i una Clau de recuperació aleatòria de 24 paraules. Sense la Clau de recuperació, una còpia dels teus fitxers no serveix per endevinar la contrasenya.",
+  "c3h": "Codi obert",
+  "c3p": "Qualsevol persona pot llegir i revisar el codi (GPL-3.0). Els instal·ladors es compilen a GitHub Actions i porten una certificació d'origen que pots verificar.",
+  "h_lim": "Abans de confiar-hi",
+  "l1h": "No hi ha recuperació",
+  "l1": [
+   "Si perds la contrasenya de la caixa forta, o alhora el dispositiu i la Clau de recuperació, ningú no podrà recuperar les teves dades.",
+   "Tria una contrasenya que puguis recordar, com una frase curta."
+  ],
+  "l2h": "Què no pot fer",
+  "l2": [
+   "L'app és nova i encara no ha passat cap auditoria de seguretat independent. Fes sovint una còpia en un fitxer.",
+   "No pot protegir un dispositiu que ja té programari maliciós.",
+   "Qualsevol persona que sàpiga la contrasenya pot obrir la caixa forta."
+  ],
+  "h_dl": "Instal·la",
+  "p_dl": "Gratuïta, sense necessitat de compte.",
+  "mac": "Signada i notaritzada per Apple. Obre la imatge de disc i arrossega Cozy Safe a Aplicacions.",
+  "win": "Encara no està signada: si SmartScreen t'avisa, tria Més informació i després Executa igualment.",
+  "lin": "Extreu-la i executa <code>./cozysafe</code>. Necessita GTK 3 i libsecret.",
+  "andr": "Signada amb la clau de Cozy Pi. Quan Android t'ho demani, permet que el navegador instal·li apps.",
+  "ios": "En proves a TestFlight, de moment només amb invitació.",
+  "ios_store": "Per a iPhone i iPad, des de l'App Store.",
+  "andr_store": "Des de Google Play. A sota tens la mateixa app com a fitxer, signada amb la clau de Cozy Pi.",
+  "win_store": "Instal·la-la des de Microsoft Store. A sota tens la mateixa app com a fitxer (encara sense signar).",
+  "mac_store": "Instal·la-la des del Mac App Store. A sota tens la mateixa app com a .dmg, signada i notaritzada per Apple.",
+  "apk": "Fitxer APK",
+  "get": "Instal·la",
+  "soon": "Aviat",
+  "verify": "Per comprovar una baixada, compara-la amb <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o executa <code>gh attestation verify &lt;fitxer&gt; -R cozy-pi/cozysafe</code>. Les versions anteriors són a la <a href=\"{REPO}/releases\">pàgina de versions</a>.",
+  "f_by": "Creat per",
+  "f_src": "Codi font",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privadesa",
+  "h_see": "Què guarda una caixa forta",
+  "p_see": "Notes, fotos, vídeos, notes de veu i qualsevol fitxer. Són les pantalles reals de l'app, amb contingut d'exemple.",
+  "s_lock": "<strong>S'obre amb Face ID, l'empremta o la contrasenya.</strong> La pantalla de bloqueig no mostra res del que hi ha dins.",
+  "s_library": "<strong>Fotos i vídeos.</strong> Fets amb la càmera de l'app, no es desen a la biblioteca de fotos.",
+  "s_notes": "<strong>Notes.</strong> Per defecte, les llistes i la cerca només mostren els títols; el text apareix quan obres una nota.",
+  "s_voice": "<strong>Notes de veu,</strong> xifrades quan atures la gravació.",
+  "s_files": "<strong>Fitxers.</strong> PDF, documents escanejats i qualsevol altre fitxer, xifrats a la mateixa caixa forta.",
+  "s_group": "<strong>Grups.</strong> La foto del passaport, l'escaneig i la nota junts, oberts des de qualsevol secció.",
+  "s_settings": "<strong>La configuració que afebleix la protecció demana Face ID, l'empremta o el codi del telèfon.</strong> Aquí també es mostra l'espai que s'ocupa.",
+  "h_dev": "Al telèfon i a la tauleta",
+  "d_mac": "<strong>macOS</strong> · també Windows i Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Cap servidor de Cozy Pi",
+  "c4p": "Sincronitza directament amb l'altre dispositiu a la mateixa Wi‑Fi, o a través del teu propi Google Drive. L'app no té comptes, anuncis ni analítiques.",
+  "c5h": "Privada a la pantalla",
+  "c5p": "Les contrasenyes i la Clau de recuperació es mantenen amagades fins que toques Mostra. El text copiat s'esborra al cap de 60 segons, i les contrasenyes i els codis al cap de 90. Per defecte, la caixa forta es bloqueja quan surts de l'app.",
+  "c6h": "Còpia en un fitxer",
+  "c6p": "Fes una còpia en un sol fitxer xifrat i guarda'l on vulguis. En un dispositiu nou, obre'l amb la Clau de recuperació i la contrasenya.",
+  "f_fb": "Comentaris"
+ },
+ "privacy": {
+  "title": "Política de privadesa · Cozy Safe",
+  "h1": "Política de privadesa",
+  "updated": "Darrera actualització: {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "En resum",
+    [
+     "Cozy Safe no recull, no envia ni ven cap de les teves dades. A l'app no hi ha compte, analítiques, publicitat ni seguiment.",
+     "Tot el que poses en una caixa forta es xifra al teu dispositiu. No ho podem llegir i no en tenim cap còpia."
+    ]
+   ],
+   [
+    "Què es queda al teu dispositiu",
+    [
+     "Les caixes fortes, notes, fitxers i fotos, sempre xifrats amb claus derivades de la contrasenya de la caixa forta i de la Clau de recuperació.",
+     "La configuració de l'app, com l'idioma i el mode clar o fosc."
+    ]
+   ],
+   [
+    "On poden anar les teves dades, només si tu ho tries",
+    [
+     "Una còpia de seguretat és un sol fitxer xifrat, desat on tu triïs (per exemple iCloud Drive, Google Drive o Dropbox). Només s'hi escriuen dades xifrades; el proveïdor que triïs no les pot llegir.",
+     "Sincronització amb l'altre dispositiu: quan la inicies i la permets, les dades xifrades de la caixa forta van per la teva Wi-Fi directament al teu propi dispositiu. No passa res per nosaltres ni per cap servidor.",
+     "Sincronització a través de Google Drive: només si connectes el teu compte de Google. Llavors l'app guarda les dades xifrades de la caixa forta en una carpeta «Cozy Safe» del teu propi Drive i només pot veure els fitxers que hi ha creat. Si permets la sincronització automàtica (la pots desactivar o limitar a la Wi-Fi), actualitza aquesta carpeta mentre la caixa forta és oberta. Google veu fitxers xifrats amb la mida i l'hora, mai els noms ni el contingut dels teus elements; no passa res per nosaltres.",
+     "Una còpia de la Clau de recuperació (les 24 paraules): quan crees una caixa forta, l'app t'ofereix guardar-ne una còpia al Clauer d'iCloud (iPhone) o a Google (Android), perquè un dispositiu nou amb la sessió iniciada al teu compte pugui recuperar les paraules. Està activada tret que la desactivis, i mai no es guarda per a una caixa forta en Mode Alt secret. Apple o Google la guarden xifrada d'extrem a extrem al teu propi compte; mai no ens arriba, i les paraules soles no obren una caixa forta: també cal la contrasenya de la caixa forta. Si deixes que el gestor de contrasenyes del telèfon desi la contrasenya de la caixa forta, s'hi guarda d'acord amb les condicions d'aquest gestor.",
+     "Quan comparteixes, exportes o obres un element en una altra app, aquesta app rep una còpia sense xifrar i la tracta segons les seves pròpies condicions."
+    ]
+   ],
+   [
+    "Permisos",
+    [
+     "Càmera: només quan l'obres, per fer fotos i vídeos directament a una caixa forta o per escanejar un codi QR de doble factor. No es desen a la biblioteca de fotos.",
+     "Biblioteca de fotos: només quan hi afegeixes fotos o vídeos a una caixa forta, i per eliminar-ne els originals després si ho demanes.",
+     "Micròfon: només mentre graves una nota de veu o un vídeo a l'app. Les gravacions van directament a la caixa forta.",
+     "Biometria: només si actives el desbloqueig amb Face ID, Touch ID o l'empremta. Les teves dades biomètriques mai no surten del maquinari segur del dispositiu i l'app no hi té mai accés.",
+     "Xarxa local (iPhone) / internet (Android) / xarxa (macOS): només per sincronitzar amb l'altre dispositiu a la mateixa Wi-Fi, quan tu la inicies.",
+     "Internet (Google Drive): només si connectes Google Drive, per iniciar la sessió amb Google i accedir al teu Drive."
+    ]
+   ],
+   [
+    "Aquest lloc web",
+    [
+     "safe.cozypi.com és un conjunt de pàgines estàtiques servides per Cloudflare. No posa galetes ni fa servir analítiques. Cloudflare pot conservar registres tècnics habituals (com l'adreça IP) per seguretat, d'acord amb la seva pròpia política de privadesa. Les baixades les serveix GitHub."
+    ]
+   ],
+   [
+    "Infants",
+    [
+     "Cozy Safe no s'adreça a infants menors de 13 anys i no recull dades de ningú."
+    ]
+   ],
+   [
+    "Canvis i contacte",
+    [
+     "Si aquesta política canvia, la versió nova es publicarà en aquesta pàgina amb una data nova.",
+     "Preguntes: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe l'ha creat Cozy Pi, un estudi independent, i el seu codi font és públic a <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Comentaris · Cozy Safe",
+  "h1": "Comentaris",
+  "intro": "Envia'ns idees, errors o qualsevol cosa que t'hagi costat de fer servir, per correu electrònic o a GitHub.",
+  "email_h": "Correu electrònic",
+  "email_p": "Escriu en qualsevol idioma.",
+  "copy": "Copia",
+  "copied": "Copiat",
+  "write": "Escriu un correu",
+  "gh_h": "GitHub",
+  "gh_p": "Si tens un compte de GitHub, pots informar d'un error en públic.",
+  "gh_link": "Informa'n a GitHub",
+  "tips_h": "Val la pena incloure",
+  "tips": [
+   "La versió de l'app (la fila Versió a Configuració) i el dispositiu.",
+   "Què has fet i què ha passat.",
+   "Si l'app ha mostrat un error: Configuració → Informa d'un problema → Copia els detalls, i enganxa-ho al correu. Només conté codis d'error, res de la caixa forta."
+  ],
+  "shot_h": "Enviar una captura de pantalla",
+  "shot_steps": [
+   "Obre la caixa forta.",
+   "Si «Bloqueja les captures de pantalla» està activat a Configuració, desactiva'l (et demanarà Face ID, l'empremta o el codi del telèfon).",
+   "Fes la captura de pantalla.",
+   "Revisa-la i retalla qualsevol cosa privada.",
+   "Si has desactivat «Bloqueja les captures de pantalla», torna'l a activar."
+  ],
+  "shot_after": "Torna-ho a activar quan acabis, i comprova que la captura no mostra res privat.",
+  "never": "No enviïs mai la contrasenya de la caixa forta, la Clau de recuperació ni res de la caixa forta. No te'ls demanarem mai.",
+  "back": "Cozy Safe",
+  "switch": "Bloqueja les captures de pantalla"
+ }
+}

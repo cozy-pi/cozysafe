@@ -91,7 +91,7 @@ class _VaultManagerScreenState extends State<VaultManagerScreen> {
     final delete = await showCard<bool>(context, title: _title(l, s), builder: (context) {
       final c = CsColors.of(context);
       return Padding(
-        padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Center(
             child: open != null
@@ -107,7 +107,7 @@ class _VaultManagerScreenState extends State<VaultManagerScreen> {
           // The open vault's code and words lead on to how it opens again (owner 2026-11-19).
           if (open != null && widget.onReopen != null)
             Align(
-              alignment: Alignment.centerLeft,
+              alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 key: const ValueKey('vault-details-reopen'),
                 onPressed: () {
@@ -225,10 +225,10 @@ class _VaultManagerScreenState extends State<VaultManagerScreen> {
                   ),
               ],
               child: ListView(
-              padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 24),
+              padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 24),
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 14),
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 14),
                   child: Text(l.vaultsLead, style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.4)),
                 ),
                 // The open vault first, then the others.
@@ -244,7 +244,7 @@ class _VaultManagerScreenState extends State<VaultManagerScreen> {
                         builder: (tile) => InkWell(
                           onTap: () => _details(s),
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+                            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
                             child: Row(children: [
                               if (s.isOpen && open != null)
                                 VaultBadge(icon: open.icon, color: open.color, size: 40)

@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "Ottamasi kuvat menevät suoraan salattuun holviisi. Kamera lukee myös kaksivaiheisen tunnistautumisen QR-koodeja.";
+"NSFaceIDUsageDescription" = "Avaa holvisi Face ID:llä.";
+"NSLocalNetworkUsageDescription" = "Synkronoi holvisi toisen laitteesi kanssa samassa Wi-Fi-verkossa, vain kun itse aloitat sen. Toinen laite voi liittyä vain, jos sillä on tämä holvi ja sille näyttämäsi kertakäyttökoodi. Kaikki lähetetty on salattua.";
+"NSMicrophoneUsageDescription" = "Nauhoittamasi ääniviestit menevät suoraan salattuun holviisi.";
+"NSPhotoLibraryUsageDescription" = "Siirrä kuvia ja videoita salattuun holviisi ja poista alkuperäiset Kuvista, kun pyydät.";

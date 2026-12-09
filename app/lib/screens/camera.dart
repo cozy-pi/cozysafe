@@ -82,7 +82,7 @@ class _CameraScreenState extends State<CameraScreen> {
                 decoration: BoxDecoration(color: ink.withValues(alpha: .22), borderRadius: BorderRadius.circular(3)),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 6, 20, 10),
                 child: Row(
                   children: [
                     Expanded(
@@ -219,7 +219,7 @@ class _CameraScreenState extends State<CameraScreen> {
               const SizedBox(height: 14),
               // Close · shutter · flip, all in thumb reach.
               Padding(
-                padding: const EdgeInsets.fromLTRB(28, 0, 28, 16),
+                padding: const EdgeInsetsDirectional.fromSTEB(28, 0, 28, 16),
                 child: Row(
                   children: [
                     SizedBox.square(

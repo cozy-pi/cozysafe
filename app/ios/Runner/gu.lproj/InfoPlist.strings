@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "તમે લો તે ફોટા સીધા તમારી એન્ક્રિપ્ટ કરેલી તિજોરીમાં જાય છે. કેમેરા ટુ-ફેક્ટર QR કોડ પણ વાંચે છે.";
+"NSFaceIDUsageDescription" = "Face ID થી તમારી તિજોરી અનલૉક કરો.";
+"NSLocalNetworkUsageDescription" = "એ જ Wi-Fi પરના તમારા બીજા ડિવાઇસ સાથે તમારી તિજોરી સિંક કરો, ફક્ત તમે શરૂ કરો ત્યારે. બીજું ડિવાઇસ ત્યારે જ જોડાઈ શકે જો તેમાં આ તિજોરી હોય અને તમે તેને બતાવેલો એક વારનો કોડ તેની પાસે હોય. મોકલેલું બધું એન્ક્રિપ્ટ થયેલું હોય છે.";
+"NSMicrophoneUsageDescription" = "તમે રેકોર્ડ કરો તે અવાજની નોંધો સીધી તમારી એન્ક્રિપ્ટ કરેલી તિજોરીમાં જાય છે.";
+"NSPhotoLibraryUsageDescription" = "ફોટા અને વીડિયો તમારી એન્ક્રિપ્ટ કરેલી તિજોરીમાં ખસેડો, અને તમે કહો ત્યારે Photos માંથી મૂળ કાઢી નાખો.";

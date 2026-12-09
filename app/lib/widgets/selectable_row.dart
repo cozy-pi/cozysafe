@@ -15,7 +15,7 @@ class SelectableRow extends StatelessWidget {
     required this.onTap,
     required this.onLongPress,
     required this.child,
-    this.padding = const EdgeInsets.fromLTRB(14, 10, 12, 10),
+    this.padding = const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
     this.highlight,
   });
 
@@ -45,7 +45,7 @@ class SelectableRow extends StatelessWidget {
               curve: Curves.easeOutCubic,
               child: selecting
                   ? Padding(
-                      padding: const EdgeInsets.only(right: 12),
+                      padding: const EdgeInsetsDirectional.only(end: 12),
                       child: SelectCircle(selected: selected),
                     )
                   : const SizedBox.shrink(),

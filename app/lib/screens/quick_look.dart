@@ -480,7 +480,7 @@ class _QuickLookState extends State<QuickLook> {
               right: 0,
               bottom: 0,
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: FractionallySizedBox(widthFactor: f, child: Container(height: 4, color: Colors.white)),
               ),
             ),
@@ -496,7 +496,7 @@ class _QuickLookState extends State<QuickLook> {
     return Container(
       width: box.maxWidth,
       color: color,
-      padding: padding ?? const EdgeInsets.fromLTRB(22, 20, 22, 0),
+      padding: padding ?? const EdgeInsetsDirectional.fromSTEB(22, 20, 22, 0),
       child: child,
     );
   }
@@ -601,7 +601,7 @@ class _QuickLookState extends State<QuickLook> {
                 // The file's own reader, a little smaller, as a page seen from afar.
                 child: FittedBox(
                   fit: BoxFit.fitWidth,
-                  alignment: Alignment.topLeft,
+                  alignment: AlignmentDirectional.topStart,
                   child: SizedBox(
                     width: (box.maxWidth - 44) / .86,
                     child: switch (kind) {
@@ -885,7 +885,7 @@ class _QuickLookState extends State<QuickLook> {
     // In a pane: the item, its name, and its buttons under it; nothing over the page.
     if (embedded) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 16, 12),
         child: Column(
           children: [
             infoTag,

@@ -4,6 +4,14 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.4 (2026-12-09)
+
+### Added
+- Twenty more languages, 45 in all: Catalan, Danish, Norwegian, Finnish, Slovak,
+  Slovenian, Croatian, Filipino, Arabic, Hebrew, Urdu, Marathi, Bengali, Punjabi,
+  Gujarati, Odia, Tamil, Telugu, Kannada and Malayalam — in the app, on the website and on
+  the store pages. Arabic, Hebrew and Urdu read right to left, the layout mirrored.
+
 ## 1.1.3 (2026-12-09)
 
 ### Added

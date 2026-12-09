@@ -6,6 +6,16 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-09 — The last twenty languages, right to left included (1.1.4, mockup)
+
+**Owner:** "do all 20 languages". The app, website and store pages now have Flip Match's
+45: ca, da, nb, fi, sk, sl, hr, fil, ar, he, ur, mr, bn, pa, gu, or, ta, te, kn, ml. For
+ar, he and ur the app's sides became start/end throughout (paddings, alignments, corner
+marks on tiles); measured positions (the bar's pill, a menu at a tap) stay physical. The
+website sets `dir="rtl"` and uses logical CSS. Older system codes are mapped (iw, in, no,
+nn, tl). The App Store has no Filipino: `fil` is skipped there, Play has it. Translations
+are machine-made, not yet read by native speakers.
+
 ## 2026-12-09 — Ten more languages; first-run fixes from the review (1.1.3, mockup)
 
 **Owner:** "do as proposed" after a three-part review (optimizations, a new user's path,

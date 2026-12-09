@@ -14,7 +14,7 @@ Future<bool> allowConnection(BuildContext context, String message, {Widget? belo
     builder: (context) {
       final c = CsColors.of(context);
       return Padding(
-        padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

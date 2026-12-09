@@ -1571,7 +1571,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       builder: (context) => StatefulBuilder(
         builder: (context, setCard) => Padding(
           key: const ValueKey('shot-card'),
-          padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1839,7 +1839,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         if (s != _section) (s, items.where((i) => _inSection(s, i) && i.tagIds.contains(_tagId)).length),
     ].where((e) => e.$2 > 0).toList();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 56, 24, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(24, 56, 24, 24),
       children: [
         Icon(Icons.sell_rounded, size: 44, color: c.muted),
         const SizedBox(height: 12),
@@ -1927,11 +1927,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       child: ListView(
         key: ValueKey('$name-chips'),
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(14, 2, 6, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 2, 6, 8),
         children: [
           for (final (id, word, on, tap) in chips)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: Material(
                 key: ValueKey('$name-chip-$id'),
                 color: on ? cs.onSurface : cs.onSurface.withValues(alpha: .07),
@@ -2004,7 +2004,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       return _pinchTiles('files-columns', Scrollbar(
         child: GridView.builder(
           key: const ValueKey('files-grid'),
-          padding: EdgeInsets.fromLTRB(12, 4, 12, _bottomRoom),
+          padding: EdgeInsetsDirectional.fromSTEB(12, 4, 12, _bottomRoom),
           // As many a row as pinched on a phone (three at first), as many as fit on a
           // computer (owner 2026-10-28: three tiles across a MacBook were each the size of
           // a page).
@@ -2037,7 +2037,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     return Scrollbar(
       child: ListView.builder(
         key: ValueKey('list-${_section.name}'),
-        padding: EdgeInsets.fromLTRB(12, 4, 12, _bottomRoom),
+        padding: EdgeInsetsDirectional.fromSTEB(12, 4, 12, _bottomRoom),
         itemCount: list.length,
         itemBuilder: (context, i) {
           final it = list[i];
@@ -2414,7 +2414,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.border))),
       child: Row(children: [
         if (open != null)
-          Padding(padding: const EdgeInsets.only(right: 8), child: RoundBack(size: 36, onTap: () => setState(() => _tagId = null))),
+          Padding(padding: const EdgeInsetsDirectional.only(end: 8), child: RoundBack(size: 36, onTap: () => setState(() => _tagId = null))),
         Expanded(
           child: Text(
             open?.name ?? (_empty ? '' : sectionLabel(l, _section)),
@@ -2603,7 +2603,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     final count = held?.length;
     final bytes = held?.fold<BigInt>(BigInt.zero, (a, i) => a + i.sizeBytes);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Ui.side, 8, Ui.side, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 8, Ui.side, 4),
       child: Row(
         children: [
           // No vault icon here: it shows once when the vault opens; change it in Settings.
@@ -2632,7 +2632,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                     ),
                   ),
                   // Cozy Safe Beta only: which of the two apps this is.
-                  if (betaBuild) const Padding(padding: EdgeInsets.only(left: 8), child: BetaTag()),
+                  if (betaBuild) const Padding(padding: EdgeInsetsDirectional.only(start: 8), child: BetaTag()),
                 ]),
                 if (count != null && bytes != null)
                   Row(mainAxisSize: MainAxisSize.min, children: [
@@ -2856,7 +2856,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(8, 6, 8, 0),
             child: Row(children: [
               RoundBack(key: const ValueKey('wide-item-back'), onTap: () => setState(() => _focus = null)),
             ]),
@@ -2924,7 +2924,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         // A new list per open tag: the row starts at the beginning again.
         key: ValueKey('tags-$_tagId'),
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(14, 6, 14, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 6, 14, 8),
         children: [
           // Every group, always in reach at the start of the row (the sheet also makes new ones).
           if (all.isNotEmpty) ...[
@@ -3168,11 +3168,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     // with the actions (owner 2026-10-25: every button within the thumb's reach).
     final header = selecting
         ? Padding(
-            padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 10, 18, 10),
             child: SizedBox(
               height: Ui.tap,
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(_selected.isEmpty ? l.selectItems : l.selectedCount(_selected.length),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: CsType.body, fontWeight: FontWeight.w700)),
@@ -3183,13 +3183,13 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
 
     final banner = !_vault.hasPassword && !selecting
         ? Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 8),
             // Says what is at stake, not how it works (docs/ui.md, review 1).
             child: Material(
               color: c.warnBg,
               borderRadius: BorderRadius.circular(Ui.groupRadius),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 14, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -3209,13 +3209,13 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         : !selecting && _backupNudge
             ? Padding(
                 key: const ValueKey('backup-nudge'),
-                padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 8),
                 // Same place and colours as the password banner: one banner at a time.
                 child: Material(
                   color: c.warnBg,
                   borderRadius: BorderRadius.circular(Ui.groupRadius),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                    padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 14, 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -3606,7 +3606,7 @@ class _TagSheetState extends State<_TagSheet> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 12),
               child: FilledButton(
                 key: const ValueKey('sheet-done'),
                 onPressed: () => Navigator.pop(context, _changed),
@@ -3699,7 +3699,7 @@ class _NoteRow extends StatelessWidget {
       onTap: onTap,
       // The long press is the [DragSelectItem]'s around it (menu, or drag to select).
       onLongPress: null,
-      padding: const EdgeInsets.fromLTRB(16, 11, 12, 11),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 11, 12, 11),
         child: Row(
           children: [
             Expanded(
@@ -3845,7 +3845,7 @@ class _FileTile extends StatelessWidget {
           color: selected ? primary.withValues(alpha: .12) : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Ui.groupRadius),
         ),
-        padding: const EdgeInsets.fromLTRB(10, 12, 10, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 12, 10, 10),
         child: Stack(
           children: [
             Column(
@@ -3865,8 +3865,8 @@ class _FileTile extends StatelessWidget {
                 Text(fileSize(item.sizeBytes), style: TextStyle(color: c.muted, fontSize: CsType.caption1)),
               ],
             ),
-            if (item.isFavorite) const Positioned(left: 4, top: 4, child: FavoriteStar(size: 16)),
-            if (selecting) Positioned(right: 2, top: 2, child: SelectCircle(selected: selected)),
+            if (item.isFavorite) const PositionedDirectional(start: 4, top: 4, child: FavoriteStar(size: 16)),
+            if (selecting) PositionedDirectional(end: 2, top: 2, child: SelectCircle(selected: selected)),
           ],
         ),
       ),
@@ -3880,7 +3880,7 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
         child: Text(text, style: const TextStyle(fontSize: CsType.subhead, fontWeight: FontWeight.w700)),
       );
 }
@@ -3977,8 +3977,8 @@ class _MediaTile extends StatelessWidget {
               },
             ),
             if (item.kind == ItemKind.video)
-              Positioned(
-                right: 5,
+              PositionedDirectional(
+                end: 5,
                 bottom: 4,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -3993,10 +3993,10 @@ class _MediaTile extends StatelessWidget {
                   ],
                 ),
               ),
-            if (item.isFavorite) const Positioned(left: 5, bottom: 4, child: FavoriteStar(size: 17, onPhoto: true)),
+            if (item.isFavorite) const PositionedDirectional(start: 5, bottom: 4, child: FavoriteStar(size: 17, onPhoto: true)),
             if (selecting)
-              Positioned(
-                right: 5,
+              PositionedDirectional(
+                end: 5,
                 top: 5,
                 child: Icon(
                   selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
@@ -4035,7 +4035,7 @@ class _ImportSheetState extends State<_ImportSheet> {
       canPop: false,
       child: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 10, 22, 18),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 10, 22, 18),
           child: ValueListenableBuilder<int>(
             valueListenable: widget.done,
             builder: (context, done, _) => Column(
@@ -4081,7 +4081,7 @@ class _Welcome extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = CsColors.of(context);
     return ListView(
-      padding: EdgeInsets.fromLTRB(16, 24, 16, math.max(24, bottomPad)),
+      padding: EdgeInsetsDirectional.fromSTEB(16, 24, 16, math.max(24, bottomPad)),
       children: [
         Center(child: VaultBadge(icon: vault.icon, color: vault.color, size: 84)),
         const SizedBox(height: 18),
@@ -4114,7 +4114,7 @@ class DeleteOriginalsSheet extends StatelessWidget {
     final c = CsColors.of(context);
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 18, 22, 14),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 18, 22, 14),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
