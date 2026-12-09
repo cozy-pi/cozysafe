@@ -80,6 +80,9 @@ Last review: **2026-10-28**.
 | updated | Rust rand_core | 0.6.4 → 0.10.1, 0.6.4 |
 | updated | Rust rusqlite | 0.40.2 → 0.41.0 |
 | updated | Rust rustix | 1.1.5 → 1.1.6 |
+| updated | Rust serde | 1.0.229 → 1.0.230 |
+| updated | Rust serde_core | 1.0.229 → 1.0.230 |
+| updated | Rust serde_derive | 1.0.229 → 1.0.230 |
 | updated | Rust serde_json | 1.0.154 → 1.0.157 |
 | updated | Rust windows-sys | 0.52.0, 0.61.2 → 0.52.0 |
 | owners changed | Rust bitflags | KodrAus, rust-lang-owner → KodrAus |
@@ -354,8 +357,8 @@ Rust and Dart that ships in the app.
 | Rust [rustc-demangle](https://crates.io/crates/rustc-demangle/0.1.28) | 0.1.28 | 2026-07-08 | backtrace | rust-lang-owner | cackle: unsafe |
 | Rust [rustls-pki-types](https://crates.io/crates/rustls-pki-types/1.15.1) | 1.15.1 | 2026-07-23 | rustls | djc, github:rustls:publishers | cackle: unsafe |
 | Rust [scopeguard](https://crates.io/crates/scopeguard/1.2.0) | 1.2.0 | 2023-07-17 | lock_api | Amanieu, bluss |  |
-| Rust [serde](https://crates.io/crates/serde/1.0.229) | 1.0.229 | 2026-07-18 | direct | dtolnay, github:serde-rs:publish | cackle: unsafe, fs, build: fs, build: process |
-| Rust [serde_core](https://crates.io/crates/serde_core/1.0.229) | 1.0.229 | 2026-07-18 | serde_json | dtolnay, github:serde-rs:publish | cackle: unsafe, fs, build: fs, build: process |
+| Rust [serde](https://crates.io/crates/serde/1.0.230) | 1.0.230 | 2026-12-08 | direct | dtolnay, github:serde-rs:publish | cackle: unsafe, fs, build: fs, build: process |
+| Rust [serde_core](https://crates.io/crates/serde_core/1.0.230) | 1.0.230 | 2026-12-08 | serde_json | dtolnay, github:serde-rs:publish | cackle: unsafe, fs, build: fs, build: process |
 | Rust [sha2](https://crates.io/crates/sha2/0.11.1) | 0.11.1 | 2026-10-12 | direct | github:rustcrypto:hashes, newpavlov, tarcieri | cackle: unsafe |
 | Rust [sha3](https://crates.io/crates/sha3/0.12.0) | 0.12.0 | 2026-05-15 | direct | github:rustcrypto:hashes, newpavlov |  |
 | Rust [shake](https://crates.io/crates/shake/0.1.0) | 0.1.0 | 2026-05-15 | direct | github:rustcrypto:hashes, newpavlov |  |
@@ -439,7 +442,7 @@ Never ships in the app, but runs on the build machines (build scripts, proc macr
 | Rust [rustix](https://crates.io/crates/rustix/1.1.6) | 1.1.6 | 2026-10-27 | tempfile | sunfishcode |  |
 | Rust [rustversion](https://crates.io/crates/rustversion/1.0.23) | 1.0.23 | 2026-07-07 |  | dtolnay | in the lock file, but built for none of the platforms the app ships on |
 | Rust [semver](https://crates.io/crates/semver/1.0.28) | 1.0.28 | 2026-04-04 | rustc_version | dtolnay |  |
-| Rust [serde_derive](https://crates.io/crates/serde_derive/1.0.229) | 1.0.229 | 2026-07-18 | serde | dtolnay, github:serde-rs:publish |  |
+| Rust [serde_derive](https://crates.io/crates/serde_derive/1.0.230) | 1.0.230 | 2026-12-08 | serde | dtolnay, github:serde-rs:publish |  |
 | Rust [shlex](https://crates.io/crates/shlex/2.0.1) | 2.0.1 | 2026-05-17 | cc | comex, fenhl |  |
 | Rust [sqlite-wasm-rs](https://crates.io/crates/sqlite-wasm-rs/0.5.5) | 0.5.5 | 2026-05-25 |  | Spxg | in the lock file, but built for none of the platforms the app ships on |
 | Rust [syn](https://crates.io/crates/syn/2.0.119) | 2.0.119 | 2026-07-15 | flutter_rust_bridge_macros | dtolnay |  |

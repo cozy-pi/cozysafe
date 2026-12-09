@@ -206,7 +206,9 @@ jobs:
   # upload tool runs here. It uploads unless run by hand with upload=false (validate only).
   upload:
     needs: ios
-    runs-on: macos-26
+    # Apple's upload tool only, no SDK needed: any macOS image will do. macos-26 runners
+    # ran out twice in a row on 2026-12-09 ("not acquired by Runner"); macos-latest did not.
+    runs-on: macos-latest
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
