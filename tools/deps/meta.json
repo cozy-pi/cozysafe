@@ -2038,16 +2038,16 @@
    "published": "2026-04-04",
    "published_by": "dtolnay"
   },
-  "serde@1.0.229": {
-   "published": "2026-07-18",
+  "serde@1.0.230": {
+   "published": "2026-12-08",
    "published_by": "dtolnay"
   },
-  "serde_core@1.0.229": {
-   "published": "2026-07-18",
+  "serde_core@1.0.230": {
+   "published": "2026-12-08",
    "published_by": "dtolnay"
   },
-  "serde_derive@1.0.229": {
-   "published": "2026-07-18",
+  "serde_derive@1.0.230": {
+   "published": "2026-12-08",
    "published_by": "dtolnay"
   },
   "serde_json@1.0.157": {
@@ -3060,19 +3060,19 @@
    "native": false,
    "via": "rustc_version"
   },
-  "serde@1.0.229": {
+  "serde@1.0.230": {
    "direct": true,
    "kind": "runtime",
    "native": false,
    "via": ""
   },
-  "serde_core@1.0.229": {
+  "serde_core@1.0.230": {
    "direct": false,
    "kind": "runtime",
    "native": false,
    "via": "serde_json"
   },
-  "serde_derive@1.0.229": {
+  "serde_derive@1.0.230": {
    "direct": false,
    "kind": "build",
    "native": false,
