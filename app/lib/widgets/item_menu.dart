@@ -135,7 +135,7 @@ class _Menu extends StatelessWidget {
                 children: [
                   if (title != null)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+                      padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 16, 8),
                       child: Text(title!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

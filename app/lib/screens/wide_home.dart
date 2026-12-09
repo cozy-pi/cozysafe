@@ -156,7 +156,7 @@ class _WideSidebarState extends State<WideSidebar> {
         );
 
     Widget title(String text) => Padding(
-          padding: const EdgeInsets.fromLTRB(22, 18, 20, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(22, 18, 20, 6),
           child: Text(text, style: TextStyle(color: c.muted, fontSize: CsType.footnote, fontWeight: FontWeight.w600)),
         );
 
@@ -165,7 +165,7 @@ class _WideSidebarState extends State<WideSidebar> {
       children: [
         // The vault: its badge and name.
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 16, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 14, 16, 12),
           child: Row(children: [
             VaultBadge(icon: w.vault.icon, color: w.vault.color, size: 36),
             const SizedBox(width: 12),
@@ -191,7 +191,7 @@ class _WideSidebarState extends State<WideSidebar> {
         ),
         // How the sync stands, always in sight, with Sync now.
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 4),
           child: Material(
             color: ink.withValues(alpha: .05),
             borderRadius: BorderRadius.circular(12),
@@ -200,7 +200,7 @@ class _WideSidebarState extends State<WideSidebar> {
               borderRadius: BorderRadius.circular(12),
               onTap: w.onSync,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
                 child: Row(children: [
                   Icon(Icons.sync_rounded, size: 20, color: ink),
                   const SizedBox(width: 10),

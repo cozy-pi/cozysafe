@@ -11,21 +11,41 @@ const languages = <({String code, String tag, String name})>[
   (code: 'en', tag: 'en', name: 'English'),
   (code: 'es', tag: 'es', name: 'Español'),
   (code: 'pt', tag: 'pt-BR', name: 'Português (Brasil)'),
+  (code: 'ca', tag: 'ca', name: 'Català'),
   (code: 'fr', tag: 'fr', name: 'Français'),
   (code: 'de', tag: 'de', name: 'Deutsch'),
   (code: 'it', tag: 'it', name: 'Italiano'),
   (code: 'nl', tag: 'nl', name: 'Nederlands'),
   (code: 'sv', tag: 'sv', name: 'Svenska'),
+  (code: 'da', tag: 'da', name: 'Dansk'),
+  (code: 'nb', tag: 'nb', name: 'Norsk'),
+  (code: 'fi', tag: 'fi', name: 'Suomi'),
   (code: 'pl', tag: 'pl', name: 'Polski'),
   (code: 'cs', tag: 'cs', name: 'Čeština'),
+  (code: 'sk', tag: 'sk', name: 'Slovenčina'),
+  (code: 'sl', tag: 'sl', name: 'Slovenščina'),
+  (code: 'hr', tag: 'hr', name: 'Hrvatski'),
   (code: 'ro', tag: 'ro', name: 'Română'),
   (code: 'hu', tag: 'hu', name: 'Magyar'),
   (code: 'el', tag: 'el', name: 'Ελληνικά'),
   (code: 'tr', tag: 'tr', name: 'Türkçe'),
   (code: 'uk', tag: 'uk', name: 'Українська'),
   (code: 'ru', tag: 'ru', name: 'Русский'),
+  (code: 'ar', tag: 'ar', name: 'العربية'),
+  (code: 'he', tag: 'he', name: 'עברית'),
+  (code: 'ur', tag: 'ur', name: 'اردو'),
   (code: 'hi', tag: 'hi', name: 'हिन्दी'),
+  (code: 'mr', tag: 'mr', name: 'मराठी'),
+  (code: 'bn', tag: 'bn', name: 'বাংলা'),
+  (code: 'pa', tag: 'pa', name: 'ਪੰਜਾਬੀ'),
+  (code: 'gu', tag: 'gu', name: 'ગુજરાતી'),
+  (code: 'or', tag: 'or', name: 'ଓଡ଼ିଆ'),
+  (code: 'ta', tag: 'ta', name: 'தமிழ்'),
+  (code: 'te', tag: 'te', name: 'తెలుగు'),
+  (code: 'kn', tag: 'kn', name: 'ಕನ್ನಡ'),
+  (code: 'ml', tag: 'ml', name: 'മലയാളം'),
   (code: 'ms', tag: 'ms', name: 'Bahasa Melayu'),
+  (code: 'fil', tag: 'fil', name: 'Filipino'),
   (code: 'id', tag: 'id', name: 'Bahasa Indonesia'),
   (code: 'th', tag: 'th', name: 'ไทย'),
   (code: 'ja', tag: 'ja', name: '日本語'),
@@ -38,10 +58,16 @@ const languages = <({String code, String tag, String name})>[
 Locale localeOf(String code) =>
     code == 'zh_Hant' ? const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant') : Locale(code);
 
+/// Older names devices still report: Hebrew as "iw", Indonesian as "in" (old Android,
+/// Java), Norwegian as "no" or Nynorsk "nn" (ours is Bokmål), Filipino as Tagalog "tl".
+const _aliases = {'iw': 'he', 'in': 'id', 'no': 'nb', 'nn': 'nb', 'tl': 'fil'};
+
 /// Traditional Chinese from a device that says only "zh-TW" / "zh-HK" / "zh-MO" (no
 /// script); otherwise Flutter's usual match, English when nothing fits.
 Locale resolveLocale(Locale? device, Iterable<Locale> supported) {
   if (device == null) return const Locale('en');
+  final alias = _aliases[device.languageCode];
+  if (alias != null) device = Locale.fromSubtags(languageCode: alias, scriptCode: device.scriptCode, countryCode: device.countryCode);
   if (device.languageCode == 'zh') {
     final hant = device.scriptCode == 'Hant' || const {'TW', 'HK', 'MO'}.contains(device.countryCode);
     return hant ? localeOf('zh_Hant') : const Locale('zh');
@@ -115,7 +141,8 @@ abstract final class AppLanguage {
 
   static String? _codeOf(String tag) {
     final l = _localeOfTag(tag);
-    if (!languages.any((x) => x.code.split('_').first == l.languageCode)) return null;
+    final lang = _aliases[l.languageCode] ?? l.languageCode;
+    if (!languages.any((x) => x.code.split('_').first == lang)) return null;
     final r = resolveLocale(l, languages.map((x) => localeOf(x.code)));
     final code = r.scriptCode == 'Hant' ? 'zh_Hant' : r.languageCode;
     return languages.any((x) => x.code == code) ? code : null;

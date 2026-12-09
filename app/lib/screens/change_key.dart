@@ -323,7 +323,7 @@ class _ChangeKeyScreenState extends State<ChangeKeyScreen> with VaultLockAware {
           padding: Ui.side,
           actions: actions,
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(Ui.side, 12, Ui.side, 28),
+            padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 12, Ui.side, 28),
             children: [body],
           ),
         ),

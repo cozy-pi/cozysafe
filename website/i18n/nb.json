@@ -1,0 +1,171 @@
+{
+ "lang_label": "Språk",
+ "home": {
+  "title": "Cozy Safe: et kryptert hvelv med åpen kildekode",
+  "desc": "Cozy Safe holder notatene, bildene, videoene, talenotatene, filene, passordene og tofaktorkodene dine kryptert på din egen enhet. Ingen konto og ingen server hos Cozy Pi. Gratis og åpen kildekode.",
+  "nav_how": "Slik fungerer det",
+  "nav_dl": "Installer",
+  "nav_src": "Kildekode",
+  "h1": "Et kryptert hvelv for filene, notatene og passordene dine.",
+  "lead": "Notater, bilder, dokumenter, passord og tofaktorkoder, kryptert på enheten din. Det finnes ingen konto og ingen server: Cozy Pi har ingen kopi av dataene dine og ingen nøkkel til dem.",
+  "btn": "Installer",
+  "btn_for": "Installer på {p}",
+  "btn_src": "Se kildekoden",
+  "unlock": "Lås opp",
+  "unlock_bio": "Lås opp med Face ID",
+  "note": "<strong>Forhåndsversjon.</strong> Appen er ny: bruk <em>Sikkerhetskopier til en fil</em> ofte, og ikke ha den eneste kopien av noe viktig her.",
+  "note_live": "Appen er ny: bruk <em>Sikkerhetskopier til en fil</em> ofte, og ikke ha den eneste kopien av noe viktig her.",
+  "h_how": "Slik beskyttes dataene dine",
+  "p_how": "Sikkerhetskopier og synkronisering inneholder bare krypterte data. Kildekoden er offentlig.",
+  "c1h": "Kryptert på enheten din",
+  "c1p": "Elementer krypteres på enheten din før de lagres i hvelvet. Sikkerhetskopier og synkroniserte data inneholder bare krypterte data.",
+  "c2h": "Hvelvpassord pluss gjenopprettingsnøkkel",
+  "c2p": "Et hvelv krypteres med hvelvpassordet ditt og en tilfeldig gjenopprettingsnøkkel på 24 ord. Uten gjenopprettingsnøkkelen kan en kopi av filene dine ikke brukes til å gjette passordet.",
+  "c3h": "Åpen kildekode",
+  "c3p": "Alle kan lese og sjekke koden (GPL-3.0). Installasjonsfilene bygges på GitHub Actions og har en opprinnelsesattest du kan verifisere.",
+  "h_lim": "Før du stoler på den",
+  "l1h": "Det finnes ingen gjenoppretting",
+  "l1": [
+   "Mister du hvelvpassordet, eller både enheten og gjenopprettingsnøkkelen, kan ingen få tilbake dataene dine.",
+   "Velg et passord du kan huske, for eksempel en kort setning."
+  ],
+  "l2h": "Hva den ikke kan gjøre",
+  "l2": [
+   "Appen er ny og har ikke hatt en uavhengig sikkerhetsrevisjon. Sikkerhetskopier til en fil ofte.",
+   "Den kan ikke beskytte en enhet som allerede har skadevare.",
+   "Alle som kjenner passordet, kan åpne hvelvet."
+  ],
+  "h_dl": "Installer",
+  "p_dl": "Gratis, ingen konto nødvendig.",
+  "mac": "Signert og notarisert av Apple. Åpne diskbildet og dra Cozy Safe til Programmer.",
+  "win": "Ikke signert ennå: hvis SmartScreen advarer deg, velg Mer informasjon og deretter Kjør likevel.",
+  "lin": "Pakk ut og kjør <code>./cozysafe</code>. Krever GTK 3 og libsecret.",
+  "andr": "Signert med Cozy Pi-nøkkelen. Når Android spør, lar du nettleseren installere apper.",
+  "ios": "Testes på TestFlight, foreløpig bare med invitasjon.",
+  "ios_store": "For iPhone og iPad, fra App Store.",
+  "andr_store": "Fra Google Play. Den samme appen som fil, signert med Cozy Pi-nøkkelen, finner du nedenfor.",
+  "win_store": "Installer fra Microsoft Store. Den samme appen som fil (ikke signert ennå) finner du nedenfor.",
+  "mac_store": "Installer fra Mac App Store. Den samme appen som .dmg, signert og notarisert av Apple, finner du nedenfor.",
+  "apk": "APK-fil",
+  "get": "Installer",
+  "soon": "Kommer snart",
+  "verify": "For å sjekke en nedlasting, sammenlign den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller kjør <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Eldre versjoner finner du på <a href=\"{REPO}/releases\">utgivelsessiden</a>.",
+  "f_by": "Laget av",
+  "f_src": "Kildekode",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Personvern",
+  "h_see": "Hva et hvelv inneholder",
+  "p_see": "Notater, bilder, videoer, talenotater og alle slags filer. Dette er appens ekte skjermer, med eksempelinnhold.",
+  "s_lock": "<strong>Åpnes med Face ID, fingeravtrykk eller passordet.</strong> Låseskjermen viser ingenting av det som er inni.",
+  "s_library": "<strong>Bilder og videoer.</strong> Tatt med appens kamera lagres de ikke i bildebiblioteket ditt.",
+  "s_notes": "<strong>Notater.</strong> Som standard viser lister og søk bare titler; teksten vises når du åpner et notat.",
+  "s_voice": "<strong>Talenotater,</strong> kryptert når du stopper opptaket.",
+  "s_files": "<strong>Filer.</strong> PDF-er, skanninger og alle andre filer, kryptert i det samme hvelvet.",
+  "s_group": "<strong>Grupper.</strong> Passbildet, skanningen av passet og notatet samlet, kan åpnes fra hvilken som helst seksjon.",
+  "s_settings": "<strong>Innstillinger som svekker beskyttelsen, ber om Face ID, fingeravtrykk eller telefonens kode.</strong> Lagringsbruk vises også her.",
+  "h_dev": "På telefonen og nettbrettet",
+  "d_mac": "<strong>macOS</strong> · også Windows og Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Ingen server hos Cozy Pi",
+  "c4p": "Synkroniser direkte med den andre enheten din på samme Wi‑Fi, eller via din egen Google Disk. Appen har ingen konto, reklame eller analyse.",
+  "c5h": "Privat på skjermen",
+  "c5p": "Passord og gjenopprettingsnøkkelen holdes skjult til du trykker på Vis. Kopiert tekst tømmes etter 60 sekunder, passord og koder etter 90. Som standard låses hvelvet når du forlater appen.",
+  "c6h": "Sikkerhetskopier til en fil",
+  "c6p": "Sikkerhetskopier til én kryptert fil og oppbevar den der du vil. På en ny enhet åpner du den med gjenopprettingsnøkkelen og passordet.",
+  "f_fb": "Tilbakemelding"
+ },
+ "privacy": {
+  "title": "Personvernerklæring · Cozy Safe",
+  "h1": "Personvernerklæring",
+  "updated": "Sist oppdatert {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Kort fortalt",
+    [
+     "Cozy Safe samler ikke inn, sender eller selger noen av dataene dine. Det finnes ingen konto, ingen analyse, ingen reklame og ingen sporing i appen.",
+     "Alt du legger i et hvelv, krypteres på enheten din. Vi kan ikke lese det, og vi har ingen kopi av det."
+    ]
+   ],
+   [
+    "Hva som blir på enheten din",
+    [
+     "Hvelvene, notatene, filene og bildene dine, alltid kryptert med nøkler avledet fra hvelvpassordet og gjenopprettingsnøkkelen.",
+     "Appinnstillinger som språk og lys eller mørk modus."
+    ]
+   ],
+   [
+    "Hvor dataene dine kan gå, bare hvis du velger det",
+    [
+     "En sikkerhetskopi er én kryptert fil, lagret der du velger (for eksempel iCloud Drive, Google Disk eller Dropbox). Bare krypterte data skrives dit; leverandøren du velger, kan ikke lese dem.",
+     "Synkronisering med den andre enheten din: når du starter og tillater den, går hvelvets krypterte data over Wi-Fi-nettet ditt rett til din egen enhet. Ingenting går gjennom oss eller noen server.",
+     "Synkronisering via Google Disk: bare hvis du kobler til Google-kontoen din. Appen lagrer da hvelvets krypterte data i en «Cozy Safe»-mappe i din egen Google Disk og kan bare se filene den selv har laget der. Hvis du tillater automatisk synkronisering (du kan slå den av, eller begrense den til Wi-Fi), oppdaterer den mappen mens hvelvet er åpent. Google ser krypterte filer med størrelse og tidspunkt, aldri navnene eller innholdet i elementene dine; ingenting går gjennom oss.",
+     "En kopi av gjenopprettingsnøkkelen din (de 24 ordene): når du lager et hvelv, tilbyr appen å lagre en kopi i iCloud-nøkkelringen din (iPhone) eller hos Google (Android), så en ny enhet som er logget på kontoen din, kan få ordene tilbake. Dette er på med mindre du slår det av, og gjøres aldri for et hvelv i Topphemmelig modus. Apple eller Google lagrer den ende-til-ende-kryptert under din egen konto; den kommer aldri til oss, og ordene alene åpner ikke et hvelv: hvelvpassordet trengs også. Hvis du lar telefonens passordbehandler lagre hvelvpassordet, oppbevares det der etter den passordbehandlerens vilkår.",
+     "Når du deler, eksporterer eller åpner et element i en annen app, får den appen en ukryptert kopi og behandler den etter sine egne vilkår."
+    ]
+   ],
+   [
+    "Tillatelser",
+    [
+     "Kamera: bare når du åpner det, for å ta bilder og videoer rett inn i et hvelv eller skanne en QR-kode for tofaktor. De lagres ikke i bildebiblioteket ditt.",
+     "Bildebibliotek: bare når du legger til bilder eller videoer derfra i et hvelv, og for å fjerne originalene etterpå hvis du ber om det.",
+     "Mikrofon: bare mens du tar opp et talenotat eller en video i appen. Opptakene går rett inn i hvelvet.",
+     "Biometri: bare hvis du slår på opplåsing med Face ID, Touch ID eller fingeravtrykk. Biometriske data forlater aldri enhetens sikre maskinvare og er aldri tilgjengelige for appen.",
+     "Lokalt nettverk (iPhone) / internett (Android) / nettverk (macOS): bare for synkronisering med den andre enheten din på samme Wi-Fi, når du starter den.",
+     "Internett (Google Disk): bare hvis du kobler til Google Disk, for å logge på med Google og nå Google Disk-en din."
+    ]
+   ],
+   [
+    "Dette nettstedet",
+    [
+     "safe.cozypi.com er et sett statiske sider levert av Cloudflare. Det setter ingen informasjonskapsler og kjører ingen analyse. Cloudflare kan beholde vanlige tekniske logger (for eksempel IP-adresse) av sikkerhetshensyn, etter sin egen personvernerklæring. Nedlastinger leveres av GitHub."
+    ]
+   ],
+   [
+    "Barn",
+    [
+     "Cozy Safe er ikke rettet mot barn under 13 år og samler ikke inn data fra noen."
+    ]
+   ],
+   [
+    "Endringer og kontakt",
+    [
+     "Hvis denne erklæringen endres, publiseres den nye versjonen på denne siden med ny dato.",
+     "Spørsmål: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe er laget av Cozy Pi, et uavhengig studio, og kildekoden er offentlig på <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Tilbakemelding · Cozy Safe",
+  "h1": "Tilbakemelding",
+  "intro": "Send ideer, feilrapporter eller noe som var vanskelig å bruke, på e-post eller på GitHub.",
+  "email_h": "E-post",
+  "email_p": "Skriv på hvilket som helst språk.",
+  "copy": "Kopier",
+  "copied": "Kopiert",
+  "write": "Skriv en e-post",
+  "gh_h": "GitHub",
+  "gh_p": "Har du en GitHub-konto, kan du rapportere en feil offentlig.",
+  "gh_link": "Rapporter på GitHub",
+  "tips_h": "Lurt å ta med",
+  "tips": [
+   "Appversjonen din (raden Versjon i Innstillinger) og enheten din.",
+   "Hva du gjorde, og hva som skjedde.",
+   "Hvis appen viste en feil: Innstillinger → Rapporter et problem → Kopier detaljer, og lim det inn i e-posten. Det inneholder bare feilkoder, ingenting fra hvelvet ditt."
+  ],
+  "shot_h": "Sende et skjermbilde",
+  "shot_steps": [
+   "Åpne hvelvet ditt.",
+   "Hvis «Blokker skjermbilder» er på i Innstillinger, slå det av (det ber om Face ID, fingeravtrykk eller telefonens kode).",
+   "Ta skjermbildet.",
+   "Sjekk det og beskjær bort alt som er privat.",
+   "Hvis du slo av «Blokker skjermbilder», slå det på igjen."
+  ],
+  "shot_after": "Slå det på igjen når du er ferdig, og sjekk at skjermbildet ikke viser noe privat.",
+  "never": "Send aldri hvelvpassordet, gjenopprettingsnøkkelen eller noe fra hvelvet ditt. Vi vil aldri be om dem.",
+  "back": "Cozy Safe",
+  "switch": "Blokker skjermbilder"
+ }
+}

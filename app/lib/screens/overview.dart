@@ -124,11 +124,11 @@ class VaultOverview extends StatelessWidget {
           ]),
         );
     Widget title(String t) => Padding(
-          padding: const EdgeInsets.fromLTRB(6, 18, 6, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 18, 6, 10),
           child: Text(t, style: TextStyle(fontSize: CsType.footnote, fontWeight: FontWeight.w700, color: c.muted)),
         );
     return ListView(
-      padding: EdgeInsets.fromLTRB(Ui.groupSide, 0, Ui.groupSide, bottomPad),
+      padding: EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 0, Ui.groupSide, bottomPad),
       children: [
         ?header,
         if (onCategory != null && kinds.isNotEmpty) ...[
@@ -281,7 +281,7 @@ class OverviewTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(Ui.groupRadius),
       child: Container(
         decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Ui.groupRadius)),
-        padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 8, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -291,7 +291,7 @@ class OverviewTile extends StatelessWidget {
                 ItemMark(item: item, thumbnail: thumbnail, big: true),
                 // A picture's extension on its corner; a file's is in its mark already.
                 if (sectionOf(item) == VaultSection.library)
-                  Positioned(left: 6, bottom: 6, child: ExtensionTag(item.name)),
+                  PositionedDirectional(start: 6, bottom: 6, child: ExtensionTag(item.name)),
               ]),
             ),
             const SizedBox(height: 6),
@@ -328,7 +328,7 @@ class OverviewRow extends StatelessWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 12, 10),
         child: Row(
           children: [
             SizedBox.square(dimension: 46, child: ItemMark(item: item, thumbnail: thumbnail)),
@@ -430,7 +430,7 @@ class KindCard extends StatelessWidget {
             child: InkWell(
               onTap: () => onTap(k),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 10, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 10, 10),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
                     Container(

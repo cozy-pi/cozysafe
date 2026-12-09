@@ -212,7 +212,7 @@ class _Toast extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 52),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(icon == null ? 18 : 14, 6, actionLabel == null ? 18 : 6, 6),
+          padding: EdgeInsetsDirectional.fromSTEB(icon == null ? 18 : 14, 6, actionLabel == null ? 18 : 6, 6),
           child: Row(
             children: [
               if (icon != null) ...[Icon(icon, size: 20, color: ink), const SizedBox(width: 10)],

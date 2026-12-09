@@ -121,7 +121,7 @@ class _DeskTableState extends State<DeskTable> {
           child: Scrollbar(
             child: ListView.builder(
               key: const ValueKey('desk-table'),
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 16),
               itemExtent: DeskTable.rowHeight,
               itemCount: widget.items.length,
               itemBuilder: (context, i) {

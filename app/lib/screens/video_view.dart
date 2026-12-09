@@ -318,7 +318,7 @@ class _VideoViewScreenState extends State<VideoViewScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: GlassPill(
                             child: Padding(
-                              padding: const EdgeInsets.only(right: 16),
+                              padding: const EdgeInsetsDirectional.only(end: 16),
                               child: Row(
                                 children: [
                                   IconButton(
@@ -344,7 +344,7 @@ class _VideoViewScreenState extends State<VideoViewScreen> {
                           ),
                         ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+                        padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 8),
                         // The same bar as every item (ActionBar), dark glass over the video.
                         child: ActionBar(
                           onMedia: true,

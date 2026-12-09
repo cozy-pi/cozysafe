@@ -84,7 +84,7 @@ class StorageBar extends StatelessWidget {
                       Expanded(
                         flex: ((figures.size(k) * BigInt.from(1000)) ~/ total).toInt().clamp(1, 1000),
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 2),
+                          padding: const EdgeInsetsDirectional.only(end: 2),
                           child: ColoredBox(color: color),
                         ),
                       ),
@@ -114,7 +114,7 @@ class StorageScreen extends StatelessWidget {
         // Every part is listed, even empty: a row that comes and goes would move the rest.
         final parts = [...storageParts]..sort((a, b) => f.size(b.$1).compareTo(f.size(a.$1)));
         return ListView(
-          padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 28),
           children: [
             Text(l.storageUsed(fileSize(f.total), f.count),
                 key: const ValueKey('storage-total'), style: const TextStyle(fontSize: CsType.title2, fontWeight: FontWeight.w700)),
@@ -132,7 +132,7 @@ class StorageScreen extends StatelessWidget {
                     key: ValueKey('storage-$part'),
                     onTap: () => onOpen(part),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+                      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 10, 10),
                       child: Row(children: [
                         Container(
                           width: 32,

@@ -180,13 +180,13 @@ class _CoachTourState extends State<CoachTour> {
             : BorderSide.none,
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 14, 10, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(18, 14, 10, 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -213,13 +213,13 @@ class _CoachTourState extends State<CoachTour> {
             ),
             const SizedBox(height: 4),
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsetsDirectional.only(end: 8),
               child: Text(tip.body, style: const TextStyle(fontSize: CsType.subhead, height: 1.35)),
             ),
             if (tip.note case final note?) ...[
               const SizedBox(height: 10),
               Padding(
-                padding: const EdgeInsets.only(right: 8),
+                padding: const EdgeInsetsDirectional.only(end: 8),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -98,7 +98,7 @@ class TopSecretCompare extends StatelessWidget {
     final head = TextStyle(fontSize: CsType.footnote, fontWeight: FontWeight.w700, color: muted);
     return Container(
       key: const ValueKey('top-secret-compare'),
-      padding: const EdgeInsets.fromLTRB(16, 10, 8, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 8, 6),
       decoration: BoxDecoration(
         color: solidTint(context, ink.withValues(alpha: .06)),
         borderRadius: BorderRadius.circular(Ui.radius),
@@ -142,7 +142,7 @@ class TopSecretModePage extends StatelessWidget {
     final ink = Theme.of(context).colorScheme.onSurface;
     final on = TopSecretMode.on;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 28),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 28),
       children: [
         const Center(child: TopSecretMark(size: 64)),
         const SizedBox(height: 12),

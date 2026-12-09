@@ -20,7 +20,7 @@ class BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: EdgeInsets.fromLTRB(10, 6, 10, Ui.edge + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsetsDirectional.fromSTEB(10, 6, 10, Ui.edge + MediaQuery.paddingOf(context).bottom),
         child: Glass(
           radius: Ui.bar / 2,
           child: SizedBox(
@@ -106,7 +106,7 @@ class PinnedAction extends StatelessWidget {
             top: false,
             minimum: const EdgeInsets.only(bottom: 12),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(padding, 8, padding, 6),
+              padding: EdgeInsetsDirectional.fromSTEB(padding, 8, padding, 6),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -198,7 +198,7 @@ class ActionBar extends StatelessWidget {
     }
     if (!inset) return row;
     return Padding(
-      padding: EdgeInsets.fromLTRB(Ui.side, 6, Ui.side, Ui.edge + MediaQuery.paddingOf(context).bottom),
+      padding: EdgeInsetsDirectional.fromSTEB(Ui.side, 6, Ui.side, Ui.edge + MediaQuery.paddingOf(context).bottom),
       child: row,
     );
   }
@@ -234,6 +234,6 @@ class ViewerTopBar extends StatelessWidget {
       final t = Theme.of(context);
       row = Theme(data: t.copyWith(colorScheme: t.colorScheme.copyWith(onSurface: Colors.white)), child: row);
     }
-    return Padding(padding: const EdgeInsets.fromLTRB(10, 4, 10, 0), child: row);
+    return Padding(padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 0), child: row);
   }
 }

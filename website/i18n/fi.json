@@ -1,0 +1,171 @@
+{
+ "lang_label": "Kieli",
+ "home": {
+  "title": "Cozy Safe: avoimen lähdekoodin salattu holvi",
+  "desc": "Cozy Safe pitää muistiinpanosi, kuvasi, videosi, ääniviestisi, tiedostosi, salasanasi ja kaksivaiheisen tunnistautumisen koodisi salattuina omalla laitteellasi. Ei tiliä eikä Cozy Pin palvelinta. Ilmainen ja avointa lähdekoodia.",
+  "nav_how": "Miten se toimii",
+  "nav_dl": "Asenna",
+  "nav_src": "Lähdekoodi",
+  "h1": "Salattu holvi tiedostoillesi, muistiinpanoillesi ja salasanoillesi.",
+  "lead": "Muistiinpanot, kuvat, asiakirjat, salasanat ja kaksivaiheisen tunnistautumisen koodit salattuina laitteellasi. Tiliä tai palvelinta ei ole: Cozy Pillä ei ole kopiota tiedoistasi eikä avainta niihin.",
+  "btn": "Asenna",
+  "btn_for": "Asenna: {p}",
+  "btn_src": "Katso lähdekoodi",
+  "unlock": "Avaa",
+  "unlock_bio": "Avaa Face ID:llä",
+  "note": "<strong>Esiversio.</strong> Sovellus on uusi: käytä usein toimintoa <em>Varmuuskopioi tiedostoon</em> äläkä säilytä täällä minkään tärkeän ainoaa kopiota.",
+  "note_live": "Sovellus on uusi: käytä usein toimintoa <em>Varmuuskopioi tiedostoon</em> äläkä säilytä täällä minkään tärkeän ainoaa kopiota.",
+  "h_how": "Miten tietosi suojataan",
+  "p_how": "Varmuuskopiot ja synkronointi siirtävät vain salattua tietoa. Lähdekoodi on julkinen.",
+  "c1h": "Salattu laitteellasi",
+  "c1p": "Kohteet salataan laitteellasi ennen kuin ne tallennetaan holviin. Varmuuskopiot ja synkronoidut tiedot sisältävät vain salattua tietoa.",
+  "c2h": "Holvin salasana ja palautusavain",
+  "c2p": "Holvi salataan holvin salasanallasi ja satunnaisella 24 sanan palautusavaimella. Ilman palautusavainta tiedostojesi kopiolla ei voi arvata salasanaa.",
+  "c3h": "Avoin lähdekoodi",
+  "c3p": "Kuka tahansa voi lukea ja tarkistaa koodin (GPL-3.0). Asennuspaketit kootaan GitHub Actionsissa, ja niissä on alkuperätodistus, jonka voit tarkistaa.",
+  "h_lim": "Ennen kuin luotat siihen",
+  "l1h": "Palautusta ei ole",
+  "l1": [
+   "Jos menetät holvin salasanan tai sekä laitteesi että palautusavaimen, kukaan ei voi palauttaa tietojasi.",
+   "Valitse salasana, jonka muistat, esimerkiksi lyhyt lause."
+  ],
+  "l2h": "Mitä se ei voi tehdä",
+  "l2": [
+   "Sovellus on uusi, eikä sille ole tehty riippumatonta tietoturvatarkastusta. Varmuuskopioi tiedostoon usein.",
+   "Se ei voi suojata laitetta, jolla on jo haittaohjelma.",
+   "Kuka tahansa salasanan tietävä voi avata holvin."
+  ],
+  "h_dl": "Asenna",
+  "p_dl": "Ilmainen, ei tiliä.",
+  "mac": "Applen allekirjoittama ja notarisoima. Avaa levykuva ja vedä Cozy Safe Ohjelmat-kansioon.",
+  "win": "Ei vielä allekirjoitettu: jos SmartScreen varoittaa, valitse Lisätietoja ja sitten Suorita silti.",
+  "lin": "Pura ja suorita <code>./cozysafe</code>. Vaatii GTK 3:n ja libsecretin.",
+  "andr": "Allekirjoitettu Cozy Pin avaimella. Kun Android kysyy, salli selaimesi asentaa sovelluksia.",
+  "ios": "Testataan TestFlightissa, toistaiseksi vain kutsusta.",
+  "ios_store": "iPhonelle ja iPadille App Storesta.",
+  "andr_store": "Google Playsta. Sama sovellus tiedostona, Cozy Pin avaimella allekirjoitettuna, on alla.",
+  "win_store": "Asenna Microsoft Storesta. Sama sovellus tiedostona (ei vielä allekirjoitettu) on alla.",
+  "mac_store": "Asenna Mac App Storesta. Sama sovellus .dmg-tiedostona, Applen allekirjoittamana ja notarisoimana, on alla.",
+  "apk": "APK-tiedosto",
+  "get": "Asenna",
+  "soon": "Tulossa pian",
+  "verify": "Tarkista lataus vertaamalla sitä tiedostoon <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> tai suorita <code>gh attestation verify &lt;tiedosto&gt; -R cozy-pi/cozysafe</code>. Vanhemmat versiot löytyvät <a href=\"{REPO}/releases\">julkaisusivulta</a>.",
+  "f_by": "Tekijä",
+  "f_src": "Lähdekoodi",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Tietosuoja",
+  "h_see": "Mitä holvissa on",
+  "p_see": "Muistiinpanoja, kuvia, videoita, ääniviestejä ja mitä tahansa tiedostoja. Nämä ovat sovelluksen oikeita näkymiä esimerkkisisällöllä.",
+  "s_lock": "<strong>Aukeaa Face ID:llä, sormenjäljellä tai salasanalla.</strong> Lukitusnäyttö ei näytä mitään sisällöstä.",
+  "s_library": "<strong>Kuvat ja videot.</strong> Sovelluksen kameralla otettuja ei tallenneta kuvakirjastoosi.",
+  "s_notes": "<strong>Muistiinpanot.</strong> Oletuksena luettelot ja haku näyttävät vain otsikot; teksti näkyy, kun avaat muistiinpanon.",
+  "s_voice": "<strong>Ääniviestit</strong> salataan, kun lopetat nauhoituksen.",
+  "s_files": "<strong>Tiedostot.</strong> PDF:t, skannaukset ja kaikki muut tiedostot salattuina samassa holvissa.",
+  "s_group": "<strong>Ryhmät.</strong> Passikuva, sen skannaus ja muistiinpano yhdessä, avattavissa mistä tahansa osiosta.",
+  "s_settings": "<strong>Suojausta heikentävät asetukset vaativat Face ID:n, sormenjäljen tai puhelimen pääsykoodin.</strong> Tallennustilan käyttö näkyy myös täällä.",
+  "h_dev": "Puhelimessa ja tabletissa",
+  "d_mac": "<strong>macOS</strong> · myös Windows ja Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Ei Cozy Pin palvelinta",
+  "c4p": "Synkronoi suoraan toisen laitteesi kanssa samassa Wi‑Fi-verkossa tai oman Google Drivesi kautta. Sovelluksessa ei ole tiliä, mainoksia eikä analytiikkaa.",
+  "c5h": "Yksityinen näytöllä",
+  "c5p": "Salasanat ja palautusavain pysyvät piilossa, kunnes napautat Näytä. Kopioitu teksti tyhjennetään 60 sekunnin kuluttua, salasanat ja koodit 90 sekunnin kuluttua. Oletuksena holvi lukittuu, kun poistut sovelluksesta.",
+  "c6h": "Varmuuskopioi tiedostoon",
+  "c6p": "Varmuuskopioi yhteen salattuun tiedostoon ja säilytä se missä haluat. Uudella laitteella avaat sen palautusavaimellasi ja salasanallasi.",
+  "f_fb": "Palaute"
+ },
+ "privacy": {
+  "title": "Tietosuojakäytäntö · Cozy Safe",
+  "h1": "Tietosuojakäytäntö",
+  "updated": "Päivitetty viimeksi {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Lyhyesti",
+    [
+     "Cozy Safe ei kerää, lähetä eikä myy mitään tietojasi. Sovelluksessa ei ole tiliä, analytiikkaa, mainoksia eikä seurantaa.",
+     "Kaikki holviin laittamasi salataan laitteellasi. Emme voi lukea sitä, eikä meillä ole siitä kopiota."
+    ]
+   ],
+   [
+    "Mikä pysyy laitteellasi",
+    [
+     "Holvisi, muistiinpanosi, tiedostosi ja kuvasi, aina salattuina avaimilla, jotka johdetaan holvin salasanasta ja palautusavaimesta.",
+     "Sovelluksen asetukset, kuten kieli sekä vaalea tai tumma tila."
+    ]
+   ],
+   [
+    "Minne tietosi voivat mennä, vain jos itse valitset",
+    [
+     "Varmuuskopio on yksi salattu tiedosto, joka tallennetaan valitsemaasi paikkaan (esimerkiksi iCloud Drive, Google Drive tai Dropbox). Sinne kirjoitetaan vain salattua tietoa; valitsemasi palveluntarjoaja ei voi lukea sitä.",
+     "Synkronointi toisen laitteesi kanssa: kun aloitat ja sallit sen, holvin salattu tieto kulkee Wi-Fi-verkkosi kautta suoraan omalle laitteellesi. Mikään ei kulje meidän tai minkään palvelimen kautta.",
+     "Synkronointi Google Driven kautta: vain jos yhdistät Google-tilisi. Sovellus säilyttää silloin holvin salattua tietoa ”Cozy Safe” -kansiossa omassa Drivessasi ja näkee vain siellä itse tekemänsä tiedostot. Jos sallit automaattisen synkronoinnin (voit poistaa sen käytöstä tai rajata sen Wi-Fi-verkkoon), se päivittää kansiota, kun holvi on auki. Google näkee salatut tiedostot kokoineen ja aikoineen, ei koskaan kohteidesi nimiä tai sisältöä; mikään ei kulje kauttamme.",
+     "Kopio palautusavaimestasi (24 sanaa): kun luot holvin, sovellus tarjoutuu säilyttämään kopion iCloud-avainnipussasi (iPhone) tai Googlella (Android), jotta uusi tilillesi kirjautunut laite saa sanat takaisin. Se on päällä, ellet poista sitä käytöstä, eikä sitä koskaan säilytetä Huippusalaisessa tilassa olevalle holville. Apple tai Google säilyttää sen päästä päähän salattuna omalla tililläsi; se ei koskaan tule meille, eivätkä sanat yksinään avaa holvia: myös holvin salasana tarvitaan. Jos annat puhelimesi salasanojen hallinnan tallentaa holvin salasanan, sitä säilytetään siellä kyseisen palvelun ehtojen mukaisesti.",
+     "Kun jaat, viet tai avaat kohteen toisessa sovelluksessa, se sovellus saa salaamattoman kopion ja käsittelee sitä omien ehtojensa mukaisesti."
+    ]
+   ],
+   [
+    "Käyttöoikeudet",
+    [
+     "Kamera: vain kun avaat sen, ottaaksesi kuvia ja videoita suoraan holviin tai skannataksesi kaksivaiheisen tunnistautumisen QR-koodin. Niitä ei tallenneta kuvakirjastoosi.",
+     "Kuvakirjasto: vain kun lisäät sieltä kuvia tai videoita holviin, ja alkuperäisten poistamiseen jälkeenpäin, jos pyydät.",
+     "Mikrofoni: vain kun nauhoitat ääniviestiä tai videota sovelluksessa. Tallenteet menevät suoraan holviin.",
+     "Biometriikka: vain jos otat käyttöön avauksen Face ID:llä, Touch ID:llä tai sormenjäljellä. Biometriset tietosi eivät koskaan poistu laitteen suojatusta laitteistosta, eivätkä ne ole koskaan sovelluksen käytettävissä.",
+     "Paikallisverkko (iPhone) / internet (Android) / verkko (macOS): vain synkronointiin toisen laitteesi kanssa samassa Wi-Fi-verkossa, kun aloitat sen.",
+     "Internet (Google Drive): vain jos yhdistät Google Driven, kirjautuaksesi Googleen ja päästäksesi Driveesi."
+    ]
+   ],
+   [
+    "Tämä verkkosivusto",
+    [
+     "safe.cozypi.com on joukko staattisia sivuja, joita Cloudflare tarjoilee. Se ei aseta evästeitä eikä käytä analytiikkaa. Cloudflare voi säilyttää tavanomaisia teknisiä lokeja (kuten IP-osoitteen) tietoturvaa varten oman tietosuojakäytäntönsä mukaisesti. Lataukset tarjoilee GitHub."
+    ]
+   ],
+   [
+    "Lapset",
+    [
+     "Cozy Safea ei ole suunnattu alle 13-vuotiaille lapsille, eikä se kerää tietoja keneltäkään."
+    ]
+   ],
+   [
+    "Muutokset ja yhteystiedot",
+    [
+     "Jos tämä käytäntö muuttuu, uusi versio julkaistaan tällä sivulla uudella päivämäärällä.",
+     "Kysymykset: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safen tekee Cozy Pi, itsenäinen studio, ja sen lähdekoodi on julkisesti osoitteessa <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Palaute · Cozy Safe",
+  "h1": "Palaute",
+  "intro": "Lähetä ideoita, vikailmoituksia tai mitä tahansa, mikä oli hankalaa käyttää, sähköpostilla tai GitHubissa.",
+  "email_h": "Sähköposti",
+  "email_p": "Kirjoita millä kielellä tahansa.",
+  "copy": "Kopioi",
+  "copied": "Kopioitu",
+  "write": "Kirjoita sähköposti",
+  "gh_h": "GitHub",
+  "gh_p": "Jos sinulla on GitHub-tili, voit ilmoittaa viasta julkisesti.",
+  "gh_link": "Ilmoita GitHubissa",
+  "tips_h": "Hyvä mainita",
+  "tips": [
+   "Sovelluksesi versio (Versio-rivi Asetuksissa) ja laitteesi.",
+   "Mitä teit ja mitä tapahtui.",
+   "Jos sovellus näytti virheen: Asetukset → Ilmoita ongelmasta → Kopioi tiedot, ja liitä ne sitten sähköpostiin. Siinä on vain virhekoodeja, ei mitään holvistasi."
+  ],
+  "shot_h": "Kuvakaappauksen lähettäminen",
+  "shot_steps": [
+   "Avaa holvisi.",
+   "Jos ”Estä kuvakaappaukset” on päällä Asetuksissa, poista se käytöstä (se kysyy Face ID:tä, sormenjälkeä tai puhelimen pääsykoodia).",
+   "Ota kuvakaappaus.",
+   "Tarkista se ja rajaa pois kaikki yksityinen.",
+   "Jos poistit ”Estä kuvakaappaukset” -asetuksen käytöstä, ota se taas käyttöön."
+  ],
+  "shot_after": "Ota se taas käyttöön, kun olet valmis, ja tarkista, ettei kuvakaappauksessa näy mitään yksityistä.",
+  "never": "Älä koskaan lähetä holvin salasanaasi, palautusavaintasi tai mitään holvistasi. Emme koskaan pyydä niitä.",
+  "back": "Cozy Safe",
+  "switch": "Estä kuvakaappaukset"
+ }
+}

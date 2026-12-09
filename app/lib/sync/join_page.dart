@@ -156,7 +156,7 @@ class _ScanCodePageState extends State<ScanCodePage> with VaultLockAware {
     final preview = ScanCodePage.debugPreview ??
         (cam != null && cam.value.isInitialized ? CameraPreview(cam) : const ColoredBox(color: Colors.black));
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 20),
       child: Column(
         children: [
           Expanded(

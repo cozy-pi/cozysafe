@@ -259,7 +259,7 @@ class _TrashScreenState extends State<TrashScreen> {
               // Select is its only entry: none while selecting is hidden (hidden_features.dart).
               if (selectShown && !_selecting && items != null && items.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(right: Ui.side - 4),
+                  padding: const EdgeInsetsDirectional.only(end: Ui.side - 4),
                   child: GlassButton(
                     key: const ValueKey('trash-more'),
                     icon: Icons.more_horiz,
@@ -343,7 +343,7 @@ class _TrashScreenState extends State<TrashScreen> {
       );
     }
     return SliverPadding(
-      padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 4),
+      padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 0, _gutter, 4),
       sliver: SliverGrid(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: cols, mainAxisSpacing: 2, crossAxisSpacing: 2),
       delegate: SliverChildBuilderDelegate(
@@ -379,7 +379,7 @@ class _TrashScreenState extends State<TrashScreen> {
     final c = CsColors.of(context);
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 0, _gutter, 4),
         child: Material(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(_cardRadius),
@@ -427,7 +427,7 @@ class _Summary extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final bytes = items.fold<BigInt>(BigInt.zero, (a, i) => a + i.sizeBytes);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 0, _gutter, 8),
       child: Text('${l.itemsCount(items.length)} · ${fileSize(bytes)}',
           key: const ValueKey('trash-count'),
           maxLines: 1,
@@ -446,7 +446,7 @@ class _Lead extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = CsColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_gutter, 4, _gutter, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 4, _gutter, 0),
       child: Row(
         children: [
           Icon(Icons.auto_delete_rounded, size: 18, color: c.muted),
@@ -474,7 +474,7 @@ class _PartTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = CsColors.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(_gutter, 26, _gutter, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 26, _gutter, 0),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           if (note != null) ...[Icon(Icons.devices_rounded, size: 20, color: c.muted), const SizedBox(width: 8)],
@@ -496,7 +496,7 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(_gutter, 18, _gutter, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(_gutter, 18, _gutter, 8),
         child: Text.rich(
           TextSpan(children: [
             TextSpan(text: text),
@@ -611,10 +611,10 @@ class _Tile extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(left: 5, bottom: 4, child: _DaysLeft(days)),
+            PositionedDirectional(start: 5, bottom: 4, child: _DaysLeft(days)),
             if (video)
-              Positioned(
-                right: 5,
+              PositionedDirectional(
+                end: 5,
                 bottom: 5,
                 child: Row(
                   key: const ValueKey('trash-video-mark'),
@@ -629,16 +629,16 @@ class _Tile extends StatelessWidget {
               ),
             // Deleted on another device: a mark, so it is told apart.
             if (held)
-              const Positioned(
-                left: 5,
+              const PositionedDirectional(
+                start: 5,
                 top: 5,
                 child: Icon(Icons.devices_rounded, key: ValueKey('trash-held'), size: 18, color: Colors.white, shadows: _shadow),
               ),
             if (selected) const ColoredBox(color: Color(0x40FFFFFF)),
             if (selecting)
-              Positioned(
+              PositionedDirectional(
                 top: 5,
-                right: 5,
+                end: 5,
                 child: Icon(selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
                     size: 22, color: Colors.white, shadows: _shadow),
               ),

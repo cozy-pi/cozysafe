@@ -86,12 +86,12 @@ class _ReopenVaultScreenState extends State<ReopenVaultScreen> {
 
     Widget note(String text, {Key? key}) => Padding(
           key: key,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
           child: Text(text, style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.4)),
         );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.groupSide, 32),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.groupSide, 32),
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -163,7 +163,7 @@ class _ReopenVaultScreenState extends State<ReopenVaultScreen> {
         // 4. The steps on a new phone: the words and the password open, the contents come
         // from a copy (Drive, a backup file, another device).
         Padding(
-          padding: const EdgeInsets.fromLTRB(4, 28, 4, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 28, 4, 8),
           child: Text(l.reopenStepsTitle, style: const TextStyle(fontSize: CsType.headline, fontWeight: FontWeight.w600)),
         ),
         for (final (i, step) in [
@@ -173,7 +173,7 @@ class _ReopenVaultScreenState extends State<ReopenVaultScreen> {
         ].indexed)
           Padding(
             key: ValueKey('reopen-step-$i'),
-            padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 6),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(width: 24, child: Text('${i + 1}.', style: const TextStyle(fontSize: CsType.body))),
               Expanded(child: Text(step, style: const TextStyle(fontSize: CsType.body, height: 1.35))),

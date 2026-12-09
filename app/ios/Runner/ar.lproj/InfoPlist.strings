@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "الصور التي تلتقطها تذهب مباشرة إلى خزنتك المشفّرة. وتقرأ الكاميرا أيضًا رموز QR لتسجيل الدخول بخطوتين.";
+"NSFaceIDUsageDescription" = "افتح خزنتك باستخدام Face ID.";
+"NSLocalNetworkUsageDescription" = "زامِن خزنتك مع جهازك الآخر على شبكة Wi-Fi نفسها، فقط عندما تبدأ ذلك بنفسك. لا يستطيع الجهاز الآخر الانضمام إلا إذا كانت لديه هذه الخزنة ويعرف الرمز المؤقت الذي تعرضه له. كل ما يُرسَل مشفّر.";
+"NSMicrophoneUsageDescription" = "المذكرات الصوتية التي تسجّلها تذهب مباشرة إلى خزنتك المشفّرة.";
+"NSPhotoLibraryUsageDescription" = "انقل الصور والفيديوهات إلى خزنتك المشفّرة، وأزِل الأصول من تطبيق الصور إن أردت.";

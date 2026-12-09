@@ -279,7 +279,9 @@ that offers either checks its switch.
 - [ ] Looked at the mockup in light **and** dark, on the iPhone frame (430 wide). A bar
       or row of buttons is also shot at 393 wide (iPhone 15/16): the note's format bar
       overflowed there unseen (2026-11-05).
-- [ ] Any new word is in all 25 languages.
+- [ ] Any new word is in all 45 languages.
+- [ ] Right to left (ar, he, ur) still reads: sides in `EdgeInsetsDirectional`, `AlignmentDirectional`,
+      `PositionedDirectional` (start/end), never left/right, unless the place is a measured position on screen.
 - [ ] Mockup approved by the owner before release.
 
 ## 7. Names

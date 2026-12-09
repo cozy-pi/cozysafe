@@ -681,7 +681,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         builder: (context, _, _) => ListView(
           key: ValueKey('settings-page-${page.name}'),
           controller: scroll,
-          padding: const EdgeInsets.fromLTRB(Ui.groupSide, 4, Ui.groupSide, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 4, Ui.groupSide, 28),
           children: _children(AppLocalizations.of(context), page),
         ),
       ),
@@ -867,7 +867,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: ListView(
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(Ui.groupSide, 4, Ui.groupSide, 28),
+        padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 4, Ui.groupSide, 28),
         children: [
           ..._children(l, _page),
         ],
@@ -1361,7 +1361,7 @@ class _TopSecretCard extends StatelessWidget {
           key: const ValueKey('top-secret-row'),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 10, 14),
             child: Row(children: [
               const TopSecretMark(size: 34),
               const SizedBox(width: 12),
@@ -1546,7 +1546,7 @@ class SettingsRow extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 46),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 8, 12, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(14, 8, 12, 8),
           // What sits at the row's end (a button, a three-way switch) takes at most this
           // much of the row, and wraps or shrinks inside it: in French or Russian it used
           // to squeeze the name into a few letters per line.

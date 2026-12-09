@@ -50,7 +50,7 @@ class FormColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     final form = Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(Ui.side, 24, Ui.side, 32),
+        padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 24, Ui.side, 32),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: Column(

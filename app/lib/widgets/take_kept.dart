@@ -66,7 +66,7 @@ class _TakeKept extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = CsColors.of(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(22, 4, 22, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

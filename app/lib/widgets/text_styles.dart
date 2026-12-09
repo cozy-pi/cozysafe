@@ -129,7 +129,7 @@ class CodeCard extends StatelessWidget {
     final spans = json ? _jsonSpans(text, ink) : [TextSpan(text: text)];
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
       decoration: BoxDecoration(color: ink.withValues(alpha: .06), borderRadius: BorderRadius.circular(Ui.radius)),
       child: SelectableText.rich(
         TextSpan(style: _mono.copyWith(color: ink), children: spans),
@@ -259,7 +259,7 @@ class _MarkdownLiteState extends State<MarkdownLite> {
       } else if (t.startsWith('> ')) {
         blocks.add(Container(
           margin: const EdgeInsets.symmetric(vertical: 4),
-          padding: const EdgeInsets.only(left: 14),
+          padding: const EdgeInsetsDirectional.only(start: 14),
           decoration: BoxDecoration(border: Border(left: BorderSide(color: ink.withValues(alpha: .25), width: 3))),
           child: para(t.substring(2), style: body.copyWith(color: muted, fontStyle: FontStyle.italic)),
         ));
@@ -285,7 +285,7 @@ class _MarkdownLiteState extends State<MarkdownLite> {
         );
         final toggle = widget.onToggle;
         blocks.add(Padding(
-          padding: EdgeInsets.only(left: 2.0 + indent * 18),
+          padding: EdgeInsetsDirectional.only(start: 2.0 + indent * 18),
           child: toggle == null
               ? Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: row)
               : Semantics(
@@ -300,7 +300,7 @@ class _MarkdownLiteState extends State<MarkdownLite> {
       } else if (_list.firstMatch(t) case final m?) {
         final mark = RegExp(r'^\d').hasMatch(m.group(1)!) ? m.group(1)! : '•';
         blocks.add(Padding(
-          padding: EdgeInsets.only(left: 4.0 + indent * 18, top: 2, bottom: 2),
+          padding: EdgeInsetsDirectional.only(start: 4.0 + indent * 18, top: 2, bottom: 2),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

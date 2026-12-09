@@ -64,7 +64,7 @@ class ChoiceCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 10, 14),
             child: Row(
               children: [
                 Container(
@@ -156,7 +156,7 @@ class StepPage extends StatelessWidget {
     final content = scroll
         ? LayoutBuilder(
             builder: (context, box) => SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(Ui.side, 8, Ui.side, 16),
+              padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 8, Ui.side, 16),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: math.max(0, box.maxHeight - 24)),
                 child: Column(
@@ -173,7 +173,7 @@ class StepPage extends StatelessWidget {
             ),
           )
         : Padding(
-            padding: const EdgeInsets.fromLTRB(Ui.side, 8, Ui.side, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 8, Ui.side, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...head, Expanded(child: body)]),
           );
     return SafeArea(
@@ -183,7 +183,7 @@ class StepPage extends StatelessWidget {
           // Back sits with the main button; on top only when the page has no button.
           if ((onBack != null && actions.isEmpty) || count > 1)
             Padding(
-              padding: const EdgeInsets.fromLTRB(Ui.groupSide, 8, Ui.side, 4),
+              padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 8, Ui.side, 4),
               child: Row(
                 children: [
                   if (onBack != null && actions.isEmpty)

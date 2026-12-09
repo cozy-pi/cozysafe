@@ -709,7 +709,6 @@ void main() {
     }
   });
   _screen('lock-wrong-twice-nobio', 'Màn khoá · sai mật khẩu lần thứ hai, máy không có/không bật Face ID (Windows, Linux…)', lock,
-      change: 'MỚI: gợi ý tìm mật khẩu trong trình quản lý mật khẩu (mục cozypi.com) và nói thật là không ai đặt lại được', marks: [() => find.byKey(const ValueKey('lock-forgot-hint'))],
       setup: () => BiometricUnlock.debugKind = null,
       act: (t) async {
     for (final wrong in ['mat khau sai mot', 'mat khau sai hai']) {
@@ -734,7 +733,6 @@ void main() {
   _screen('lock-fingerprint', 'Màn khoá · máy dùng vân tay', lock,
       setup: () => BiometricUnlock.debugKind = BiometricKind.fingerprint);
   _screen('lock-menu', 'Màn khoá · nút ⋯', lock,
-      change: 'ĐỔI: “Khôi phục két” (trước: “Khôi phục từ bản sao lưu”, dù bên trong có cả Từ máy khác, Google Drive)', marks: [() => find.byKey(const ValueKey('lock-restore'))],
       act: (t) => t.tap(find.byKey(const ValueKey('more-button'))));
   // A sync that went on as the vault locked (owner 2026-10-26): how far it is.
   _screen('lock-sync-drive', 'Màn khoá · đồng bộ Google Drive vẫn chạy (40%)', lock,
@@ -1003,14 +1001,35 @@ void main() {
   _screen('tabs-fr', 'Thanh dưới · tiếng Pháp (chữ dài)', () => homeIn('fr'), section: 'note');
   _screen('tabs-fr-file', 'Thanh dưới · tiếng Pháp · đang ở Fichiers', () => homeIn('fr'), section: 'file');
   _screen('tabs-vi', 'Thanh dưới · tiếng Việt', home, section: 'note');
-  // The ten languages of 1.1.3: the overview in each (the test machine may lack a
-  // Devanagari or Greek font: boxes there are the machine, not the app).
+  // Every language: the overview in each (the test machine may lack an Indic, Arabic or
+  // Hebrew font: boxes there are the machine, not the app).
+  Widget inLang(String code, Widget Function() screen) => Builder(
+      builder: (context) => Localizations.override(context: context, locale: Locale(code), child: screen()));
   for (final (code, name) in const [
     ('nl', 'tiếng Hà Lan'), ('sv', 'tiếng Thuỵ Điển'), ('pl', 'tiếng Ba Lan'), ('cs', 'tiếng Séc'),
     ('ro', 'tiếng Romania'), ('hu', 'tiếng Hungary'), ('el', 'tiếng Hy Lạp'), ('uk', 'tiếng Ukraina'),
     ('hi', 'tiếng Hindi'), ('ms', 'tiếng Malay'),
   ]) {
+    _screen('lang-$code', 'Tổng quan · $name', () => homeIn(code), section: 'home');
+  }
+  // The twenty of 1.1.4.
+  for (final (code, name) in const [
+    ('ca', 'tiếng Catalan'), ('da', 'tiếng Đan Mạch'), ('nb', 'tiếng Na Uy'), ('fi', 'tiếng Phần Lan'),
+    ('sk', 'tiếng Slovakia'), ('sl', 'tiếng Slovenia'), ('hr', 'tiếng Croatia'), ('fil', 'tiếng Filipino'),
+    ('ar', 'tiếng Ả Rập (phải sang trái)'), ('he', 'tiếng Do Thái (phải sang trái)'), ('ur', 'tiếng Urdu (phải sang trái)'),
+    ('mr', 'tiếng Marathi'), ('bn', 'tiếng Bengali'), ('pa', 'tiếng Punjab'), ('gu', 'tiếng Gujarat'), ('or', 'tiếng Odia'),
+    ('ta', 'tiếng Tamil'), ('te', 'tiếng Telugu'), ('kn', 'tiếng Kannada'), ('ml', 'tiếng Malayalam'),
+  ]) {
     _screen('lang-$code', 'Tổng quan · $name', () => homeIn(code), section: 'home', change: 'MỚI: $name');
+  }
+  // Right to left: the layout mirrors (back arrow, tile corners, rows, the bar).
+  for (final (code, name) in const [('ar', 'tiếng Ả Rập'), ('he', 'tiếng Do Thái'), ('ur', 'tiếng Urdu')]) {
+    _screen('rtl-$code-library', 'Thư viện · $name', () => homeIn(code), section: 'library',
+        change: 'MỚI: $name, bố cục lật phải sang trái (ô, sao yêu thích, thanh dưới)');
+    _screen('rtl-$code-note', 'Ghi chú · $name', () => homeIn(code), section: 'note', change: 'MỚI: $name, danh sách lật phải sang trái');
+    _screen('rtl-$code-settings', 'Cài đặt · $name', () => inLang(code, () => settings(vault)),
+        change: 'MỚI: $name, Cài đặt lật phải sang trái (mũi tên, công tắc)');
+    _screen('rtl-$code-lock', 'Màn khoá · $name', () => inLang(code, lock), change: 'MỚI: $name, màn khoá');
   }
   _screen('home-scrolled', 'Trang chủ · kéo xuống', home, section: 'home', act: (t) async {
     await t.drag(find.byType(Scrollable).first, const Offset(0, -500));
@@ -1726,7 +1745,6 @@ void main() {
       setup: () => TopSecretMode.debugClosesItself = true);
   _screen('ts-close-app', 'iPhone/iPad sau khi bật: đóng app rồi mở lại', () => const CloseAppPage(on: true));
   _screen('new-vault-mode', 'Tạo két đầu tiên · bước 1: chọn chế độ, "đổi được sau"',
-      change: 'ĐỔI: chọn sẵn Riêng tư, bấm Tiếp được ngay (trước: không chọn gì, nút Tiếp mờ)', marks: [() => find.byKey(const ValueKey('mode-everyday'))],
       () => const NewVaultScreen(libraryDir: '', first: true),
       setup: () => NewVaultScreen.debugWords = List.filled(24, 'word').join(' '),);
   _screen('new-vault-mode-ts', 'Tạo két đầu tiên · chọn Tuyệt mật', () => const NewVaultScreen(libraryDir: '', first: true),
@@ -1828,9 +1846,9 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('sync-local-row', 'Đồng bộ: Google Drive · Mạng nội bộ · Các lần kết nối', () => page('Đồng bộ', SyncScreen(libraryDir: '', onSynced: () {})), setup: () => SyncScreen.debugDrive = true,
-      change: 'MỚI: một dòng dưới mỗi cách đồng bộ, nói khi nào nên chọn', marks: [() => find.byKey(const ValueKey('sync-drive-note')), () => find.byKey(const ValueKey('sync-local-note'))]);
+);
   _screen('sync-local', 'Đồng bộ → Mạng nội bộ: Đồng bộ với két trên máy khác · Thiết lập máy mới', () => page('Đồng bộ', SyncScreen(libraryDir: '', onSynced: () {})),
-      change: 'ĐỔI (tiếng Việt): “Đồng bộ với két trên máy khác” (trước: “Đồng bộ với két cũ”, dịch sai)', marks: [() => find.byKey(const ValueKey('sync-nearby'))], act: (t) async {
+ act: (t) async {
     await t.tap(find.byKey(const ValueKey('sync-local')));
     await t.pumpAndSettle();
   });
@@ -1840,9 +1858,9 @@ void main() {
   Widget added(List<SyncEvent> events) => page('Từ máy khác', SyncProgress(restoring: true, events: Stream.fromIterable(events), onSynced: () {}, waiting: const AddCodeSearching()));
   _screen('add-code-waiting', 'Máy cũ · Thiết lập máy mới: chờ máy mới tìm tới (2 phút)', invite, setup: () => InvitePage.debugSeconds = 107);
   _screen('add-code-searching', 'Máy mới · Khôi phục → Từ máy khác: tìm máy cũ trên Wi-Fi', () => added(const []),
-      change: 'MỚI: nói phải làm gì ở máy cũ (trước: chỉ có hình và nút Huỷ)', marks: [() => find.byKey(const ValueKey('add-code-how'))], setup: () => AddCodeSearching.debugLate = false);
+ setup: () => AddCodeSearching.debugLate = false);
   _screen('add-code-searching-late', 'Máy mới · tìm máy cũ đã 20 giây chưa thấy', () => added(const []),
-      change: 'MỚI: sau 20 giây chưa thấy: nhắc cùng Wi‑Fi (iPhone: thêm quyền Mạng cục bộ)', marks: [() => find.byKey(const ValueKey('add-code-late'))], setup: () => AddCodeSearching.debugLate = true);
+ setup: () => AddCodeSearching.debugLate = true);
   _screen('add-code-shown', 'Máy mới · đã tìm thấy máy cũ: hiện mã 8 số để gõ trên máy cũ', () => added([_named(SyncStep.addCode, '12345678', 0)]));
   _screen('add-code-entry', 'Máy cũ · máy mới đã nối: gõ 8 số máy mới đang hiện', invite,
       setup: () {
@@ -1985,7 +2003,6 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('key-backup-ask', 'Bật Giữ 24 từ trong iCloud Keychain: hỏi lại, nói rõ đánh đổi', () => settings(vault),
-      change: 'ĐỔI: nói rõ iCloud chỉ giữ 24 từ; vẫn cần bản sao lưu hay bản đồng bộ của két',
       setup: () {
     SettingsScreen.debugSyncLog = const [];
     KeyBackup.debugSupported = true;
@@ -2075,7 +2092,7 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('backup-nudge', 'Tổng quan · két chưa sao lưu lần nào, không đồng bộ', home, section: 'home',
-      change: 'ĐỔI: két chưa từng sao lưu/đồng bộ được nhắc ngay từ mục đầu tiên (trước: chờ 3 ngày)', marks: [() => find.byKey(const ValueKey('backup-nudge'))], setup: () => Prefs.write('last-backup', ''));
+ setup: () => Prefs.write('last-backup', ''));
   _screen('backup-nudge-old', 'Thư viện · lần sao lưu cuối đã 45 ngày, không đồng bộ', home, section: 'library',
       setup: () => Prefs.write('last-backup', '${_now - 45 * 86400000}'));
   _screen('mac-backup-nudge', 'MacBook · Tổng quan · chưa sao lưu lần nào', home, section: 'home', size: const Size(1440, 900), setup: () => Prefs.write('last-backup', ''));
@@ -2134,7 +2151,7 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('settings-language', 'Cài đặt · Ngôn ngữ', () => settings(vault),
-      change: 'MỚI: thêm 10 ngôn ngữ — Hà Lan, Thuỵ Điển, Ba Lan, Séc, Romania, Hungary, Hy Lạp, Ukraina, Hindi, Malay (25 tất cả)',
+      change: 'MỚI: thêm 20 ngôn ngữ (45 tất cả), có Ả Rập, Do Thái, Urdu viết phải sang trái',
       act: (t) async {
     await t.scrollUntilVisible(find.byKey(const ValueKey('language-row')), 200, scrollable: find.byType(Scrollable).first);
     await t.drag(find.byType(Scrollable).first, const Offset(0, 250));
@@ -2166,11 +2183,6 @@ void main() {
   for (final (i, (name, caption)) in madeTips.indexed) {
     _screen('tip-made-${i + 1}-$name', 'Hướng dẫn nhanh sau khi tạo két · ${i + 1}/10: $caption',
         () => const VaultHomeScreen(libraryDir: '', vault: vault, tour: TourKind.created),
-        change: switch (name) {
-          'add' => 'ĐỔI: kể cả mật khẩu và mã xác thực 2 lớp',
-          'items' => 'ĐỔI: bỏ “giữ rồi kéo để chọn nhiều” (tính năng đang ẩn)',
-          _ => null,
-        },
         section: 'library',
         setup: () {
           CoachTour.debugStart = i;
@@ -2653,7 +2665,6 @@ void main() {
   // A vault in a few taps (owner 2026-11-05): the words with their cloud copy, then the
   // password last, which makes the vault.
   _screen('new-vault-words', 'Tạo két · 24 từ, bản sao iCloud Keychain bật sẵn', () => const NewVaultScreen(libraryDir: '', first: true),
-      change: 'ĐỔI: tiêu đề “Khoá khôi phục: 24 từ”; nói rõ 24 từ là chìa khoá, không phải bản sao — cài lại app vẫn cần một bản sao của két',
       setup: useWords);
   _screen('new-vault-words-google', 'Tạo két · Android: bản sao với Google', () => const NewVaultScreen(libraryDir: '', first: true),
       setup: () {

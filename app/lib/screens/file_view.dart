@@ -494,7 +494,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
   /// The actions at the bottom, as in every viewer (owner 2026-10-29): [first] on the left
   /// (Send, or Open with for a file the app does not draw), Info (and Open as text) in the
   /// middle, Delete on the right. Back and ⋯ are on top ([_moreButton]).
-  Widget _barIn(AppLocalizations l) => Padding(padding: const EdgeInsets.fromLTRB(10, 6, 10, 0), child: _bar(l, inset: false));
+  Widget _barIn(AppLocalizations l) => Padding(padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 0), child: _bar(l, inset: false));
 
   Widget _bar(AppLocalizations l, {List<Widget>? first, bool inset = true}) {
     final lead = first ?? [BarIcon(key: const ValueKey('file-send'), icon: Icons.ios_share, tooltip: l.sendOut, onTap: _busy ? null : _open)];
@@ -517,7 +517,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
   /// ⋯ on the right of the header: the item's menu, over this page.
   List<Widget> _moreButton(AppLocalizations l) => [
         Padding(
-          padding: const EdgeInsets.only(right: Ui.side - 4),
+          padding: const EdgeInsetsDirectional.only(end: Ui.side - 4),
           child: Builder(
             builder: (b) => GlassButton(
                 key: const ValueKey('file-more'), icon: Icons.more_horiz, tooltip: l.more, onTap: _busy ? null : () => _more(b)),
@@ -607,7 +607,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 10, 24, 6),
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 10, 24, 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -635,7 +635,7 @@ class _FileViewScreenState extends State<FileViewScreen> {
                     } catch (_) {} // not valid JSON: shown as it is
                   }
                   return ListView(
-                    padding: const EdgeInsets.fromLTRB(24, 10, 24, 24),
+                    padding: const EdgeInsetsDirectional.fromSTEB(24, 10, 24, 24),
                     children: [
                       if (cut)
                         Padding(

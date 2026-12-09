@@ -28,7 +28,7 @@ Future<T> whileWorking<T>(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Ui.radius),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+            padding: const EdgeInsetsDirectional.fromSTEB(22, 20, 22, 20),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
               const SizedBox(width: 14),

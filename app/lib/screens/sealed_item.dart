@@ -44,7 +44,7 @@ Future<void> showSealedItem(
     title: shownName(l, item),
     builder: (context) => StatefulBuilder(builder: (context, set) => Padding(
       key: const ValueKey('sealed-item'),
-      padding: const EdgeInsets.fromLTRB(22, 0, 22, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

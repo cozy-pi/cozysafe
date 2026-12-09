@@ -101,7 +101,7 @@ Future<T?> askCard<T>(
       dismissible: dismissible,
       builder: (context) => SingleChildScrollView(
         key: boxKey,
-        padding: const EdgeInsets.fromLTRB(22, 4, 22, 14),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 14),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -179,7 +179,7 @@ class _PromptState extends State<_Prompt> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -240,7 +240,7 @@ class AskSheetBody<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(Ui.side, 20, Ui.side, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 20, Ui.side, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

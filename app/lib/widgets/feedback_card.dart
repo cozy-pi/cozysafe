@@ -29,7 +29,7 @@ Future<void> openFeedback(BuildContext context) async {
     closeButton: true,
     builder: (context) => Padding(
       key: const ValueKey('feedback-card'),
-      padding: const EdgeInsets.fromLTRB(22, 0, 22, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

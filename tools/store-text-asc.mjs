@@ -26,6 +26,9 @@ const LOCALE = {
   en: 'en-US', vi: 'vi', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', id: 'id', it: 'it', ja: 'ja', ko: 'ko',
   pt: 'pt-BR', ru: 'ru', th: 'th', tr: 'tr', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant',
   nl: 'nl-NL', sv: 'sv', pl: 'pl', cs: 'cs', ro: 'ro', hu: 'hu', el: 'el', uk: 'uk', hi: 'hi', ms: 'ms',
+  ca: 'ca', da: 'da', nb: 'no', fi: 'fi', sk: 'sk', sl: 'sl-SI', hr: 'hr', ar: 'ar-SA', he: 'he', ur: 'ur-PK',
+  mr: 'mr-IN', bn: 'bn-BD', pa: 'pa-IN', gu: 'gu-IN', or: 'or-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN',
+  // fil: the App Store has no Filipino page; Play and the website do.
 };
 const EDITABLE = ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED', 'INVALID_BINARY'];
 
@@ -65,6 +68,7 @@ async function api(method, path, body) {
 const texts = {};
 for (const f of readdirSync('store/text').filter((f) => f.endsWith('.json')).sort()) {
   const lang = f.slice(0, -5);
+  if (lang === 'fil') continue; // no Filipino on the App Store
   if (!LOCALE[lang]) throw new Error(`store/text/${f}: no App Store locale for "${lang}"`);
   texts[LOCALE[lang]] = JSON.parse(readFileSync(`store/text/${f}`, 'utf8'));
 }

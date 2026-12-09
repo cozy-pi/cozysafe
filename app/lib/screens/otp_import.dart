@@ -303,7 +303,7 @@ class _OtpImportScreenState extends State<OtpImportScreen> with VaultLockAware {
           ]),
         if (batch.skipped > 0)
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 12, 4, 0),
             child: Text(l.importGaSkipped(batch.skipped),
                 key: const ValueKey('ga-skipped'), style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.35)),
           ),
@@ -331,7 +331,7 @@ class _ImportRow extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 58),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 6, 16, 6),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 16, 6),
           child: Row(children: [
             Checkbox(value: picked, onChanged: onTap == null ? null : (_) => onTap!()),
             const SizedBox(width: 4),

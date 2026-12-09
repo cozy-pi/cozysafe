@@ -1,0 +1,171 @@
+{
+ "lang_label": "Jezik",
+ "home": {
+  "title": "Cozy Safe: šifrirani trezor otvorenog koda",
+  "desc": "Cozy Safe čuva vaše bilješke, fotografije, videozapise, glasovne bilješke, datoteke, lozinke i dvofaktorske kôdove šifrirane na vašem uređaju. Bez računa i bez poslužitelja tvrtke Cozy Pi. Besplatno i otvorenog koda.",
+  "nav_how": "Kako radi",
+  "nav_dl": "Instaliraj",
+  "nav_src": "Izvorni kôd",
+  "h1": "Šifrirani trezor za vaše datoteke, bilješke i lozinke.",
+  "lead": "Bilješke, fotografije, dokumenti, lozinke i dvofaktorski kôdovi, šifrirani na vašem uređaju. Nema računa ni poslužitelja: Cozy Pi nema kopiju vaših podataka ni ključ za njih.",
+  "btn": "Instaliraj",
+  "btn_for": "Instaliraj za {p}",
+  "btn_src": "Pogledaj izvorni kôd",
+  "unlock": "Otključaj",
+  "unlock_bio": "Otključaj pomoću Face ID-ja",
+  "note": "<strong>Pretpregled.</strong> Aplikacija je nova: često koristite <em>Sigurnosna kopija u datoteku</em> i ne čuvajte ovdje jedinu kopiju ničega važnog.",
+  "note_live": "Aplikacija je nova: često koristite <em>Sigurnosna kopija u datoteku</em> i ne čuvajte ovdje jedinu kopiju ničega važnog.",
+  "h_how": "Kako su vaši podaci zaštićeni",
+  "p_how": "Sigurnosne kopije i sinkronizacija prenose samo šifrirane podatke. Izvorni kôd je javan.",
+  "c1h": "Šifrirano na vašem uređaju",
+  "c1p": "Stavke se šifriraju na vašem uređaju prije nego što se spreme u trezor. Sigurnosne kopije i sinkronizirani podaci sadrže samo šifrirane podatke.",
+  "c2h": "Lozinka trezora plus Ključ za oporavak",
+  "c2p": "Trezor je šifriran vašom lozinkom trezora i nasumičnim Ključem za oporavak od 24 riječi. Bez Ključa za oporavak kopija vaših datoteka ne može se iskoristiti za pogađanje lozinke.",
+  "c3h": "Otvoreni kôd",
+  "c3p": "Svatko može čitati i provjeriti kôd (GPL-3.0). Instalacijski paketi izrađuju se na GitHub Actions i nose potvrdu podrijetla koju možete provjeriti.",
+  "h_lim": "Prije nego što se oslonite na njega",
+  "l1h": "Nema oporavka",
+  "l1": [
+   "Ako izgubite lozinku trezora ili i uređaj i Ključ za oporavak, nitko vam ne može vratiti podatke.",
+   "Odaberite lozinku koju možete zapamtiti, na primjer kratku rečenicu."
+  ],
+  "l2h": "Što ne može",
+  "l2": [
+   "Aplikacija je nova i još nije prošla neovisnu sigurnosnu reviziju. Često radite sigurnosnu kopiju u datoteku.",
+   "Ne može zaštititi uređaj na kojem već postoji zlonamjerni softver.",
+   "Svatko tko zna lozinku može otvoriti trezor."
+  ],
+  "h_dl": "Instaliraj",
+  "p_dl": "Besplatno, račun nije potreban.",
+  "mac": "Potpisao i ovjerio Apple. Otvorite sliku diska i povucite Cozy Safe u Aplikacije.",
+  "win": "Još nije potpisano: ako vas SmartScreen upozori, odaberite Više informacija, a zatim Svejedno pokreni.",
+  "lin": "Raspakirajte i pokrenite <code>./cozysafe</code>. Potrebni su GTK 3 i libsecret.",
+  "andr": "Potpisano ključem Cozy Pi. Kad Android pita, dopustite pregledniku instaliranje aplikacija.",
+  "ios": "Testira se na TestFlightu, zasad samo uz pozivnicu.",
+  "ios_store": "Za iPhone i iPad, iz App Storea.",
+  "andr_store": "S Google Playa. Ista aplikacija kao datoteka, potpisana ključem Cozy Pi, nalazi se ispod.",
+  "win_store": "Instalirajte iz Microsoft Storea. Ista aplikacija kao datoteka (još nije potpisana) nalazi se ispod.",
+  "mac_store": "Instalirajte iz Mac App Storea. Ista aplikacija kao .dmg, potpisana i ovjerena od Applea, nalazi se ispod.",
+  "apk": "APK datoteka",
+  "get": "Instaliraj",
+  "soon": "Uskoro",
+  "verify": "Da provjerite preuzimanje, usporedite ga s <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ili pokrenite <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Starije verzije nalaze se na <a href=\"{REPO}/releases\">stranici izdanja</a>.",
+  "f_by": "Izradio",
+  "f_src": "Izvorni kôd",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privatnost",
+  "h_see": "Što trezor sadrži",
+  "p_see": "Bilješke, fotografije, videozapise, glasovne bilješke i bilo koju datoteku. Ovo su stvarni zasloni aplikacije, s primjerom sadržaja.",
+  "s_lock": "<strong>Otvara se pomoću Face ID-ja, otiska prsta ili lozinke.</strong> Zaključani zaslon ne prikazuje ništa od onoga što je unutra.",
+  "s_library": "<strong>Fotografije i videozapisi.</strong> Snimljeni kamerom aplikacije, ne spremaju se u vašu galeriju.",
+  "s_notes": "<strong>Bilješke.</strong> Prema zadanim postavkama popisi i pretraga prikazuju samo naslove; tekst se pojavljuje kad otvorite bilješku.",
+  "s_voice": "<strong>Glasovne bilješke,</strong> šifrirane kad zaustavite snimanje.",
+  "s_files": "<strong>Datoteke.</strong> PDF-ovi, skenovi i bilo koja druga datoteka, šifrirani u istom trezoru.",
+  "s_group": "<strong>Grupe.</strong> Fotografija putovnice, njezin sken i bilješka zajedno, dostupni iz bilo kojeg odjeljka.",
+  "s_settings": "<strong>Postavke koje slabe zaštitu traže Face ID, otisak prsta ili šifru telefona.</strong> Ovdje je prikazana i zauzetost pohrane.",
+  "h_dev": "Na vašem telefonu i tabletu",
+  "d_mac": "<strong>macOS</strong> · također Windows i Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Bez poslužitelja tvrtke Cozy Pi",
+  "c4p": "Sinkronizirajte izravno s drugim uređajem na istoj Wi‑Fi mreži ili putem vlastitog Google Diska. Aplikacija nema račun, oglase ni analitiku.",
+  "c5h": "Privatno na zaslonu",
+  "c5p": "Lozinke i Ključ za oporavak ostaju skriveni dok ne dodirnete Prikaži. Kopirani tekst briše se nakon 60 sekundi, lozinke i kôdovi nakon 90. Prema zadanim postavkama trezor se zaključava kad izađete iz aplikacije.",
+  "c6h": "Sigurnosna kopija u datoteku",
+  "c6p": "Napravite sigurnosnu kopiju u jednu šifriranu datoteku i čuvajte je gdje god želite. Na novom uređaju otvorite je svojim Ključem za oporavak i lozinkom.",
+  "f_fb": "Povratne informacije"
+ },
+ "privacy": {
+  "title": "Pravila privatnosti · Cozy Safe",
+  "h1": "Pravila privatnosti",
+  "updated": "Zadnje ažuriranje {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Ukratko",
+    [
+     "Cozy Safe ne prikuplja, ne šalje i ne prodaje vaše podatke. U aplikaciji nema računa, analitike, oglašavanja ni praćenja.",
+     "Sve što stavite u trezor šifrira se na vašem uređaju. Ne možemo to pročitati i nemamo kopiju."
+    ]
+   ],
+   [
+    "Što ostaje na vašem uređaju",
+    [
+     "Vaši trezori, bilješke, datoteke i fotografije, uvijek šifrirani ključevima izvedenima iz vaše lozinke trezora i Ključa za oporavak.",
+     "Postavke aplikacije poput jezika te svijetlog ili tamnog načina."
+    ]
+   ],
+   [
+    "Kamo vaši podaci mogu otići, samo ako vi odaberete",
+    [
+     "Sigurnosna kopija je jedna šifrirana datoteka, spremljena gdje vi odaberete (na primjer iCloud Drive, Google Disk ili Dropbox). Ondje se zapisuju samo šifrirani podaci; pružatelj kojeg odaberete ne može ih pročitati.",
+     "Sinkronizacija s drugim uređajem: kad je pokrenete i dopustite, šifrirani podaci trezora idu preko vaše Wi-Fi mreže izravno na vaš uređaj. Ništa ne prolazi kroz nas ni kroz bilo koji poslužitelj.",
+     "Sinkronizacija putem Google Diska: samo ako povežete svoj Google račun. Aplikacija tada čuva šifrirane podatke trezora u mapi „Cozy Safe” na vašem Disku i vidi samo datoteke koje je ondje sama izradila. Ako dopustite automatsku sinkronizaciju (možete je isključiti ili ograničiti na Wi-Fi), ona ažurira tu mapu dok je trezor otvoren. Google vidi šifrirane datoteke s njihovim veličinama i vremenima, nikad nazive ni sadržaj vaših stavki; ništa ne prolazi kroz nas.",
+     "Kopija vašeg Ključa za oporavak (24 riječi): kad stvorite trezor, aplikacija nudi spremanje kopije u vaš iCloud Privjesak (iPhone) ili kod Googlea (Android), kako bi novi uređaj prijavljen na vaš račun mogao vratiti riječi. Uključeno je osim ako ga ne isključite i nikad se ne čuva za trezor u načinu Strogo povjerljivo. Apple ili Google pohranjuje je s potpunim šifriranjem pod vašim vlastitim računom; nikad ne dolazi do nas, a same riječi ne otvaraju trezor: potrebna je i lozinka trezora. Ako dopustite upravitelju lozinki na telefonu da spremi lozinku trezora, ona se ondje čuva prema uvjetima tog upravitelja.",
+     "Kad dijelite, izvezete ili otvorite stavku u drugoj aplikaciji, ta aplikacija prima nešifriranu kopiju i postupa s njom prema vlastitim uvjetima."
+    ]
+   ],
+   [
+    "Dopuštenja",
+    [
+     "Kamera: samo kad je otvorite, za snimanje fotografija i videozapisa izravno u trezor ili za skeniranje dvofaktorskog QR kôda. Ne spremaju se u vašu galeriju.",
+     "Galerija fotografija: samo kad iz nje dodajete fotografije ili videozapise u trezor, te za uklanjanje izvornika nakon toga ako to zatražite.",
+     "Mikrofon: samo dok snimate glasovnu bilješku ili video u aplikaciji. Snimke idu izravno u trezor.",
+     "Biometrija: samo ako uključite otključavanje pomoću Face ID-ja, Touch ID-ja ili otiska prsta. Vaši biometrijski podaci nikad ne napuštaju sigurni hardver uređaja i aplikaciji nikad nisu dostupni.",
+     "Lokalna mreža (iPhone) / internet (Android) / mreža (macOS): samo za sinkronizaciju s drugim uređajem na istoj Wi-Fi mreži, kad je pokrenete.",
+     "Internet (Google Disk): samo ako povežete Google Disk, za prijavu putem Googlea i pristup vašem Disku."
+    ]
+   ],
+   [
+    "Ova web-stranica",
+    [
+     "safe.cozypi.com skup je statičnih stranica koje poslužuje Cloudflare. Ne postavlja kolačiće i ne koristi analitiku. Cloudflare može čuvati uobičajene tehničke zapise (poput IP adrese) radi sigurnosti, prema vlastitim pravilima privatnosti. Preuzimanja poslužuje GitHub."
+    ]
+   ],
+   [
+    "Djeca",
+    [
+     "Cozy Safe nije namijenjen djeci mlađoj od 13 godina i ni od koga ne prikuplja podatke."
+    ]
+   ],
+   [
+    "Promjene i kontakt",
+    [
+     "Ako se ova pravila promijene, nova verzija bit će objavljena na ovoj stranici s novim datumom.",
+     "Pitanja: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe izrađuje Cozy Pi, neovisni studio, a njegov izvorni kôd javno je dostupan na <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Povratne informacije · Cozy Safe",
+  "h1": "Povratne informacije",
+  "intro": "Pošaljite ideje, prijave pogrešaka ili bilo što što je bilo teško koristiti, e-poštom ili na GitHubu.",
+  "email_h": "E-pošta",
+  "email_p": "Pišite na bilo kojem jeziku.",
+  "copy": "Kopiraj",
+  "copied": "Kopirano",
+  "write": "Napiši e-poruku",
+  "gh_h": "GitHub",
+  "gh_p": "Ako imate GitHub račun, pogrešku možete prijaviti javno.",
+  "gh_link": "Prijavi na GitHubu",
+  "tips_h": "Korisno je navesti",
+  "tips": [
+   "Verziju aplikacije (redak Verzija u Postavkama) i svoj uređaj.",
+   "Što ste učinili i što se dogodilo.",
+   "Ako je aplikacija prikazala pogrešku: Postavke → Prijavi problem → Kopiraj detalje, a zatim to zalijepite u e-poruku. Sadrži samo kôdove pogrešaka, ništa iz vašeg trezora."
+  ],
+  "shot_h": "Slanje snimke zaslona",
+  "shot_steps": [
+   "Otvorite svoj trezor.",
+   "Ako je u Postavkama uključeno „Blokiraj snimke zaslona”, isključite ga (traži Face ID, otisak prsta ili šifru telefona).",
+   "Snimite zaslon.",
+   "Provjerite snimku i izrežite sve privatno.",
+   "Ako ste isključili „Blokiraj snimke zaslona”, ponovno ga uključite."
+  ],
+  "shot_after": "Kad završite, ponovno ga uključite i provjerite da snimka zaslona ne prikazuje ništa privatno.",
+  "never": "Nikad ne šaljite lozinku trezora, Ključ za oporavak ni bilo što iz trezora. Nikad ih nećemo tražiti.",
+  "back": "Cozy Safe",
+  "switch": "Blokiraj snimke zaslona"
+ }
+}

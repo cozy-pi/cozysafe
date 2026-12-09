@@ -534,7 +534,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
     final yes = await showCard<bool>(context, title: l.wordsSkipTitle, builder: (context) {
       final c = CsColors.of(context);
       return Padding(
-        padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l.wordsSkipBody(settingsPath(l, SettingsSpot.keyCheck)),
               style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.4)),
@@ -582,7 +582,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
           borderRadius: BorderRadius.circular(Ui.groupRadius),
           onTap: () => setState(() => _topSecret = topSecret),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 12, 12),
             child: Row(children: [
               mark,
               const SizedBox(width: 12),
@@ -643,7 +643,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
           borderRadius: BorderRadius.circular(Ui.groupRadius),
           onTap: () => setState(() => _ownKey = own),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 12, 14),
             child: Row(children: [
               Icon(icon, size: 30, color: ink),
               const SizedBox(width: 12),
@@ -788,7 +788,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
             borderRadius: BorderRadius.circular(Ui.groupRadius),
             onTap: _busy ? null : onTap,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 10, 10, 10),
               child: Row(children: [
                 SizedBox(width: 44, child: Center(child: lead)),
                 const SizedBox(width: 12),

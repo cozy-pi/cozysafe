@@ -145,13 +145,13 @@ class _DebugScreenState extends State<DebugScreen> {
         builder: (context) => Scaffold(
           appBar: AppBar(title: Text(l.debugMode)),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 32),
             children: [
               // The build, as the top card of Settings shows the vault.
               SettingsGroup(rows: [
                 Padding(
                   key: const ValueKey('debug-build'),
-                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                  padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 14),
                   child: Row(children: [
                     const SettingTile(icon: Icons.build_rounded, color: SettingsHue.grey),
                     const SizedBox(width: 12),
@@ -170,7 +170,7 @@ class _DebugScreenState extends State<DebugScreen> {
                 ),
               ]),
               Padding(
-                padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
                 child: Text(l.debugNote, style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
               ),
               // Tools: each opens its own page.
@@ -245,7 +245,7 @@ class _DebugScreenState extends State<DebugScreen> {
                   color: SettingsHue.teal,
                   title: l.debugItems,
                   value: '${items.length}',
-                  onTap: () => _open(l.debugItems, (_) => ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+                  onTap: () => _open(l.debugItems, (_) => ListView(padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32), children: [
                         SettingsGroup(rows: [
                           SettingsRow(icon: Icons.photo_rounded, color: SettingsHue.blue, title: l.kindPhotos, value: '${count(ItemKind.photo)}'),
                           SettingsRow(icon: Icons.videocam_rounded, color: SettingsHue.purple, title: l.cameraVideo, value: '${count(ItemKind.video)}'),
@@ -262,7 +262,7 @@ class _DebugScreenState extends State<DebugScreen> {
                   value: ImportStats.items == null ? l.debugImportNone : '${ImportStats.items} · ${_seconds(ImportStats.totalMs)}',
                   onTap: ImportStats.items == null
                       ? null
-                      : () => _open(l.debugImport, (_) => ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+                      : () => _open(l.debugImport, (_) => ListView(padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32), children: [
                             SettingsGroup(rows: [
                               SettingsRow(icon: Icons.tag_rounded, color: SettingsHue.grey, title: l.debugImportCount, value: '${ImportStats.items}'),
                               SettingsRow(icon: Icons.photo_library_rounded, color: SettingsHue.grey, title: l.debugImportPick, value: _seconds(ImportStats.pickMs)),
@@ -354,11 +354,11 @@ class _LogPageState extends State<_LogPage> {
     final c = CsColors.of(context);
     final lines = widget.lines();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 32),
       children: [
         SettingsGroup(rows: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
             child: lines.isEmpty
                 ? Text(l.debugLogEmpty, style: TextStyle(color: c.muted, fontSize: CsType.subhead))
                 : SelectableText(

@@ -43,7 +43,7 @@ class SecurityInfoScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.securityTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 40),
         children: [
           // Plain words first (owner 2026-10-21: "clear and simple"); the technical
           // details stay folded at the end.
@@ -183,7 +183,7 @@ class _Or extends StatelessWidget {
   const _Or();
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 13, left: 2, right: 2),
+        padding: const EdgeInsetsDirectional.only(top: 13, start: 2, end: 2),
         child: Text('/', style: TextStyle(fontSize: CsType.title3, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .45))),
       );
 }

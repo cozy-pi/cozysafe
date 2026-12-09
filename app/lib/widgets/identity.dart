@@ -139,7 +139,7 @@ Future<int?> showAllIcons(BuildContext context, int selected) => showCard<int>(
       title: AppLocalizations.of(context).pickIconHint,
       closeButton: true,
       builder: (context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 18),
         child: _IconGrid(selected: selected, onPick: (i) => Navigator.pop(context, i)),
       ),
     );
@@ -149,7 +149,7 @@ Future<int?> showAllColors(BuildContext context, int selected) => showCard<int>(
       title: AppLocalizations.of(context).pickColorTitle,
       closeButton: true,
       builder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(18, 4, 18, 20),
+        padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 18, 20),
         child: _ColorRow(selected: selected, onPick: (i) => Navigator.pop(context, i)),
       ),
     );
@@ -208,7 +208,7 @@ class _IdentityPickerState extends State<_IdentityPicker> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 16),
           child: FilledButton(
             key: const ValueKey('identity-save'),
             onPressed: () => Navigator.pop(context, (_icon, _color)),

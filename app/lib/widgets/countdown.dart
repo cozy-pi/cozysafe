@@ -52,7 +52,7 @@ class _CountdownState extends State<_Countdown> with SingleTickerProviderStateMi
     return PopScope(
       canPop: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(22, 4, 22, 18),
+        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text('$_left',
               key: const ValueKey('countdown-left'),

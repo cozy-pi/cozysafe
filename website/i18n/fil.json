@@ -1,0 +1,171 @@
+{
+ "lang_label": "Wika",
+ "home": {
+  "title": "Cozy Safe: isang open-source na naka-encrypt na vault",
+  "desc": "Itinatago ng Cozy Safe na naka-encrypt sa sarili mong device ang iyong mga note, larawan, video, voice memo, file, password at two-factor code. Walang account at walang server ng Cozy Pi. Libre at open source.",
+  "nav_how": "Paano ito gumagana",
+  "nav_dl": "I-install",
+  "nav_src": "Source code",
+  "h1": "Isang naka-encrypt na vault para sa iyong mga file, note at password.",
+  "lead": "Mga note, larawan, dokumento, password at two-factor code, naka-encrypt sa iyong device. Walang account at walang server: walang kopya ang Cozy Pi ng iyong data at walang susi para dito.",
+  "btn": "I-install",
+  "btn_for": "I-install sa {p}",
+  "btn_src": "Tingnan ang source",
+  "unlock": "Buksan",
+  "unlock_bio": "Buksan gamit ang Face ID",
+  "note": "<strong>Preview.</strong> Bago pa ang app: gamitin nang madalas ang <em>Mag-backup sa isang file</em>, at huwag itago rito ang tanging kopya ng anumang mahalaga.",
+  "note_live": "Bago pa ang app: gamitin nang madalas ang <em>Mag-backup sa isang file</em>, at huwag itago rito ang tanging kopya ng anumang mahalaga.",
+  "h_how": "Paano pinoprotektahan ang iyong data",
+  "p_how": "Naka-encrypt na data lang ang dala ng mga backup at sync. Pampubliko ang source code.",
+  "c1h": "Naka-encrypt sa iyong device",
+  "c1p": "Ine-encrypt ang mga item sa iyong device bago itago sa vault. Naka-encrypt na data lang ang laman ng mga backup at naka-sync na data.",
+  "c2h": "Password ng vault at Recovery Key",
+  "c2p": "Naka-encrypt ang vault gamit ang password ng vault at isang random na Recovery Key na may 24 na salita. Kung wala ang Recovery Key, hindi magagamit ang kopya ng iyong mga file para hulaan ang password.",
+  "c3h": "Open source",
+  "c3p": "Kahit sino ay puwedeng magbasa at sumuri ng code (GPL-3.0). Ginagawa ang mga installer sa GitHub Actions at may kasamang provenance attestation na maaari mong i-verify.",
+  "h_lim": "Bago ka umasa rito",
+  "l1h": "Walang paraan para mabawi",
+  "l1": [
+   "Kapag nawala ang password ng vault, o pareho ang iyong device at ang Recovery Key, walang makakabawi ng iyong data.",
+   "Pumili ng password na matatandaan mo, gaya ng isang maikling pangungusap."
+  ],
+  "l2h": "Ang hindi nito kaya",
+  "l2": [
+   "Bago pa ang app at wala pang independiyenteng security audit. Mag-backup sa isang file nang madalas.",
+   "Hindi nito mapoprotektahan ang device na may malware na.",
+   "Kahit sinong nakakaalam ng password ay makakabukas ng vault."
+  ],
+  "h_dl": "I-install",
+  "p_dl": "Libre, walang kailangang account.",
+  "mac": "Naka-sign at notarized ng Apple. Buksan ang disk image at i-drag ang Cozy Safe sa Applications.",
+  "win": "Hindi pa naka-sign: kung magbabala ang SmartScreen, piliin ang More info, saka ang Run anyway.",
+  "lin": "I-extract at patakbuhin ang <code>./cozysafe</code>. Kailangan ang GTK 3 at libsecret.",
+  "andr": "Naka-sign gamit ang key ng Cozy Pi. Kapag nagtanong ang Android, payagan ang iyong browser na mag-install ng mga app.",
+  "ios": "Sinusubukan sa TestFlight, sa may imbitasyon lang sa ngayon.",
+  "ios_store": "Para sa iPhone at iPad, mula sa App Store.",
+  "andr_store": "Mula sa Google Play. Nasa ibaba ang parehong app bilang file, naka-sign gamit ang key ng Cozy Pi.",
+  "win_store": "I-install mula sa Microsoft Store. Nasa ibaba ang parehong app bilang file (hindi pa naka-sign).",
+  "mac_store": "I-install mula sa Mac App Store. Nasa ibaba ang parehong app bilang .dmg, naka-sign at notarized ng Apple.",
+  "apk": "APK file",
+  "get": "I-install",
+  "soon": "Malapit na",
+  "verify": "Para suriin ang na-download, ihambing ito sa <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o patakbuhin ang <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Nasa <a href=\"{REPO}/releases\">releases page</a> ang mga lumang bersyon.",
+  "f_by": "Gawa ng",
+  "f_src": "Source code",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privacy",
+  "h_see": "Ano ang laman ng vault",
+  "p_see": "Mga note, larawan, video, voice memo at anumang file. Ito ang tunay na mga screen ng app, na may halimbawang laman.",
+  "s_lock": "<strong>Bumubukas gamit ang Face ID, fingerprint o password.</strong> Walang ipinapakita ang lock screen sa kung ano ang nasa loob.",
+  "s_library": "<strong>Mga larawan at video.</strong> Kapag kinuha gamit ang camera ng app, hindi sila nase-save sa iyong photo library.",
+  "s_notes": "<strong>Mga note.</strong> Bilang default, mga pamagat lang ang ipinapakita ng listahan at paghahanap; lumalabas ang teksto kapag binuksan mo ang note.",
+  "s_voice": "<strong>Mga voice memo,</strong> naka-encrypt kapag huminto ka sa pag-record.",
+  "s_files": "<strong>Mga file.</strong> Mga PDF, scan at anumang ibang file, naka-encrypt sa iisang vault.",
+  "s_group": "<strong>Mga grupo.</strong> Magkakasama ang larawan sa passport, ang scan nito at ang note, nabubuksan mula sa anumang seksyon.",
+  "s_settings": "<strong>Humihingi ng Face ID, fingerprint o passcode ng phone ang mga setting na nagpapahina ng proteksyon.</strong> Nakalista rin dito ang gamit ng storage.",
+  "h_dev": "Sa iyong phone at tablet",
+  "d_mac": "<strong>macOS</strong> · pati Windows at Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Walang server ng Cozy Pi",
+  "c4p": "Direktang mag-sync sa iyong ibang device sa iisang Wi‑Fi, o sa pamamagitan ng sarili mong Google Drive. Walang account, ads o analytics ang app.",
+  "c5h": "Pribado sa screen",
+  "c5p": "Nakatago ang mga password at ang Recovery Key hanggang i-tap mo ang Ipakita. Binubura ang kinopyang teksto pagkalipas ng 60 segundo, ang mga password at code pagkalipas ng 90. Bilang default, nagla-lock ang vault kapag umalis ka sa app.",
+  "c6h": "Mag-backup sa isang file",
+  "c6p": "Mag-backup sa isang naka-encrypt na file at itago ito kahit saan mo gusto. Sa bagong device, buksan ito gamit ang iyong Recovery Key at password.",
+  "f_fb": "Feedback"
+ },
+ "privacy": {
+  "title": "Patakaran sa privacy · Cozy Safe",
+  "h1": "Patakaran sa privacy",
+  "updated": "Huling na-update {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Sa madaling salita",
+    [
+     "Hindi kinokolekta, ipinapadala o ibinebenta ng Cozy Safe ang anuman sa iyong data. Walang account, walang analytics, walang ads at walang tracking sa app.",
+     "Naka-encrypt sa iyong device ang lahat ng inilalagay mo sa vault. Hindi namin ito mabasa at wala kaming kopya nito."
+    ]
+   ],
+   [
+    "Ang nananatili sa iyong device",
+    [
+     "Ang iyong mga vault, note, file at larawan, laging naka-encrypt gamit ang mga key na mula sa password ng vault at Recovery Key mo.",
+     "Mga setting ng app gaya ng wika at light o dark mode."
+    ]
+   ],
+   [
+    "Saan maaaring mapunta ang iyong data, kung pipiliin mo lang",
+    [
+     "Ang backup ay isang naka-encrypt na file, naka-save kung saan mo pipiliin (halimbawa iCloud Drive, Google Drive o Dropbox). Naka-encrypt na data lang ang isinusulat doon; hindi ito mababasa ng provider na pinili mo.",
+     "Sync sa iyong ibang device: kapag sinimulan at pinayagan mo ito, dumadaan ang naka-encrypt na data ng vault sa iyong Wi-Fi diretso sa sarili mong device. Walang dumadaan sa amin o sa anumang server.",
+     "Sync sa pamamagitan ng Google Drive: kung ikokonekta mo lang ang iyong Google account. Itinatago ng app ang naka-encrypt na data ng vault sa isang folder na “Cozy Safe” sa sarili mong Drive at ang mga file lang na ginawa nito roon ang nakikita nito. Kung papayagan mo ang awtomatikong sync (maaari mo itong i-off, o limitahan sa Wi-Fi), ina-update nito ang folder na iyon habang bukas ang vault. Nakikita ng Google ang mga naka-encrypt na file pati laki at oras nila, hindi kailanman ang pangalan o laman ng iyong mga item; walang dumadaan sa amin.",
+     "Kopya ng iyong Recovery Key (ang 24 na salita): kapag gumawa ka ng vault, nag-aalok ang app na magtabi ng kopya sa iyong iCloud Keychain (iPhone) o sa Google (Android), para makuha ulit ang mga salita ng bagong device na naka-sign in sa iyong account. Naka-on ito maliban kung i-off mo, at hindi kailanman itinatago para sa vault na naka-Top Secret Mode. Itinatago ito ng Apple o Google nang end-to-end encrypted sa ilalim ng sarili mong account; hindi ito kailanman napupunta sa amin, at hindi nabubuksan ng mga salita lang ang vault: kailangan din ang password ng vault. Kung papayagan mong i-save ng password manager ng iyong phone ang password ng vault, itatago ito roon ayon sa mga tuntunin ng manager na iyon.",
+     "Kapag nagbahagi, nag-export o nagbukas ka ng item sa ibang app, makakatanggap ang app na iyon ng kopyang hindi naka-encrypt at hahawakan ito ayon sa sarili nitong mga tuntunin."
+    ]
+   ],
+   [
+    "Mga pahintulot",
+    [
+     "Camera: kapag binuksan mo lang ito, para kumuha ng larawan at video diretso sa vault o para mag-scan ng two-factor QR code. Hindi sila nase-save sa iyong photo library.",
+     "Photo library: kapag nagdagdag ka lang mula rito ng mga larawan o video sa vault, at para alisin ang mga orihinal pagkatapos kung hihilingin mo.",
+     "Mikropono: habang nagre-record ka lang ng voice memo o video sa app. Diretso sa vault ang mga recording.",
+     "Biometrics: kung i-on mo lang ang pagbukas gamit ang Face ID, Touch ID o fingerprint. Hindi kailanman lumalabas ang iyong biometric data sa secure hardware ng device at hindi kailanman makukuha ng app.",
+     "Local network (iPhone) / internet (Android) / network (macOS): para lang sa pag-sync sa iyong ibang device sa iisang Wi-Fi, kapag sinimulan mo ito.",
+     "Internet (Google Drive): kung ikokonekta mo lang ang Google Drive, para mag-sign in gamit ang Google at maabot ang iyong Drive."
+    ]
+   ],
+   [
+    "Ang website na ito",
+    [
+     "Ang safe.cozypi.com ay isang hanay ng mga static na pahina na inihahatid ng Cloudflare. Wala itong inilalagay na cookie at walang analytics. Maaaring magtago ang Cloudflare ng karaniwang teknikal na log (gaya ng IP address) para sa seguridad, ayon sa sarili nitong patakaran sa privacy. Inihahatid ng GitHub ang mga download."
+    ]
+   ],
+   [
+    "Mga bata",
+    [
+     "Hindi para sa mga batang wala pang 13 taong gulang ang Cozy Safe at wala itong kinokolektang data mula kaninuman."
+    ]
+   ],
+   [
+    "Mga pagbabago at contact",
+    [
+     "Kung magbabago ang patakarang ito, ilalathala sa pahinang ito ang bagong bersyon na may bagong petsa.",
+     "Mga tanong: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Gawa ang Cozy Safe ng Cozy Pi, isang independiyenteng studio, at pampubliko ang source code nito sa <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Feedback · Cozy Safe",
+  "h1": "Feedback",
+  "intro": "Magpadala ng mga ideya, ulat ng bug o anumang mahirap gamitin, sa email o sa GitHub.",
+  "email_h": "Email",
+  "email_p": "Sumulat sa anumang wika.",
+  "copy": "Kopyahin",
+  "copied": "Nakopya",
+  "write": "Sumulat ng email",
+  "gh_h": "GitHub",
+  "gh_p": "Kung may GitHub account ka, maaari kang mag-ulat ng bug nang pampubliko.",
+  "gh_link": "Mag-ulat sa GitHub",
+  "tips_h": "Mabuting isama",
+  "tips": [
+   "Ang bersyon ng iyong app (ang hanay na Bersyon sa Settings) at ang iyong device.",
+   "Ano ang ginawa mo, at ano ang nangyari.",
+   "Kung nagpakita ng error ang app: Settings → Mag-ulat ng problema → Kopyahin ang mga detalye, saka i-paste ito sa email. Mga error code lang ang laman nito, walang mula sa iyong vault."
+  ],
+  "shot_h": "Pagpapadala ng screenshot",
+  "shot_steps": [
+   "Buksan ang iyong vault.",
+   "Kung naka-on ang “Harangin ang mga screenshot” sa Settings, i-off ito (hihingi ito ng Face ID, fingerprint o passcode ng phone).",
+   "Kunin ang screenshot.",
+   "Suriin ito at i-crop ang anumang pribado.",
+   "Kung in-off mo ang “Harangin ang mga screenshot”, i-on itong muli."
+  ],
+  "shot_after": "I-on itong muli kapag tapos ka na, at tiyaking walang pribadong ipinapakita ang screenshot.",
+  "never": "Huwag kailanman ipadala ang password ng iyong vault, ang iyong Recovery Key o anumang mula sa iyong vault. Hindi namin kailanman hihingin ang mga ito.",
+  "back": "Cozy Safe",
+  "switch": "Harangin ang mga screenshot"
+ }
+}

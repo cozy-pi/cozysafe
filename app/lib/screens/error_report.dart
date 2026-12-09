@@ -44,7 +44,7 @@ class _ErrorReportScreenState extends State<ErrorReportScreen> {
     return Column(children: [
       Expanded(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(Ui.groupSide, 16, Ui.groupSide, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 16, Ui.groupSide, 16),
           children: [
             if (_entries.isEmpty)
               Padding(
@@ -60,7 +60,7 @@ class _ErrorReportScreenState extends State<ErrorReportScreen> {
                   for (final (i, (t, place, code)) in _entries.take(60).indexed) ...[
                     if (i > 0) Divider(height: 1, thickness: 1, indent: 14, color: c.border.withValues(alpha: .6)),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
+                      padding: const EdgeInsetsDirectional.fromSTEB(14, 9, 14, 9),
                       child: Row(children: [
                         Expanded(child: Text(code, style: const TextStyle(fontSize: CsType.subhead, fontFeatures: [FontFeature.tabularFigures()]))),
                         Text('$place · ${when.format(t)}', style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
@@ -70,7 +70,7 @@ class _ErrorReportScreenState extends State<ErrorReportScreen> {
                 ]),
               ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
+              padding: const EdgeInsetsDirectional.fromSTEB(4, 10, 4, 0),
               child: Text(l.errorLogNote, style: TextStyle(color: c.muted, fontSize: CsType.footnote)),
             ),
           ],
@@ -79,7 +79,7 @@ class _ErrorReportScreenState extends State<ErrorReportScreen> {
       SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Ui.groupSide, 4, Ui.groupSide, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.groupSide, 4, Ui.groupSide, 12),
           child: Row(children: [
             Expanded(
               child: OutlinedButton(

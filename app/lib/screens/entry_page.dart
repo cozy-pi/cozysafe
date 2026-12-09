@@ -267,7 +267,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
   Widget _restoreBar(BuildContext context, AppLocalizations l) => SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Ui.side, 4, Ui.side, 12),
+          padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 4, Ui.side, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -303,7 +303,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
             actions: [
               if (widget.menu != null && v == null)
                 Padding(
-                  padding: const EdgeInsets.only(right: Ui.side - 4),
+                  padding: const EdgeInsetsDirectional.only(end: Ui.side - 4),
                   child: Builder(
                     builder: (button) => GlassButton(
                       key: const ValueKey('entry-more'),
@@ -363,16 +363,16 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
     final notes = entry.notes;
     return ListView(
       key: const ValueKey('entry-page'),
-      padding: const EdgeInsets.fromLTRB(Ui.side, 4, Ui.side, 24),
+      padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 4, Ui.side, 24),
       children: [
         // What it is, in its kind's icon and colour (owner 2026-11-07).
         Padding(
-          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 0),
           child: EntryKindLine(kind: _item.kind),
         ),
         if (entry.newer)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 0),
             child: Text(l.entryNewer,
                 key: const ValueKey('entry-newer'),
                 style: TextStyle(color: CsColors.of(context).muted, fontSize: CsType.footnote, fontWeight: FontWeight.w600)),
@@ -486,7 +486,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
               key: const ValueKey('entry-otp'),
               onTap: () => copySecret(context, code),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 22, 16, 18),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 22, 16, 18),
                 child: Column(
                   children: [
                     FittedBox(
@@ -548,7 +548,7 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
         ]),
       if (codes.isNotEmpty) ...[
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 4, 0),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 4, 0),
           child: Row(children: [
             Expanded(
               child: Text(l.entryCodesLeft(left, codes.length),
@@ -668,7 +668,7 @@ class EntryField extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 54),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(leading == null ? 16 : 4, 8, 4, 8),
+          padding: EdgeInsetsDirectional.fromSTEB(leading == null ? 16 : 4, 8, 4, 8),
           child: Row(
             children: [
               ?leading,

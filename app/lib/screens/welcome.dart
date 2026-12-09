@@ -90,7 +90,7 @@ class ChoicePage extends StatelessWidget {
                     children: [
                       if (back)
                         Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: const Padding(padding: EdgeInsets.only(top: 8), child: RoundBack()),
                         ),
                       const Spacer(flex: 3),
@@ -148,7 +148,7 @@ class BigChoice extends StatelessWidget {
         borderRadius: BorderRadius.circular(Ui.radius),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 14, 16),
           child: Row(
             children: [
               Icon(icon, size: 30, color: ink),

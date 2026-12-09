@@ -30,7 +30,7 @@ class SyncAlertDot extends StatelessWidget {
         builder: (context, failed, _) => failed && _autoOn
             ? Padding(
                 key: const ValueKey('sync-alert-dot'),
-                padding: const EdgeInsets.only(left: 8),
+                padding: const EdgeInsetsDirectional.only(start: 8),
                 child: Container(width: 10, height: 10, decoration: BoxDecoration(color: recordRed(context), shape: BoxShape.circle)),
               )
             : const SizedBox.shrink(),
@@ -50,10 +50,10 @@ class SyncAlertBadge extends StatelessWidget {
           children: [
             child!,
             if (failed && _autoOn)
-              Positioned(
+              PositionedDirectional(
                 key: const ValueKey('settings-alert-dot'),
                 top: 0,
-                right: 0,
+                end: 0,
                 child: Container(
                   width: 12,
                   height: 12,

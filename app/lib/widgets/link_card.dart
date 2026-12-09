@@ -22,7 +22,7 @@ Future<void> confirmOpenLink(BuildContext context, String url) async {
     title: l.noteLinkTitle(link.host),
     builder: (context) => Padding(
       key: const ValueKey('link-card'),
-      padding: const EdgeInsets.fromLTRB(22, 0, 22, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 22, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
