@@ -44,6 +44,8 @@
   "ios": "正透過 TestFlight 測試，目前僅限受邀使用者。",
   "ios_store": "適用於 iPhone 和 iPad，從 App Store 取得。",
   "andr_store": "從 Google Play 取得。同一款 App 的檔案版（以 Cozy Pi 金鑰簽署）在下方。",
+  "win_store": "從 Microsoft Store 安裝。同一個 App 的檔案版（尚未簽署）在下方。",
+  "mac_store": "從 Mac App Store 安裝。同一個 App 的 .dmg 版（已簽署並經 Apple 公證）在下方。",
   "apk": "APK 檔案",
   "get": "安裝",
   "soon": "即將推出",

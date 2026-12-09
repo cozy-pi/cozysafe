@@ -44,6 +44,8 @@
   "ios": "TestFlight에서 테스트 중이며, 현재는 초대받은 분만 이용할 수 있습니다.",
   "ios_store": "iPhone 및 iPad용, App Store에서 받으세요.",
   "andr_store": "Google Play에서 받으세요. Cozy Pi 키로 서명된 같은 앱의 파일은 아래에 있습니다.",
+  "win_store": "Microsoft Store에서 설치하세요. 같은 앱의 파일 버전(아직 서명 안 됨)은 아래에 있습니다.",
+  "mac_store": "Mac App Store에서 설치하세요. 같은 앱의 .dmg 버전(서명 및 Apple 공증 완료)은 아래에 있습니다.",
   "apk": "APK 파일",
   "get": "설치",
   "soon": "출시 예정",

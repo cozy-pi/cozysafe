@@ -44,6 +44,8 @@
   "ios": "正在通过 TestFlight 测试，目前仅限受邀用户。",
   "ios_store": "适用于 iPhone 和 iPad，从 App Store 获取。",
   "andr_store": "从 Google Play 获取。同一应用的文件版（使用 Cozy Pi 密钥签名）在下方。",
+  "win_store": "从 Microsoft Store 安装。同一应用的文件版（尚未签名）在下方。",
+  "mac_store": "从 Mac App Store 安装。同一应用的 .dmg 版（已签名并经 Apple 公证）在下方。",
   "apk": "APK 文件",
   "get": "安装",
   "soon": "即将推出",

@@ -44,6 +44,8 @@
   "ios": "TestFlight üzerinde test ediliyor; şimdilik yalnızca davetle.",
   "ios_store": "iPhone ve iPad için, App Store'dan.",
   "andr_store": "Google Play'den. Aynı uygulamanın Cozy Pi anahtarıyla imzalanmış dosya hali aşağıdadır.",
+  "win_store": "Microsoft Store'dan yükleyin. Aynı uygulamanın dosya hali (henüz imzasız) aşağıda.",
+  "mac_store": "Mac App Store'dan yükleyin. Aynı uygulamanın imzalı ve Apple onaylı .dmg hali aşağıda.",
   "apk": "APK dosyası",
   "get": "Yükle",
   "soon": "Yakında",

@@ -602,7 +602,7 @@ jobs:
           TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
         run: |
           # Install links on the release page (owner 2026-12-06): the stores' own badges, used
-          # as Apple and Google allow (unchanged, linking to this app, with their trademark
+          # as Apple, Google and Microsoft allow (unchanged, linking to this app, with their trademark
           # line); the desktop files of this release by name, without anyone's logo.
           DL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           cat > notes.md <<NOTES
@@ -610,18 +610,19 @@ jobs:
 
           <a href="https://apps.apple.com/app/id6824510222"><img alt="Download on the App Store" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="40" align="middle"></a>
           <a href="https://play.google.com/store/apps/details?id=com.cozypi.cozysafe"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="58" align="middle"></a>
+          <a href="https://apps.microsoft.com/detail/9NZHG0HD85G2"><img alt="Get it from Microsoft" src="https://get.microsoft.com/images/en-us%20dark.svg" height="40" align="middle"></a>
 
           | Platform | This version |
           |---|---|
           | iPhone, iPad | [App Store](https://apps.apple.com/app/id6824510222) (the stores roll out after their review) |
           | Android | [Google Play](https://play.google.com/store/apps/details?id=com.cozypi.cozysafe), or [CozySafe-android.apk]($DL/CozySafe-android.apk): signed with the Cozy Pi release key (SHA-256 D0:82:E9:7B:D2:93:E3:CB:69:4D:66:69:A2:82:AD:E1:1E:6F:1C:1E:04:B8:4C:48:AA:07:BA:32:AF:C2:9D:A4); allow installing from this source |
           | macOS | [CozySafe-macos.dmg]($DL/CozySafe-macos.dmg): signed with Developer ID and notarized by Apple |
-          | Windows | [CozySafe-windows-x64.zip]($DL/CozySafe-windows-x64.zip): not signed yet, choose More info → Run anyway |
+          | Windows | [Microsoft Store](https://apps.microsoft.com/detail/9NZHG0HD85G2), or [CozySafe-windows-x64.zip]($DL/CozySafe-windows-x64.zip): not signed yet, choose More info → Run anyway |
           | Linux | [CozySafe-linux-x64.tar.gz]($DL/CozySafe-linux-x64.tar.gz): needs GTK 3 and libsecret |
 
           Every file has a build-provenance attestation: \`gh attestation verify <file> -R cozy-pi/cozysafe\`. What changed: [CHANGELOG.md](https://github.com/cozy-pi/cozysafe/blob/main/CHANGELOG.md).
 
-          <sub>Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</sub>
+          <sub>Apple, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries; App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC. Microsoft and the Microsoft Store logo are trademarks of the Microsoft group of companies.</sub>
           NOTES
           gh release create "$TAG" CozySafe-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Cozy Safe $TAG" --notes-file notes.md

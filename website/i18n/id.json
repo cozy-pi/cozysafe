@@ -44,6 +44,8 @@
   "ios": "Sedang diuji di TestFlight, untuk saat ini hanya dengan undangan.",
   "ios_store": "Untuk iPhone dan iPad, dari App Store.",
   "andr_store": "Dari Google Play. Aplikasi yang sama dalam bentuk file, ditandatangani dengan kunci Cozy Pi, ada di bawah.",
+  "win_store": "Pasang dari Microsoft Store. Aplikasi yang sama dalam bentuk file (belum ditandatangani) ada di bawah.",
+  "mac_store": "Pasang dari Mac App Store. Aplikasi yang sama dalam bentuk .dmg, ditandatangani dan dinotarisasi Apple, ada di bawah.",
   "apk": "File APK",
   "get": "Pasang",
   "soon": "Segera hadir",
