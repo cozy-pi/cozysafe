@@ -746,7 +746,7 @@ void main() {
     await pushed(t, const EntryWizard(debugPassword: 'gen-erated-1'));
     await t.tap(find.byKey(const ValueKey('steps-kind-otp')));
     await _settle(t, 2);
-    await LockGuard.beforeLock!();
+    await LockGuard.saveBeforeLock();
     vaultLock.set(true);
     await t.pump();
     expect(_fake.items, isEmpty, reason: 'nothing to save yet');
@@ -908,7 +908,7 @@ void main() {
     await t.pump();
     await t.tap(find.byKey(const ValueKey('steps-password-eye')));
     await t.pump();
-    await LockGuard.beforeLock!();
+    await LockGuard.saveBeforeLock();
     vaultLock.set(true);
     await t.pump();
     final id = _fake.items.single.id;
@@ -994,7 +994,7 @@ void main() {
     await pushed(t, editorOf('l1'));
     await t.enterText(find.byKey(const ValueKey('entry-password-input')), 'mine-2');
     _fake.changedElsewhere = true;
-    await LockGuard.beforeLock!();
+    await LockGuard.saveBeforeLock();
     expect(_fake.docs['l1']!['password'], 'theirs-1', reason: 'the other change stays');
     final copy = _fake.items.firstWhere((i) => i.id != 'l1');
     expect(copy.name, 'Acme (unsaved)');

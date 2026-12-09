@@ -1,0 +1,171 @@
+{
+ "lang_label": "Taal",
+ "home": {
+  "title": "Cozy Safe: een versleutelde opensourcekluis",
+  "desc": "Cozy Safe bewaart je notities, foto's, video's, spraakmemo's, bestanden, wachtwoorden en tweestapscodes versleuteld op je eigen apparaat. Geen account en geen server van Cozy Pi. Gratis en open source.",
+  "nav_how": "Hoe het werkt",
+  "nav_dl": "Installeren",
+  "nav_src": "Broncode",
+  "h1": "Een versleutelde kluis voor je bestanden, notities en wachtwoorden.",
+  "lead": "Notities, foto's, documenten, wachtwoorden en tweestapscodes, versleuteld op je apparaat. Er is geen account en geen server: Cozy Pi heeft geen kopie van je gegevens en geen sleutel ertoe.",
+  "btn": "Installeren",
+  "btn_for": "Installeren op {p}",
+  "btn_src": "Broncode bekijken",
+  "unlock": "Ontgrendelen",
+  "unlock_bio": "Ontgrendel met Face ID",
+  "note": "<strong>Voorproefje.</strong> De app is nieuw: gebruik vaak <em>Back-up maken naar een bestand</em>, en bewaar hier niet de enige kopie van iets belangrijks.",
+  "note_live": "De app is nieuw: gebruik vaak <em>Back-up maken naar een bestand</em>, en bewaar hier niet de enige kopie van iets belangrijks.",
+  "h_how": "Hoe je gegevens beschermd zijn",
+  "p_how": "Back-ups en synchronisatie bevatten alleen versleutelde gegevens. De broncode is openbaar.",
+  "c1h": "Versleuteld op je apparaat",
+  "c1p": "Items worden op je apparaat versleuteld voordat ze in de kluis worden opgeslagen. Back-ups en gesynchroniseerde gegevens bevatten alleen versleutelde gegevens.",
+  "c2h": "Kluiswachtwoord plus herstelsleutel",
+  "c2p": "Een kluis wordt versleuteld met je kluiswachtwoord en een willekeurige herstelsleutel van 24 woorden. Zonder de herstelsleutel kan een kopie van je bestanden niet worden gebruikt om het wachtwoord te raden.",
+  "c3h": "Open source",
+  "c3p": "Iedereen kan de code lezen en controleren (GPL-3.0). Installatiebestanden worden gebouwd op GitHub Actions en hebben een herkomstattest dat je kunt controleren.",
+  "h_lim": "Voordat je erop vertrouwt",
+  "l1h": "Er is geen herstel",
+  "l1": [
+   "Ben je het kluiswachtwoord kwijt, of zowel je apparaat als de herstelsleutel, dan kan niemand je gegevens terughalen.",
+   "Kies een wachtwoord dat je kunt onthouden, zoals een korte zin."
+  ],
+  "l2h": "Wat het niet kan",
+  "l2": [
+   "De app is nieuw en heeft nog geen onafhankelijke beveiligingsaudit gehad. Maak vaak een back-up naar een bestand.",
+   "Het kan geen apparaat beschermen waarop al malware staat.",
+   "Iedereen die het wachtwoord kent, kan de kluis openen."
+  ],
+  "h_dl": "Installeren",
+  "p_dl": "Gratis, geen account nodig.",
+  "mac": "Ondertekend en genotariseerd door Apple. Open de schijfkopie en sleep Cozy Safe naar Apps.",
+  "win": "Nog niet ondertekend: als SmartScreen waarschuwt, kies Meer informatie en daarna Toch uitvoeren.",
+  "lin": "Uitpakken en <code>./cozysafe</code> starten. Vereist GTK 3 en libsecret.",
+  "andr": "Ondertekend met de sleutel van Cozy Pi. Als Android erom vraagt, sta je browser toe apps te installeren.",
+  "ios": "Wordt getest op TestFlight, voorlopig alleen op uitnodiging.",
+  "ios_store": "Voor iPhone en iPad, uit de App Store.",
+  "andr_store": "Uit Google Play. Dezelfde app als bestand, ondertekend met de sleutel van Cozy Pi, staat hieronder.",
+  "win_store": "Installeer uit de Microsoft Store. Dezelfde app als bestand (nog niet ondertekend) staat hieronder.",
+  "mac_store": "Installeer uit de Mac App Store. Dezelfde app als .dmg, ondertekend en genotariseerd door Apple, staat hieronder.",
+  "apk": "APK-bestand",
+  "get": "Installeren",
+  "soon": "Binnenkort",
+  "verify": "Om een download te controleren, vergelijk hem met <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> of voer <code>gh attestation verify &lt;bestand&gt; -R cozy-pi/cozysafe</code> uit. Oudere versies staan op de <a href=\"{REPO}/releases\">releasepagina</a>.",
+  "f_by": "Gemaakt door",
+  "f_src": "Broncode",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Privacy",
+  "h_see": "Wat een kluis bewaart",
+  "p_see": "Notities, foto's, video's, spraakmemo's en elk bestand. Dit zijn de echte schermen van de app, met voorbeeldinhoud.",
+  "s_lock": "<strong>Opent met Face ID, een vingerafdruk of het wachtwoord.</strong> Het vergrendelscherm laat niets zien van wat erin zit.",
+  "s_library": "<strong>Foto's en video's.</strong> Gemaakt met de camera van de app worden ze niet in je fotobibliotheek bewaard.",
+  "s_notes": "<strong>Notities.</strong> Standaard tonen lijsten en zoekresultaten alleen titels; de tekst verschijnt als je een notitie opent.",
+  "s_voice": "<strong>Spraakmemo's,</strong> versleuteld zodra je stopt met opnemen.",
+  "s_files": "<strong>Bestanden.</strong> Pdf's, scans en elk ander bestand, versleuteld in dezelfde kluis.",
+  "s_group": "<strong>Groepen.</strong> De pasfoto, de scan en de notitie bij elkaar, te openen vanuit elk onderdeel.",
+  "s_settings": "<strong>Instellingen die de bescherming verzwakken, vragen om Face ID, een vingerafdruk of de toegangscode van de telefoon.</strong> Ook het opslaggebruik staat hier.",
+  "h_dev": "Op je telefoon en tablet",
+  "d_mac": "<strong>macOS</strong> · ook Windows en Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Geen server van Cozy Pi",
+  "c4p": "Synchroniseer rechtstreeks met je andere apparaat op dezelfde wifi, of via je eigen Google Drive. De app heeft geen account, advertenties of analytics.",
+  "c5h": "Privé op het scherm",
+  "c5p": "Wachtwoorden en de herstelsleutel blijven verborgen tot je op Tonen tikt. Gekopieerde tekst wordt na 60 seconden gewist, wachtwoorden en codes na 90. Standaard vergrendelt de kluis als je de app verlaat.",
+  "c6h": "Back-up naar een bestand",
+  "c6p": "Maak een back-up naar één versleuteld bestand en bewaar het waar je wilt. Op een nieuw apparaat open je het met je herstelsleutel en wachtwoord.",
+  "f_fb": "Feedback"
+ },
+ "privacy": {
+  "title": "Privacybeleid · Cozy Safe",
+  "h1": "Privacybeleid",
+  "updated": "Laatst bijgewerkt {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "In het kort",
+    [
+     "Cozy Safe verzamelt, verstuurt of verkoopt geen enkele van je gegevens. Er is geen account, geen analytics, geen reclame en geen tracking in de app.",
+     "Alles wat je in een kluis zet, wordt op je apparaat versleuteld. Wij kunnen het niet lezen en hebben er geen kopie van."
+    ]
+   ],
+   [
+    "Wat op je apparaat blijft",
+    [
+     "Je kluizen, notities, bestanden en foto's, altijd versleuteld met sleutels die zijn afgeleid van je kluiswachtwoord en herstelsleutel.",
+     "App-instellingen zoals taal en lichte of donkere modus."
+    ]
+   ],
+   [
+    "Waar je gegevens naartoe kunnen, alleen als jij dat kiest",
+    [
+     "Een back-up is één versleuteld bestand, opgeslagen waar jij kiest (bijvoorbeeld iCloud Drive, Google Drive of Dropbox). Er wordt alleen versleutelde data naartoe geschreven; de aanbieder die je kiest, kan het niet lezen.",
+     "Synchroniseren met je andere apparaat: als je het start en toestaat, gaan de versleutelde gegevens van de kluis via je wifi rechtstreeks naar je eigen apparaat. Niets gaat via ons of via een server.",
+     "Synchroniseren via Google Drive: alleen als je je Google-account koppelt. De app bewaart dan de versleutelde gegevens van de kluis in een map “Cozy Safe” in je eigen Drive en kan alleen de bestanden zien die hij daar zelf heeft gemaakt. Als je automatisch synchroniseren toestaat (je kunt het uitzetten of beperken tot wifi), werkt de app die map bij terwijl de kluis open is. Google ziet versleutelde bestanden met hun grootte en tijdstip, nooit de namen of inhoud van je items; niets gaat via ons.",
+     "Een kopie van je herstelsleutel (de 24 woorden): als je een kluis maakt, biedt de app aan een kopie te bewaren in je iCloud-sleutelhanger (iPhone) of bij Google (Android), zodat een nieuw apparaat dat met je account is ingelogd de woorden terug kan krijgen. Dit staat aan tenzij je het uitzet, en wordt nooit bewaard voor een kluis in Topgeheim-modus. Apple of Google bewaart het end-to-end versleuteld onder je eigen account; het komt nooit bij ons, en de woorden alleen openen geen kluis: het kluiswachtwoord is ook nodig. Als je de wachtwoordmanager van je telefoon het kluiswachtwoord laat bewaren, staat het daar onder de voorwaarden van die manager.",
+     "Als je een item deelt, exporteert of in een andere app opent, krijgt die app een onversleutelde kopie en gaat ermee om volgens zijn eigen voorwaarden."
+    ]
+   ],
+   [
+    "Toestemmingen",
+    [
+     "Camera: alleen als je hem opent, om foto's en video's rechtstreeks in een kluis te maken of om een QR-code voor tweestapsverificatie te scannen. Ze worden niet in je fotobibliotheek bewaard.",
+     "Fotobibliotheek: alleen als je er foto's of video's uit aan een kluis toevoegt, en om daarna de originelen te verwijderen als je dat vraagt.",
+     "Microfoon: alleen terwijl je in de app een spraakmemo of video opneemt. Opnames gaan rechtstreeks de kluis in.",
+     "Biometrie: alleen als je ontgrendelen met Face ID, Touch ID of vingerafdruk aanzet. Je biometrische gegevens verlaten nooit de beveiligde hardware van het apparaat en zijn nooit beschikbaar voor de app.",
+     "Lokaal netwerk (iPhone) / internet (Android) / netwerk (macOS): alleen om te synchroniseren met je andere apparaat op dezelfde wifi, als je dat start.",
+     "Internet (Google Drive): alleen als je Google Drive koppelt, om in te loggen bij Google en je Drive te bereiken."
+    ]
+   ],
+   [
+    "Deze website",
+    [
+     "safe.cozypi.com is een verzameling statische pagina's die door Cloudflare worden geleverd. De site plaatst geen cookies en gebruikt geen analytics. Cloudflare kan standaard technische logboeken (zoals het IP-adres) bewaren voor beveiliging, volgens zijn eigen privacybeleid. Downloads worden geleverd door GitHub."
+    ]
+   ],
+   [
+    "Kinderen",
+    [
+     "Cozy Safe is niet bedoeld voor kinderen onder de 13 en verzamelt van niemand gegevens."
+    ]
+   ],
+   [
+    "Wijzigingen en contact",
+    [
+     "Als dit beleid verandert, wordt de nieuwe versie met een nieuwe datum op deze pagina gepubliceerd.",
+     "Vragen: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe wordt gemaakt door Cozy Pi, een onafhankelijke studio, en de broncode is openbaar op <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Feedback · Cozy Safe",
+  "h1": "Feedback",
+  "intro": "Stuur ideeën, foutmeldingen of alles wat lastig te gebruiken was, per e-mail of op GitHub.",
+  "email_h": "E-mail",
+  "email_p": "Schrijf in elke taal.",
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "write": "Een e-mail schrijven",
+  "gh_h": "GitHub",
+  "gh_p": "Heb je een GitHub-account, dan kun je een fout openbaar melden.",
+  "gh_link": "Melden op GitHub",
+  "tips_h": "Handig om mee te sturen",
+  "tips": [
+   "Je appversie (de regel Versie in Instellingen) en je apparaat.",
+   "Wat je deed, en wat er gebeurde.",
+   "Als de app een fout toonde: Instellingen → Een probleem melden → Details kopiëren, en plak dat in de e-mail. Het bevat alleen foutcodes, niets uit je kluis."
+  ],
+  "shot_h": "Een schermafbeelding sturen",
+  "shot_steps": [
+   "Open je kluis.",
+   "Staat “Schermafbeeldingen blokkeren” aan in Instellingen, zet het dan uit (er wordt om Face ID, vingerafdruk of de toegangscode van de telefoon gevraagd).",
+   "Maak de schermafbeelding.",
+   "Bekijk hem en snijd alles wat privé is eruit.",
+   "Heb je “Schermafbeeldingen blokkeren” uitgezet, zet het dan weer aan."
+  ],
+  "shot_after": "Zet het weer aan als je klaar bent, en controleer of de schermafbeelding niets privés laat zien.",
+  "never": "Stuur nooit je kluiswachtwoord, je herstelsleutel of iets uit je kluis. Wij zullen er nooit om vragen.",
+  "back": "Cozy Safe",
+  "switch": "Schermafbeeldingen blokkeren"
+ }
+}

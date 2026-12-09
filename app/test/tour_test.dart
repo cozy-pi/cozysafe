@@ -109,13 +109,16 @@ void main() {
     SettingsScreen.debugSyncLog = null;
   });
 
-  testWidgets('no mode is chosen for the person: Next waits for a tap', (t) async {
+  testWidgets('Private is chosen at first: Next goes on at once; Top secret is one tap', (t) async {
     await _pump(t, _app(const NewVaultScreen(libraryDir: 'lib', first: false)));
     await _settle(t);
     FilledButton next() => t.widget<FilledButton>(find.descendant(of: find.byKey(const ValueKey('mode-next')), matching: find.byType(FilledButton)));
-    expect(next().onPressed, isNull);
+    expect(next().onPressed, isNotNull);
+    Icon mark(String key) => t.widget<Icon>(find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(Icon)).last);
+    expect(mark('mode-everyday').icon, Icons.radio_button_checked_rounded);
     await t.tap(find.byKey(const ValueKey('mode-top-secret')));
     await t.pump();
+    expect(mark('mode-top-secret').icon, Icons.radio_button_checked_rounded);
     expect(next().onPressed, isNotNull);
   });
 

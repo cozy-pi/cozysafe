@@ -1,0 +1,171 @@
+{
+ "lang_label": "Språk",
+ "home": {
+  "title": "Cozy Safe: ett krypterat valv med öppen källkod",
+  "desc": "Cozy Safe förvarar dina anteckningar, foton, videor, röstmemon, filer, lösenord och tvåstegskoder krypterade på din egen enhet. Inget konto och ingen server hos Cozy Pi. Gratis och öppen källkod.",
+  "nav_how": "Så fungerar det",
+  "nav_dl": "Installera",
+  "nav_src": "Källkod",
+  "h1": "Ett krypterat valv för dina filer, anteckningar och lösenord.",
+  "lead": "Anteckningar, foton, dokument, lösenord och tvåstegskoder, krypterade på din enhet. Det finns inget konto och ingen server: Cozy Pi har ingen kopia av dina data och ingen nyckel till dem.",
+  "btn": "Installera",
+  "btn_for": "Installera på {p}",
+  "btn_src": "Visa källkoden",
+  "unlock": "Lås upp",
+  "unlock_bio": "Lås upp med Face ID",
+  "note": "<strong>Förhandsversion.</strong> Appen är ny: använd <em>Säkerhetskopiera till en fil</em> ofta, och ha inte den enda kopian av något viktigt här.",
+  "note_live": "Appen är ny: använd <em>Säkerhetskopiera till en fil</em> ofta, och ha inte den enda kopian av något viktigt här.",
+  "h_how": "Så skyddas dina data",
+  "p_how": "Säkerhetskopior och synk innehåller bara krypterade data. Källkoden är offentlig.",
+  "c1h": "Krypterat på din enhet",
+  "c1p": "Objekt krypteras på din enhet innan de sparas i valvet. Säkerhetskopior och synkade data innehåller bara krypterade data.",
+  "c2h": "Valvets lösenord plus återställningsnyckel",
+  "c2p": "Ett valv krypteras med ditt valvlösenord och en slumpmässig återställningsnyckel på 24 ord. Utan återställningsnyckeln kan en kopia av dina filer inte användas för att gissa lösenordet.",
+  "c3h": "Öppen källkod",
+  "c3p": "Vem som helst kan läsa och granska koden (GPL-3.0). Installationsfilerna byggs på GitHub Actions och har ett ursprungsintyg som du kan verifiera.",
+  "h_lim": "Innan du litar på det",
+  "l1h": "Det finns ingen återställning",
+  "l1": [
+   "Tappar du bort valvets lösenord, eller både enheten och återställningsnyckeln, kan ingen få tillbaka dina data.",
+   "Välj ett lösenord du kan komma ihåg, som en kort mening."
+  ],
+  "l2h": "Vad det inte kan göra",
+  "l2": [
+   "Appen är ny och har inte granskats av en oberoende säkerhetsgranskare. Säkerhetskopiera till en fil ofta.",
+   "Den kan inte skydda en enhet som redan har skadlig kod.",
+   "Den som kan lösenordet kan öppna valvet."
+  ],
+  "h_dl": "Installera",
+  "p_dl": "Gratis, inget konto behövs.",
+  "mac": "Signerad och notariserad av Apple. Öppna skivavbilden och dra Cozy Safe till Program.",
+  "win": "Inte signerad än: om SmartScreen varnar, välj Mer information och sedan Kör ändå.",
+  "lin": "Packa upp och kör <code>./cozysafe</code>. Kräver GTK 3 och libsecret.",
+  "andr": "Signerad med Cozy Pis nyckel. När Android frågar, tillåt webbläsaren att installera appar.",
+  "ios": "Testas på TestFlight, bara via inbjudan än så länge.",
+  "ios_store": "För iPhone och iPad, från App Store.",
+  "andr_store": "Från Google Play. Samma app som fil, signerad med Cozy Pis nyckel, finns nedan.",
+  "win_store": "Installera från Microsoft Store. Samma app som fil (inte signerad än) finns nedan.",
+  "mac_store": "Installera från Mac App Store. Samma app som .dmg, signerad och notariserad av Apple, finns nedan.",
+  "apk": "APK-fil",
+  "get": "Installera",
+  "soon": "Kommer snart",
+  "verify": "För att kontrollera en nedladdning, jämför den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller kör <code>gh attestation verify &lt;fil&gt; -R cozy-pi/cozysafe</code>. Äldre versioner finns på <a href=\"{REPO}/releases\">versionssidan</a>.",
+  "f_by": "Skapad av",
+  "f_src": "Källkod",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Integritet",
+  "h_see": "Vad ett valv rymmer",
+  "p_see": "Anteckningar, foton, videor, röstmemon och vilken fil som helst. Det här är appens riktiga skärmar, med exempelinnehåll.",
+  "s_lock": "<strong>Öppnas med Face ID, fingeravtryck eller lösenordet.</strong> Låsskärmen visar inget av det som finns inuti.",
+  "s_library": "<strong>Foton och videor.</strong> Tagna med appens kamera sparas de inte i ditt bildbibliotek.",
+  "s_notes": "<strong>Anteckningar.</strong> Som standard visar listor och sökning bara titlar; texten visas när du öppnar en anteckning.",
+  "s_voice": "<strong>Röstmemon,</strong> krypterade när du slutar spela in.",
+  "s_files": "<strong>Filer.</strong> Pdf:er, skanningar och alla andra filer, krypterade i samma valv.",
+  "s_group": "<strong>Grupper.</strong> Passfotot, skanningen och anteckningen tillsammans, att öppna från vilken avdelning som helst.",
+  "s_settings": "<strong>Inställningar som försvagar skyddet kräver Face ID, fingeravtryck eller telefonens lösenkod.</strong> Lagringsanvändningen visas också här.",
+  "h_dev": "På din telefon och surfplatta",
+  "d_mac": "<strong>macOS</strong> · även Windows och Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Ingen server hos Cozy Pi",
+  "c4p": "Synka direkt med din andra enhet på samma Wi-Fi, eller via din egen Google Drive. Appen har inget konto, inga annonser och ingen analys.",
+  "c5h": "Privat på skärmen",
+  "c5p": "Lösenord och återställningsnyckeln är dolda tills du trycker på Visa. Kopierad text rensas efter 60 sekunder, lösenord och koder efter 90. Som standard låses valvet när du lämnar appen.",
+  "c6h": "Säkerhetskopiera till en fil",
+  "c6p": "Säkerhetskopiera till en krypterad fil och spara den var du vill. På en ny enhet öppnar du den med din återställningsnyckel och ditt lösenord.",
+  "f_fb": "Feedback"
+ },
+ "privacy": {
+  "title": "Integritetspolicy · Cozy Safe",
+  "h1": "Integritetspolicy",
+  "updated": "Senast uppdaterad {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "I korthet",
+    [
+     "Cozy Safe samlar inte in, skickar eller säljer någon av dina data. Det finns inget konto, ingen analys, ingen reklam och ingen spårning i appen.",
+     "Allt du lägger i ett valv krypteras på din enhet. Vi kan inte läsa det och vi har ingen kopia av det."
+    ]
+   ],
+   [
+    "Vad som stannar på din enhet",
+    [
+     "Dina valv, anteckningar, filer och foton, alltid krypterade med nycklar som härleds från ditt valvlösenord och din återställningsnyckel.",
+     "Appinställningar som språk och ljust eller mörkt läge."
+    ]
+   ],
+   [
+    "Vart dina data kan gå, bara om du väljer det",
+    [
+     "En säkerhetskopia är en krypterad fil, sparad där du väljer (till exempel iCloud Drive, Google Drive eller Dropbox). Bara krypterade data skrivs dit; leverantören du väljer kan inte läsa dem.",
+     "Synk med din andra enhet: när du startar och tillåter den går valvets krypterade data över ditt Wi-Fi direkt till din egen enhet. Inget går via oss eller någon server.",
+     "Synk via Google Drive: bara om du ansluter ditt Google-konto. Appen förvarar då valvets krypterade data i en mapp ”Cozy Safe” i din egen Drive och kan bara se de filer den själv skapat där. Om du tillåter automatisk synk (du kan stänga av den eller begränsa den till Wi-Fi) uppdaterar den mappen medan valvet är öppet. Google ser krypterade filer med deras storlek och tid, aldrig dina objekts namn eller innehåll; inget går via oss.",
+     "En kopia av din återställningsnyckel (de 24 orden): när du skapar ett valv erbjuder appen att spara en kopia i din iCloud-nyckelring (iPhone) eller hos Google (Android), så att en ny enhet som är inloggad på ditt konto kan få tillbaka orden. Det är på om du inte stänger av det, och sparas aldrig för ett valv i Topphemligt läge. Apple eller Google förvarar den end-to-end-krypterad under ditt eget konto; den kommer aldrig till oss, och orden ensamma öppnar inte ett valv: valvets lösenord behövs också. Om du låter telefonens lösenordshanterare spara valvets lösenord förvaras det där enligt den hanterarens villkor.",
+     "När du delar, exporterar eller öppnar ett objekt i en annan app får den appen en okrypterad kopia och hanterar den enligt sina egna villkor."
+    ]
+   ],
+   [
+    "Behörigheter",
+    [
+     "Kamera: bara när du öppnar den, för att ta foton och videor direkt in i ett valv eller för att skanna en QR-kod för tvåstegsverifiering. De sparas inte i ditt bildbibliotek.",
+     "Bildbibliotek: bara när du lägger till foton eller videor därifrån i ett valv, och för att ta bort originalen efteråt om du ber om det.",
+     "Mikrofon: bara medan du spelar in ett röstmemo eller en video i appen. Inspelningar går direkt in i valvet.",
+     "Biometri: bara om du slår på upplåsning med Face ID, Touch ID eller fingeravtryck. Dina biometriska data lämnar aldrig enhetens säkra hårdvara och är aldrig tillgängliga för appen.",
+     "Lokalt nätverk (iPhone) / internet (Android) / nätverk (macOS): bara för att synka med din andra enhet på samma Wi-Fi, när du startar det.",
+     "Internet (Google Drive): bara om du ansluter Google Drive, för att logga in med Google och nå din Drive."
+    ]
+   ],
+   [
+    "Den här webbplatsen",
+    [
+     "safe.cozypi.com är en samling statiska sidor som levereras av Cloudflare. Den sätter inga cookies och kör ingen analys. Cloudflare kan spara vanliga tekniska loggar (som IP-adress) av säkerhetsskäl, enligt sin egen integritetspolicy. Nedladdningar levereras av GitHub."
+    ]
+   ],
+   [
+    "Barn",
+    [
+     "Cozy Safe riktar sig inte till barn under 13 år och samlar inte in data från någon."
+    ]
+   ],
+   [
+    "Ändringar och kontakt",
+    [
+     "Om policyn ändras publiceras den nya versionen på den här sidan med ett nytt datum.",
+     "Frågor: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe skapas av Cozy Pi, en oberoende studio, och källkoden är offentlig på <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Feedback · Cozy Safe",
+  "h1": "Feedback",
+  "intro": "Skicka idéer, felrapporter eller sådant som var svårt att använda, via e-post eller på GitHub.",
+  "email_h": "E-post",
+  "email_p": "Skriv på vilket språk som helst.",
+  "copy": "Kopiera",
+  "copied": "Kopierat",
+  "write": "Skriv ett mejl",
+  "gh_h": "GitHub",
+  "gh_p": "Har du ett GitHub-konto kan du rapportera ett fel offentligt.",
+  "gh_link": "Rapportera på GitHub",
+  "tips_h": "Bra att ta med",
+  "tips": [
+   "Din appversion (raden Version i Inställningar) och din enhet.",
+   "Vad du gjorde, och vad som hände.",
+   "Om appen visade ett fel: Inställningar → Rapportera ett problem → Kopiera detaljer, och klistra sedan in det i mejlet. Det innehåller bara felkoder, inget från ditt valv."
+  ],
+  "shot_h": "Skicka en skärmbild",
+  "shot_steps": [
+   "Öppna ditt valv.",
+   "Om ”Blockera skärmbilder” är på i Inställningar, stäng av det (det kräver Face ID, fingeravtryck eller telefonens lösenkod).",
+   "Ta skärmbilden.",
+   "Titta igenom den och beskär bort allt privat.",
+   "Om du stängde av ”Blockera skärmbilder”, slå på det igen."
+  ],
+  "shot_after": "Slå på det igen när du är klar, och kontrollera att skärmbilden inte visar något privat.",
+  "never": "Skicka aldrig ditt valvlösenord, din återställningsnyckel eller något från ditt valv. Vi kommer aldrig att be om dem.",
+  "back": "Cozy Safe",
+  "switch": "Blockera skärmbilder"
+ }
+}

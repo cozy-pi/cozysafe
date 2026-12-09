@@ -453,7 +453,7 @@ class CameraViewState extends State<CameraView> with VaultLockAware {
     } else if (c != null) {
       _stop(c);
     }
-    if (LockGuard.beforeLock == _saveBeforeLock) LockGuard.beforeLock = null;
+    LockGuard.forgetOnLock(_saveBeforeLock);
     SystemChrome.setPreferredOrientations([]);
     super.dispose();
   }
@@ -521,7 +521,7 @@ class CameraViewState extends State<CameraView> with VaultLockAware {
       await c.startVideoRecording();
       _videoName = captureName(DateTime.now(), '.mp4');
       HapticFeedback.mediumImpact();
-      LockGuard.beforeLock = _saveBeforeLock;
+      LockGuard.saveOnLock(_saveBeforeLock);
       setState(() => _recording = true);
       widget.onRecordingChanged?.call(true);
     } catch (e) {
@@ -569,7 +569,7 @@ class CameraViewState extends State<CameraView> with VaultLockAware {
   Future<rust.ItemInfo?> _finishVideo(CameraController c, {bool ask = false}) async {
     if (!_recording) return null;
     _recording = false;
-    if (LockGuard.beforeLock == _saveBeforeLock) LockGuard.beforeLock = null;
+    LockGuard.forgetOnLock(_saveBeforeLock);
     widget.onRecordingChanged?.call(false);
     final tagId = widget.tagId;
     XFile? file;

@@ -3,7 +3,7 @@
 > **The first plan (2026-10), kept for the record.** The product moved since: the PIN is
 > gone (vault password, Face ID or fingerprint), the licence is GPL-3.0 with no app-store
 > exception, screenshots are allowed by default outside Top Secret Mode, the app speaks
-> 15 languages, sync and passwords with two-factor codes are built. Where this page and the code differ, the
+> 25 languages, sync and passwords with two-factor codes are built. Where this page and the code differ, the
 > code and these pages are right: [README](../README.md) (what works today),
 > [security.md](security.md), [threat-model.md](threat-model.md),
 > [data-model.md](data-model.md), [decisions.md](decisions.md).

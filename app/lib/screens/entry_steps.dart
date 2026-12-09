@@ -123,7 +123,7 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
       c.addListener(_changed);
     }
     _search.addListener(_changed);
-    LockGuard.beforeLock = _saveOnLock;
+    LockGuard.saveOnLock(_saveOnLock);
     final items = widget.items;
     if (items != null) {
       _items = items;
@@ -142,7 +142,7 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    if (LockGuard.beforeLock == _saveOnLock) LockGuard.beforeLock = null;
+    LockGuard.forgetOnLock(_saveOnLock);
     for (final c in [..._all, _search]) {
       c.dispose();
     }

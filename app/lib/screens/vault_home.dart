@@ -400,7 +400,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
           id: 'items',
           target: () => empty ? _rectOf(_tilesKey) : (_firstItemRect() ?? _rectOf(_contentKey)),
           title: l.tipItemsTitle,
-          body: empty ? l.tipItemsEmptyBody : l.tipItemsBody),
+          // Picking many is hidden for now (hidden_features.dart): the tip does not teach
+          // it (2026-12-09 review: people tried, nothing happened).
+          body: !selectShown ? l.tipItemsOpenBody : (empty ? l.tipItemsEmptyBody : l.tipItemsBody)),
       if (tabs != null)
         TourTip(
             id: 'tabs',
@@ -596,12 +598,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       try {
         await _recorder.currentState?.stopAndSave();
       } catch (_) {}
-      final save = LockGuard.beforeLock;
-      if (save != null) {
-        try {
-          await save();
-        } catch (_) {} // locking must not wait on a failed write
-      }
+      await LockGuard.saveBeforeLock(); // a failed write is logged; locking goes on
       rust.lock();
       thumbsRevealed.value = false;
       Settings.apply();
@@ -610,6 +607,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       clearTemp(); // the video being played, and anything else decrypted for a moment
       _thumbnails.clear();
       _thumbReady.clear();
+      _previews.clear(); // note text, decrypted
       // The lock covers the pages; what floats over them closes (as Cancel), and the item
       // names go until the vault opens again.
       nav.popUntil(keptOnLock);
@@ -1057,7 +1055,8 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
 
   /// The reminder to keep a copy somewhere else (owner 2026-12-09, before inviting real
   /// people): a vault in use for a few days, with a password (one without gets the
-  /// password banner instead), and no backup file or Drive sync in the last month.
+  /// password banner instead), and no backup file or Drive sync in the last month; one
+  /// never copied anywhere, from its first item.
   /// "Later" quiets it for a week. Nearby sync leaves no date here, so it is not counted.
   static const _nudgeLaterKey = 'backup-nudge-later';
   static const _nudgeInUse = Duration(days: 3);
@@ -1068,10 +1067,14 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     final items = _items;
     if (!_vault.hasPassword || items == null || items.isEmpty) return false;
     final now = DateTime.now().millisecondsSinceEpoch;
-    final oldest = items.map((i) => i.createdMs.toInt()).reduce(math.min);
-    if (now - oldest < _nudgeInUse.inMilliseconds) return false;
     final copies = [int.tryParse(Prefs.read(_lastBackupKey) ?? ''), AutoSync.lastOk.value?.millisecondsSinceEpoch];
     if (copies.any((ms) => ms != null && now - ms < _nudgeCopyAge.inMilliseconds)) return false;
+    // Never copied anywhere: from the first item (2026-12-09 review: reinstalling the app
+    // on day one lost everything; three days was too late). A copy grown old: once the
+    // vault has been in use a while.
+    final never = copies.every((ms) => ms == null);
+    final oldest = items.map((i) => i.createdMs.toInt()).reduce(math.min);
+    if (!never && now - oldest < _nudgeInUse.inMilliseconds) return false;
     final later = int.tryParse(Prefs.read(_nudgeLaterKey) ?? '');
     return later == null || now - later >= _nudgeLater.inMilliseconds;
   }
@@ -1300,8 +1303,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   }
 
   /// The note's text after its first line (the title), for the list's two-line preview.
-  Future<String> _preview(String id) => _previews[id] ??= rust.itemContent(id: id).then((bytes) {
-        final text = utf8.decode(bytes, allowMalformed: true).trimLeft();
+  /// Kept by id and change time, so a note changed by sync or brought back from its
+  /// history shows its new text; only the note's head is read (two lines need no more).
+  Future<String> _preview(rust.ItemInfo item) =>
+      _previews['${item.id}:${item.modifiedMs}'] ??= rust.itemContentHead(id: item.id, max: 4 << 10).then((bytes) {
+        final text = utf8.decode(bytes, allowMalformed: true).replaceAll('\uFFFD', '').trimLeft();
         final nl = text.indexOf('\n');
         return (nl < 0 ? '' : text.substring(nl + 1)).trim().replaceAll(RegExp(r'\s+'), ' ');
       });
@@ -1356,7 +1362,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     if (QuickLook.edited.remove(item.id)) {
       await QuickLook.lastSave?.catchError((Object _) {});
       if (!mounted || _locked) return;
-      _previews.remove(item.id);
+      _previews.removeWhere((k, _) => k.startsWith('${item.id}:'));
       _reload();
     }
     if (result == QuickLook.editRequest) return _openNote(item);
@@ -1378,7 +1384,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     if (QuickLook.edited.remove(item.id)) {
       await QuickLook.lastSave?.catchError((Object _) {});
       if (!mounted || _locked) return;
-      _previews.remove(item.id);
+      _previews.removeWhere((k, _) => k.startsWith('${item.id}:'));
       _reload();
     }
     if (result == null) return;
@@ -2068,7 +2074,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                       : notes
                       ? _NoteRow(
                           item: it,
-                          preview: notePreviews() ? _preview(it.id) : null,
+                          preview: notePreviews() ? _preview(it) : null,
                           selected: _selected.contains(it.id),
                           selecting: _selecting,
                           onTap: () => _openItem(it, const []),

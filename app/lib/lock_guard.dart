@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'error_log.dart';
 import 'platform.dart';
 
 /// What keeps an open vault open. The vault screen locks after 2 minutes with no
@@ -47,9 +48,25 @@ abstract final class LockGuard {
     activity();
   }
 
-  /// Set by a screen holding unsaved text (the note editor): the vault calls it
-  /// before locking so nothing typed is lost.
-  static Future<void> Function()? beforeLock;
+  /// Screens holding unsaved text (a note, a password being typed, the camera's last
+  /// shot) register a save here: the vault runs every one before locking so nothing
+  /// typed is lost. Several can be open at once (the list's pane beside the steps on a
+  /// tablet or computer), so it is a set, not one slot.
+  static final Set<Future<void> Function()> _beforeLock = {};
+  static void saveOnLock(Future<void> Function() save) => _beforeLock.add(save);
+  static void forgetOnLock(Future<void> Function() save) => _beforeLock.remove(save);
+
+  /// Runs every registered save; one that fails is logged (its type only) and does not
+  /// stop the others or the lock.
+  static Future<void> saveBeforeLock() async {
+    for (final save in _beforeLock.toList()) {
+      try {
+        await save();
+      } catch (e) {
+        ErrorLog.failed('lock-save', e);
+      }
+    }
+  }
 
   /// Text copied out of the vault: cleared from the clipboard after 60 s and on lock,
   /// unless something else has been copied since.

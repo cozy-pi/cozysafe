@@ -6,6 +6,21 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-09 — Ten more languages; first-run fixes from the review (1.1.3, mockup)
+
+**Owner:** "do as proposed" after a three-part review (optimizations, a new user's path,
+features), and "release more languages". The app, website and store pages add nl, sv, pl,
+cs, ro, hu, el, uk, hi, ms: Flip Match's list without the right-to-left ones (ar, he, ur
+later, with their own layout check). Filipino was left out: cozypi.com has no page for it.
+Changes from the review: the new-vault mode step starts on Private (reverses 2026-11-03,
+owner's call); the 24 words are named Recovery Key on that step and said to be a key,
+not a copy; a never-copied vault is nudged from its first item; the lock menu's restore
+is "Restore a vault"; the forgot-password line also shows without biometrics; the device
+search says what to do on the old device, with hints after 20 s; the Sync page explains
+its two ways. Fixes: note previews keyed by change time and cleared on lock; one playback
+copy per opening; saves before lock are a set (`LockGuard.saveOnLock`), failures logged
+(`ErrorLog.failed`); one shared second beat for codes (`codeSeconds`).
+
 ## 2026-12-09 — Ready for real users: feedback on computers, crashes logged, backup nudge (1.1.2, mockup approved)
 
 **Owner:** before inviting real users, review the app; the top three were approved from a

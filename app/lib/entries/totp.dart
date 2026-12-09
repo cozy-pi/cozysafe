@@ -1,9 +1,29 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
 /// The time one-time codes are worked out for. Tests and mockups set it; the app never does.
 DateTime Function() codeClock = DateTime.now;
+
+/// One beat for every code on screen, on the turn of each second: the rows of a list
+/// change their codes together, when the code changes, instead of each up to a second
+/// late on its own timer. Runs only while something listens.
+final StreamController<void> codeSeconds = StreamController<void>.broadcast(onListen: _beat, onCancel: _rest);
+Timer? _beatTimer;
+
+void _beat() {
+  _beatTimer?.cancel();
+  _beatTimer = Timer(Duration(milliseconds: 1000 - DateTime.now().millisecond), () {
+    if (codeSeconds.hasListener) codeSeconds.add(null);
+    _beat();
+  });
+}
+
+void _rest() {
+  _beatTimer?.cancel();
+  _beatTimer = null;
+}
 
 /// A one-time code (TOTP, RFC 6238) as services hand it out: a secret in base 32, most
 /// often in an `otpauth://totp/…` link inside a QR code. docs/adr/0009-secure-items.md.

@@ -1,0 +1,171 @@
+{
+ "lang_label": "Limbă",
+ "home": {
+  "title": "Cozy Safe: un seif criptat open source",
+  "desc": "Cozy Safe păstrează criptate pe propriul dispozitiv notițele, pozele, videoclipurile, memento-urile vocale, fișierele, parolele și codurile de verificare în doi pași. Fără cont și fără server Cozy Pi. Gratuit și open source.",
+  "nav_how": "Cum funcționează",
+  "nav_dl": "Instalare",
+  "nav_src": "Cod sursă",
+  "h1": "Un seif criptat pentru fișiere, notițe și parole.",
+  "lead": "Notițe, poze, documente, parole și coduri de verificare în doi pași, criptate pe dispozitivul dvs. Nu există cont și nici server: Cozy Pi nu are nicio copie a datelor dvs. și nicio cheie pentru ele.",
+  "btn": "Instalați",
+  "btn_for": "Instalați pe {p}",
+  "btn_src": "Vedeți codul sursă",
+  "unlock": "Deblocare",
+  "unlock_bio": "Deblocați cu Face ID",
+  "note": "<strong>Versiune de previzualizare.</strong> Aplicația este nouă: folosiți des <em>Faceți o copie de rezervă într-un fișier</em> și nu păstrați aici singura copie a ceva important.",
+  "note_live": "Aplicația este nouă: folosiți des <em>Faceți o copie de rezervă într-un fișier</em> și nu păstrați aici singura copie a ceva important.",
+  "h_how": "Cum sunt protejate datele dvs.",
+  "p_how": "Copiile de rezervă și sincronizarea transportă doar date criptate. Codul sursă este public.",
+  "c1h": "Criptate pe dispozitivul dvs.",
+  "c1p": "Elementele sunt criptate pe dispozitivul dvs. înainte de a fi păstrate în seif. Copiile de rezervă și datele sincronizate conțin doar date criptate.",
+  "c2h": "Parola seifului plus Cheia de recuperare",
+  "c2p": "Un seif este criptat cu parola seifului și cu o Cheie de recuperare aleatorie de 24 de cuvinte. Fără Cheia de recuperare, o copie a fișierelor dvs. nu poate fi folosită pentru a ghici parola.",
+  "c3h": "Open source",
+  "c3p": "Oricine poate citi și verifica codul (GPL-3.0). Programele de instalare sunt compilate pe GitHub Actions și au o atestare de proveniență pe care o puteți verifica.",
+  "h_lim": "Înainte să vă bazați pe el",
+  "l1h": "Nu există recuperare",
+  "l1": [
+   "Dacă pierdeți parola seifului, sau atât dispozitivul cât și Cheia de recuperare, nimeni nu vă mai poate recupera datele.",
+   "Alegeți o parolă pe care o puteți ține minte, de exemplu o propoziție scurtă."
+  ],
+  "l2h": "Ce nu poate face",
+  "l2": [
+   "Aplicația este nouă și nu a trecut încă printr-un audit de securitate independent. Faceți des copii de rezervă într-un fișier.",
+   "Nu poate proteja un dispozitiv care are deja programe malițioase.",
+   "Oricine știe parola poate deschide seiful."
+  ],
+  "h_dl": "Instalare",
+  "p_dl": "Gratuit, fără cont.",
+  "mac": "Semnat și notarizat de Apple. Deschideți imaginea de disc și trageți Cozy Safe în Aplicații.",
+  "win": "Încă nesemnat: dacă SmartScreen vă avertizează, alegeți Mai multe informații, apoi Rulați oricum.",
+  "lin": "Dezarhivați și rulați <code>./cozysafe</code>. Necesită GTK 3 și libsecret.",
+  "andr": "Semnat cu cheia Cozy Pi. Când Android întreabă, permiteți browserului să instaleze aplicații.",
+  "ios": "În testare pe TestFlight, deocamdată doar pe bază de invitație.",
+  "ios_store": "Pentru iPhone și iPad, din App Store.",
+  "andr_store": "Din Google Play. Aceeași aplicație ca fișier, semnată cu cheia Cozy Pi, este mai jos.",
+  "win_store": "Instalați din Microsoft Store. Aceeași aplicație ca fișier (încă nesemnată) este mai jos.",
+  "mac_store": "Instalați din Mac App Store. Aceeași aplicație ca .dmg, semnată și notarizată de Apple, este mai jos.",
+  "apk": "Fișier APK",
+  "get": "Instalați",
+  "soon": "În curând",
+  "verify": "Ca să verificați o descărcare, comparați-o cu <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> sau rulați <code>gh attestation verify &lt;fișier&gt; -R cozy-pi/cozysafe</code>. Versiunile mai vechi sunt pe <a href=\"{REPO}/releases\">pagina de versiuni</a>.",
+  "f_by": "Creat de",
+  "f_src": "Cod sursă",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Confidențialitate",
+  "h_see": "Ce păstrează un seif",
+  "p_see": "Notițe, poze, videoclipuri, memento-uri vocale și orice fișier. Acestea sunt ecranele reale ale aplicației, cu conținut de exemplu.",
+  "s_lock": "<strong>Se deschide cu Face ID, cu amprenta sau cu parola.</strong> Ecranul de blocare nu arată nimic din ce este înăuntru.",
+  "s_library": "<strong>Poze și videoclipuri.</strong> Făcute cu camera aplicației, nu se salvează în galeria telefonului.",
+  "s_notes": "<strong>Notițe.</strong> Implicit, listele și căutarea arată doar titlurile; textul apare când deschideți o notiță.",
+  "s_voice": "<strong>Memento-uri vocale,</strong> criptate când opriți înregistrarea.",
+  "s_files": "<strong>Fișiere.</strong> PDF-uri, scanări și orice alt fișier, criptate în același seif.",
+  "s_group": "<strong>Grupuri.</strong> Poza pașaportului, scanarea lui și notița, împreună, deschise din orice secțiune.",
+  "s_settings": "<strong>Setările care slăbesc protecția cer Face ID, amprenta sau codul telefonului.</strong> Tot aici vedeți și spațiul folosit.",
+  "h_dev": "Pe telefon și pe tabletă",
+  "d_mac": "<strong>macOS</strong> · și Windows și Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Fără server Cozy Pi",
+  "c4p": "Sincronizați direct cu celălalt dispozitiv pe același Wi‑Fi sau prin propriul Google Drive. Aplicația nu are cont, reclame sau statistici.",
+  "c5h": "Discret pe ecran",
+  "c5p": "Parolele și Cheia de recuperare rămân ascunse până atingeți Afișați. Textul copiat se șterge după 60 de secunde, parolele și codurile după 90. Implicit, seiful se blochează când ieșiți din aplicație.",
+  "c6h": "Copie de rezervă într-un fișier",
+  "c6p": "Faceți o copie de rezervă într-un singur fișier criptat și păstrați-l unde doriți. Pe un dispozitiv nou, îl deschideți cu Cheia de recuperare și parola.",
+  "f_fb": "Păreri"
+ },
+ "privacy": {
+  "title": "Politica de confidențialitate · Cozy Safe",
+  "h1": "Politica de confidențialitate",
+  "updated": "Ultima actualizare: {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Pe scurt",
+    [
+     "Cozy Safe nu colectează, nu trimite și nu vinde niciuna dintre datele dvs. Aplicația nu are cont, statistici, reclame sau urmărire.",
+     "Tot ce puneți într-un seif este criptat pe dispozitivul dvs. Noi nu îl putem citi și nu avem nicio copie a lui."
+    ]
+   ],
+   [
+    "Ce rămâne pe dispozitivul dvs.",
+    [
+     "Seifurile, notițele, fișierele și pozele dvs., mereu criptate cu chei obținute din parola seifului și din Cheia de recuperare.",
+     "Setările aplicației, cum ar fi limba și modul luminos sau întunecat."
+    ]
+   ],
+   [
+    "Unde pot ajunge datele dvs., doar dacă alegeți",
+    [
+     "O copie de rezervă este un singur fișier criptat, salvat unde alegeți (de exemplu iCloud Drive, Google Drive sau Dropbox). Acolo se scriu doar date criptate; furnizorul ales nu le poate citi.",
+     "Sincronizarea cu celălalt dispozitiv: când o porniți și o permiteți, datele criptate ale seifului merg prin Wi-Fi-ul dvs. direct la propriul dispozitiv. Nimic nu trece prin noi sau prin vreun server.",
+     "Sincronizarea prin Google Drive: doar dacă vă conectați contul Google. Aplicația păstrează atunci datele criptate ale seifului într-un dosar „Cozy Safe” din propriul Drive și poate vedea doar fișierele create de ea acolo. Dacă permiteți sincronizarea automată (o puteți dezactiva sau limita la Wi-Fi), ea actualizează acel dosar cât timp seiful este deschis. Google vede fișiere criptate, cu mărimea și ora lor, niciodată numele sau conținutul elementelor dvs.; nimic nu trece prin noi.",
+     "O copie a Cheii de recuperare (cele 24 de cuvinte): când creați un seif, aplicația se oferă să păstreze o copie în iCloud Keychain (iPhone) sau la Google (Android), ca un dispozitiv nou conectat la contul dvs. să poată primi cuvintele înapoi. Este activată dacă nu o dezactivați și nu se păstrează niciodată pentru un seif în Modul Strict secret. Apple sau Google o păstrează criptată end-to-end în propriul dvs. cont; nu ajunge niciodată la noi, iar cuvintele singure nu deschid un seif: este nevoie și de parola seifului. Dacă lăsați managerul de parole al telefonului să salveze parola seifului, ea este păstrată acolo conform condițiilor acelui manager.",
+     "Când trimiteți, exportați sau deschideți un element în altă aplicație, acea aplicație primește o copie necriptată și o tratează conform propriilor condiții."
+    ]
+   ],
+   [
+    "Permisiuni",
+    [
+     "Camera: doar când o deschideți, ca să faceți poze și videoclipuri direct într-un seif sau ca să scanați un cod QR pentru verificarea în doi pași. Acestea nu se salvează în galeria telefonului.",
+     "Galeria foto: doar când adăugați poze sau videoclipuri din ea într-un seif și ca să eliminați apoi originalele, dacă cereți.",
+     "Microfonul: doar cât timp înregistrați un memento vocal sau un videoclip în aplicație. Înregistrările merg direct în seif.",
+     "Biometria: doar dacă activați deblocarea cu Face ID, Touch ID sau amprentă. Datele biometrice nu părăsesc niciodată componenta securizată a dispozitivului și nu sunt niciodată accesibile aplicației.",
+     "Rețea locală (iPhone) / internet (Android) / rețea (macOS): doar pentru sincronizarea cu celălalt dispozitiv pe același Wi-Fi, când o porniți.",
+     "Internet (Google Drive): doar dacă conectați Google Drive, ca să vă conectați cu Google și să ajungeți la Drive-ul dvs."
+    ]
+   ],
+   [
+    "Acest site",
+    [
+     "safe.cozypi.com este un set de pagini statice servite de Cloudflare. Nu setează cookie-uri și nu rulează statistici. Cloudflare poate păstra jurnale tehnice obișnuite (cum ar fi adresa IP) pentru securitate, conform propriei politici de confidențialitate. Descărcările sunt servite de GitHub."
+    ]
+   ],
+   [
+    "Copii",
+    [
+     "Cozy Safe nu se adresează copiilor sub 13 ani și nu colectează date de la nimeni."
+    ]
+   ],
+   [
+    "Modificări și contact",
+    [
+     "Dacă această politică se schimbă, noua versiune va fi publicată pe această pagină, cu o dată nouă.",
+     "Întrebări: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. Cozy Safe este creat de Cozy Pi, un studio independent, iar codul sursă este public la <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Păreri · Cozy Safe",
+  "h1": "Păreri",
+  "intro": "Trimiteți idei, raportări de erori sau orice vi s-a părut greu de folosit, prin e-mail sau pe GitHub.",
+  "email_h": "E-mail",
+  "email_p": "Scrieți în orice limbă.",
+  "copy": "Copiați",
+  "copied": "Copiat",
+  "write": "Scrieți un e-mail",
+  "gh_h": "GitHub",
+  "gh_p": "Dacă aveți un cont GitHub, puteți raporta public o eroare.",
+  "gh_link": "Raportați pe GitHub",
+  "tips_h": "Merită incluse",
+  "tips": [
+   "Versiunea aplicației (rândul Versiune din Setări) și dispozitivul dvs.",
+   "Ce ați făcut și ce s-a întâmplat.",
+   "Dacă aplicația a afișat o eroare: Setări → Raportați o problemă → Copiați detaliile, apoi lipiți în e-mail. Conține doar coduri de eroare, nimic din seif."
+  ],
+  "shot_h": "Cum trimiteți o captură de ecran",
+  "shot_steps": [
+   "Deschideți seiful.",
+   "Dacă „Blocați capturile de ecran” este activat în Setări, dezactivați-l (cere Face ID, amprenta sau codul telefonului).",
+   "Faceți captura de ecran.",
+   "Verificați-o și decupați orice e privat.",
+   "Dacă ați dezactivat „Blocați capturile de ecran”, reactivați-l."
+  ],
+  "shot_after": "Reactivați-l când ați terminat și verificați ca pe captură să nu apară nimic privat.",
+  "never": "Nu trimiteți niciodată parola seifului, Cheia de recuperare sau ceva din seif. Nu vi le vom cere niciodată.",
+  "back": "Cozy Safe",
+  "switch": "Blocați capturile de ecran"
+ }
+}

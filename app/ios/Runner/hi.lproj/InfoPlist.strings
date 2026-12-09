@@ -1,0 +1,6 @@
+/* Permission questions in this language; English is in Info.plist. */
+"NSCameraUsageDescription" = "आपकी खींची गई तस्वीरें सीधे आपकी एन्क्रिप्टेड तिजोरी में जाती हैं। कैमरा टू-फ़ैक्टर QR कोड भी पढ़ता है।";
+"NSFaceIDUsageDescription" = "Face ID से अपनी तिजोरी खोलें।";
+"NSLocalNetworkUsageDescription" = "अपनी तिजोरी को उसी Wi‑Fi पर अपने दूसरे डिवाइस के साथ सिंक करें, सिर्फ़ तब जब आप शुरू करें। दूसरा डिवाइस तभी जुड़ सकता है जब उसमें यह तिजोरी हो और उसे आपका दिखाया एक-बार वाला कोड पता हो। भेजा गया सब कुछ एन्क्रिप्टेड होता है।";
+"NSMicrophoneUsageDescription" = "आपके रिकॉर्ड किए वॉइस मेमो सीधे आपकी एन्क्रिप्टेड तिजोरी में जाते हैं।";
+"NSPhotoLibraryUsageDescription" = "फ़ोटो और वीडियो अपनी एन्क्रिप्टेड तिजोरी में ले जाएँ, और कहने पर मूल फ़ाइलें Photos से हटाएँ।";

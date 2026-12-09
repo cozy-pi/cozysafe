@@ -1,0 +1,171 @@
+{
+ "lang_label": "Nyelv",
+ "home": {
+  "title": "Cozy Safe: nyílt forráskódú titkosított széf",
+  "desc": "A Cozy Safe titkosítva tárolja jegyzeteit, fotóit, videóit, hangjegyzeteit, fájljait, jelszavait és kétlépcsős kódjait a saját eszközén. Nincs fiók és nincs Cozy Pi szerver. Ingyenes és nyílt forráskódú.",
+  "nav_how": "Hogyan működik",
+  "nav_dl": "Telepítés",
+  "nav_src": "Forráskód",
+  "h1": "Titkosított széf a fájljainak, jegyzeteinek és jelszavainak.",
+  "lead": "Jegyzetek, fotók, dokumentumok, jelszavak és kétlépcsős kódok, titkosítva az Ön eszközén. Nincs fiók és nincs szerver: a Cozy Pi nem tárol másolatot az adatairól, és kulcsa sincs hozzájuk.",
+  "btn": "Telepítés",
+  "btn_for": "Telepítés: {p}",
+  "btn_src": "A forráskód megtekintése",
+  "unlock": "Feloldás",
+  "unlock_bio": "Feloldás Face ID-val",
+  "note": "<strong>Előzetes verzió.</strong> Az alkalmazás új: használja gyakran a <em>Mentés fájlba</em> funkciót, és ne itt tartsa semmi fontosnak az egyetlen példányát.",
+  "note_live": "Az alkalmazás új: használja gyakran a <em>Mentés fájlba</em> funkciót, és ne itt tartsa semmi fontosnak az egyetlen példányát.",
+  "h_how": "Hogyan védettek az adatai",
+  "p_how": "A mentések és a szinkronizálás csak titkosított adatot visznek. A forráskód nyilvános.",
+  "c1h": "Titkosítás az Ön eszközén",
+  "c1p": "Az elemek az Ön eszközén titkosítódnak, mielőtt a széfbe kerülnek. A mentések és a szinkronizált adatok csak titkosított adatot tartalmaznak.",
+  "c2h": "Széfjelszó és Helyreállítási kulcs",
+  "c2p": "A széf titkosítása a széfjelszóval és egy véletlenszerű, 24 szavas Helyreállítási kulccsal történik. A Helyreállítási kulcs nélkül a fájljai egy másolatával nem lehet kitalálni a jelszót.",
+  "c3h": "Nyílt forráskód",
+  "c3p": "Bárki elolvashatja és ellenőrizheti a kódot (GPL-3.0). A telepítők a GitHub Actions szolgáltatásban készülnek, és ellenőrizhető eredetigazolást hordoznak.",
+  "h_lim": "Mielőtt rábízná magát",
+  "l1h": "Nincs helyreállítás",
+  "l1": [
+   "Ha elveszíti a széfjelszót, vagy az eszközét és a Helyreállítási kulcsot is, senki sem tudja visszaszerezni az adatait.",
+   "Válasszon olyan jelszót, amelyet meg tud jegyezni, például egy rövid mondatot."
+  ],
+  "l2h": "Amire nem képes",
+  "l2": [
+   "Az alkalmazás új, és még nem esett át független biztonsági auditon. Mentsen gyakran fájlba.",
+   "Nem tudja megvédeni azt az eszközt, amelyen már kártevő van.",
+   "Aki ismeri a jelszót, meg tudja nyitni a széfet."
+  ],
+  "h_dl": "Telepítés",
+  "p_dl": "Ingyenes, fiók nem kell.",
+  "mac": "Az Apple aláírta és hitelesítette. Nyissa meg a lemezképet, és húzza a Cozy Safe-et az Alkalmazások mappába.",
+  "win": "Még nincs aláírva: ha a SmartScreen figyelmeztet, válassza a További információ, majd a Futtatás mindenképp lehetőséget.",
+  "lin": "Csomagolja ki, és futtassa: <code>./cozysafe</code>. GTK 3 és libsecret szükséges.",
+  "andr": "A Cozy Pi kulcsával aláírva. Amikor az Android kéri, engedélyezze a böngészőnek az alkalmazások telepítését.",
+  "ios": "Tesztelés alatt a TestFlighton, egyelőre csak meghívással.",
+  "ios_store": "iPhone-ra és iPadre, az App Store-ból.",
+  "andr_store": "A Google Playről. Ugyanez az alkalmazás fájlként, a Cozy Pi kulcsával aláírva, lent található.",
+  "win_store": "Telepítés a Microsoft Store-ból. Ugyanez az alkalmazás fájlként (még nincs aláírva) lent található.",
+  "mac_store": "Telepítés a Mac App Store-ból. Ugyanez az alkalmazás .dmg-ként, az Apple által aláírva és hitelesítve, lent található.",
+  "apk": "APK-fájl",
+  "get": "Telepítés",
+  "soon": "Hamarosan",
+  "verify": "Egy letöltés ellenőrzéséhez vesse össze a <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> fájllal, vagy futtassa: <code>gh attestation verify &lt;fájl&gt; -R cozy-pi/cozysafe</code>. A régebbi verziók a <a href=\"{REPO}/releases\">kiadások oldalán</a> találhatók.",
+  "f_by": "Készítette",
+  "f_src": "Forráskód",
+  "f_lic": "GPL-3.0",
+  "f_priv": "Adatvédelem",
+  "h_see": "Mit tárol egy széf",
+  "p_see": "Jegyzetek, fotók, videók, hangjegyzetek és bármilyen fájl. Ezek az alkalmazás valódi képernyői, mintatartalommal.",
+  "s_lock": "<strong>Face ID-val, ujjlenyomattal vagy jelszóval nyílik.</strong> A zárolási képernyő semmit sem mutat a tartalomból.",
+  "s_library": "<strong>Fotók és videók.</strong> Az alkalmazás kamerájával készítve nem kerülnek a fotógalériába.",
+  "s_notes": "<strong>Jegyzetek.</strong> Alapértelmezetten a listák és a keresés csak a címeket mutatják; a szöveg a jegyzet megnyitásakor jelenik meg.",
+  "s_voice": "<strong>Hangjegyzetek,</strong> a felvétel leállításakor titkosítva.",
+  "s_files": "<strong>Fájlok.</strong> PDF-ek, szkennelt dokumentumok és bármilyen más fájl, ugyanabban a széfben titkosítva.",
+  "s_group": "<strong>Csoportok.</strong> Az útlevélfotó, a szkennelt példány és a jegyzet együtt, bármelyik részből megnyitható.",
+  "s_settings": "<strong>A védelmet gyengítő beállítások Face ID-t, ujjlenyomatot vagy a telefon jelkódját kérik.</strong> Itt látható a tárhelyhasználat is.",
+  "h_dev": "Telefonon és táblagépen",
+  "d_mac": "<strong>macOS</strong> · valamint Windows és Linux",
+  "d_ipad": "<strong>iPad</strong>",
+  "d_android": "<strong>Android</strong>",
+  "c4h": "Nincs Cozy Pi szerver",
+  "c4p": "Szinkronizáljon közvetlenül a másik eszközével ugyanazon a Wi‑Fi-n, vagy a saját Google Drive-ján keresztül. Az alkalmazásban nincs fiók, reklám és analitika.",
+  "c5h": "Diszkrét a képernyőn",
+  "c5p": "A jelszavak és a Helyreállítási kulcs rejtve maradnak, amíg a Mutat gombra nem koppint. A másolt szöveg 60 másodperc után törlődik, a jelszavak és kódok 90 után. Alapértelmezetten a széf zárolódik, amikor kilép az alkalmazásból.",
+  "c6h": "Mentés fájlba",
+  "c6p": "Mentsen egyetlen titkosított fájlba, és tartsa, ahol szeretné. Új eszközön a Helyreállítási kulccsal és a jelszavával nyithatja meg.",
+  "f_fb": "Visszajelzés"
+ },
+ "privacy": {
+  "title": "Adatvédelmi irányelvek · Cozy Safe",
+  "h1": "Adatvédelmi irányelvek",
+  "updated": "Utoljára frissítve: {DATE}",
+  "back": "Cozy Safe",
+  "body": [
+   [
+    "Röviden",
+    [
+     "A Cozy Safe nem gyűjti, nem küldi el és nem adja el egyetlen adatát sem. Az alkalmazásban nincs fiók, analitika, reklám és követés.",
+     "Minden, amit egy széfbe tesz, az Ön eszközén titkosítódik. Mi nem tudjuk elolvasni, és nincs róla másolatunk."
+    ]
+   ],
+   [
+    "Mi marad az Ön eszközén",
+    [
+     "A széfei, jegyzetei, fájljai és fotói, mindig titkosítva a széfjelszóból és a Helyreállítási kulcsból származtatott kulcsokkal.",
+     "Az alkalmazás beállításai, például a nyelv és a világos vagy sötét mód."
+    ]
+   ],
+   [
+    "Hová kerülhetnek az adatai, csak ha Ön úgy dönt",
+    [
+     "A biztonsági mentés egyetlen titkosított fájl, amelyet Ön által választott helyre ment (például iCloud Drive, Google Drive vagy Dropbox). Oda csak titkosított adat kerül; a választott szolgáltató nem tudja elolvasni.",
+     "Szinkronizálás a másik eszközével: amikor elindítja és engedélyezi, a széf titkosított adatai a Wi-Fi-n keresztül egyenesen a saját eszközére jutnak. Semmi sem halad át rajtunk vagy bármilyen szerveren.",
+     "Szinkronizálás a Google Drive-on keresztül: csak ha összekapcsolja a Google-fiókját. Az alkalmazás ekkor a széf titkosított adatait egy „Cozy Safe” mappában tartja a saját Drive-ján, és csak az általa ott létrehozott fájlokat látja. Ha engedélyezi az automatikus szinkronizálást (kikapcsolhatja vagy Wi-Fi-re korlátozhatja), az alkalmazás frissíti ezt a mappát, amíg a széf nyitva van. A Google titkosított fájlokat lát a méretükkel és időpontjukkal, soha nem az elemek nevét vagy tartalmát; semmi sem halad át rajtunk.",
+     "A Helyreállítási kulcs (a 24 szó) másolata: széf létrehozásakor az alkalmazás felajánlja, hogy egy másolatot tárol az iCloud-kulcskarikában (iPhone) vagy a Google-nál (Android), így egy, a fiókjába bejelentkezett új eszköz visszakaphatja a szavakat. Ez be van kapcsolva, hacsak ki nem kapcsolja, és Szigorúan titkos módú széfnél soha nem tárolódik. Az Apple vagy a Google végponttól végpontig titkosítva tárolja a saját fiókja alatt; soha nem jut el hozzánk, és a szavak önmagukban nem nyitnak meg egy széfet: a széf jelszava is kell. Ha engedi, hogy a telefon jelszókezelője elmentse a széf jelszavát, az ott az adott jelszókezelő feltételei szerint tárolódik.",
+     "Ha egy elemet megoszt, exportál vagy másik alkalmazásban nyit meg, az az alkalmazás titkosítatlan másolatot kap, és a saját feltételei szerint kezeli."
+    ]
+   ],
+   [
+    "Engedélyek",
+    [
+     "Kamera: csak amikor megnyitja, hogy fotókat és videókat készítsen egyenesen a széfbe, vagy kétlépcsős QR-kódot olvasson be. Ezek nem kerülnek a fotógalériába.",
+     "Fotógaléria: csak amikor fotókat vagy videókat ad hozzá belőle egy széfhez, és ha kéri, az eredetiek utólagos eltávolításához.",
+     "Mikrofon: csak amíg hangjegyzetet vagy videót rögzít az alkalmazásban. A felvételek egyenesen a széfbe kerülnek.",
+     "Biometria: csak ha bekapcsolja a Face ID-s, Touch ID-s vagy ujjlenyomatos feloldást. A biometrikus adatai soha nem hagyják el az eszköz biztonsági hardverét, és az alkalmazás soha nem fér hozzájuk.",
+     "Helyi hálózat (iPhone) / internet (Android) / hálózat (macOS): csak a másik eszközével ugyanazon a Wi-Fi-n történő szinkronizáláshoz, amikor elindítja.",
+     "Internet (Google Drive): csak ha összekapcsolja a Google Drive-ot, a Google-bejelentkezéshez és a Drive eléréséhez."
+    ]
+   ],
+   [
+    "Ez a webhely",
+    [
+     "A safe.cozypi.com a Cloudflare által kiszolgált statikus oldalak gyűjteménye. Nem helyez el sütiket, és nem futtat analitikát. A Cloudflare biztonsági okokból szokásos technikai naplókat (például IP-címet) őrizhet meg, a saját adatvédelmi irányelvei szerint. A letöltéseket a GitHub szolgálja ki."
+    ]
+   ],
+   [
+    "Gyermekek",
+    [
+     "A Cozy Safe nem 13 év alatti gyermekeknek szól, és senkitől sem gyűjt adatot."
+    ]
+   ],
+   [
+    "Változások és kapcsolat",
+    [
+     "Ha ezek az irányelvek változnak, az új változat új dátummal ezen az oldalon jelenik meg.",
+     "Kérdések: <a href=\"mailto:support@cozypi.com\">support@cozypi.com</a>. A Cozy Safe-et a Cozy Pi, egy független stúdió készíti, a forráskódja nyilvános: <a href=\"https://github.com/cozy-pi/cozysafe\">github.com/cozy-pi/cozysafe</a>."
+    ]
+   ]
+  ]
+ },
+ "feedback": {
+  "title": "Visszajelzés · Cozy Safe",
+  "h1": "Visszajelzés",
+  "intro": "Küldjön ötleteket, hibajelentéseket vagy bármit, ami nehezen volt használható, e-mailben vagy a GitHubon.",
+  "email_h": "E-mail",
+  "email_p": "Írjon bármilyen nyelven.",
+  "copy": "Másolás",
+  "copied": "Másolva",
+  "write": "E-mail írása",
+  "gh_h": "GitHub",
+  "gh_p": "Ha van GitHub-fiókja, nyilvánosan is bejelenthet hibát.",
+  "gh_link": "Bejelentés a GitHubon",
+  "tips_h": "Érdemes megadni",
+  "tips": [
+   "Az alkalmazás verzióját (a Verzió sor a Beállításokban) és az eszközét.",
+   "Mit csinált, és mi történt.",
+   "Ha az alkalmazás hibát mutatott: Beállítások → Probléma bejelentése → Részletek másolása, majd illessze be az e-mailbe. Csak hibakódokat tartalmaz, semmit a széfjéből."
+  ],
+  "shot_h": "Képernyőkép küldése",
+  "shot_steps": [
+   "Nyissa meg a széfét.",
+   "Ha a Beállításokban be van kapcsolva a „Képernyőképek tiltása”, kapcsolja ki (Face ID-t, ujjlenyomatot vagy a telefon jelkódját kéri).",
+   "Készítse el a képernyőképet.",
+   "Nézze át, és vágjon le róla mindent, ami személyes.",
+   "Ha kikapcsolta a „Képernyőképek tiltása” beállítást, kapcsolja vissza."
+  ],
+  "shot_after": "Ha végzett, kapcsolja vissza, és ellenőrizze, hogy a képernyőképen nem látszik semmi személyes.",
+  "never": "Soha ne küldje el a széfjelszavát, a Helyreállítási kulcsát vagy bármit a széfjéből. Ezeket mi soha nem kérjük.",
+  "back": "Cozy Safe",
+  "switch": "Képernyőképek tiltása"
+ }
+}

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../widgets/confirm_delete.dart';
 import '../l10n/app_localizations.dart';
+import '../error_log.dart';
 import '../lock_guard.dart';
 import '../lock_resume.dart';
 import '../platform.dart';
@@ -64,7 +65,7 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
   @override
   void initState() {
     super.initState();
-    LockGuard.beforeLock = _saveNow;
+    LockGuard.saveOnLock(_saveNow);
     _text.addListener(_typed);
     _focus.addListener(_focusChanged);
     final item = widget.item;
@@ -113,7 +114,7 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
   @override
   void dispose() {
     _autosave?.cancel();
-    if (LockGuard.beforeLock == _saveNow) LockGuard.beforeLock = null;
+    LockGuard.forgetOnLock(_saveNow);
     _text.dispose();
     _focus.dispose();
     _undo.dispose();
@@ -127,7 +128,25 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
   void _typed() {
     LockGuard.activity(); // typing on a phone is no touch, but it is activity
     _autosave?.cancel();
-    _autosave = Timer(const Duration(milliseconds: 1200), () => _saveNow());
+    _autosave = Timer(const Duration(milliseconds: 1200), _autosaveNow);
+  }
+
+  /// A save while typing that fails is said once (the text stays in the editor, and
+  /// the next pause tries again) and kept in the error log; it used to be dropped.
+  bool _autosaveFailed = false;
+  Future<void> _autosaveNow() async {
+    try {
+      await _saveNow();
+      _autosaveFailed = false;
+    } catch (e) {
+      if (e == rust.VaultError.locked) return; // written by the lock's own save
+      ErrorLog.failed('note-save', e);
+      if (_autosaveFailed || !mounted) return;
+      _autosaveFailed = true;
+      final l = AppLocalizations.of(context);
+      showToast(context, e is rust.VaultError ? vaultErrorText(l, e) : withCode(l, l.errorStorage, e),
+          icon: Icons.error_outline_rounded);
+    }
   }
 
   /// Write the text if it changed. One write at a time; an empty new note is not written.
