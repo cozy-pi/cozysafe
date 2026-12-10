@@ -2,7 +2,7 @@
  * Sends a build that is already on TestFlight to App Review, through the App Store Connect
  * API, as play-production.yml does for Google Play (docs/release-public.md, App Store):
  *
- *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit] [--manual] [--mac] [--if-built] [--shots <dir>]
+ *   KEY_ID=… ISSUER=… KEY_B64=… node tools/appstore-submit.mjs <build> [--submit|--prepare] [--manual] [--mac] [--if-built] [--shots <dir>]
  *
  * --shots <dir>: the store screenshots rendered by tools/store-shots (app/test/store, or
  * the `store-shots` artifact of a release, shots.yml) replace the version's (owner
@@ -42,6 +42,10 @@ const IN_FLIGHT = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'PENDING_DEVELOPER_RELEASE
 
 const build = process.argv[2];
 const submit = process.argv.includes('--submit');
+// --prepare: everything --submit does except sending it for review (the store text of new
+// languages goes on the version first: store-text.yml needs a version being prepared).
+const prepare = process.argv.includes('--prepare');
+const write = submit || prepare;
 const releaseType = process.argv.includes('--manual') ? 'MANUAL' : 'AFTER_APPROVAL';
 const PLATFORM = process.argv.includes('--mac') ? 'MAC_OS' : 'IOS';
 const ifBuilt = process.argv.includes('--if-built');
@@ -104,7 +108,7 @@ if (b.attributes.expired) throw new Error(`Build ${build} has expired`);
 const pre = found.included?.find((i) => i.type === 'preReleaseVersions' && i.id === b.relationships?.preReleaseVersion?.data?.id);
 const versionString = pre?.attributes.version;
 if (!versionString) throw new Error(`Build ${build}: no version found`);
-console.log(`${app.attributes.name} · ${PLATFORM} · build ${build} = version ${versionString}${submit ? '' : ' · dry run'}`);
+console.log(`${app.attributes.name} · ${PLATFORM} · build ${build} = version ${versionString}${submit ? '' : prepare ? ' · prepare only' : ' · dry run'}`);
 
 // Apple keeps one version in flight at a time.
 const versions = (await api('GET', `/apps/${app.id}/appStoreVersions?filter[platform]=${PLATFORM}&limit=20`)).data;
@@ -114,7 +118,7 @@ if (flying && flying.attributes.versionString === versionString && ['WAITING_FOR
   console.log(`Version ${versionString} is ${state(flying)} (release: ${flying.attributes.releaseType})`);
   if (flying.attributes.releaseType === releaseType) {
     console.log(`Already ${releaseWord}: nothing to change`);
-  } else if (submit) {
+  } else if (write) {
     await api('PATCH', `/appStoreVersions/${flying.id}`, { data: { type: 'appStoreVersions', id: flying.id, attributes: { releaseType } } });
     console.log(`✓ Now ${releaseWord}`);
   } else {
@@ -126,7 +130,7 @@ if (flying) throw new Error(`Version ${flying.attributes.versionString} is ${sta
 
 let version = versions.find((v) => EDITABLE.includes(state(v)));
 if (!version) {
-  if (!submit) {
+  if (!write) {
     console.log(`Would make version ${versionString} (none is being prepared)`);
   } else {
     version = (await api('POST', '/appStoreVersions', {
@@ -142,7 +146,7 @@ if (!version) {
   console.log(`Version being prepared: ${version.attributes.versionString} (${state(version)})${version.attributes.versionString !== versionString ? ` → ${versionString}` : ''}`);
 }
 
-if (version && submit) {
+if (version && write) {
   await api('PATCH', `/appStoreVersions/${version.id}`, {
     data: { type: 'appStoreVersions', id: version.id, attributes: { versionString, releaseType, copyright: `${new Date().getFullYear()} Cozy Pi` } },
   });
@@ -163,8 +167,8 @@ if (version) {
       continue;
     }
     if (l.attributes.whatsNew === text) continue;
-    if (submit) await api('PATCH', `/appStoreVersionLocalizations/${l.id}`, { data: { type: 'appStoreVersionLocalizations', id: l.id, attributes: { whatsNew: text } } });
-    console.log(`${submit ? '✓' : '  would write'} What's New · ${l.attributes.locale}`);
+    if (write) await api('PATCH', `/appStoreVersionLocalizations/${l.id}`, { data: { type: 'appStoreVersionLocalizations', id: l.id, attributes: { whatsNew: text } } });
+    console.log(`${write ? '✓' : '  would write'} What's New · ${l.attributes.locale}`);
   }
   const missing = Object.keys(whatsNew).filter((loc) => !locs.some((l) => l.attributes.locale === loc));
   if (missing.length) console.log(`  Languages not on the version (left as they are): ${missing.join(', ')}`);
@@ -183,12 +187,12 @@ if (version) {
     } else {
       const keep = ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail', 'demoAccountRequired', 'notes'];
       const attributes = Object.fromEntries(keep.filter((k) => from.attributes[k] != null).map((k) => [k, from.attributes[k]]));
-      if (submit) {
+      if (write) {
         await api('POST', '/appStoreReviewDetails', {
           data: { type: 'appStoreReviewDetails', attributes, relationships: { appStoreVersion: { data: { type: 'appStoreVersions', id: version.id } } } },
         });
       }
-      console.log(`${submit ? '✓ copied' : '  would copy'} App Review Information from the iPhone version`);
+      console.log(`${write ? '✓ copied' : '  would copy'} App Review Information from the iPhone version`);
     }
   }
 } else {
@@ -206,7 +210,7 @@ async function putShots(loc, device, displayType, lang) {
     .map((n) => join(shotsDir, `${device}-${n}-${lang}-${SHOT_MODE}.png`))
     .filter((f) => existsSync(f));
   if (!files.length) throw new Error(`No ${device} screenshots in ${shotsDir}`);
-  if (!submit) return console.log(`  would put ${files.length} ${displayType} screenshots on ${loc.attributes.locale}`);
+  if (!write) return console.log(`  would put ${files.length} ${displayType} screenshots on ${loc.attributes.locale}`);
   const sets = (await api('GET', `/appStoreVersionLocalizations/${loc.id}/appScreenshotSets`)).data;
   let set = sets.find((x) => x.attributes.screenshotDisplayType === displayType);
   if (!set) {
@@ -236,8 +240,8 @@ async function dropShots(loc, displayType) {
   const sets = (await api('GET', `/appStoreVersionLocalizations/${loc.id}/appScreenshotSets`)).data
     .filter((x) => x.attributes.screenshotDisplayType === displayType);
   for (const set of sets) {
-    if (submit) await api('DELETE', `/appScreenshotSets/${set.id}`);
-    console.log(`${submit ? '✓ removed' : '  would remove'} ${displayType} on ${loc.attributes.locale} (shows en-US's)`);
+    if (write) await api('DELETE', `/appScreenshotSets/${set.id}`);
+    console.log(`${write ? '✓ removed' : '  would remove'} ${displayType} on ${loc.attributes.locale} (shows en-US's)`);
   }
 }
 if (shotsDir && version) {
@@ -254,7 +258,7 @@ if (shotsDir && version) {
 }
 
 if (!submit) {
-  console.log('Dry run: nothing sent. Add --submit to send it for review.');
+  console.log(prepare ? 'Prepared, not sent for review. Run again with --submit to send it.' : 'Dry run: nothing sent. Add --submit to send it for review.');
   process.exit(0);
 }
 

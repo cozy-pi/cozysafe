@@ -5,6 +5,8 @@
 # Run by hand, or through production.yml, only after the owner says so (docs/release-public.md):
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204                    (dry run)
 #   gh workflow run appstore-submit.yml -R cozy-pi/cozysafe -f build=1204 -f confirm=submit  (sends it)
+#   ... -f confirm=prepare: makes the version (build, What's New) without sending it, so
+#   store-text.yml can put the text of languages the last version did not have
 # "What's New" comes from store/text/<lang>.json (whats_new): update it before.
 name: appstore-submit
 on:
@@ -15,7 +17,7 @@ on:
         type: string
         required: true
       confirm:
-        description: "Type submit to send it for review (empty: dry run)"
+        description: "submit: send it for review; prepare: make the version, no review (empty: dry run)"
         type: string
         default: ""
       release:
@@ -74,7 +76,7 @@ jobs:
           BUILD: ${{ inputs.build }}
           PLATFORM: ${{ inputs.platform }}
         run: |
-          case "$CONFIRM" in ''|submit) ;; *) echo "::error::confirm must be empty or: submit"; exit 1;; esac
+          case "$CONFIRM" in ''|submit|prepare) ;; *) echo "::error::confirm must be empty, submit or prepare"; exit 1;; esac
           case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
           case "$PLATFORM" in ios|macos) ;; *) echo "::error::platform must be ios or macos"; exit 1;; esac
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,7 +103,8 @@ jobs:
         run: |
           set -o pipefail
           FLAGS=()
-          [ -n "$CONFIRM" ] && FLAGS+=(--submit)
+          [ "$CONFIRM" = submit ] && FLAGS+=(--submit)
+          [ "$CONFIRM" = prepare ] && FLAGS+=(--prepare)
           [ "$RELEASE" = manual ] && FLAGS+=(--manual)
           [ "$PLATFORM" = macos ] && FLAGS+=(--mac)
           [ -n "$IF_BUILT" ] && FLAGS+=(--if-built)
