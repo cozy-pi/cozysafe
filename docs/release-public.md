@@ -15,7 +15,10 @@ so, one command sends that build to everyone:
 
 It runs `play-production.yml` (Google reviews, then production) and `appstore-submit.yml`
 for the iPhone and the Mac (released as soon as Apple approves; a platform without that
-build is skipped). Update `whats_new` in `store/text/` before. The Microsoft Store is not
+build is skipped). Update `whats_new` in `store/text/` before. When the release adds
+languages, the App Store page has none of their text yet: first
+`appstore-submit.yml -f build=<N> -f confirm=prepare` (makes the version, sends nothing), then
+`store-text.yml -f write=true`, then send it for review. The Microsoft Store is not
 in it yet: its first submission is made in Partner Center (Cozy Safe, Store ID
 9NZHG0HD85G2), later ones through its submission API.
 
