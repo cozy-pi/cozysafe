@@ -36,3 +36,6 @@ ctutils 0.4.8  # "Security": constant-time hardening; ml-dsa 0.1.2 and module-la
 curve25519-dalek 5.1.0  # RUSTSEC-2026-0620 (AVX-512 backend, not built here) fixed; vendor-watch stops releases on 5.0.0; diff reviewed 2026-12-03
 pin-project-lite 0.2.19  # 0.2.17 and 0.2.18 yanked (macro soundness fixes); only non-yanked version; reviewed 2026-12-03
 serde_json 1.0.157  # RUSTSEC-2026-0649/0650 fixed; diff reviewed 2026-12-08
+serde 1.0.230  # 1.0.229 yanked; only non-yanked version. Diff: old-rustc build.rs cfgs removed, MSRV raised, automatically_derived dropped on inherent impls; no behaviour change; reviewed 2026-12-10
+serde_core 1.0.230  # same release as serde 1.0.230; reviewed 2026-12-10
+serde_derive 1.0.230  # same release as serde 1.0.230; reviewed 2026-12-10
