@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../widgets/feedback_card.dart';
 import '../widgets/ask.dart';
+import '../widgets/code_row.dart' show hideCodes, hideCodesPref;
 import '../widgets/cs_switch.dart';
 import '../widgets/item_menu.dart';
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
@@ -116,6 +117,7 @@ enum SettingsSpot {
   blockScreenshots(Icons.visibility_off_rounded, SettingsHue.pink),
   blurThumbs(Icons.blur_on_rounded, SettingsHue.teal),
   hideNoteText(Icons.notes_rounded, SettingsHue.mint),
+  hideCodes(Icons.pin_rounded, SettingsHue.blue),
   appearance(Icons.contrast_rounded, SettingsHue.indigo),
   language(Icons.translate_rounded, SettingsHue.blue);
 
@@ -411,7 +413,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final yes = await askCard<bool>(
       context,
       title: google ? l.keyBackupTitleGoogle : l.keyBackupTitle,
-      body: google ? l.keyBackupBodyGoogle : l.keyBackupBody,
+      // The cost too, and where it does not help (a review by two test users,
+      // 2026-12-11: the card told the gain only).
+      body: google ? '${l.keyBackupBodyGoogle}\n\n${l.keyBackupCostGoogle}' : '${l.keyBackupBody}\n\n${l.keyBackupCost}',
       actions: [
         AskAction.main(l.keyBackupOn, true, key: const ValueKey('key-backup-yes')),
         AskAction.quiet(l.cancel, false),
@@ -702,7 +706,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Where each setting the tour points at lives.
   static _Page _pageOf(SettingsSpot spot) => switch (spot) {
         SettingsSpot.sync || SettingsSpot.keyCheck || SettingsSpot.keyBackup || SettingsSpot.autoLock => _Page.main,
-        SettingsSpot.blockScreenshots || SettingsSpot.blurThumbs || SettingsSpot.hideNoteText => _Page.screen,
+        SettingsSpot.blockScreenshots || SettingsSpot.blurThumbs || SettingsSpot.hideNoteText || SettingsSpot.hideCodes => _Page.screen,
         SettingsSpot.appearance || SettingsSpot.language => _Page.look,
       };
 
@@ -1146,6 +1150,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onChanged: (hide) => hide
                       ? setState(() => Prefs.write(notePreviewsPref, '0'))
                       : _guarded(() async => setState(() => Prefs.write(notePreviewsPref, '1'))),
+                ),
+              ),
+            ),
+            _spot(
+              SettingsSpot.hideCodes,
+              SettingsRow(
+                key: const ValueKey('hide-codes-row'),
+                icon: SettingsSpot.hideCodes.icon,
+                color: SettingsSpot.hideCodes.color,
+                title: l.hideCodes,
+                trailing: CsSwitch(
+                  value: hideCodes(),
+                  // As above: hiding needs nothing, showing again asks for the owner.
+                  onChanged: (hide) => hide
+                      ? setState(() => Prefs.write(hideCodesPref, '1'))
+                      : _guarded(() async => setState(() => Prefs.write(hideCodesPref, '0'))),
                 ),
               ),
             ),

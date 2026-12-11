@@ -26,6 +26,7 @@ which asks every time:
 | Backup password (set or change) | `vault_home.dart` `_password` (also the reminder banner) |
 | Recovery Key (shows the 24 words): Face ID, **then the vault password** (`KitPasswordScreen`, wrong tries share the lock screen's waits) | `vault_home.dart` `_showKit` |
 | Blur thumbnails (off only) | `settings.dart` (`_guarded`) |
+| Hide codes in lists (off only; off by default) | `settings.dart` (`_guarded`) |
 | Delete this vault | `settings.dart` (`_guarded`), then the vault's password |
 | New vault | `confirmOwner` (lock screen and vault) |
 | Set up a new device (it ends with the 24 words sent to it): every time, `always: true` | `sync_screen.dart` `_invite` |
@@ -144,6 +145,15 @@ running."
   for the owner): lists and search show a note's title only, so someone beside you
   cannot read it off the list. Opening a note is done on purpose, so an opened note
   always shows in full (0.1.68; 0.1.67 briefly removed the setting).
+- **One-time codes can be hidden in lists** ("Hide codes in lists", Settings → What shows
+  on screen; off by default, turning it off again asks for the owner): the Passwords list
+  shows dots, a tap still copies the code (2026-12-11). Top Secret Mode never shows codes
+  in a list.
+- **Password files come in, never go out.** Import passwords reads a CSV export in memory
+  and says to delete the file after; Check passwords reads each login on the device and
+  keeps only the ids it found. A login's Copy password (menu) reads it only when chosen.
+  The Recovery Key as a PDF goes out the same way as the .txt (asked first; on iPhone a
+  temporary file deleted after the share sheet).
 - **Text files are read in memory.** txt, md, json and other text files open inside the
   app from decrypted bytes, never written to a file; copying from them is wiped like
   any copy (`file_view.dart`, `_textView`).

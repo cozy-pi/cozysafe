@@ -7,11 +7,18 @@ import '../entries/totp.dart';
 import '../item_kind.dart';
 import '../l10n/app_localizations.dart';
 import '../lock_resume.dart';
+import '../prefs.dart';
 import '../screens/entry_page.dart' show CodeRing, codeColor, copySecret, groupedCode;
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
 import 'entry_row.dart';
 import 'selectable_row.dart';
+
+/// "Hide codes in lists" (a review by two test users, 2026-12-11: in a café anyone
+/// behind you reads every code): the rows show dots, a tap still copies the code. Off by
+/// default; Top Secret Mode never shows codes in a list anyway.
+const hideCodesPref = 'hide-codes';
+bool hideCodes() => Prefs.read(hideCodesPref) == '1';
 
 /// A one-time code in the Passwords list, as authenticator apps show it (owner
 /// 2026-11-24): its name and account on one line, the code of this moment big under it
@@ -152,7 +159,8 @@ class _CodeRowState extends State<CodeRow> with VaultLockAware {
                 const SizedBox(height: 1),
                 Text(
                   // Until it is read, and when it cannot be: dots, never a made-up code.
-                  code == null ? '••• •••' : groupedCode(code),
+                  // Hidden by the setting: dots too, the time's colour kept.
+                  code == null || hideCodes() ? '••• •••' : groupedCode(code),
                   key: ValueKey('code-row-value-${item.id}'),
                   maxLines: 1,
                   style: TextStyle(

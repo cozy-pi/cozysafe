@@ -312,7 +312,9 @@ class StepMainButton extends StatelessWidget {
               Icon(icon, size: 22),
               const SizedBox(width: 8),
             ],
-            Flexible(child: Text(busyLabel ?? label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            // Too long for half the row (a count with its noun, a long translation): a
+            // little smaller, never cut with … (2026-12-11, "Add 5 lo…").
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: Text(busyLabel ?? label, maxLines: 1))),
           ],
         ),
       );

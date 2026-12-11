@@ -162,7 +162,7 @@ class _NearbyLookingState extends State<NearbyLooking> {
     // Nothing after a minute: the reasons a person can fix (owner 2026-10-27: 12 s was
     // too soon, they came up while the other phone was still being opened).
     final hints = waited > const Duration(minutes: 1) || NearbyPage.debugNothingYet
-        ? [widget.restoring ? l.syncNearbyNoneRestore : l.syncNearbyNone, if (Device.iOS) l.syncFindLocalNetwork]
+        ? [widget.restoring ? l.syncNearbyNoneRestoreAt(oldDevicePath(l, invite: false)) : l.syncNearbyNone, if (Device.iOS) l.syncFindLocalNetwork]
         : const <String>[];
     String? left;
     final seconds = widget.seconds;

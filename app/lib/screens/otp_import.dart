@@ -290,7 +290,7 @@ class _OtpImportScreenState extends State<OtpImportScreen> with VaultLockAware {
         if (batch.codes.isNotEmpty)
           EntryGroup(top: 0, children: [
             for (final (i, t) in batch.codes.indexed)
-              _ImportRow(
+              ImportRow(
                 key: ValueKey('ga-row-$i'),
                 title: _nameOf(t, l),
                 account: t.issuer.isNotEmpty ? t.account : '',
@@ -313,8 +313,8 @@ class _OtpImportScreenState extends State<OtpImportScreen> with VaultLockAware {
 }
 
 /// One account to bring in: a round mark, its service, its account under it.
-class _ImportRow extends StatelessWidget {
-  const _ImportRow({super.key, required this.title, required this.account, this.note, required this.picked, this.onTap});
+class ImportRow extends StatelessWidget {
+  const ImportRow({super.key, required this.title, required this.account, this.note, required this.picked, this.onTap});
   final String title;
   final String account;
   /// "Already in the vault".

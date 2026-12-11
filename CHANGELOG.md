@@ -4,6 +4,39 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.6 (2026-12-11)
+
+### Added
+- Import passwords: logins from the CSV file another password manager exports (Chrome,
+  Apple Passwords, 1Password, Bitwarden, Proton Pass, Firefox, KeePassXC), with their
+  one-time codes. Logins already in the vault start unticked; afterwards the app says to
+  delete the CSV, which holds every password in plain text. In Passwords → ⋯, and on the
+  first step of a new login.
+- Check passwords (Passwords → ⋯): logins whose password is weak or used for more than
+  one login, checked on the device; nothing is sent anywhere.
+- Print the Recovery Key: a one-page A4 PDF with the 24 words, from the Recovery Key page.
+- Hide codes in lists (Settings → What shows on screen): one-time codes show as dots in
+  the Passwords list; a tap still copies the code.
+- Copy user name and Copy password in a login's menu (long press).
+- "Forgot your password?" in the lock screen's ⋯ menu.
+- The home page says in words when automatic sync with Google Drive stopped, why, and
+  opens Sync to fix it. The Google Drive page shows when it last synced.
+
+### Changed
+- Creating a vault: the Face ID step says it is also the way back in after a forgotten
+  password, and Not now asks once more.
+- Skipping the check of the 24 words: Check now is the main answer.
+- Turning on the cloud copy of the 24 words also says its cost, and that it helps only on
+  Apple devices (iCloud) or only on Android (Google).
+- Pairing two devices says why the three digits are enough.
+- The first screen's Restore line says where a vault can come from (another device, a
+  backup, Google Drive). The hint for a common password gives an example.
+
+### Fixed
+- The new device named two different ways to the old device's settings, one of them gone;
+  both now read the Sync page's own labels.
+- A wrong password typed on the other device no longer shows an error code.
+
 ## 1.1.4 (2026-12-09)
 
 ### Added

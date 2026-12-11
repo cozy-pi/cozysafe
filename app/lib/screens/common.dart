@@ -106,3 +106,10 @@ PageRoute<T> fadeRoute<T>(WidgetBuilder builder) => PageRouteBuilder<T>(
         );
       },
     );
+
+/// Where to go on the old device to let a new one in, made from the Sync page's own
+/// labels so it names the real buttons in every language (a review by two test users,
+/// 2026-12-11: two screens named two different ways, one of them gone). [invite]: the
+/// eight-digit code (Set up a new device); else the nearby search.
+String oldDevicePath(AppLocalizations l, {required bool invite}) =>
+    '${l.syncTitle} → ${l.syncLocalRow} → ${invite ? l.syncLocalNew : l.syncLocalExisting}';

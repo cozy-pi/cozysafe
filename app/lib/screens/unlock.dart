@@ -23,6 +23,7 @@ import 'restore_flow.dart';
 import 'top_secret_page.dart' show restartForMode;
 import 'vault_home.dart';
 import '../theme.dart';
+import '../widgets/ask.dart';
 import '../widgets/beta_tag.dart';
 import '../widgets/drive_logo.dart';
 import '../widgets/readable.dart';
@@ -710,6 +711,16 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 6)),
         ),
         menuChildren: [
+          // Where to look when the password is gone (a review by two test users,
+          // 2026-12-11: the hint shows only after two wrong tries; someone who knows they
+          // forgot it looks here first).
+          MenuItemButton(
+            key: const ValueKey('lock-forgot'),
+            style: _menuItem,
+            leadingIcon: const Icon(Icons.help_outline_rounded),
+            onPressed: _busy ? null : _forgot,
+            child: Text(l.forgotPasswordMenu),
+          ),
           if (_mode == _Mode.pin && _anyPassword)
             MenuItemButton(
               style: _menuItem,
@@ -764,6 +775,25 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
           child: Icon(Icons.more_horiz, color: Theme.of(context).colorScheme.onSurface, size: 26),
         ),
       );
+
+  /// "Forgot your password?": with Face ID or a fingerprint set, it opens the vault
+  /// (then Settings sets a new password); without, where it may have been saved, and
+  /// plainly that nobody can reset it.
+  Future<void> _forgot() async {
+    final l = AppLocalizations.of(context);
+    final bio = _bioOn && _bioKind != null;
+    final go = await askCard<bool>(
+      context,
+      boxKey: const ValueKey('lock-forgot-card'),
+      title: l.forgotPasswordMenu,
+      body: bio ? l.forgotPasswordBioBody : '${l.forgotPasswordNoBioBody}\n\n${l.forgotPasswordNoBioMore}',
+      actions: [
+        if (bio) AskAction.main(l.forgotPasswordOpenBio, true, key: const ValueKey('lock-forgot-bio')),
+        bio ? AskAction.quiet(l.cancel, false) : AskAction.main(l.gotIt, false),
+      ],
+    );
+    if (go == true && mounted) await _unlockBiometric(tapped: true);
+  }
 
   /// Manage vaults from the lock screen: Face ID, fingerprint or the phone's passcode
   /// first (owner 2026-11-01). No vault is open there: deleting one takes its password,

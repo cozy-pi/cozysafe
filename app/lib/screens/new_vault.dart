@@ -10,13 +10,13 @@ import '../secret_key_store.dart';
 import '../src/rust/api/run.dart' as run_api;
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
+import '../widgets/ask.dart';
 import '../widgets/steps.dart' show StepMainButton, StepPage, StepSideButton;
 import '../widgets/edge_swipe_back.dart';
 import '../widgets/password_strength.dart';
 import '../widgets/recovery_words.dart';
 import '../widgets/secret.dart';
 import '../widgets/toast.dart';
-import '../widgets/vault_bar.dart' show showCard;
 import '../widgets/brand.dart';
 import '../widgets/identity.dart';
 import 'common.dart';
@@ -330,6 +330,22 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
 
   Future<void> _biometricAnswer(bool yes) async {
     final l = AppLocalizations.of(context);
+    // Not now: asked once more, saying what it gives up.
+    if (!yes) {
+      final again = await askCard<bool>(
+        context,
+        boxKey: const ValueKey('bio-later-ask'),
+        title: l.biometricLaterTitle,
+        body: l.biometricLaterBody,
+        actions: [
+          AskAction.main(l.biometricOfferYes, true, key: const ValueKey('bio-later-on')),
+          AskAction.quiet(l.biometricOfferNo, false, key: const ValueKey('bio-later-no')),
+        ],
+      );
+      if (!mounted) return;
+      if (again == null) return; // dismissed: still on the question
+      yes = again;
+    }
     if (yes) {
       setState(() => _busy = true);
       final on = await turnOnBiometric(BiometricUnlock(promptTitle: l.biometricPrompt, promptCancel: l.cancel));
@@ -368,7 +384,9 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
       _Step.check => l.wordsCheckLead,
       _Step.password => l.passwordLead,
       _Step.review => l.reviewLead,
-      _Step.biometric => l.biometricAskBody,
+      // And why it matters (a review by two test users, 2026-12-11: Not now looked
+      // harmless, yet it is the way back in after a forgotten password).
+      _Step.biometric => '${l.biometricAskBody}\n\n${l.biometricAskForgot}',
     };
     final body = switch (_step) {
       _Step.mode => _modeBody(l),
@@ -531,35 +549,17 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
   /// With the cloud copy on, the words are kept there too: Skip goes on, nothing asked.
   Future<void> _skipCheck(AppLocalizations l) async {
     if (_cloudOn) return _go(_Step.password);
-    final yes = await showCard<bool>(context, title: l.wordsSkipTitle, builder: (context) {
-      final c = CsColors.of(context);
-      return Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(22, 4, 22, 18),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(l.wordsSkipBody(settingsPath(l, SettingsSpot.keyCheck)),
-              style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.4)),
-          const SizedBox(height: 18),
-          Row(children: [
-            Expanded(
-              child: OutlinedButton(
-                key: const ValueKey('check-skip-no'),
-                onPressed: () => Navigator.of(context).pop(false),
-                child: Text(l.wordsCheckNow),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: FilledButton(
-                key: const ValueKey('check-skip-yes'),
-                style: FilledButton.styleFrom(backgroundColor: recordRed(context)),
-                onPressed: () => Navigator.of(context).pop(true),
-                child: Text(l.wordsSkipConfirm),
-              ),
-            ),
-          ]),
-        ]),
-      );
-    });
+    // Checking is the safe answer and the main button; Skip is quiet text under it (a
+    // review by two test users, 2026-12-11: a red filled Skip drew the eye first).
+    final yes = await askCard<bool>(
+      context,
+      title: l.wordsSkipTitle,
+      body: l.wordsSkipBody(settingsPath(l, SettingsSpot.keyCheck)),
+      actions: [
+        AskAction.main(l.wordsCheckNow, false, key: const ValueKey('check-skip-no')),
+        AskAction.quiet(l.wordsSkipConfirm, true, key: const ValueKey('check-skip-yes')),
+      ],
+    );
     if (yes != true || !mounted) return;
     _checkSkipped = true;
     _go(_Step.password);
