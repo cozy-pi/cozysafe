@@ -1,8 +1,8 @@
 {
  "lang_label": "Jezik",
  "home": {
-  "title": "Cozy Safe: šifrirani trezor otvorenog koda",
-  "desc": "Cozy Safe čuva vaše bilješke, fotografije, videozapise, glasovne bilješke, datoteke, lozinke i dvofaktorske kôdove šifrirane na vašem uređaju. Bez računa i bez poslužitelja tvrtke Cozy Pi. Besplatno i otvorenog koda.",
+  "title": "Cozy Safe: šifrirani trezor s javnim izvornim kodom",
+  "desc": "Cozy Safe čuva vaše bilješke, fotografije, videozapise, glasovne bilješke, datoteke, lozinke i dvofaktorske kôdove šifrirane na vašem uređaju. Bez računa i bez poslužitelja tvrtke Cozy Pi. Besplatno, s javnim izvornim kodom.",
   "nav_how": "Kako radi",
   "nav_dl": "Instaliraj",
   "nav_src": "Izvorni kôd",
@@ -21,8 +21,8 @@
   "c1p": "Stavke se šifriraju na vašem uređaju prije nego što se spreme u trezor. Sigurnosne kopije i sinkronizirani podaci sadrže samo šifrirane podatke.",
   "c2h": "Lozinka trezora plus Ključ za oporavak",
   "c2p": "Trezor je šifriran vašom lozinkom trezora i nasumičnim Ključem za oporavak od 24 riječi. Bez Ključa za oporavak kopija vaših datoteka ne može se iskoristiti za pogađanje lozinke.",
-  "c3h": "Otvoreni kôd",
-  "c3p": "Svatko može čitati i provjeriti kôd (GPL-3.0). Instalacijski paketi izrađuju se na GitHub Actions i nose potvrdu podrijetla koju možete provjeriti.",
+  "c3h": "Javni izvorni kôd",
+  "c3p": "Svatko može čitati i provjeriti kôd (PolyForm Strict 1.0.0: otvoren za čitanje, ne za ponovnu upotrebu). Instalacijski paketi izrađuju se na GitHub Actions i nose potvrdu podrijetla koju možete provjeriti.",
   "h_lim": "Prije nego što se oslonite na njega",
   "l1h": "Nema oporavka",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Da provjerite preuzimanje, usporedite ga s <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ili pokrenite <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Starije verzije nalaze se na <a href=\"{REPO}/releases\">stranici izdanja</a>.",
   "f_by": "Izradio",
   "f_src": "Izvorni kôd",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privatnost",
   "h_see": "Što trezor sadrži",
   "p_see": "Bilješke, fotografije, videozapise, glasovne bilješke i bilo koju datoteku. Ovo su stvarni zasloni aplikacije, s primjerom sadržaja.",

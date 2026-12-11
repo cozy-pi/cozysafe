@@ -6,6 +6,18 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-11 — Source available, not open source (PolyForm Strict 1.0.0)
+
+**Owner:** the code stays public so anyone can check it, but nobody may reuse it. The licence
+moved from GPL-3.0-only to the [PolyForm Strict License 1.0.0](../LICENSE): read, build and
+check the code for a noncommercial purpose; no changes, no new works, no distribution. An
+additional permission in LICENSE lets anyone use the official apps for any purpose, so a
+business user of the app is not caught by the noncommercial clause. Releases up to and
+including 1.1.6 were GPL-3.0-only and keep that licence; the new terms apply to later
+commits. Every "open source" claim (README, website, store text, the app's security page in
+45 languages, the repo description) now says "public source code". Dependencies were
+checked: none is copyleft (r-efi is MIT OR Apache-2.0 OR LGPL, taken as MIT).
+
 ## 2026-12-11 — A review by two test users: moving in, a printed key, the way back in (1.1.6)
 
 **Owner:** "do all of it", after two agents played a careful security-minded switcher and an

@@ -1,8 +1,8 @@
 {
  "lang_label": "Język",
  "home": {
-  "title": "Cozy Safe: zaszyfrowany sejf o otwartym kodzie",
-  "desc": "Cozy Safe przechowuje twoje notatki, zdjęcia, filmy, notatki głosowe, pliki, hasła i kody dwuetapowe zaszyfrowane na twoim własnym urządzeniu. Bez konta i bez serwera Cozy Pi. Darmowy i o otwartym kodzie.",
+  "title": "Cozy Safe: zaszyfrowany sejf z publicznym kodem źródłowym",
+  "desc": "Cozy Safe przechowuje twoje notatki, zdjęcia, filmy, notatki głosowe, pliki, hasła i kody dwuetapowe zaszyfrowane na twoim własnym urządzeniu. Bez konta i bez serwera Cozy Pi. Darmowy, z publicznym kodem źródłowym.",
   "nav_how": "Jak to działa",
   "nav_dl": "Zainstaluj",
   "nav_src": "Kod źródłowy",
@@ -21,8 +21,8 @@
   "c1p": "Elementy są szyfrowane na twoim urządzeniu, zanim trafią do sejfu. Kopie zapasowe i synchronizowane dane zawierają tylko zaszyfrowane dane.",
   "c2h": "Hasło sejfu plus klucz odzyskiwania",
   "c2p": "Sejf jest szyfrowany twoim hasłem sejfu i losowym kluczem odzyskiwania z 24 słów. Bez klucza odzyskiwania kopii twoich plików nie da się użyć do odgadnięcia hasła.",
-  "c3h": "Otwarty kod",
-  "c3p": "Każdy może przeczytać i sprawdzić kod (GPL-3.0). Instalatory są budowane w GitHub Actions i mają poświadczenie pochodzenia, które możesz zweryfikować.",
+  "c3h": "Publiczny kod źródłowy",
+  "c3p": "Każdy może przeczytać i sprawdzić kod (PolyForm Strict 1.0.0: do czytania, nie do ponownego użycia). Instalatory są budowane w GitHub Actions i mają poświadczenie pochodzenia, które możesz zweryfikować.",
   "h_lim": "Zanim mu zaufasz",
   "l1h": "Nie ma odzyskiwania",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Aby sprawdzić pobrany plik, porównaj go z <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> lub uruchom <code>gh attestation verify &lt;plik&gt; -R cozy-pi/cozysafe</code>. Starsze wersje są na <a href=\"{REPO}/releases\">stronie wydań</a>.",
   "f_by": "Twórca",
   "f_src": "Kod źródłowy",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Prywatność",
   "h_see": "Co mieści sejf",
   "p_see": "Notatki, zdjęcia, filmy, notatki głosowe i dowolne pliki. To prawdziwe ekrany aplikacji z przykładową zawartością.",

@@ -1,8 +1,8 @@
 {
  "lang_label": "Sprog",
  "home": {
-  "title": "Cozy Safe: en krypteret boks med åben kildekode",
-  "desc": "Cozy Safe holder dine noter, billeder, videoer, lydnotater, filer, adgangskoder og tofaktorkoder krypteret på din egen enhed. Ingen konto og ingen Cozy Pi-server. Gratis og open source.",
+  "title": "Cozy Safe: en krypteret boks med offentlig kildekode",
+  "desc": "Cozy Safe holder dine noter, billeder, videoer, lydnotater, filer, adgangskoder og tofaktorkoder krypteret på din egen enhed. Ingen konto og ingen Cozy Pi-server. Gratis og med offentlig kildekode.",
   "nav_how": "Sådan virker det",
   "nav_dl": "Installer",
   "nav_src": "Kildekode",
@@ -21,8 +21,8 @@
   "c1p": "Elementer krypteres på din enhed, før de gemmes i boksen. Sikkerhedskopier og synkroniserede data indeholder kun krypterede data.",
   "c2h": "Boksens adgangskode plus gendannelsesnøgle",
   "c2p": "En boks krypteres med din adgangskode og en tilfældig gendannelsesnøgle på 24 ord. Uden gendannelsesnøglen kan en kopi af dine filer ikke bruges til at gætte adgangskoden.",
-  "c3h": "Open source",
-  "c3p": "Alle kan læse og tjekke koden (GPL-3.0). Installationsfilerne bygges på GitHub Actions og har en oprindelsesattestering, du kan bekræfte.",
+  "c3h": "Offentlig kildekode",
+  "c3p": "Alle kan læse og tjekke koden (PolyForm Strict 1.0.0: må læses, men ikke genbruges). Installationsfilerne bygges på GitHub Actions og har en oprindelsesattestering, du kan bekræfte.",
   "h_lim": "Før du stoler på den",
   "l1h": "Der er ingen gendannelse",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "For at tjekke en download kan du sammenligne den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller køre <code>gh attestation verify &lt;fil&gt; -R cozy-pi/cozysafe</code>. Ældre versioner findes på <a href=\"{REPO}/releases\">udgivelsessiden</a>.",
   "f_by": "Lavet af",
   "f_src": "Kildekode",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privatliv",
   "h_see": "Hvad en boks rummer",
   "p_see": "Noter, billeder, videoer, lydnotater og alle slags filer. Det er appens rigtige skærme, med eksempelindhold.",

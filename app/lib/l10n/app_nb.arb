@@ -227,7 +227,7 @@
   "sec1Title": "Låst rett på telefonen din",
   "sec5Title": "Mens hvelvet er åpent",
   "secTech": "Tekniske detaljer",
-  "secTechBody": "Kryptering: XChaCha20-Poly1305 i blokker på 64 KB, en tilfeldig nøkkel per element.\nNøkkel fra passordet: Argon2id (telefoner 128 MB, datamaskiner 512 MB) kombinert med gjenopprettingsnøkkelen, en 256-biters Secret Key vist som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopi av hvelvnøkkelen pakket inn av en nøkkel i nøkkelringen / Android Keystore (Secure Enclave på en Mac).\nKjerne i Rust der usikker kode er forbudt; åpen kildekode (GPL-3.0) på github.com/cozy-pi/cozysafe.\nIngen uavhengig sikkerhetsrevisjon ennå.",
+  "secTechBody": "Kryptering: XChaCha20-Poly1305 i blokker på 64 KB, en tilfeldig nøkkel per element.\nNøkkel fra passordet: Argon2id (telefoner 128 MB, datamaskiner 512 MB) kombinert med gjenopprettingsnøkkelen, en 256-biters Secret Key vist som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopi av hvelvnøkkelen pakket inn av en nøkkel i nøkkelringen / Android Keystore (Secure Enclave på en Mac).\nKjerne i Rust der usikker kode er forbudt; kildekoden er offentlig for gjennomsyn (PolyForm Strict 1.0.0) på github.com/cozy-pi/cozysafe.\nIngen uavhengig sikkerhetsrevisjon ennå.",
   "secPassword": "Hvelvpassord",
   "secThisPhone": "Bare denne telefonen",
   "secItem": "Dataene dine",

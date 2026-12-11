@@ -1,8 +1,8 @@
 {
  "lang_label": "Bahasa",
  "home": {
-  "title": "Cozy Safe: peti besi disulitkan sumber terbuka",
-  "desc": "Cozy Safe menyimpan nota, foto, video, memo suara, fail, kata laluan dan kod dua faktor anda secara disulitkan pada peranti anda sendiri. Tiada akaun dan tiada pelayan Cozy Pi. Percuma dan sumber terbuka.",
+  "title": "Cozy Safe: peti besi disulitkan dengan kod sumber awam",
+  "desc": "Cozy Safe menyimpan nota, foto, video, memo suara, fail, kata laluan dan kod dua faktor anda secara disulitkan pada peranti anda sendiri. Tiada akaun dan tiada pelayan Cozy Pi. Percuma, dengan kod sumber awam.",
   "nav_how": "Cara ia berfungsi",
   "nav_dl": "Pasang",
   "nav_src": "Kod sumber",
@@ -21,8 +21,8 @@
   "c1p": "Item disulitkan pada peranti anda sebelum disimpan dalam peti besi. Sandaran dan data yang disegerakkan hanya mengandungi data yang disulitkan.",
   "c2h": "Kata laluan peti besi serta Kunci Pemulihan",
   "c2p": "Peti besi disulitkan dengan kata laluan peti besi anda dan Kunci Pemulihan rawak 24 perkataan. Tanpa Kunci Pemulihan, salinan fail anda tidak boleh digunakan untuk meneka kata laluan.",
-  "c3h": "Sumber terbuka",
-  "c3p": "Sesiapa sahaja boleh membaca dan menyemak kod (GPL-3.0). Pemasang dibina di GitHub Actions dan disertakan pengesahan asal usul yang boleh anda semak.",
+  "c3h": "Kod sumber awam",
+  "c3p": "Sesiapa sahaja boleh membaca dan menyemak kod (PolyForm Strict 1.0.0: boleh dibaca, tidak boleh diguna semula). Pemasang dibina di GitHub Actions dan disertakan pengesahan asal usul yang boleh anda semak.",
   "h_lim": "Sebelum anda bergantung padanya",
   "l1h": "Tiada pemulihan",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Untuk menyemak muat turun, bandingkan dengan <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> atau jalankan <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Versi lama ada di <a href=\"{REPO}/releases\">halaman keluaran</a>.",
   "f_by": "Dibuat oleh",
   "f_src": "Kod sumber",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privasi",
   "h_see": "Apa yang disimpan dalam peti besi",
   "p_see": "Nota, foto, video, memo suara dan apa-apa fail. Ini ialah skrin sebenar aplikasi, dengan kandungan contoh.",

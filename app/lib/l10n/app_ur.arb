@@ -227,7 +227,7 @@
   "sec1Title": "آپ کے فون پر ہی بند",
   "sec5Title": "جب تجوری کھلی ہو",
   "secTech": "تکنیکی تفصیلات",
-  "secTechBody": "انکرپشن: XChaCha20-Poly1305، 64 KB کے ٹکڑوں میں، ہر آئٹم کی اپنی بے ترتیب کلید۔\nپاس ورڈ سے کلید: Argon2id (فون 128 MB، کمپیوٹر 512 MB)، جسے HKDF-SHA256 کے ذریعے بحالی کلید سے ملایا جاتا ہے؛ بحالی کلید ایک 256-bit Secret Key ہے جو 24 BIP39 الفاظ کی صورت میں دکھائی جاتی ہے۔\nبایومیٹرک: تجوری کی کلید کی ایک کاپی، Keychain / Android Keystore کی ایک کلید میں لپٹی ہوئی (Mac پر Secure Enclave)۔\nبنیادی حصہ Rust میں، unsafe کوڈ ممنوع؛ اوپن سورس (GPL-3.0): github.com/cozy-pi/cozysafe۔\nابھی تک کوئی آزاد سیکیورٹی آڈٹ نہیں ہوا۔",
+  "secTechBody": "انکرپشن: XChaCha20-Poly1305، 64 KB کے ٹکڑوں میں، ہر آئٹم کی اپنی بے ترتیب کلید۔\nپاس ورڈ سے کلید: Argon2id (فون 128 MB، کمپیوٹر 512 MB)، جسے HKDF-SHA256 کے ذریعے بحالی کلید سے ملایا جاتا ہے؛ بحالی کلید ایک 256-bit Secret Key ہے جو 24 BIP39 الفاظ کی صورت میں دکھائی جاتی ہے۔\nبایومیٹرک: تجوری کی کلید کی ایک کاپی، Keychain / Android Keystore کی ایک کلید میں لپٹی ہوئی (Mac پر Secure Enclave)۔\nبنیادی حصہ Rust میں، unsafe کوڈ ممنوع؛ سورس کوڈ جانچ کے لیے عوامی (PolyForm Strict 1.0.0): github.com/cozy-pi/cozysafe۔\nابھی تک کوئی آزاد سیکیورٹی آڈٹ نہیں ہوا۔",
   "secPassword": "تجوری کا پاس ورڈ",
   "secThisPhone": "صرف یہی فون",
   "secItem": "آپ کا ڈیٹا",

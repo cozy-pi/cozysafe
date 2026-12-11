@@ -4,6 +4,14 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## Next release
+
+### Changed
+- License: the source code stays public for anyone to read and check, under the PolyForm
+  Strict License 1.0.0 instead of GPL-3.0. It may no longer be reused, changed or
+  redistributed. The official apps stay free for anyone to use. 1.1.6 and earlier
+  remain GPL-3.0.
+
 ## 1.1.6 (2026-12-11)
 
 ### Added

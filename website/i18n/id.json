@@ -1,8 +1,8 @@
 {
  "lang_label": "Bahasa",
  "home": {
-  "title": "Cozy Safe: brankas terenkripsi sumber terbuka",
-  "desc": "Cozy Safe menyimpan catatan, foto, video, memo suara, file, kata sandi, dan kode dua langkah Anda dalam keadaan terenkripsi di perangkat Anda sendiri. Tanpa akun dan tanpa server Cozy Pi. Gratis dan sumber terbuka.",
+  "title": "Cozy Safe: brankas terenkripsi dengan kode sumber publik",
+  "desc": "Cozy Safe menyimpan catatan, foto, video, memo suara, file, kata sandi, dan kode dua langkah Anda dalam keadaan terenkripsi di perangkat Anda sendiri. Tanpa akun dan tanpa server Cozy Pi. Gratis, dengan kode sumber publik.",
   "nav_how": "Cara kerjanya",
   "nav_dl": "Pasang",
   "nav_src": "Kode sumber",
@@ -21,8 +21,8 @@
   "c1p": "Setiap item dienkripsi di perangkat Anda sebelum disimpan ke brankas. Cadangan dan data yang disinkronkan hanya berisi data terenkripsi.",
   "c2h": "Kata sandi brankas plus Kunci Pemulihan",
   "c2p": "Brankas dienkripsi dengan kata sandi brankas Anda dan Kunci Pemulihan acak 24 kata. Tanpa Kunci Pemulihan, salinan file Anda tidak bisa dipakai untuk menebak kata sandinya.",
-  "c3h": "Sumber terbuka",
-  "c3p": "Siapa pun bisa membaca dan memeriksa kodenya (GPL-3.0). Penginstal dibuat di GitHub Actions dan disertai atestasi asal-usul yang bisa Anda verifikasi.",
+  "c3h": "Kode sumber publik",
+  "c3p": "Siapa pun bisa membaca dan memeriksa kodenya (PolyForm Strict 1.0.0: terbuka untuk dibaca, bukan untuk dipakai ulang). Penginstal dibuat di GitHub Actions dan disertai atestasi asal-usul yang bisa Anda verifikasi.",
   "h_lim": "Sebelum Anda mengandalkannya",
   "l1h": "Tidak ada pemulihan",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Untuk memeriksa unduhan, bandingkan dengan <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> atau jalankan <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Versi lama tersedia di <a href=\"{REPO}/releases\">halaman rilis</a>.",
   "f_by": "Dibuat oleh",
   "f_src": "Kode sumber",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privasi",
   "h_see": "Isi sebuah brankas",
   "p_see": "Catatan, foto, video, memo suara, dan file apa pun. Ini tampilan asli aplikasinya, dengan konten contoh.",

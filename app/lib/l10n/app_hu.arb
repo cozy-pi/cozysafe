@@ -227,7 +227,7 @@
   "sec1Title": "Közvetlenül a telefonján zárolva",
   "sec5Title": "Amíg a széf nyitva van",
   "secTech": "Technikai részletek",
-  "secTechBody": "Titkosítás: XChaCha20-Poly1305 64 KB-os darabokban, elemenként véletlenszerű kulccsal.\nKulcs a jelszóból: Argon2id (telefonon 128 MB, számítógépen 512 MB), kombinálva a Helyreállítási kulccsal – egy 24 BIP39 szóként megjelenített 256 bites Secret Key-jel – HKDF-SHA256 segítségével.\nBiometria: a széfkulcs egy másolata, amelyet a Kulcskarika / Android Keystore egy kulcsa véd (Macen a Secure Enclave).\nA mag Rust nyelven készült, unsafe kód tiltva; nyílt forráskódú (GPL-3.0): github.com/cozy-pi/cozysafe.\nFüggetlen biztonsági audit még nem készült.",
+  "secTechBody": "Titkosítás: XChaCha20-Poly1305 64 KB-os darabokban, elemenként véletlenszerű kulccsal.\nKulcs a jelszóból: Argon2id (telefonon 128 MB, számítógépen 512 MB), kombinálva a Helyreállítási kulccsal – egy 24 BIP39 szóként megjelenített 256 bites Secret Key-jel – HKDF-SHA256 segítségével.\nBiometria: a széfkulcs egy másolata, amelyet a Kulcskarika / Android Keystore egy kulcsa véd (Macen a Secure Enclave).\nA mag Rust nyelven készült, unsafe kód tiltva; a forráskód ellenőrzésre nyilvános (PolyForm Strict 1.0.0): github.com/cozy-pi/cozysafe.\nFüggetlen biztonsági audit még nem készült.",
   "secPassword": "Széfjelszó",
   "secThisPhone": "Csak ez a telefon",
   "secItem": "Az Ön adatai",

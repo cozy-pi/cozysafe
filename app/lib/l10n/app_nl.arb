@@ -227,7 +227,7 @@
   "sec1Title": "Vergrendeld op je eigen telefoon",
   "sec5Title": "Terwijl de kluis open is",
   "secTech": "Technische details",
-  "secTechBody": "Versleuteling: XChaCha20-Poly1305 in blokken van 64 KB, een willekeurige sleutel per item.\nSleutel uit het wachtwoord: Argon2id (telefoons 128 MB, computers 512 MB) gecombineerd met de herstelsleutel, een 256-bit Secret Key getoond als 24 BIP39-woorden, via HKDF-SHA256.\nBiometrie: een kopie van de kluissleutel, ingepakt met een sleutel in de Keychain / Android Keystore (de Secure Enclave op een Mac).\nKern in Rust, unsafe-code verboden; open source (GPL-3.0) op github.com/cozy-pi/cozysafe.\nNog geen onafhankelijke beveiligingsaudit.",
+  "secTechBody": "Versleuteling: XChaCha20-Poly1305 in blokken van 64 KB, een willekeurige sleutel per item.\nSleutel uit het wachtwoord: Argon2id (telefoons 128 MB, computers 512 MB) gecombineerd met de herstelsleutel, een 256-bit Secret Key getoond als 24 BIP39-woorden, via HKDF-SHA256.\nBiometrie: een kopie van de kluissleutel, ingepakt met een sleutel in de Keychain / Android Keystore (de Secure Enclave op een Mac).\nKern in Rust, unsafe-code verboden; broncode openbaar ter inzage (PolyForm Strict 1.0.0) op github.com/cozy-pi/cozysafe.\nNog geen onafhankelijke beveiligingsaudit.",
   "secPassword": "Kluiswachtwoord",
   "secThisPhone": "Alleen deze telefoon",
   "secItem": "Je gegevens",

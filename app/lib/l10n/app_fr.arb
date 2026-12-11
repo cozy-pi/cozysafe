@@ -227,7 +227,7 @@
   "sec1Title": "Verrouillé sur votre téléphone",
   "sec5Title": "Pendant que le coffre est ouvert",
   "secTech": "Détails techniques",
-  "secTechBody": "Chiffrement : XChaCha20-Poly1305 par blocs de 64 Ko, une clé aléatoire par élément.\nClé dérivée du mot de passe : Argon2id (téléphones 128 Mo, ordinateurs 512 Mo) combiné à la clé de récupération, une Secret Key de 256 bits affichée sous forme de 24 mots BIP39, via HKDF-SHA256.\nBiométrie : une copie de la clé du coffre enveloppée par une clé dans le Trousseau (Keychain) / Android Keystore (la Secure Enclave sur un Mac).\nCœur en Rust, code unsafe interdit ; open source (GPL-3.0) sur github.com/cozy-pi/cozysafe.\nPas encore d'audit de sécurité indépendant.",
+  "secTechBody": "Chiffrement : XChaCha20-Poly1305 par blocs de 64 Ko, une clé aléatoire par élément.\nClé dérivée du mot de passe : Argon2id (téléphones 128 Mo, ordinateurs 512 Mo) combiné à la clé de récupération, une Secret Key de 256 bits affichée sous forme de 24 mots BIP39, via HKDF-SHA256.\nBiométrie : une copie de la clé du coffre enveloppée par une clé dans le Trousseau (Keychain) / Android Keystore (la Secure Enclave sur un Mac).\nCœur en Rust, code unsafe interdit ; code source public et vérifiable (PolyForm Strict 1.0.0) sur github.com/cozy-pi/cozysafe.\nPas encore d'audit de sécurité indépendant.",
   "secPassword": "Mot de passe du coffre",
   "secThisPhone": "Ce téléphone seul",
   "secItem": "Vos données",

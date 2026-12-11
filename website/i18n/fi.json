@@ -1,8 +1,8 @@
 {
  "lang_label": "Kieli",
  "home": {
-  "title": "Cozy Safe: avoimen lähdekoodin salattu holvi",
-  "desc": "Cozy Safe pitää muistiinpanosi, kuvasi, videosi, ääniviestisi, tiedostosi, salasanasi ja kaksivaiheisen tunnistautumisen koodisi salattuina omalla laitteellasi. Ei tiliä eikä Cozy Pin palvelinta. Ilmainen ja avointa lähdekoodia.",
+  "title": "Cozy Safe: salattu holvi julkisella lähdekoodilla",
+  "desc": "Cozy Safe pitää muistiinpanosi, kuvasi, videosi, ääniviestisi, tiedostosi, salasanasi ja kaksivaiheisen tunnistautumisen koodisi salattuina omalla laitteellasi. Ei tiliä eikä Cozy Pin palvelinta. Ilmainen, ja lähdekoodi on julkinen.",
   "nav_how": "Miten se toimii",
   "nav_dl": "Asenna",
   "nav_src": "Lähdekoodi",
@@ -21,8 +21,8 @@
   "c1p": "Kohteet salataan laitteellasi ennen kuin ne tallennetaan holviin. Varmuuskopiot ja synkronoidut tiedot sisältävät vain salattua tietoa.",
   "c2h": "Holvin salasana ja palautusavain",
   "c2p": "Holvi salataan holvin salasanallasi ja satunnaisella 24 sanan palautusavaimella. Ilman palautusavainta tiedostojesi kopiolla ei voi arvata salasanaa.",
-  "c3h": "Avoin lähdekoodi",
-  "c3p": "Kuka tahansa voi lukea ja tarkistaa koodin (GPL-3.0). Asennuspaketit kootaan GitHub Actionsissa, ja niissä on alkuperätodistus, jonka voit tarkistaa.",
+  "c3h": "Julkinen lähdekoodi",
+  "c3p": "Kuka tahansa voi lukea ja tarkistaa koodin (PolyForm Strict 1.0.0: saa lukea, mutta ei käyttää uudelleen). Asennuspaketit kootaan GitHub Actionsissa, ja niissä on alkuperätodistus, jonka voit tarkistaa.",
   "h_lim": "Ennen kuin luotat siihen",
   "l1h": "Palautusta ei ole",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Tarkista lataus vertaamalla sitä tiedostoon <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> tai suorita <code>gh attestation verify &lt;tiedosto&gt; -R cozy-pi/cozysafe</code>. Vanhemmat versiot löytyvät <a href=\"{REPO}/releases\">julkaisusivulta</a>.",
   "f_by": "Tekijä",
   "f_src": "Lähdekoodi",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Tietosuoja",
   "h_see": "Mitä holvissa on",
   "p_see": "Muistiinpanoja, kuvia, videoita, ääniviestejä ja mitä tahansa tiedostoja. Nämä ovat sovelluksen oikeita näkymiä esimerkkisisällöllä.",

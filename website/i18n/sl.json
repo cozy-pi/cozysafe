@@ -1,8 +1,8 @@
 {
  "lang_label": "Jezik",
  "home": {
-  "title": "Cozy Safe: šifriran trezor z odprto kodo",
-  "desc": "Cozy Safe hrani vaše zapiske, fotografije, videe, glasovne zapiske, datoteke, gesla in dvofaktorske kode šifrirane v vaši lastni napravi. Brez računa in brez strežnika Cozy Pi. Brezplačno in odprtokodno.",
+  "title": "Cozy Safe: šifriran trezor z javno izvorno kodo",
+  "desc": "Cozy Safe hrani vaše zapiske, fotografije, videe, glasovne zapiske, datoteke, gesla in dvofaktorske kode šifrirane v vaši lastni napravi. Brez računa in brez strežnika Cozy Pi. Brezplačno, z javno izvorno kodo.",
   "nav_how": "Kako deluje",
   "nav_dl": "Namestitev",
   "nav_src": "Izvorna koda",
@@ -21,8 +21,8 @@
   "c1p": "Elementi se šifrirajo v vaši napravi, preden se shranijo v trezor. Varnostne kopije in sinhronizirani podatki vsebujejo samo šifrirane podatke.",
   "c2h": "Geslo trezorja in obnovitveni ključ",
   "c2p": "Trezor je šifriran z vašim geslom trezorja in naključnim obnovitvenim ključem iz 24 besed. Brez obnovitvenega ključa kopije vaših datotek ni mogoče uporabiti za ugibanje gesla.",
-  "c3h": "Odprta koda",
-  "c3p": "Kodo lahko kdor koli prebere in preveri (GPL-3.0). Namestitveni paketi so zgrajeni v GitHub Actions in imajo potrdilo o izvoru, ki ga lahko preverite.",
+  "c3h": "Javna izvorna koda",
+  "c3p": "Kodo lahko kdor koli prebere in preveri (PolyForm Strict 1.0.0: dovoljeno branje, ne ponovna uporaba). Namestitveni paketi so zgrajeni v GitHub Actions in imajo potrdilo o izvoru, ki ga lahko preverite.",
   "h_lim": "Preden se zanesete nanj",
   "l1h": "Obnovitve ni",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Za preverjanje prenosa ga primerjajte z <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ali zaženite <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Starejše različice so na <a href=\"{REPO}/releases\">strani z izdajami</a>.",
   "f_by": "Izdelal",
   "f_src": "Izvorna koda",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Zasebnost",
   "h_see": "Kaj hrani trezor",
   "p_see": "Zapiske, fotografije, videe, glasovne zapiske in katero koli datoteko. To so pravi zasloni aplikacije, z vzorčno vsebino.",

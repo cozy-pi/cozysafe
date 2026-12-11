@@ -227,7 +227,7 @@
   "sec1Title": "Zablokowany prosto na twoim telefonie",
   "sec5Title": "Gdy sejf jest otwarty",
   "secTech": "Szczegóły techniczne",
-  "secTechBody": "Szyfrowanie: XChaCha20-Poly1305 w blokach po 64 KB, losowy klucz dla każdego elementu.\nKlucz z hasła: Argon2id (telefony 128 MB, komputery 512 MB) połączony z kluczem odzyskiwania, 256-bitowym Secret Key pokazanym jako 24 słowa BIP39, przez HKDF-SHA256.\nBiometria: kopia klucza sejfu opakowana kluczem w pęku kluczy (Keychain) / Android Keystore (Secure Enclave na Macu).\nRdzeń w Rust z zakazanym kodem unsafe; otwarte źródło (GPL-3.0) na github.com/cozy-pi/cozysafe.\nBrak jeszcze niezależnego audytu bezpieczeństwa.",
+  "secTechBody": "Szyfrowanie: XChaCha20-Poly1305 w blokach po 64 KB, losowy klucz dla każdego elementu.\nKlucz z hasła: Argon2id (telefony 128 MB, komputery 512 MB) połączony z kluczem odzyskiwania, 256-bitowym Secret Key pokazanym jako 24 słowa BIP39, przez HKDF-SHA256.\nBiometria: kopia klucza sejfu opakowana kluczem w pęku kluczy (Keychain) / Android Keystore (Secure Enclave na Macu).\nRdzeń w Rust z zakazanym kodem unsafe; kod źródłowy publicznie dostępny do wglądu (PolyForm Strict 1.0.0) na github.com/cozy-pi/cozysafe.\nBrak jeszcze niezależnego audytu bezpieczeństwa.",
   "secPassword": "Hasło sejfu",
   "secThisPhone": "Tylko ten telefon",
   "secItem": "Twoje dane",

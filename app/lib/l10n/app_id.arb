@@ -227,7 +227,7 @@
   "sec1Title": "Terkunci langsung di ponsel Anda",
   "sec5Title": "Selama brankas terbuka",
   "secTech": "Detail teknis",
-  "secTechBody": "Enkripsi: XChaCha20-Poly1305 dalam potongan 64 KB, kunci acak per item.\nKunci dari kata sandi: Argon2id (ponsel 128 MB, komputer 512 MB) digabungkan dengan Kunci Pemulihan, yaitu Secret Key 256-bit yang ditampilkan sebagai 24 kata BIP39, melalui HKDF-SHA256.\nBiometrik: salinan kunci brankas yang dibungkus kunci di Keychain / Android Keystore (Secure Enclave di Mac).\nInti ditulis dalam Rust tanpa kode unsafe; sumber terbuka (GPL-3.0) di github.com/cozy-pi/cozysafe.\nBelum ada audit keamanan independen.",
+  "secTechBody": "Enkripsi: XChaCha20-Poly1305 dalam potongan 64 KB, kunci acak per item.\nKunci dari kata sandi: Argon2id (ponsel 128 MB, komputer 512 MB) digabungkan dengan Kunci Pemulihan, yaitu Secret Key 256-bit yang ditampilkan sebagai 24 kata BIP39, melalui HKDF-SHA256.\nBiometrik: salinan kunci brankas yang dibungkus kunci di Keychain / Android Keystore (Secure Enclave di Mac).\nInti ditulis dalam Rust tanpa kode unsafe; kode sumber publik untuk diperiksa (PolyForm Strict 1.0.0) di github.com/cozy-pi/cozysafe.\nBelum ada audit keamanan independen.",
   "secPassword": "Kata sandi brankas",
   "secThisPhone": "Hanya ponsel ini",
   "secItem": "Data Anda",

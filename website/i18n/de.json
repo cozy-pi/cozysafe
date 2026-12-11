@@ -1,8 +1,8 @@
 {
  "lang_label": "Sprache",
  "home": {
-  "title": "Cozy Safe: ein verschlüsselter Open-Source-Tresor",
-  "desc": "Cozy Safe speichert Notizen, Fotos, Videos, Sprachmemos, Dateien, Passwörter und Codes für die Zwei-Faktor-Anmeldung verschlüsselt auf Ihrem Gerät. Kein Konto und kein Server von Cozy Pi. Kostenlos und Open Source.",
+  "title": "Cozy Safe: ein verschlüsselter Tresor mit öffentlichem Quellcode",
+  "desc": "Cozy Safe speichert Notizen, Fotos, Videos, Sprachmemos, Dateien, Passwörter und Codes für die Zwei-Faktor-Anmeldung verschlüsselt auf Ihrem Gerät. Kein Konto und kein Server von Cozy Pi. Kostenlos, mit öffentlichem Quellcode.",
   "nav_how": "So funktioniert's",
   "nav_dl": "Installieren",
   "nav_src": "Quellcode",
@@ -21,8 +21,8 @@
   "c1p": "Elemente werden auf Ihrem Gerät verschlüsselt, bevor sie im Tresor gespeichert werden. Backups und synchronisierte Daten enthalten nur verschlüsselte Daten.",
   "c2h": "Tresor-Passwort plus Wiederherstellungsschlüssel",
   "c2p": "Ein Tresor wird mit Ihrem Tresor-Passwort und einem zufälligen Wiederherstellungsschlüssel aus 24 Wörtern verschlüsselt. Ohne den Wiederherstellungsschlüssel lässt sich das Passwort mit einer Kopie Ihrer Dateien nicht erraten.",
-  "c3h": "Open Source",
-  "c3p": "Jeder kann den Code lesen und prüfen (GPL-3.0). Die Installationsdateien werden mit GitHub Actions erstellt und haben einen Herkunftsnachweis, den Sie überprüfen können.",
+  "c3h": "Öffentlicher Quellcode",
+  "c3p": "Jeder kann den Code lesen und prüfen (PolyForm Strict 1.0.0: offen zum Lesen, nicht zur Weiterverwendung). Die Installationsdateien werden mit GitHub Actions erstellt und haben einen Herkunftsnachweis, den Sie überprüfen können.",
   "h_lim": "Bevor Sie sich darauf verlassen",
   "l1h": "Keine Wiederherstellung",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Um einen Download zu prüfen, vergleichen Sie ihn mit <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> oder führen Sie <code>gh attestation verify &lt;Datei&gt; -R cozy-pi/cozysafe</code> aus. Ältere Versionen finden Sie auf der <a href=\"{REPO}/releases\">Release-Seite</a>.",
   "f_by": "Entwickelt von",
   "f_src": "Quellcode",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Datenschutz",
   "h_see": "Was ein Tresor enthält",
   "p_see": "Notizen, Fotos, Videos, Sprachmemos und beliebige Dateien. Das sind die echten Bildschirme der App, mit Beispielinhalten.",

@@ -227,7 +227,7 @@
   "sec1Title": "Doğrudan telefonunuzda kilitli",
   "sec5Title": "Kasa açıkken",
   "secTech": "Teknik ayrıntılar",
-  "secTechBody": "Şifreleme: 64 KB parçalar halinde XChaCha20-Poly1305, öğe başına rastgele bir anahtar.\nParoladan anahtar: Argon2id (telefonlarda 128 MB, bilgisayarlarda 512 MB), HKDF-SHA256 ile Kurtarma Anahtarıyla birleştirilir; Kurtarma Anahtarı, 24 BIP39 kelimesi olarak gösterilen 256 bitlik bir Secret Key'dir.\nBiyometri: Keychain / Android Keystore'daki (Mac'te Secure Enclave) bir anahtarla sarmalanmış kasa anahtarı kopyası.\nÇekirdek Rust ile yazılmıştır, unsafe kod yasaktır; açık kaynak (GPL-3.0): github.com/cozy-pi/cozysafe.\nHenüz bağımsız bir güvenlik denetimi yapılmadı.",
+  "secTechBody": "Şifreleme: 64 KB parçalar halinde XChaCha20-Poly1305, öğe başına rastgele bir anahtar.\nParoladan anahtar: Argon2id (telefonlarda 128 MB, bilgisayarlarda 512 MB), HKDF-SHA256 ile Kurtarma Anahtarıyla birleştirilir; Kurtarma Anahtarı, 24 BIP39 kelimesi olarak gösterilen 256 bitlik bir Secret Key'dir.\nBiyometri: Keychain / Android Keystore'daki (Mac'te Secure Enclave) bir anahtarla sarmalanmış kasa anahtarı kopyası.\nÇekirdek Rust ile yazılmıştır, unsafe kod yasaktır; kaynak kodu incelemeye açık (PolyForm Strict 1.0.0): github.com/cozy-pi/cozysafe.\nHenüz bağımsız bir güvenlik denetimi yapılmadı.",
   "secPassword": "Kasa parolası",
   "secThisPhone": "Yalnızca bu telefon",
   "secItem": "Verileriniz",

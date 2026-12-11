@@ -227,7 +227,7 @@
   "sec1Title": "スマートフォンの中でロック",
   "sec5Title": "金庫を開いている間",
   "secTech": "技術的な詳細",
-  "secTechBody": "暗号化：XChaCha20-Poly1305、64 KB チャンク単位、項目ごとにランダムな鍵。\nパスワードからの鍵：Argon2id（スマートフォン 128 MB、コンピュータ 512 MB）とリカバリーキー（24 個の BIP39 単語で表示される 256 ビットの Secret Key）を HKDF-SHA256 で組み合わせ。\n生体認証：金庫の鍵のコピーを Keychain / Android Keystore（Mac では Secure Enclave）内の鍵でラップ。\nコアは Rust 製で、unsafe コードを禁止。オープンソース（GPL-3.0）：github.com/cozy-pi/cozysafe\n第三者によるセキュリティ監査はまだ受けていません。",
+  "secTechBody": "暗号化：XChaCha20-Poly1305、64 KB チャンク単位、項目ごとにランダムな鍵。\nパスワードからの鍵：Argon2id（スマートフォン 128 MB、コンピュータ 512 MB）とリカバリーキー（24 個の BIP39 単語で表示される 256 ビットの Secret Key）を HKDF-SHA256 で組み合わせ。\n生体認証：金庫の鍵のコピーを Keychain / Android Keystore（Mac では Secure Enclave）内の鍵でラップ。\nコアは Rust 製で、unsafe コードを禁止。ソースコードは検証用に公開（PolyForm Strict 1.0.0）：github.com/cozy-pi/cozysafe\n第三者によるセキュリティ監査はまだ受けていません。",
   "secPassword": "金庫のパスワード",
   "secThisPhone": "この端末だけ",
   "secItem": "データ",
