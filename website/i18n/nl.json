@@ -1,8 +1,8 @@
 {
  "lang_label": "Taal",
  "home": {
-  "title": "Cozy Safe: een versleutelde opensourcekluis",
-  "desc": "Cozy Safe bewaart je notities, foto's, video's, spraakmemo's, bestanden, wachtwoorden en tweestapscodes versleuteld op je eigen apparaat. Geen account en geen server van Cozy Pi. Gratis en open source.",
+  "title": "Cozy Safe: een versleutelde kluis met openbare broncode",
+  "desc": "Cozy Safe bewaart je notities, foto's, video's, spraakmemo's, bestanden, wachtwoorden en tweestapscodes versleuteld op je eigen apparaat. Geen account en geen server van Cozy Pi. Gratis, met openbare broncode.",
   "nav_how": "Hoe het werkt",
   "nav_dl": "Installeren",
   "nav_src": "Broncode",
@@ -21,8 +21,8 @@
   "c1p": "Items worden op je apparaat versleuteld voordat ze in de kluis worden opgeslagen. Back-ups en gesynchroniseerde gegevens bevatten alleen versleutelde gegevens.",
   "c2h": "Kluiswachtwoord plus herstelsleutel",
   "c2p": "Een kluis wordt versleuteld met je kluiswachtwoord en een willekeurige herstelsleutel van 24 woorden. Zonder de herstelsleutel kan een kopie van je bestanden niet worden gebruikt om het wachtwoord te raden.",
-  "c3h": "Open source",
-  "c3p": "Iedereen kan de code lezen en controleren (GPL-3.0). Installatiebestanden worden gebouwd op GitHub Actions en hebben een herkomstattest dat je kunt controleren.",
+  "c3h": "Openbare broncode",
+  "c3p": "Iedereen kan de code lezen en controleren (PolyForm Strict 1.0.0: vrij om te lezen, niet om te hergebruiken). Installatiebestanden worden gebouwd op GitHub Actions en hebben een herkomstattest dat je kunt controleren.",
   "h_lim": "Voordat je erop vertrouwt",
   "l1h": "Er is geen herstel",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Om een download te controleren, vergelijk hem met <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> of voer <code>gh attestation verify &lt;bestand&gt; -R cozy-pi/cozysafe</code> uit. Oudere versies staan op de <a href=\"{REPO}/releases\">releasepagina</a>.",
   "f_by": "Gemaakt door",
   "f_src": "Broncode",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacy",
   "h_see": "Wat een kluis bewaart",
   "p_see": "Notities, foto's, video's, spraakmemo's en elk bestand. Dit zijn de echte schermen van de app, met voorbeeldinhoud.",

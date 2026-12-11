@@ -1,8 +1,8 @@
 {
  "lang_label": "Lingua",
  "home": {
-  "title": "Cozy Safe: una cassaforte cifrata open source",
-  "desc": "Cozy Safe conserva note, foto, video, memo vocali, file, password e codici a due fattori cifrati sul tuo dispositivo. Nessun account e nessun server di Cozy Pi. Gratuito e open source.",
+  "title": "Cozy Safe: una cassaforte cifrata con codice sorgente pubblico",
+  "desc": "Cozy Safe conserva note, foto, video, memo vocali, file, password e codici a due fattori cifrati sul tuo dispositivo. Nessun account e nessun server di Cozy Pi. Gratuito, con codice sorgente pubblico.",
   "nav_how": "Come funziona",
   "nav_dl": "Installa",
   "nav_src": "Codice sorgente",
@@ -21,8 +21,8 @@
   "c1p": "Ogni elemento viene cifrato sul tuo dispositivo prima di essere salvato nella cassaforte. Backup e dati sincronizzati contengono solo dati cifrati.",
   "c2h": "Password della cassaforte più Chiave di recupero",
   "c2p": "Una cassaforte è cifrata con la tua password della cassaforte e una Chiave di recupero casuale di 24 parole. Senza la Chiave di recupero, una copia dei tuoi file non permette di indovinare la password.",
-  "c3h": "Open source",
-  "c3p": "Chiunque può leggere e verificare il codice (GPL-3.0). I programmi di installazione sono generati su GitHub Actions e includono un'attestazione di provenienza che puoi verificare.",
+  "c3h": "Codice sorgente pubblico",
+  "c3p": "Chiunque può leggere e verificare il codice (PolyForm Strict 1.0.0: aperto alla lettura, non al riutilizzo). I programmi di installazione sono generati su GitHub Actions e includono un'attestazione di provenienza che puoi verificare.",
   "h_lim": "Prima di farci affidamento",
   "l1h": "Nessun recupero",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Per verificare un download, confrontalo con <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o esegui <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Le versioni precedenti sono nella <a href=\"{REPO}/releases\">pagina delle release</a>.",
   "f_by": "Creato da",
   "f_src": "Codice sorgente",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacy",
   "h_see": "Cosa contiene una cassaforte",
   "p_see": "Note, foto, video, memo vocali e qualsiasi file. Queste sono le vere schermate dell'app, con contenuti di esempio.",

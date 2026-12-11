@@ -227,7 +227,7 @@
   "sec1Title": "Trancado no seu próprio celular",
   "sec5Title": "Enquanto o cofre está aberto",
   "secTech": "Detalhes técnicos",
-  "secTechBody": "Criptografia: XChaCha20-Poly1305 em blocos de 64 KB, uma chave aleatória por item.\nChave a partir da senha: Argon2id (celulares 128 MB, computadores 512 MB) combinado com a Chave de recuperação, uma Secret Key de 256 bits exibida como 24 palavras BIP39, via HKDF-SHA256.\nBiometria: uma cópia da chave do cofre envolvida por uma chave no Keychain / Android Keystore (o Secure Enclave em um Mac).\nNúcleo em Rust com código unsafe proibido; código aberto (GPL-3.0) em github.com/cozy-pi/cozysafe.\nAinda sem auditoria de segurança independente.",
+  "secTechBody": "Criptografia: XChaCha20-Poly1305 em blocos de 64 KB, uma chave aleatória por item.\nChave a partir da senha: Argon2id (celulares 128 MB, computadores 512 MB) combinado com a Chave de recuperação, uma Secret Key de 256 bits exibida como 24 palavras BIP39, via HKDF-SHA256.\nBiometria: uma cópia da chave do cofre envolvida por uma chave no Keychain / Android Keystore (o Secure Enclave em um Mac).\nNúcleo em Rust com código unsafe proibido; código-fonte público para análise (PolyForm Strict 1.0.0) em github.com/cozy-pi/cozysafe.\nAinda sem auditoria de segurança independente.",
   "secPassword": "Senha do cofre",
   "secThisPhone": "Só este telefone",
   "secItem": "Seus dados",

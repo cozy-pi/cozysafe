@@ -28,7 +28,7 @@ const EMAIL = 'support@cozypi.com';
 const DESCRIPTION =
   'Cozy Safe is an encrypted vault for photos, documents, files and notes. Everything is ' +
   'encrypted on your device before it is saved. Optional sync with a device on the same ' +
-  'Wi-Fi or through your own Google Drive. No account, no server, no ads. Open source.';
+  'Wi-Fi or through your own Google Drive. No account, no server, no ads. Public source code.';
 const WHAT_TO_TEST =
   'Create a vault, add photos, files and notes, lock and unlock it, back up to a file and ' +
   'restore. This is a beta: do not keep your only copy of something important in it yet. ' +

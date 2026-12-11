@@ -227,7 +227,7 @@
   "sec1Title": "Cifrado en tu propio teléfono",
   "sec5Title": "Mientras la caja fuerte está abierta",
   "secTech": "Detalles técnicos",
-  "secTechBody": "Cifrado: XChaCha20-Poly1305 en bloques de 64 KB, una clave aleatoria por elemento.\nClave a partir de la contraseña: Argon2id (teléfonos 128 MB, ordenadores 512 MB) combinado con la Clave de recuperación, una Secret Key de 256 bits mostrada como 24 palabras BIP39, mediante HKDF-SHA256.\nBiometría: una copia de la clave de la caja fuerte envuelta por una clave en el Keychain / Android Keystore (el Secure Enclave en un Mac).\nNúcleo en Rust con código unsafe prohibido; código abierto (GPL-3.0) en github.com/cozy-pi/cozysafe.\nAún sin auditoría de seguridad independiente.",
+  "secTechBody": "Cifrado: XChaCha20-Poly1305 en bloques de 64 KB, una clave aleatoria por elemento.\nClave a partir de la contraseña: Argon2id (teléfonos 128 MB, ordenadores 512 MB) combinado con la Clave de recuperación, una Secret Key de 256 bits mostrada como 24 palabras BIP39, mediante HKDF-SHA256.\nBiometría: una copia de la clave de la caja fuerte envuelta por una clave en el Keychain / Android Keystore (el Secure Enclave en un Mac).\nNúcleo en Rust con código unsafe prohibido; código fuente público para revisión (PolyForm Strict 1.0.0) en github.com/cozy-pi/cozysafe.\nAún sin auditoría de seguridad independiente.",
   "secPassword": "Contraseña de la caja fuerte",
   "secThisPhone": "Solo este teléfono",
   "secItem": "Tus datos",

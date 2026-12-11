@@ -1,8 +1,8 @@
 {
  "lang_label": "Wika",
  "home": {
-  "title": "Cozy Safe: isang open-source na naka-encrypt na vault",
-  "desc": "Itinatago ng Cozy Safe na naka-encrypt sa sarili mong device ang iyong mga note, larawan, video, voice memo, file, password at two-factor code. Walang account at walang server ng Cozy Pi. Libre at open source.",
+  "title": "Cozy Safe: isang naka-encrypt na vault na may pampublikong source code",
+  "desc": "Itinatago ng Cozy Safe na naka-encrypt sa sarili mong device ang iyong mga note, larawan, video, voice memo, file, password at two-factor code. Walang account at walang server ng Cozy Pi. Libre, at pampubliko ang source code.",
   "nav_how": "Paano ito gumagana",
   "nav_dl": "I-install",
   "nav_src": "Source code",
@@ -21,8 +21,8 @@
   "c1p": "Ine-encrypt ang mga item sa iyong device bago itago sa vault. Naka-encrypt na data lang ang laman ng mga backup at naka-sync na data.",
   "c2h": "Password ng vault at Recovery Key",
   "c2p": "Naka-encrypt ang vault gamit ang password ng vault at isang random na Recovery Key na may 24 na salita. Kung wala ang Recovery Key, hindi magagamit ang kopya ng iyong mga file para hulaan ang password.",
-  "c3h": "Open source",
-  "c3p": "Kahit sino ay puwedeng magbasa at sumuri ng code (GPL-3.0). Ginagawa ang mga installer sa GitHub Actions at may kasamang provenance attestation na maaari mong i-verify.",
+  "c3h": "Pampublikong source code",
+  "c3p": "Kahit sino ay puwedeng magbasa at sumuri ng code (PolyForm Strict 1.0.0: puwedeng basahin, pero hindi puwedeng gamitin muli). Ginagawa ang mga installer sa GitHub Actions at may kasamang provenance attestation na maaari mong i-verify.",
   "h_lim": "Bago ka umasa rito",
   "l1h": "Walang paraan para mabawi",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Para suriin ang na-download, ihambing ito sa <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o patakbuhin ang <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Nasa <a href=\"{REPO}/releases\">releases page</a> ang mga lumang bersyon.",
   "f_by": "Gawa ng",
   "f_src": "Source code",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacy",
   "h_see": "Ano ang laman ng vault",
   "p_see": "Mga note, larawan, video, voice memo at anumang file. Ito ang tunay na mga screen ng app, na may halimbawang laman.",

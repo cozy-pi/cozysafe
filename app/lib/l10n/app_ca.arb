@@ -227,7 +227,7 @@
   "sec1Title": "Bloquejada al mateix telèfon",
   "sec5Title": "Mentre la caixa forta és oberta",
   "secTech": "Detalls tècnics",
-  "secTechBody": "Xifratge: XChaCha20-Poly1305 en blocs de 64 KB, una clau aleatòria per element.\nClau a partir de la contrasenya: Argon2id (telèfons 128 MB, ordinadors 512 MB) combinat amb la Clau de recuperació, una Secret Key de 256 bits que es mostra com a 24 paraules BIP39, mitjançant HKDF-SHA256.\nBiometria: una còpia de la clau de la caixa forta embolcallada per una clau del Keychain / Android Keystore (el Secure Enclave en un Mac).\nNucli en Rust amb el codi unsafe prohibit; codi obert (GPL-3.0) a github.com/cozy-pi/cozysafe.\nEncara sense cap auditoria de seguretat independent.",
+  "secTechBody": "Xifratge: XChaCha20-Poly1305 en blocs de 64 KB, una clau aleatòria per element.\nClau a partir de la contrasenya: Argon2id (telèfons 128 MB, ordinadors 512 MB) combinat amb la Clau de recuperació, una Secret Key de 256 bits que es mostra com a 24 paraules BIP39, mitjançant HKDF-SHA256.\nBiometria: una còpia de la clau de la caixa forta embolcallada per una clau del Keychain / Android Keystore (el Secure Enclave en un Mac).\nNucli en Rust amb el codi unsafe prohibit; codi font públic per a revisió (PolyForm Strict 1.0.0) a github.com/cozy-pi/cozysafe.\nEncara sense cap auditoria de seguretat independent.",
   "secPassword": "Contrasenya de la caixa forta",
   "secThisPhone": "Només aquest telèfon",
   "secItem": "Les teves dades",

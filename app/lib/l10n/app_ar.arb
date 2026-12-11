@@ -227,7 +227,7 @@
   "sec1Title": "مقفلة على هاتفك مباشرة",
   "sec5Title": "أثناء فتح الخزنة",
   "secTech": "التفاصيل التقنية",
-  "secTechBody": "التشفير: XChaCha20-Poly1305 على أجزاء بحجم 64 KB، مع مفتاح عشوائي لكل عنصر.\nالمفتاح من كلمة السر: Argon2id (الهواتف 128 MB، الحواسيب 512 MB) مدموجًا مع مفتاح الاسترداد، وهو Secret Key بطول 256 بت يظهر على شكل 24 كلمة BIP39، عبر HKDF-SHA256.\nالبصمة: نسخة من مفتاح الخزنة مغلّفة بمفتاح في Keychain / Android Keystore (أو Secure Enclave على Mac).\nالنواة مكتوبة بلغة Rust مع منع الشيفرة غير الآمنة (unsafe)؛ مفتوحة المصدر (GPL-3.0) على github.com/cozy-pi/cozysafe.\nلم يُجرَ تدقيق أمني مستقل بعد.",
+  "secTechBody": "التشفير: XChaCha20-Poly1305 على أجزاء بحجم 64 KB، مع مفتاح عشوائي لكل عنصر.\nالمفتاح من كلمة السر: Argon2id (الهواتف 128 MB، الحواسيب 512 MB) مدموجًا مع مفتاح الاسترداد، وهو Secret Key بطول 256 بت يظهر على شكل 24 كلمة BIP39، عبر HKDF-SHA256.\nالبصمة: نسخة من مفتاح الخزنة مغلّفة بمفتاح في Keychain / Android Keystore (أو Secure Enclave على Mac).\nالنواة مكتوبة بلغة Rust مع منع الشيفرة غير الآمنة (unsafe)؛ شيفرتها المصدرية علنية للمراجعة (PolyForm Strict 1.0.0) على github.com/cozy-pi/cozysafe.\nلم يُجرَ تدقيق أمني مستقل بعد.",
   "secPassword": "كلمة سر الخزنة",
   "secThisPhone": "هذا الهاتف فقط",
   "secItem": "بياناتك",

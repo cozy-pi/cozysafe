@@ -227,7 +227,7 @@
   "sec1Title": "Låst direkt på din telefon",
   "sec5Title": "Medan valvet är öppet",
   "secTech": "Tekniska detaljer",
-  "secTechBody": "Kryptering: XChaCha20-Poly1305 i block om 64 KB, en slumpmässig nyckel per objekt.\nNyckel från lösenordet: Argon2id (telefoner 128 MB, datorer 512 MB) kombinerat med återställningsnyckeln, en 256-bitars Secret Key som visas som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopia av valvnyckeln, inslagen med en nyckel i nyckelringen (Keychain) / Android Keystore (Secure Enclave på en Mac).\nKärna i Rust där unsafe-kod är förbjuden; öppen källkod (GPL-3.0) på github.com/cozy-pi/cozysafe.\nIngen oberoende säkerhetsgranskning än.",
+  "secTechBody": "Kryptering: XChaCha20-Poly1305 i block om 64 KB, en slumpmässig nyckel per objekt.\nNyckel från lösenordet: Argon2id (telefoner 128 MB, datorer 512 MB) kombinerat med återställningsnyckeln, en 256-bitars Secret Key som visas som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopia av valvnyckeln, inslagen med en nyckel i nyckelringen (Keychain) / Android Keystore (Secure Enclave på en Mac).\nKärna i Rust där unsafe-kod är förbjuden; källkoden är offentlig för granskning (PolyForm Strict 1.0.0) på github.com/cozy-pi/cozysafe.\nIngen oberoende säkerhetsgranskning än.",
   "secPassword": "Valvets lösenord",
   "secThisPhone": "Bara den här telefonen",
   "secItem": "Dina data",

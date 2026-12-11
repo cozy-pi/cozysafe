@@ -1,8 +1,8 @@
 {
  "lang_label": "Nyelv",
  "home": {
-  "title": "Cozy Safe: nyílt forráskódú titkosított széf",
-  "desc": "A Cozy Safe titkosítva tárolja jegyzeteit, fotóit, videóit, hangjegyzeteit, fájljait, jelszavait és kétlépcsős kódjait a saját eszközén. Nincs fiók és nincs Cozy Pi szerver. Ingyenes és nyílt forráskódú.",
+  "title": "Cozy Safe: nyilvános forráskódú titkosított széf",
+  "desc": "A Cozy Safe titkosítva tárolja jegyzeteit, fotóit, videóit, hangjegyzeteit, fájljait, jelszavait és kétlépcsős kódjait a saját eszközén. Nincs fiók és nincs Cozy Pi szerver. Ingyenes, nyilvános forráskóddal.",
   "nav_how": "Hogyan működik",
   "nav_dl": "Telepítés",
   "nav_src": "Forráskód",
@@ -21,8 +21,8 @@
   "c1p": "Az elemek az Ön eszközén titkosítódnak, mielőtt a széfbe kerülnek. A mentések és a szinkronizált adatok csak titkosított adatot tartalmaznak.",
   "c2h": "Széfjelszó és Helyreállítási kulcs",
   "c2p": "A széf titkosítása a széfjelszóval és egy véletlenszerű, 24 szavas Helyreállítási kulccsal történik. A Helyreállítási kulcs nélkül a fájljai egy másolatával nem lehet kitalálni a jelszót.",
-  "c3h": "Nyílt forráskód",
-  "c3p": "Bárki elolvashatja és ellenőrizheti a kódot (GPL-3.0). A telepítők a GitHub Actions szolgáltatásban készülnek, és ellenőrizhető eredetigazolást hordoznak.",
+  "c3h": "Nyilvános forráskód",
+  "c3p": "Bárki elolvashatja és ellenőrizheti a kódot (PolyForm Strict 1.0.0: olvasható, de nem használható fel újra). A telepítők a GitHub Actions szolgáltatásban készülnek, és ellenőrizhető eredetigazolást hordoznak.",
   "h_lim": "Mielőtt rábízná magát",
   "l1h": "Nincs helyreállítás",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Egy letöltés ellenőrzéséhez vesse össze a <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> fájllal, vagy futtassa: <code>gh attestation verify &lt;fájl&gt; -R cozy-pi/cozysafe</code>. A régebbi verziók a <a href=\"{REPO}/releases\">kiadások oldalán</a> találhatók.",
   "f_by": "Készítette",
   "f_src": "Forráskód",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Adatvédelem",
   "h_see": "Mit tárol egy széf",
   "p_see": "Jegyzetek, fotók, videók, hangjegyzetek és bármilyen fájl. Ezek az alkalmazás valódi képernyői, mintatartalommal.",

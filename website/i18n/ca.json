@@ -1,8 +1,8 @@
 {
  "lang_label": "Idioma",
  "home": {
-  "title": "Cozy Safe: una caixa forta xifrada de codi obert",
-  "desc": "Cozy Safe guarda xifrats al teu dispositiu les notes, fotos, vídeos, notes de veu, fitxers, contrasenyes i codis de doble factor. Sense compte i sense cap servidor de Cozy Pi. Gratuïta i de codi obert.",
+  "title": "Cozy Safe: una caixa forta xifrada amb codi font públic",
+  "desc": "Cozy Safe guarda xifrats al teu dispositiu les notes, fotos, vídeos, notes de veu, fitxers, contrasenyes i codis de doble factor. Sense compte i sense cap servidor de Cozy Pi. Gratuïta i amb codi font públic.",
   "nav_how": "Com funciona",
   "nav_dl": "Instal·la",
   "nav_src": "Codi font",
@@ -21,8 +21,8 @@
   "c1p": "Els elements es xifren al teu dispositiu abans de desar-se a la caixa forta. Les còpies de seguretat i les dades sincronitzades només contenen dades xifrades.",
   "c2h": "Contrasenya de la caixa forta i Clau de recuperació",
   "c2p": "Una caixa forta es xifra amb la contrasenya de la caixa forta i una Clau de recuperació aleatòria de 24 paraules. Sense la Clau de recuperació, una còpia dels teus fitxers no serveix per endevinar la contrasenya.",
-  "c3h": "Codi obert",
-  "c3p": "Qualsevol persona pot llegir i revisar el codi (GPL-3.0). Els instal·ladors es compilen a GitHub Actions i porten una certificació d'origen que pots verificar.",
+  "c3h": "Codi font públic",
+  "c3p": "Qualsevol persona pot llegir i revisar el codi (PolyForm Strict 1.0.0: es pot llegir, però no reutilitzar). Els instal·ladors es compilen a GitHub Actions i porten una certificació d'origen que pots verificar.",
   "h_lim": "Abans de confiar-hi",
   "l1h": "No hi ha recuperació",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Per comprovar una baixada, compara-la amb <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o executa <code>gh attestation verify &lt;fitxer&gt; -R cozy-pi/cozysafe</code>. Les versions anteriors són a la <a href=\"{REPO}/releases\">pàgina de versions</a>.",
   "f_by": "Creat per",
   "f_src": "Codi font",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privadesa",
   "h_see": "Què guarda una caixa forta",
   "p_see": "Notes, fotos, vídeos, notes de veu i qualsevol fitxer. Són les pantalles reals de l'app, amb contingut d'exemple.",

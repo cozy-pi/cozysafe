@@ -1,5 +1,5 @@
 name: cozysafe
-description: "Cozy Safe: an open-source encrypted vault for notes, files and photos."
+description: "Cozy Safe: an encrypted vault for notes, files and photos, with public source code."
 publish_to: 'none'
 version: 1.1.0+1
 

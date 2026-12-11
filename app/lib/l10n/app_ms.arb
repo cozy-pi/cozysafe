@@ -227,7 +227,7 @@
   "sec1Title": "Dikunci terus pada telefon anda",
   "sec5Title": "Semasa peti besi terbuka",
   "secTech": "Butiran teknikal",
-  "secTechBody": "Penyulitan: XChaCha20-Poly1305 dalam cebisan 64 KB, kunci rawak bagi setiap item.\nKunci daripada kata laluan: Argon2id (telefon 128 MB, komputer 512 MB) digabungkan dengan Kunci Pemulihan, iaitu Secret Key 256-bit yang dipaparkan sebagai 24 perkataan BIP39, melalui HKDF-SHA256.\nBiometrik: salinan kunci peti besi yang dibalut oleh kunci dalam Keychain / Android Keystore (Secure Enclave pada Mac).\nTeras dalam Rust dengan kod unsafe dilarang; sumber terbuka (GPL-3.0) di github.com/cozy-pi/cozysafe.\nBelum ada audit keselamatan bebas.",
+  "secTechBody": "Penyulitan: XChaCha20-Poly1305 dalam cebisan 64 KB, kunci rawak bagi setiap item.\nKunci daripada kata laluan: Argon2id (telefon 128 MB, komputer 512 MB) digabungkan dengan Kunci Pemulihan, iaitu Secret Key 256-bit yang dipaparkan sebagai 24 perkataan BIP39, melalui HKDF-SHA256.\nBiometrik: salinan kunci peti besi yang dibalut oleh kunci dalam Keychain / Android Keystore (Secure Enclave pada Mac).\nTeras dalam Rust dengan kod unsafe dilarang; kod sumber awam untuk disemak (PolyForm Strict 1.0.0) di github.com/cozy-pi/cozysafe.\nBelum ada audit keselamatan bebas.",
   "secPassword": "Kata laluan peti besi",
   "secThisPhone": "Hanya telefon ini",
   "secItem": "Data anda",

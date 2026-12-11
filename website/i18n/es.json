@@ -1,8 +1,8 @@
 {
  "lang_label": "Idioma",
  "home": {
-  "title": "Cozy Safe: una caja fuerte cifrada de código abierto",
-  "desc": "Cozy Safe guarda tus notas, fotos, vídeos, notas de voz, archivos, contraseñas y códigos de dos pasos cifrados en tu dispositivo. Sin cuenta y sin servidor de Cozy Pi. Gratis y de código abierto.",
+  "title": "Cozy Safe: una caja fuerte cifrada con código fuente público",
+  "desc": "Cozy Safe guarda tus notas, fotos, vídeos, notas de voz, archivos, contraseñas y códigos de dos pasos cifrados en tu dispositivo. Sin cuenta y sin servidor de Cozy Pi. Gratis y con código fuente público.",
   "nav_how": "Cómo funciona",
   "nav_dl": "Instalar",
   "nav_src": "Código fuente",
@@ -21,8 +21,8 @@
   "c1p": "Cada elemento se cifra en tu dispositivo antes de guardarse en la caja fuerte. Las copias de seguridad y los datos sincronizados solo contienen datos cifrados.",
   "c2h": "Contraseña de la caja fuerte más Clave de recuperación",
   "c2p": "La caja fuerte se cifra con tu contraseña de la caja fuerte y una Clave de recuperación aleatoria de 24 palabras. Sin la Clave de recuperación, una copia de tus archivos no sirve para adivinar la contraseña.",
-  "c3h": "Código abierto",
-  "c3p": "Cualquiera puede leer y revisar el código (GPL-3.0). Los instaladores se compilan en GitHub Actions e incluyen una atestación de procedencia que puedes verificar.",
+  "c3h": "Código fuente público",
+  "c3p": "Cualquiera puede leer y revisar el código (PolyForm Strict 1.0.0: se puede leer, pero no reutilizar). Los instaladores se compilan en GitHub Actions e incluyen una atestación de procedencia que puedes verificar.",
   "h_lim": "Antes de confiarle tus datos",
   "l1h": "No hay recuperación",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Para comprobar una descarga, compárala con <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> o ejecuta <code>gh attestation verify &lt;archivo&gt; -R cozy-pi/cozysafe</code>. Las versiones anteriores están en la <a href=\"{REPO}/releases\">página de versiones</a>.",
   "f_by": "Creado por",
   "f_src": "Código fuente",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacidad",
   "h_see": "Qué guarda una caja fuerte",
   "p_see": "Notas, fotos, vídeos, notas de voz y cualquier archivo. Son las pantallas reales de la app, con contenido de ejemplo.",

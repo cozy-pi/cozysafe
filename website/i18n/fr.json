@@ -1,8 +1,8 @@
 {
  "lang_label": "Langue",
  "home": {
-  "title": "Cozy Safe : un coffre-fort chiffré et open source",
-  "desc": "Cozy Safe garde vos notes, photos, vidéos, mémos vocaux, fichiers, mots de passe et codes à deux facteurs chiffrés sur votre appareil. Sans compte et sans serveur Cozy Pi. Gratuit et open source.",
+  "title": "Cozy Safe : un coffre-fort chiffré au code source public",
+  "desc": "Cozy Safe garde vos notes, photos, vidéos, mémos vocaux, fichiers, mots de passe et codes à deux facteurs chiffrés sur votre appareil. Sans compte et sans serveur Cozy Pi. Gratuit, avec un code source public.",
   "nav_how": "Fonctionnement",
   "nav_dl": "Installer",
   "nav_src": "Code source",
@@ -21,8 +21,8 @@
   "c1p": "Chaque élément est chiffré sur votre appareil avant d'être enregistré dans le coffre. Les sauvegardes et les données synchronisées ne contiennent que des données chiffrées.",
   "c2h": "Mot de passe du coffre et Clé de récupération",
   "c2p": "Un coffre est chiffré avec votre mot de passe du coffre et une Clé de récupération aléatoire de 24 mots. Sans la Clé de récupération, une copie de vos fichiers ne permet pas de deviner le mot de passe.",
-  "c3h": "Open source",
-  "c3p": "Tout le monde peut lire et vérifier le code (GPL-3.0). Les installateurs sont compilés sur GitHub Actions et accompagnés d'une attestation de provenance que vous pouvez vérifier.",
+  "c3h": "Code source public",
+  "c3p": "Tout le monde peut lire et vérifier le code (PolyForm Strict 1.0.0 : libre à la lecture, pas à la réutilisation). Les installateurs sont compilés sur GitHub Actions et accompagnés d'une attestation de provenance que vous pouvez vérifier.",
   "h_lim": "Avant de vous y fier",
   "l1h": "Aucune récupération possible",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Pour vérifier un téléchargement, comparez-le à <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ou lancez <code>gh attestation verify &lt;fichier&gt; -R cozy-pi/cozysafe</code>. Les versions précédentes se trouvent sur la <a href=\"{REPO}/releases\">page des versions</a>.",
   "f_by": "Créé par",
   "f_src": "Code source",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Confidentialité",
   "h_see": "Ce que contient un coffre",
   "p_see": "Notes, photos, vidéos, mémos vocaux et n'importe quel fichier. Voici les vrais écrans de l'app, avec du contenu d'exemple.",

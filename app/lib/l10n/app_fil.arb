@@ -227,7 +227,7 @@
   "sec1Title": "Naka-lock mismo sa iyong phone",
   "sec5Title": "Habang bukas ang vault",
   "secTech": "Mga teknikal na detalye",
-  "secTechBody": "Encryption: XChaCha20-Poly1305 sa mga bahaging 64 KB, may random na key ang bawat item.\nKey mula sa password: Argon2id (phone 128 MB, computer 512 MB) na pinagsama sa Recovery Key, isang 256-bit na Secret Key na ipinapakita bilang 24 na BIP39 na salita, gamit ang HKDF-SHA256.\nBiometrics: isang kopya ng key ng vault na binalot ng key sa Keychain / Android Keystore (ang Secure Enclave sa Mac).\nCore sa Rust na bawal ang unsafe code; open source (GPL-3.0) sa github.com/cozy-pi/cozysafe.\nWala pang independiyenteng security audit.",
+  "secTechBody": "Encryption: XChaCha20-Poly1305 sa mga bahaging 64 KB, may random na key ang bawat item.\nKey mula sa password: Argon2id (phone 128 MB, computer 512 MB) na pinagsama sa Recovery Key, isang 256-bit na Secret Key na ipinapakita bilang 24 na BIP39 na salita, gamit ang HKDF-SHA256.\nBiometrics: isang kopya ng key ng vault na binalot ng key sa Keychain / Android Keystore (ang Secure Enclave sa Mac).\nCore sa Rust na bawal ang unsafe code; pampublikong source code para masuri (PolyForm Strict 1.0.0) sa github.com/cozy-pi/cozysafe.\nWala pang independiyenteng security audit.",
   "secPassword": "Password ng vault",
   "secThisPhone": "Sa phone na ito lang",
   "secItem": "Ang iyong data",

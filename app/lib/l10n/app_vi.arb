@@ -227,7 +227,7 @@
   "sec1Title": "Khoá ngay trên máy",
   "sec5Title": "Khi két đang mở",
   "secTech": "Chi tiết kỹ thuật",
-  "secTechBody": "Mã hoá: XChaCha20-Poly1305, khúc 64 KB, mỗi mục một khoá ngẫu nhiên.\nChìa khoá từ mật khẩu: Argon2id (điện thoại 128 MB, máy tính 512 MB) kết hợp khoá khôi phục, tức Secret Key 256 bit hiển thị thành 24 từ BIP39, qua HKDF-SHA256.\nSinh trắc: bản sao chìa khoá két được bọc bằng khoá trong Keychain / Android Keystore (Secure Enclave trên Mac).\nLõi viết bằng Rust, cấm mã unsafe; mã nguồn mở GPL-3.0 tại github.com/cozy-pi/cozysafe.\nChưa có kiểm toán bảo mật độc lập.",
+  "secTechBody": "Mã hoá: XChaCha20-Poly1305, khúc 64 KB, mỗi mục một khoá ngẫu nhiên.\nChìa khoá từ mật khẩu: Argon2id (điện thoại 128 MB, máy tính 512 MB) kết hợp khoá khôi phục, tức Secret Key 256 bit hiển thị thành 24 từ BIP39, qua HKDF-SHA256.\nSinh trắc: bản sao chìa khoá két được bọc bằng khoá trong Keychain / Android Keystore (Secure Enclave trên Mac).\nLõi viết bằng Rust, cấm mã unsafe; mã nguồn công khai để kiểm tra (giấy phép PolyForm Strict 1.0.0) tại github.com/cozy-pi/cozysafe.\nChưa có kiểm toán bảo mật độc lập.",
   "secPassword": "Mật khẩu két",
   "secThisPhone": "Chỉ máy này",
   "secItem": "Dữ liệu",

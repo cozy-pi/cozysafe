@@ -1,8 +1,8 @@
 {
  "lang_label": "Dil",
  "home": {
-  "title": "Cozy Safe: açık kaynaklı şifreli kasa",
-  "desc": "Cozy Safe notlarınızı, fotoğraf ve videolarınızı, ses kayıtlarınızı, dosyalarınızı, parolalarınızı ve iki adımlı kodlarınızı cihazınızda şifreli tutar. Hesap yok, Cozy Pi sunucusu yok. Ücretsiz, açık kaynak.",
+  "title": "Cozy Safe: kaynak kodu herkese açık şifreli kasa",
+  "desc": "Cozy Safe notlarınızı, fotoğraf ve videolarınızı, ses kayıtlarınızı, dosyalarınızı, parolalarınızı ve iki adımlı kodlarınızı cihazınızda şifreli tutar. Hesap yok, Cozy Pi sunucusu yok. Ücretsiz, kaynak kodu herkese açık.",
   "nav_how": "Nasıl çalışır",
   "nav_dl": "Yükle",
   "nav_src": "Kaynak kodu",
@@ -21,8 +21,8 @@
   "c1p": "Öğeler kasaya kaydedilmeden önce cihazınızda şifrelenir. Yedekler ve eşitlenen veriler yalnızca şifreli veri içerir.",
   "c2h": "Kasa parolası ve Kurtarma Anahtarı",
   "c2p": "Kasa, kasa parolanız ve rastgele 24 kelimelik bir Kurtarma Anahtarı ile şifrelenir. Kurtarma Anahtarı olmadan, dosyalarınızın bir kopyası parolayı tahmin etmek için kullanılamaz.",
-  "c3h": "Açık kaynak",
-  "c3p": "Kodu herkes okuyup denetleyebilir (GPL-3.0). Yükleyiciler GitHub Actions üzerinde derlenir ve doğrulayabileceğiniz bir köken kanıtı taşır.",
+  "c3h": "Herkese açık kaynak kodu",
+  "c3p": "Kodu herkes okuyup denetleyebilir (PolyForm Strict 1.0.0: okumaya açık, yeniden kullanıma kapalı). Yükleyiciler GitHub Actions üzerinde derlenir ve doğrulayabileceğiniz bir köken kanıtı taşır.",
   "h_lim": "Güvenmeden önce",
   "l1h": "Kurtarma yoktur",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "İndirdiğiniz dosyayı kontrol etmek için <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ile karşılaştırın veya <code>gh attestation verify &lt;dosya&gt; -R cozy-pi/cozysafe</code> komutunu çalıştırın. Eski sürümler <a href=\"{REPO}/releases\">sürümler sayfasında</a>.",
   "f_by": "Yapımcı",
   "f_src": "Kaynak kodu",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Gizlilik",
   "h_see": "Bir kasada neler bulunur",
   "p_see": "Notlar, fotoğraflar, videolar, ses kayıtları ve her türlü dosya. Bunlar uygulamanın gerçek ekranları, örnek içerikle.",

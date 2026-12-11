@@ -1,8 +1,8 @@
 {
  "lang_label": "Language",
  "home": {
-  "title": "Cozy Safe: an open-source encrypted vault",
-  "desc": "Cozy Safe keeps your notes, photos, videos, voice memos, files, passwords and two-factor codes encrypted on your own device. No account and no Cozy Pi server. Free and open source.",
+  "title": "Cozy Safe: an encrypted vault with public source code",
+  "desc": "Cozy Safe keeps your notes, photos, videos, voice memos, files, passwords and two-factor codes encrypted on your own device. No account and no Cozy Pi server. Free, with public source code.",
   "nav_how": "How it works",
   "nav_dl": "Install",
   "nav_src": "Source code",
@@ -21,8 +21,8 @@
   "c1p": "Items are encrypted on your device before they are stored in the vault. Backups and synced data contain encrypted data only.",
   "c2h": "Vault password plus Recovery Key",
   "c2p": "A vault is encrypted with your vault password and a random 24-word Recovery Key. Without the Recovery Key, a copy of your files cannot be used to guess the password.",
-  "c3h": "Open source",
-  "c3p": "Anyone can read and check the code (GPL-3.0). Installers are built on GitHub Actions and carry a provenance attestation you can verify.",
+  "c3h": "Public source code",
+  "c3p": "Anyone can read and check the code (PolyForm Strict 1.0.0: open to read, not to reuse). Installers are built on GitHub Actions and carry a provenance attestation you can verify.",
   "h_lim": "Before you rely on it",
   "l1h": "There is no recovery",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "To check a download, compare it with <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> or run <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Older versions are on the <a href=\"{REPO}/releases\">releases page</a>.",
   "f_by": "Made by",
   "f_src": "Source code",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacy",
   "h_see": "What a vault holds",
   "p_see": "Notes, photos, videos, voice memos and any file. These are the app's real screens, with sample content.",

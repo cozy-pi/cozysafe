@@ -227,7 +227,7 @@
   "sec1Title": "Zamčeno přímo ve vašem telefonu",
   "sec5Title": "Když je trezor otevřený",
   "secTech": "Technické podrobnosti",
-  "secTechBody": "Šifrování: XChaCha20-Poly1305 po blocích 64 KB, každá položka má vlastní náhodný klíč.\nKlíč z hesla: Argon2id (telefony 128 MB, počítače 512 MB) spojený s Klíčem pro obnovení, 256bitovým Secret Key zobrazeným jako 24 slov BIP39, přes HKDF-SHA256.\nBiometrie: kopie klíče trezoru zabalená klíčem v Klíčence / Android Keystore (na Macu v Secure Enclave).\nJádro v jazyce Rust se zakázaným unsafe kódem; otevřený zdrojový kód (GPL-3.0) na github.com/cozy-pi/cozysafe.\nZatím bez nezávislého bezpečnostního auditu.",
+  "secTechBody": "Šifrování: XChaCha20-Poly1305 po blocích 64 KB, každá položka má vlastní náhodný klíč.\nKlíč z hesla: Argon2id (telefony 128 MB, počítače 512 MB) spojený s Klíčem pro obnovení, 256bitovým Secret Key zobrazeným jako 24 slov BIP39, přes HKDF-SHA256.\nBiometrie: kopie klíče trezoru zabalená klíčem v Klíčence / Android Keystore (na Macu v Secure Enclave).\nJádro v jazyce Rust se zakázaným unsafe kódem; zdrojový kód veřejně ke kontrole (PolyForm Strict 1.0.0) na github.com/cozy-pi/cozysafe.\nZatím bez nezávislého bezpečnostního auditu.",
   "secPassword": "Heslo trezoru",
   "secThisPhone": "Jen tento telefon",
   "secItem": "Vaše data",

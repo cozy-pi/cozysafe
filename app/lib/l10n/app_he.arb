@@ -227,7 +227,7 @@
   "sec1Title": "נעול ישירות בטלפון שלכם",
   "sec5Title": "בזמן שהכספת פתוחה",
   "secTech": "פרטים טכניים",
-  "secTechBody": "הצפנה: XChaCha20-Poly1305 במקטעים של 64 KB, מפתח אקראי לכל פריט.\nמפתח מהסיסמה: Argon2id (טלפונים 128 MB, מחשבים 512 MB) בשילוב עם מפתח השחזור, Secret Key של 256 ביט המוצג כ-24 מילים של BIP39, באמצעות HKDF-SHA256.\nביומטריה: עותק של מפתח הכספת עטוף במפתח ב-Keychain / Android Keystore (ה-Secure Enclave במחשב Mac).\nליבה ב-Rust שבה קוד unsafe אסור; קוד פתוח (GPL-3.0) בכתובת github.com/cozy-pi/cozysafe.\nעדיין לא נערכה ביקורת אבטחה עצמאית.",
+  "secTechBody": "הצפנה: XChaCha20-Poly1305 במקטעים של 64 KB, מפתח אקראי לכל פריט.\nמפתח מהסיסמה: Argon2id (טלפונים 128 MB, מחשבים 512 MB) בשילוב עם מפתח השחזור, Secret Key של 256 ביט המוצג כ-24 מילים של BIP39, באמצעות HKDF-SHA256.\nביומטריה: עותק של מפתח הכספת עטוף במפתח ב-Keychain / Android Keystore (ה-Secure Enclave במחשב Mac).\nליבה ב-Rust שבה קוד unsafe אסור; קוד מקור גלוי לבדיקה (PolyForm Strict 1.0.0) בכתובת github.com/cozy-pi/cozysafe.\nעדיין לא נערכה ביקורת אבטחה עצמאית.",
   "secPassword": "סיסמת הכספת",
   "secThisPhone": "רק הטלפון הזה",
   "secItem": "הנתונים שלכם",

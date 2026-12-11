@@ -227,7 +227,7 @@
   "sec1Title": "휴대폰 안에서 바로 잠금",
   "sec5Title": "금고가 열려 있는 동안",
   "secTech": "기술 세부 정보",
-  "secTechBody": "암호화: XChaCha20-Poly1305, 64KB 단위 조각, 항목마다 무작위 키.\n비밀번호에서 얻는 키: Argon2id(휴대폰 128MB, 컴퓨터 512MB)를 복구 키(24개 BIP39 단어로 표시되는 256비트 Secret Key)와 HKDF-SHA256으로 결합.\n생체 인식: 금고 키 사본을 Keychain / Android Keystore(Mac에서는 Secure Enclave)의 키로 래핑.\n코어는 Rust로 작성되었으며 unsafe 코드 금지. 오픈 소스(GPL-3.0): github.com/cozy-pi/cozysafe\n아직 독립적인 보안 감사를 받지 않았습니다.",
+  "secTechBody": "암호화: XChaCha20-Poly1305, 64KB 단위 조각, 항목마다 무작위 키.\n비밀번호에서 얻는 키: Argon2id(휴대폰 128MB, 컴퓨터 512MB)를 복구 키(24개 BIP39 단어로 표시되는 256비트 Secret Key)와 HKDF-SHA256으로 결합.\n생체 인식: 금고 키 사본을 Keychain / Android Keystore(Mac에서는 Secure Enclave)의 키로 래핑.\n코어는 Rust로 작성되었으며 unsafe 코드 금지. 소스 코드는 검토용으로 공개(PolyForm Strict 1.0.0): github.com/cozy-pi/cozysafe\n아직 독립적인 보안 감사를 받지 않았습니다.",
   "secPassword": "금고 비밀번호",
   "secThisPhone": "이 기기에서만",
   "secItem": "데이터",

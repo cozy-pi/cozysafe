@@ -337,7 +337,7 @@
   "sec1Title": "Locked right on your phone",
   "sec5Title": "While the vault is open",
   "secTech": "Technical details",
-  "secTechBody": "Encryption: XChaCha20-Poly1305 in 64 KB chunks, a random key per item.\nKey from the password: Argon2id (phones 128 MB, computers 512 MB) combined with the Recovery Key, a 256-bit Secret Key shown as 24 BIP39 words, through HKDF-SHA256.\nBiometrics: a copy of the vault key wrapped by a key in the Keychain / Android Keystore (the Secure Enclave on a Mac).\nCore in Rust with unsafe code forbidden; open source (GPL-3.0) at github.com/cozy-pi/cozysafe.\nNo independent security audit yet.",
+  "secTechBody": "Encryption: XChaCha20-Poly1305 in 64 KB chunks, a random key per item.\nKey from the password: Argon2id (phones 128 MB, computers 512 MB) combined with the Recovery Key, a 256-bit Secret Key shown as 24 BIP39 words, through HKDF-SHA256.\nBiometrics: a copy of the vault key wrapped by a key in the Keychain / Android Keystore (the Secure Enclave on a Mac).\nCore in Rust with unsafe code forbidden; source code public for review (PolyForm Strict 1.0.0) at github.com/cozy-pi/cozysafe.\nNo independent security audit yet.",
   "secPassword": "Vault password",
   "secThisPhone": "Only this phone",
   "secItem": "Your data",

@@ -1,8 +1,8 @@
 {
  "lang_label": "Språk",
  "home": {
-  "title": "Cozy Safe: et kryptert hvelv med åpen kildekode",
-  "desc": "Cozy Safe holder notatene, bildene, videoene, talenotatene, filene, passordene og tofaktorkodene dine kryptert på din egen enhet. Ingen konto og ingen server hos Cozy Pi. Gratis og åpen kildekode.",
+  "title": "Cozy Safe: et kryptert hvelv med offentlig kildekode",
+  "desc": "Cozy Safe holder notatene, bildene, videoene, talenotatene, filene, passordene og tofaktorkodene dine kryptert på din egen enhet. Ingen konto og ingen server hos Cozy Pi. Gratis, med offentlig kildekode.",
   "nav_how": "Slik fungerer det",
   "nav_dl": "Installer",
   "nav_src": "Kildekode",
@@ -21,8 +21,8 @@
   "c1p": "Elementer krypteres på enheten din før de lagres i hvelvet. Sikkerhetskopier og synkroniserte data inneholder bare krypterte data.",
   "c2h": "Hvelvpassord pluss gjenopprettingsnøkkel",
   "c2p": "Et hvelv krypteres med hvelvpassordet ditt og en tilfeldig gjenopprettingsnøkkel på 24 ord. Uten gjenopprettingsnøkkelen kan en kopi av filene dine ikke brukes til å gjette passordet.",
-  "c3h": "Åpen kildekode",
-  "c3p": "Alle kan lese og sjekke koden (GPL-3.0). Installasjonsfilene bygges på GitHub Actions og har en opprinnelsesattest du kan verifisere.",
+  "c3h": "Offentlig kildekode",
+  "c3p": "Alle kan lese og sjekke koden (PolyForm Strict 1.0.0: åpen for lesing, ikke for gjenbruk). Installasjonsfilene bygges på GitHub Actions og har en opprinnelsesattest du kan verifisere.",
   "h_lim": "Før du stoler på den",
   "l1h": "Det finnes ingen gjenoppretting",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "For å sjekke en nedlasting, sammenlign den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller kjør <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Eldre versjoner finner du på <a href=\"{REPO}/releases\">utgivelsessiden</a>.",
   "f_by": "Laget av",
   "f_src": "Kildekode",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Personvern",
   "h_see": "Hva et hvelv inneholder",
   "p_see": "Notater, bilder, videoer, talenotater og alle slags filer. Dette er appens ekte skjermer, med eksempelinnhold.",

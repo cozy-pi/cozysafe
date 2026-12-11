@@ -1,8 +1,8 @@
 {
  "lang_label": "Ngôn ngữ",
  "home": {
-  "title": "Cozy Safe: két mã hoá mã nguồn mở",
-  "desc": "Cozy Safe giữ ghi chú, ảnh, video, ghi âm, tệp, mật khẩu và mã xác minh hai bước của bạn được mã hoá ngay trên máy. Không cần tài khoản, không có máy chủ của Cozy Pi. Miễn phí, mã nguồn mở.",
+  "title": "Cozy Safe: két mã hoá với mã nguồn công khai",
+  "desc": "Cozy Safe giữ ghi chú, ảnh, video, ghi âm, tệp, mật khẩu và mã xác minh hai bước của bạn được mã hoá ngay trên máy. Không cần tài khoản, không có máy chủ của Cozy Pi. Miễn phí, mã nguồn công khai.",
   "nav_how": "Cách hoạt động",
   "nav_dl": "Cài đặt",
   "nav_src": "Mã nguồn",
@@ -22,7 +22,7 @@
   "c2h": "Mật khẩu két và Khoá khôi phục",
   "c2p": "Két được mã hoá bằng mật khẩu két và một Khoá khôi phục ngẫu nhiên 24 từ. Thiếu Khoá khôi phục, người có bản sao tệp không thể dò mật khẩu.",
   "c3h": "Mã nguồn công khai",
-  "c3p": "Ai cũng đọc và kiểm tra được mã nguồn (giấy phép GPL-3.0). Bản cài được build trên GitHub Actions, kèm chứng thực nguồn gốc mà bạn tự kiểm tra được.",
+  "c3p": "Ai cũng đọc và kiểm tra được mã nguồn (giấy phép PolyForm Strict 1.0.0: được đọc, không được dùng lại). Bản cài được build trên GitHub Actions, kèm chứng thực nguồn gốc mà bạn tự kiểm tra được.",
   "h_lim": "Những điều nên biết trước",
   "l1h": "Không có cách khôi phục",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Để kiểm tra tệp tải về, hãy so với <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> hoặc chạy <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Các phiên bản cũ ở <a href=\"{REPO}/releases\">trang phát hành</a>.",
   "f_by": "Sản phẩm của",
   "f_src": "Mã nguồn",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Quyền riêng tư",
   "h_see": "Trong két có gì",
   "p_see": "Ghi chú, ảnh, video, ghi âm và tệp bất kỳ. Đây là màn hình thật của app, với nội dung mẫu.",

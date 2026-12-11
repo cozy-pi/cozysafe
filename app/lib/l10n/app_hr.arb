@@ -227,7 +227,7 @@
   "sec1Title": "Zaključano izravno na vašem telefonu",
   "sec5Title": "Dok je trezor otvoren",
   "secTech": "Tehnički detalji",
-  "secTechBody": "Šifriranje: XChaCha20-Poly1305 u blokovima od 64 KB, nasumični ključ za svaku stavku.\nKljuč iz lozinke: Argon2id (telefoni 128 MB, računala 512 MB) u kombinaciji s Ključem za oporavak, 256-bitnim Secret Key prikazanim kao 24 BIP39 riječi, putem HKDF-SHA256.\nBiometrija: kopija ključa trezora omotana ključem u Keychainu / Android Keystoreu (Secure Enclave na Macu).\nJezgra u Rustu, nesiguran (unsafe) kôd zabranjen; otvoreni kôd (GPL-3.0) na github.com/cozy-pi/cozysafe.\nJoš nema neovisne sigurnosne revizije.",
+  "secTechBody": "Šifriranje: XChaCha20-Poly1305 u blokovima od 64 KB, nasumični ključ za svaku stavku.\nKljuč iz lozinke: Argon2id (telefoni 128 MB, računala 512 MB) u kombinaciji s Ključem za oporavak, 256-bitnim Secret Key prikazanim kao 24 BIP39 riječi, putem HKDF-SHA256.\nBiometrija: kopija ključa trezora omotana ključem u Keychainu / Android Keystoreu (Secure Enclave na Macu).\nJezgra u Rustu, nesiguran (unsafe) kôd zabranjen; izvorni kôd javno dostupan na uvid (PolyForm Strict 1.0.0) na github.com/cozy-pi/cozysafe.\nJoš nema neovisne sigurnosne revizije.",
   "secPassword": "Lozinka trezora",
   "secThisPhone": "Samo ovaj telefon",
   "secItem": "Vaši podaci",

@@ -227,7 +227,7 @@
   "sec1Title": "就在手机上加密锁好",
   "sec5Title": "保险箱打开时",
   "secTech": "技术细节",
-  "secTechBody": "加密：XChaCha20-Poly1305，按 64 KB 分块，每项一个随机密钥。\n由密码派生密钥：Argon2id（手机 128 MB，电脑 512 MB），通过 HKDF-SHA256 与恢复密钥结合；恢复密钥是一个 256 位 Secret Key，显示为 24 个 BIP39 单词。\n生物识别：保险箱密钥的副本由 Keychain / Android Keystore（Mac 上为 Secure Enclave）中的密钥封装。\n核心用 Rust 编写，禁止 unsafe 代码；开源（GPL-3.0）：github.com/cozy-pi/cozysafe。\n尚未经过独立安全审计。",
+  "secTechBody": "加密：XChaCha20-Poly1305，按 64 KB 分块，每项一个随机密钥。\n由密码派生密钥：Argon2id（手机 128 MB，电脑 512 MB），通过 HKDF-SHA256 与恢复密钥结合；恢复密钥是一个 256 位 Secret Key，显示为 24 个 BIP39 单词。\n生物识别：保险箱密钥的副本由 Keychain / Android Keystore（Mac 上为 Secure Enclave）中的密钥封装。\n核心用 Rust 编写，禁止 unsafe 代码；源代码公开供审查（PolyForm Strict 1.0.0）：github.com/cozy-pi/cozysafe。\n尚未经过独立安全审计。",
   "secPassword": "保险箱密码",
   "secThisPhone": "仅限这部手机",
   "secItem": "数据",

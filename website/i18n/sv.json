@@ -1,8 +1,8 @@
 {
  "lang_label": "Språk",
  "home": {
-  "title": "Cozy Safe: ett krypterat valv med öppen källkod",
-  "desc": "Cozy Safe förvarar dina anteckningar, foton, videor, röstmemon, filer, lösenord och tvåstegskoder krypterade på din egen enhet. Inget konto och ingen server hos Cozy Pi. Gratis och öppen källkod.",
+  "title": "Cozy Safe: ett krypterat valv med offentlig källkod",
+  "desc": "Cozy Safe förvarar dina anteckningar, foton, videor, röstmemon, filer, lösenord och tvåstegskoder krypterade på din egen enhet. Inget konto och ingen server hos Cozy Pi. Gratis, med offentlig källkod.",
   "nav_how": "Så fungerar det",
   "nav_dl": "Installera",
   "nav_src": "Källkod",
@@ -21,8 +21,8 @@
   "c1p": "Objekt krypteras på din enhet innan de sparas i valvet. Säkerhetskopior och synkade data innehåller bara krypterade data.",
   "c2h": "Valvets lösenord plus återställningsnyckel",
   "c2p": "Ett valv krypteras med ditt valvlösenord och en slumpmässig återställningsnyckel på 24 ord. Utan återställningsnyckeln kan en kopia av dina filer inte användas för att gissa lösenordet.",
-  "c3h": "Öppen källkod",
-  "c3p": "Vem som helst kan läsa och granska koden (GPL-3.0). Installationsfilerna byggs på GitHub Actions och har ett ursprungsintyg som du kan verifiera.",
+  "c3h": "Offentlig källkod",
+  "c3p": "Vem som helst kan läsa och granska koden (PolyForm Strict 1.0.0: fri att läsa, inte att återanvända). Installationsfilerna byggs på GitHub Actions och har ett ursprungsintyg som du kan verifiera.",
   "h_lim": "Innan du litar på det",
   "l1h": "Det finns ingen återställning",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "För att kontrollera en nedladdning, jämför den med <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> eller kör <code>gh attestation verify &lt;fil&gt; -R cozy-pi/cozysafe</code>. Äldre versioner finns på <a href=\"{REPO}/releases\">versionssidan</a>.",
   "f_by": "Skapad av",
   "f_src": "Källkod",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Integritet",
   "h_see": "Vad ett valv rymmer",
   "p_see": "Anteckningar, foton, videor, röstmemon och vilken fil som helst. Det här är appens riktiga skärmar, med exempelinnehåll.",

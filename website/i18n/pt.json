@@ -1,8 +1,8 @@
 {
  "lang_label": "Idioma",
  "home": {
-  "title": "Cozy Safe: um cofre criptografado de código aberto",
-  "desc": "O Cozy Safe guarda suas notas, fotos, vídeos, gravações de voz, arquivos, senhas e códigos de duas etapas criptografados no seu dispositivo. Sem conta e sem servidor da Cozy Pi. Gratuito e open source.",
+  "title": "Cozy Safe: um cofre criptografado com código-fonte público",
+  "desc": "O Cozy Safe guarda suas notas, fotos, vídeos, gravações de voz, arquivos, senhas e códigos de duas etapas criptografados no seu dispositivo. Sem conta e sem servidor da Cozy Pi. Gratuito, com código-fonte público.",
   "nav_how": "Como funciona",
   "nav_dl": "Instalar",
   "nav_src": "Código-fonte",
@@ -21,8 +21,8 @@
   "c1p": "Cada item é criptografado no seu aparelho antes de ser guardado no cofre. Backups e dados sincronizados contêm apenas dados criptografados.",
   "c2h": "Senha do cofre mais Chave de recuperação",
   "c2p": "O cofre é criptografado com a sua senha do cofre e uma Chave de recuperação aleatória de 24 palavras. Sem a Chave de recuperação, uma cópia dos seus arquivos não serve para adivinhar a senha.",
-  "c3h": "Código aberto",
-  "c3p": "Qualquer pessoa pode ler e conferir o código (GPL-3.0). Os instaladores são gerados no GitHub Actions e trazem um atestado de procedência que você pode verificar.",
+  "c3h": "Código-fonte público",
+  "c3p": "Qualquer pessoa pode ler e conferir o código (PolyForm Strict 1.0.0: aberto para leitura, não para reutilização). Os instaladores são gerados no GitHub Actions e trazem um atestado de procedência que você pode verificar.",
   "h_lim": "Antes de confiar nele",
   "l1h": "Não há recuperação",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Para conferir um download, compare-o com <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> ou execute <code>gh attestation verify &lt;arquivo&gt; -R cozy-pi/cozysafe</code>. As versões anteriores estão na <a href=\"{REPO}/releases\">página de versões</a>.",
   "f_by": "Feito por",
   "f_src": "Código-fonte",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Privacidade",
   "h_see": "O que um cofre guarda",
   "p_see": "Notas, fotos, vídeos, gravações de voz e qualquer arquivo. Estas são as telas reais do app, com conteúdo de exemplo.",

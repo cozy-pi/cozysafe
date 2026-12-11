@@ -1,8 +1,8 @@
 {
  "lang_label": "Jazyk",
  "home": {
-  "title": "Cozy Safe: šifrovaný trezor s otvoreným zdrojovým kódom",
-  "desc": "Cozy Safe uchováva vaše poznámky, fotky, videá, hlasové poznámky, súbory, heslá a dvojfaktorové kódy šifrované vo vašom vlastnom zariadení. Žiadny účet ani server Cozy Pi. Zadarmo a s otvoreným zdrojovým kódom.",
+  "title": "Cozy Safe: šifrovaný trezor s verejným zdrojovým kódom",
+  "desc": "Cozy Safe uchováva vaše poznámky, fotky, videá, hlasové poznámky, súbory, heslá a dvojfaktorové kódy šifrované vo vašom vlastnom zariadení. Žiadny účet ani server Cozy Pi. Zadarmo a s verejným zdrojovým kódom.",
   "nav_how": "Ako to funguje",
   "nav_dl": "Inštalácia",
   "nav_src": "Zdrojový kód",
@@ -21,8 +21,8 @@
   "c1p": "Položky sa šifrujú vo vašom zariadení ešte pred uložením do trezora. Zálohy a synchronizované dáta obsahujú len šifrované dáta.",
   "c2h": "Heslo trezora plus kľúč na obnovenie",
   "c2p": "Trezor je šifrovaný vaším heslom trezora a náhodným kľúčom na obnovenie z 24 slov. Bez kľúča na obnovenie sa kópia vašich súborov nedá použiť na uhádnutie hesla.",
-  "c3h": "Otvorený zdrojový kód",
-  "c3p": "Kód si môže ktokoľvek prečítať a skontrolovať (GPL-3.0). Inštalačné súbory sa zostavujú v GitHub Actions a majú overiteľné potvrdenie pôvodu.",
+  "c3h": "Verejný zdrojový kód",
+  "c3p": "Kód si môže ktokoľvek prečítať a skontrolovať (PolyForm Strict 1.0.0: na čítanie, nie na opätovné použitie). Inštalačné súbory sa zostavujú v GitHub Actions a majú overiteľné potvrdenie pôvodu.",
   "h_lim": "Skôr ako sa naň spoľahnete",
   "l1h": "Obnovenie neexistuje",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Ak chcete stiahnutý súbor overiť, porovnajte ho so <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> alebo spustite <code>gh attestation verify &lt;file&gt; -R cozy-pi/cozysafe</code>. Staršie verzie sú na <a href=\"{REPO}/releases\">stránke vydaní</a>.",
   "f_by": "Vytvoril",
   "f_src": "Zdrojový kód",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Ochrana súkromia",
   "h_see": "Čo trezor uchováva",
   "p_see": "Poznámky, fotky, videá, hlasové poznámky a akékoľvek súbory. Toto sú skutočné obrazovky aplikácie s ukážkovým obsahom.",

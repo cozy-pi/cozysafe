@@ -1,8 +1,8 @@
 # Requirements and roadmap
 
 > **The first plan (2026-10), kept for the record.** The product moved since: the PIN is
-> gone (vault password, Face ID or fingerprint), the licence is GPL-3.0 with no app-store
-> exception, screenshots are allowed by default outside Top Secret Mode, the app speaks
+> gone (vault password, Face ID or fingerprint), the licence is PolyForm Strict 1.0.0
+> (source available, not open source; GPL-3.0 up to 1.1.6), screenshots are allowed by default outside Top Secret Mode, the app speaks
 > 45 languages, sync and passwords with two-factor codes are built. Where this page and the code differ, the
 > code and these pages are right: [README](../README.md) (what works today),
 > [security.md](security.md), [threat-model.md](threat-model.md),

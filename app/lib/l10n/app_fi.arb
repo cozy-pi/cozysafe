@@ -227,7 +227,7 @@
   "sec1Title": "Lukittu suoraan puhelimessasi",
   "sec5Title": "Kun holvi on auki",
   "secTech": "Tekniset tiedot",
-  "secTechBody": "Salaus: XChaCha20-Poly1305 64 kt:n paloina, satunnainen avain jokaiselle kohteelle.\nAvain salasanasta: Argon2id (puhelimet 128 Mt, tietokoneet 512 Mt) yhdistettynä palautusavaimeen, 256-bittiseen Secret Key -avaimeen, joka näytetään 24 BIP39-sanana, HKDF-SHA256:n kautta.\nBiometriikka: holviavaimen kopio, joka on suojattu avaimella Keychainissa / Android Keystoressa (Macissa Secure Enclavessa).\nYdin Rustilla, unsafe-koodi kielletty; avoin lähdekoodi (GPL-3.0) osoitteessa github.com/cozy-pi/cozysafe.\nEi vielä riippumatonta tietoturvatarkastusta.",
+  "secTechBody": "Salaus: XChaCha20-Poly1305 64 kt:n paloina, satunnainen avain jokaiselle kohteelle.\nAvain salasanasta: Argon2id (puhelimet 128 Mt, tietokoneet 512 Mt) yhdistettynä palautusavaimeen, 256-bittiseen Secret Key -avaimeen, joka näytetään 24 BIP39-sanana, HKDF-SHA256:n kautta.\nBiometriikka: holviavaimen kopio, joka on suojattu avaimella Keychainissa / Android Keystoressa (Macissa Secure Enclavessa).\nYdin Rustilla, unsafe-koodi kielletty; lähdekoodi julkisesti tarkistettavissa (PolyForm Strict 1.0.0) osoitteessa github.com/cozy-pi/cozysafe.\nEi vielä riippumatonta tietoturvatarkastusta.",
   "secPassword": "Holvin salasana",
   "secThisPhone": "Vain tämä puhelin",
   "secItem": "Tietosi",

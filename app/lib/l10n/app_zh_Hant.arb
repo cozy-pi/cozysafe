@@ -227,7 +227,7 @@
   "sec1Title": "就在手機上加密鎖好",
   "sec5Title": "保險箱開啟時",
   "secTech": "技術細節",
-  "secTechBody": "加密：XChaCha20-Poly1305，以 64 KB 分塊，每個項目一組隨機金鑰。\n由密碼衍生金鑰：Argon2id（手機 128 MB，電腦 512 MB），透過 HKDF-SHA256 與復原金鑰結合；復原金鑰是一組 256 位元 Secret Key，以 24 個 BIP39 單字顯示。\n生物辨識：保險箱金鑰的副本由 Keychain / Android Keystore（Mac 上為 Secure Enclave）中的金鑰封裝。\n核心以 Rust 撰寫，禁止 unsafe 程式碼；開放原始碼（GPL-3.0）：github.com/cozy-pi/cozysafe。\n尚未經過獨立的安全稽核。",
+  "secTechBody": "加密：XChaCha20-Poly1305，以 64 KB 分塊，每個項目一組隨機金鑰。\n由密碼衍生金鑰：Argon2id（手機 128 MB，電腦 512 MB），透過 HKDF-SHA256 與復原金鑰結合；復原金鑰是一組 256 位元 Secret Key，以 24 個 BIP39 單字顯示。\n生物辨識：保險箱金鑰的副本由 Keychain / Android Keystore（Mac 上為 Secure Enclave）中的金鑰封裝。\n核心以 Rust 撰寫，禁止 unsafe 程式碼；原始碼公開供檢視（PolyForm Strict 1.0.0）：github.com/cozy-pi/cozysafe。\n尚未經過獨立的安全稽核。",
   "secPassword": "保險箱密碼",
   "secThisPhone": "僅限這支手機",
   "secItem": "資料",

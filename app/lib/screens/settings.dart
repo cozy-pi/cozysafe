@@ -1339,7 +1339,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: l.aboutCommit,
                   value: buildCommit.isEmpty ? l.aboutLocal : buildCommitShort,
                 ),
-                SettingsRow(icon: Icons.gavel_rounded, color: SettingsHue.grey, title: l.aboutLicense, value: 'GPL-3.0'),
+                SettingsRow(icon: Icons.gavel_rounded, color: SettingsHue.grey, title: l.aboutLicense, value: 'PolyForm Strict'),
                 if (debugModeOn())
                   SettingsRow(
                     key: _debugRowKey,

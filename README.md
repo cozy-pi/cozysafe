@@ -5,7 +5,7 @@
 <h1 align="center">Cozy Safe</h1>
 
 <p align="center">
-  An open-source, cross-platform encrypted vault for photos, documents, files, notes,
+  A cross-platform encrypted vault, with public source code, for photos, documents, files, notes,
   passwords and two-factor codes. Everything is encrypted on your device before it is saved.
 </p>
 
@@ -102,7 +102,7 @@ How it stays that way:
   library checks; a failure blocks the release.
 - **Reviewed before it ships.** Every change to the app's screens is shown as a mockup
   rendered from the app itself and approved before release.
-- **Open source** ([GPL-3.0](LICENSE)): anyone can read the code and verify a download with
+- **Public source code** ([PolyForm Strict 1.0.0](LICENSE)): anyone can read the code and verify a download with
   `gh attestation verify <file> -R cozy-pi/cozysafe`.
 
 ### How the code is kept secure
@@ -357,6 +357,8 @@ screen in dark and light inside an iPhone frame, with the changed parts outlined
 
 ## License
 
-[GPL-3.0-only](LICENSE).
+Source available, not open source: [PolyForm Strict 1.0.0](LICENSE). You may read, build
+and check the code, not reuse, change or distribute it. Anyone may use the official apps
+for any purpose. Releases up to and including 1.1.6 were GPL-3.0-only and keep that license.
 
 A project of [Cozy Pi](https://cozypi.com).

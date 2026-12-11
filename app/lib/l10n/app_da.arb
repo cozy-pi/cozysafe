@@ -227,7 +227,7 @@
   "sec1Title": "Låst direkte på din telefon",
   "sec5Title": "Mens boksen er åben",
   "secTech": "Tekniske detaljer",
-  "secTechBody": "Kryptering: XChaCha20-Poly1305 i blokke på 64 KB, en tilfældig nøgle pr. element.\nNøgle fra adgangskoden: Argon2id (telefoner 128 MB, computere 512 MB) kombineret med gendannelsesnøglen, en 256-bit Secret Key vist som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopi af boksens nøgle pakket ind af en nøgle i nøglering / Android Keystore (Secure Enclave på en Mac).\nKerne i Rust med usikker kode forbudt; open source (GPL-3.0) på github.com/cozy-pi/cozysafe.\nIngen uafhængig sikkerhedsrevision endnu.",
+  "secTechBody": "Kryptering: XChaCha20-Poly1305 i blokke på 64 KB, en tilfældig nøgle pr. element.\nNøgle fra adgangskoden: Argon2id (telefoner 128 MB, computere 512 MB) kombineret med gendannelsesnøglen, en 256-bit Secret Key vist som 24 BIP39-ord, via HKDF-SHA256.\nBiometri: en kopi af boksens nøgle pakket ind af en nøgle i nøglering / Android Keystore (Secure Enclave på en Mac).\nKerne i Rust med usikker kode forbudt; kildekoden er offentlig til gennemsyn (PolyForm Strict 1.0.0) på github.com/cozy-pi/cozysafe.\nIngen uafhængig sikkerhedsrevision endnu.",
   "secPassword": "Boksens adgangskode",
   "secThisPhone": "Kun denne telefon",
   "secItem": "Dine data",

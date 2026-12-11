@@ -1,8 +1,8 @@
 {
  "lang_label": "Limbă",
  "home": {
-  "title": "Cozy Safe: un seif criptat open source",
-  "desc": "Cozy Safe păstrează criptate pe propriul dispozitiv notițele, pozele, videoclipurile, memento-urile vocale, fișierele, parolele și codurile de verificare în doi pași. Fără cont și fără server Cozy Pi. Gratuit și open source.",
+  "title": "Cozy Safe: un seif criptat cu cod sursă public",
+  "desc": "Cozy Safe păstrează criptate pe propriul dispozitiv notițele, pozele, videoclipurile, memento-urile vocale, fișierele, parolele și codurile de verificare în doi pași. Fără cont și fără server Cozy Pi. Gratuit, cu cod sursă public.",
   "nav_how": "Cum funcționează",
   "nav_dl": "Instalare",
   "nav_src": "Cod sursă",
@@ -21,8 +21,8 @@
   "c1p": "Elementele sunt criptate pe dispozitivul dvs. înainte de a fi păstrate în seif. Copiile de rezervă și datele sincronizate conțin doar date criptate.",
   "c2h": "Parola seifului plus Cheia de recuperare",
   "c2p": "Un seif este criptat cu parola seifului și cu o Cheie de recuperare aleatorie de 24 de cuvinte. Fără Cheia de recuperare, o copie a fișierelor dvs. nu poate fi folosită pentru a ghici parola.",
-  "c3h": "Open source",
-  "c3p": "Oricine poate citi și verifica codul (GPL-3.0). Programele de instalare sunt compilate pe GitHub Actions și au o atestare de proveniență pe care o puteți verifica.",
+  "c3h": "Cod sursă public",
+  "c3p": "Oricine poate citi și verifica codul (PolyForm Strict 1.0.0: deschis pentru citire, nu pentru reutilizare). Programele de instalare sunt compilate pe GitHub Actions și au o atestare de proveniență pe care o puteți verifica.",
   "h_lim": "Înainte să vă bazați pe el",
   "l1h": "Nu există recuperare",
   "l1": [
@@ -52,7 +52,7 @@
   "verify": "Ca să verificați o descărcare, comparați-o cu <a href=\"{BASE}SHA256SUMS.txt\">SHA256SUMS.txt</a> sau rulați <code>gh attestation verify &lt;fișier&gt; -R cozy-pi/cozysafe</code>. Versiunile mai vechi sunt pe <a href=\"{REPO}/releases\">pagina de versiuni</a>.",
   "f_by": "Creat de",
   "f_src": "Cod sursă",
-  "f_lic": "GPL-3.0",
+  "f_lic": "PolyForm Strict 1.0.0",
   "f_priv": "Confidențialitate",
   "h_see": "Ce păstrează un seif",
   "p_see": "Notițe, poze, videoclipuri, memento-uri vocale și orice fișier. Acestea sunt ecranele reale ale aplicației, cu conținut de exemplu.",

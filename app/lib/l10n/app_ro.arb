@@ -227,7 +227,7 @@
   "sec1Title": "Blocat chiar pe telefonul dvs.",
   "sec5Title": "Cât timp seiful este deschis",
   "secTech": "Detalii tehnice",
-  "secTechBody": "Criptare: XChaCha20-Poly1305 în bucăți de 64 KB, o cheie aleatorie pentru fiecare element.\nCheia din parolă: Argon2id (telefoane 128 MB, calculatoare 512 MB) combinat cu Cheia de recuperare, un Secret Key de 256 de biți afișat ca 24 de cuvinte BIP39, prin HKDF-SHA256.\nBiometrie: o copie a cheii seifului, învelită de o cheie din Keychain / Android Keystore (Secure Enclave pe Mac).\nNucleu în Rust, cu codul unsafe interzis; open source (GPL-3.0) la github.com/cozy-pi/cozysafe.\nÎncă nu există un audit de securitate independent.",
+  "secTechBody": "Criptare: XChaCha20-Poly1305 în bucăți de 64 KB, o cheie aleatorie pentru fiecare element.\nCheia din parolă: Argon2id (telefoane 128 MB, calculatoare 512 MB) combinat cu Cheia de recuperare, un Secret Key de 256 de biți afișat ca 24 de cuvinte BIP39, prin HKDF-SHA256.\nBiometrie: o copie a cheii seifului, învelită de o cheie din Keychain / Android Keystore (Secure Enclave pe Mac).\nNucleu în Rust, cu codul unsafe interzis; cod sursă public pentru verificare (PolyForm Strict 1.0.0) la github.com/cozy-pi/cozysafe.\nÎncă nu există un audit de securitate independent.",
   "secPassword": "Parola seifului",
   "secThisPhone": "Doar acest telefon",
   "secItem": "Datele dvs.",

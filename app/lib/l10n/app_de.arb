@@ -227,7 +227,7 @@
   "sec1Title": "Direkt auf Ihrem Telefon verschlossen",
   "sec5Title": "Während der Tresor offen ist",
   "secTech": "Technische Details",
-  "secTechBody": "Verschlüsselung: XChaCha20-Poly1305 in 64-KB-Blöcken, ein zufälliger Schlüssel pro Element.\nSchlüssel aus dem Passwort: Argon2id (Telefone 128 MB, Computer 512 MB), kombiniert mit dem Wiederherstellungsschlüssel – einem 256-Bit-Secret-Key, dargestellt als 24 BIP39-Wörter – über HKDF-SHA256.\nBiometrie: eine Kopie des Tresorschlüssels, verpackt mit einem Schlüssel im Schlüsselbund (Keychain) / Android Keystore (auf einem Mac die Secure Enclave).\nKern in Rust, unsafe-Code verboten; Open Source (GPL-3.0) unter github.com/cozy-pi/cozysafe.\nNoch kein unabhängiges Sicherheitsaudit.",
+  "secTechBody": "Verschlüsselung: XChaCha20-Poly1305 in 64-KB-Blöcken, ein zufälliger Schlüssel pro Element.\nSchlüssel aus dem Passwort: Argon2id (Telefone 128 MB, Computer 512 MB), kombiniert mit dem Wiederherstellungsschlüssel – einem 256-Bit-Secret-Key, dargestellt als 24 BIP39-Wörter – über HKDF-SHA256.\nBiometrie: eine Kopie des Tresorschlüssels, verpackt mit einem Schlüssel im Schlüsselbund (Keychain) / Android Keystore (auf einem Mac die Secure Enclave).\nKern in Rust, unsafe-Code verboten; Quellcode öffentlich einsehbar (PolyForm Strict 1.0.0) unter github.com/cozy-pi/cozysafe.\nNoch kein unabhängiges Sicherheitsaudit.",
   "secPassword": "Tresor-Passwort",
   "secThisPhone": "Nur dieses Gerät",
   "secItem": "Ihre Daten",
