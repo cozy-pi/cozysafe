@@ -83,7 +83,11 @@ judged low):
 
 ## Passwords and 2FA (after 0.2.28)
 
-- Import from other password managers (CSV: Chrome, Bitwarden, 1Password, Apple).
+- Export passwords: refused by ADR 0009 (a secure item leaves only by an expiring copy);
+  asked for by a test review 2026-12-11 as a way out of the app.
+- A browser extension on computers; a relative's emergency access (needs a design that
+  keeps "no recovery").
+- Document scanning: two sides of an ID as one item, named as it is taken.
 - Autofill: iOS AutoFill credential provider, Android Autofill service (off in Top
   Secret).
 - More kinds: bank cards, bank accounts, IDs with expiry reminders, Wi-Fi, crypto seed

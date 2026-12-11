@@ -150,6 +150,9 @@ void main() {
     expect(find.byKey(const ValueKey('bio-yes')), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('bio-no')));
     await _settle(t);
+    // Not now is asked once more (2026-12-11): still not now.
+    await t.tap(find.byKey(const ValueKey('bio-later-no')));
+    await _settle(t);
     // No look to pick (owner 2026-11-05): straight into the vault.
     expect(find.byType(VaultHomeScreen), findsOneWidget);
   });

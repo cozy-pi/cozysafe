@@ -6,7 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../lock_guard.dart';
 import '../lock_resume.dart';
 import '../theme.dart';
-import '../widgets/recovery_words.dart' show RecoveryWordsCheck, numberedWords, pickFourWords, saveWordsFile, wordsClipboardSeconds;
+import '../widgets/recovery_words.dart' show RecoveryWordsCheck, WordsAction, numberedWords, pickFourWords, saveWordsFile, saveWordsPdf, wordsClipboardSeconds;
 import '../widgets/secret.dart';
 import '../widgets/words_awake.dart';
 import '../words_export.dart';
@@ -92,18 +92,24 @@ class _EmergencyKitScreenState extends State<EmergencyKitScreen> with VaultLockA
           ),
           if (wordsExport) ...[
           const SizedBox(height: 12),
+          // Three, the icon over a short word, as under the words when the vault is made.
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton.icon(onPressed: _copy, icon: const Icon(Icons.copy_rounded, size: 18), label: Text(l.kitCopy)),
-              ),
-              const SizedBox(width: 10),
+              Expanded(child: WordsAction(icon: Icons.copy_rounded, label: l.kitCopy, onTap: _copy)),
+              const SizedBox(width: 8),
               Expanded(
                 child: Builder(
-                  builder: (b) => OutlinedButton.icon(
-                    onPressed: () => _share(b),
-                    icon: const Icon(Icons.ios_share, size: 18),
-                    label: Text(l.wordsSave), // short: the long name wrapped on two lines
+                  builder: (b) => WordsAction(icon: Icons.ios_share, label: l.wordsSave, onTap: () => _share(b)),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Builder(
+                  builder: (b) => WordsAction(
+                    key: const ValueKey('kit-print'),
+                    icon: Icons.print_rounded,
+                    label: l.kitPrint,
+                    onTap: () => saveWordsPdf(b, _words),
                   ),
                 ),
               ),

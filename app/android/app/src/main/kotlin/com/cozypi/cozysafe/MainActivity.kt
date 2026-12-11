@@ -60,8 +60,27 @@ class MainActivity : FlutterFragmentActivity() {
     // folder the person picks (Downloads, a USB drive…). Android's share sheet has no
     // "save to this phone" (a tester asked for it, 2026-11-17).
     private lateinit var saveDoc: ActivityResultLauncher<String>
+    // The same, for the Recovery Key as a page to print: CreateDocument's type is fixed
+    // when it is registered, and a .pdf saved as text/plain may get ".txt" added.
+    private lateinit var savePdf: ActivityResultLauncher<String>
     private var saveResult: MethodChannel.Result? = null
     private var saveBytes: ByteArray? = null
+
+    /// Where the system's Save dialog put the file: write the bytes held for it.
+    private fun saved(uri: android.net.Uri?) {
+        val r = saveResult
+        val bytes = saveBytes
+        saveResult = null
+        saveBytes = null
+        if (r == null) return
+        if (uri == null || bytes == null) return r.success(false)
+        try {
+            contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) } ?: return r.success(false)
+            r.success(true)
+        } catch (_: Throwable) {
+            r.success(false)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Edge to edge on every Android, as Android 15 already does for SDK 35 (Google Play's
@@ -77,20 +96,8 @@ class MainActivity : FlutterFragmentActivity() {
         // The system photo picker: no permission to read the whole library.
         pickMedia = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(100)) { deliver(it) }
         pickDocs = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { deliver(it) }
-        saveDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-            val r = saveResult
-            val bytes = saveBytes
-            saveResult = null
-            saveBytes = null
-            if (r == null) return@registerForActivityResult
-            if (uri == null || bytes == null) return@registerForActivityResult r.success(false)
-            try {
-                contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) } ?: return@registerForActivityResult r.success(false)
-                r.success(true)
-            } catch (_: Throwable) {
-                r.success(false)
-            }
-        }
+        saveDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { saved(it) }
+        savePdf = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { saved(it) }
         qr = QrCode(this)
         openWith = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             openResult?.success(true)
@@ -127,14 +134,15 @@ class MainActivity : FlutterFragmentActivity() {
             }
         }
         MethodChannel(messenger, "cozysafe/savefile").setMethodCallHandler { call, result ->
-            if (call.method != "saveText") return@setMethodCallHandler result.notImplemented()
+            if (call.method != "saveBytes") return@setMethodCallHandler result.notImplemented()
             val name = call.argument<String>("name") ?: "file.txt"
-            val text = call.argument<String>("text") ?: return@setMethodCallHandler result.success(false)
+            val bytes = call.argument<ByteArray>("bytes") ?: return@setMethodCallHandler result.success(false)
+            val launcher = if (call.argument<String>("mime") == "application/pdf") savePdf else saveDoc
             saveResult?.success(false) // one still open is given up
             saveResult = result
-            saveBytes = text.toByteArray(Charsets.UTF_8)
+            saveBytes = bytes
             try {
-                saveDoc.launch(name)
+                launcher.launch(name)
             } catch (_: Throwable) {
                 saveResult = null
                 saveBytes = null

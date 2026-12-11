@@ -36,7 +36,7 @@ class PasswordStrength extends StatelessWidget {
             ? l.passwordCommon
             : switch (bars) { 1 => l.strengthLabelWeak, 2 => l.strengthLabelFair, 3 => l.strengthLabelGood, _ => l.strengthLabelStrong };
     final why = switch (problem) {
-      rust.PasswordProblem.common => l.passwordCommonFix,
+      rust.PasswordProblem.common => l.passwordCommonFixExample,
       rust.PasswordProblem.guessable => l.passwordGuessable,
       _ => null,
     };

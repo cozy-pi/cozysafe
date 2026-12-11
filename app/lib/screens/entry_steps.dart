@@ -27,6 +27,8 @@ import '../widgets/vault_bar.dart' show entryKindColor;
 import 'common.dart';
 import 'entry_page.dart' show EntryField, EntryGroup, entryHost, groupedCode;
 import 'otp_import.dart';
+import 'password_import.dart';
+import '../top_secret_mode.dart';
 
 enum EntryStep { site, account, password, twoFactor, review, otpSource, otpReview, codes, codesReview }
 
@@ -431,6 +433,15 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
     if ((added ?? 0) > 0 && mounted && !vaultLock.locked) nav.pop();
   }
 
+  /// Many logins from another password manager's CSV export ([PasswordImportScreen]);
+  /// once some are added the steps leave too, as after a save.
+  Future<void> _importCsv() async {
+    setState(() => _problem = null);
+    final nav = Navigator.of(context);
+    final added = await nav.push<int>(MaterialPageRoute(builder: (_) => PasswordImportScreen(items: _items, tagId: widget.tagId)));
+    if ((added ?? 0) > 0 && mounted && !vaultLock.locked) nav.pop();
+  }
+
   Future<void> _scan() async {
     setState(() => _problem = null);
     QrResult? r;
@@ -749,6 +760,14 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
               avatar: const Icon(Sym.link, size: 18),
               label: Text(l.stepSitePaste),
               onPressed: _pasteLink,
+            ),
+            // Top Secret takes new items by camera and Paste only (ADR 0009).
+            if (!TopSecretMode.on)
+            ActionChip(
+              key: const ValueKey('steps-site-import'),
+              avatar: const Icon(Icons.upload_file_rounded, size: 18),
+              label: Text(l.stepSiteImport),
+              onPressed: _importCsv,
             ),
           ]),
           _problemLine(),

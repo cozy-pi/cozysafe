@@ -1,4 +1,6 @@
+import 'dart:convert' show utf8;
 import 'dart:io';
+import 'dart:typed_data' show Uint8List;
 import 'dart:math';
 
 import 'package:flutter/foundation.dart' show kReleaseMode;
@@ -9,6 +11,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../entries/secure_clipboard.dart';
+import '../kit_pdf.dart';
 import '../l10n/app_localizations.dart';
 import '../lock_guard.dart';
 import '../platform.dart';
@@ -199,24 +202,54 @@ Future<void> saveWordsFile(BuildContext button, List<String> words) async {
   if (await _askBeforeSaving(button) != true || !button.mounted) return;
   final plain = numberedWords(words);
   final text = '${l.kitTitle}\n\n$plain\n\n${l.kitShareNote}\n';
-  final name = wordsFileName(DateTime.now());
+  await _saveOut(button, wordsFileName(DateTime.now()), utf8.encode(text), 'text/plain');
+}
+
+/// The words as a page to print (kit_pdf.dart), saved the same way as [saveWordsFile]:
+/// on iPhone the share sheet has Print, elsewhere the PDF goes where the person picks.
+Future<void> saveWordsPdf(BuildContext button, List<String> words) async {
+  if (!wordsExport) return;
+  final l = AppLocalizations.of(button);
+  if (await _askBeforeSaving(button, print: true) != true || !button.mounted) return;
+  final now = DateTime.now();
+  final pdf = await recoveryKitPdf(
+    words,
+    KitPdfText(
+      brand: 'Cozy Safe',
+      title: l.kitTitle,
+      date: MaterialLocalizations.of(button).formatFullDate(now),
+      lead: l.kitShareNote,
+      warning: l.kitWarning,
+      keep: l.kitPdfKeep,
+      direction: Directionality.of(button),
+    ),
+  );
+  if (!button.mounted) return;
+  await _saveOut(button, wordsFileName(now).replaceAll('.txt', '.pdf'), pdf, 'application/pdf');
+}
+
+/// A file of words out of the app: on a computer through the system's Save dialog, on
+/// Android through its Save dialog too (its share sheet cannot save to the phone: a
+/// tester, 2026-11-17), on iPhone a file in the app's temporary folder handed to the
+/// share sheet (Save to Files, Print) and deleted right after.
+Future<void> _saveOut(BuildContext button, String name, List<int> bytes, String mime) async {
   final box = button.findRenderObject() as RenderBox?;
   LockGuard.allowAway();
   try {
     if (Device.desktop) {
       final loc = await getSaveLocation(suggestedName: name);
-      if (loc != null) await File(loc.path).writeAsString(text);
+      if (loc != null) await File(loc.path).writeAsBytes(bytes);
       return;
     }
     if (Device.android) {
-      await _saveFile.invokeMethod<bool>('saveText', {'name': name, 'text': text});
+      await _saveFile.invokeMethod<bool>('saveBytes', {'name': name, 'bytes': Uint8List.fromList(bytes), 'mime': mime});
       return;
     }
     final tmp = File('${(await privateTemp()).path}${Platform.pathSeparator}$name');
-    await tmp.writeAsString(text);
+    await tmp.writeAsBytes(bytes);
     try {
       await SharePlus.instance.share(ShareParams(
-        files: [XFile(tmp.path, mimeType: 'text/plain', name: name)],
+        files: [XFile(tmp.path, mimeType: mime, name: name)],
         sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
       ));
     } finally {
@@ -229,15 +262,15 @@ Future<void> saveWordsFile(BuildContext button, List<String> words) async {
 
 const _saveFile = MethodChannel('cozysafe/savefile'); // MainActivity.kt
 
-Future<bool?> _askBeforeSaving(BuildContext context) {
+Future<bool?> _askBeforeSaving(BuildContext context, {bool print = false}) {
   final l = AppLocalizations.of(context);
   return askSheet<bool>(
     context,
     boxKey: const ValueKey('words-save-ask'),
-    title: l.wordsSaveAskTitle,
-    body: [l.wordsSaveAskBody],
+    title: print ? l.kitPdfAskTitle : l.wordsSaveAskTitle,
+    body: [print ? l.kitPdfAskBody : l.wordsSaveAskBody],
     actions: [
-      AskAction.main(l.wordsSaveAskGo, true, key: const ValueKey('words-save-go')),
+      AskAction.main(print ? l.kitPdfAskGo : l.wordsSaveAskGo, true, key: const ValueKey('words-save-go')),
       AskAction.quiet(l.cancel, false),
     ],
   );

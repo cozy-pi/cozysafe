@@ -85,7 +85,7 @@ Cozy Safe does about it; the details are in the linked documents.
 | **someone copies your files or your backup** | encrypts everything on the device before it is written; the vault's key needs both your vault password and your Recovery Key (24 words) kept in the device's keystore ([how](#how-your-data-is-protected)) |
 | **someone picks up your phone while a vault is open** | locks the vault as soon as the app leaves the screen (a grace only when the app itself opened something: 60 seconds for the share sheet or the camera, up to 10 minutes for a photo or file picker, 2 minutes after a password or code is copied; none of these in Top Secret Mode after a copy), and after a few minutes without a touch (2 by default) |
 | **someone looks over your shoulder, or a camera does** | shows notes by title only, in lists and in search; hides passwords as you type them; keeps the Recovery Key masked until you tap Show, and masks it again after 30 seconds; wipes anything you copy from the clipboard after 60 seconds and on lock; covers the app in the app switcher and while the screen is being recorded, and warns after a screenshot that it is not encrypted (iPhone, Android 14+); keeps the 24 words and the Secret Key out of screenshots, and blocks every screenshot and screen recording once you turn that on (on by default in Top Secret Mode; Android, and iPhone through a secure layer) |
-| **someone has your unlocked phone and tries to weaken the vault** | asks for Face ID, fingerprint or the phone's passcode before every security setting: turning biometrics off, changing auto-lock, backups, the Recovery Key, showing note text, deleting a vault ([rules](docs/security.md)) |
+| **someone has your unlocked phone and tries to weaken the vault** | asks for Face ID, fingerprint or the phone's passcode before every security setting: turning biometrics off, changing auto-lock, backups, the Recovery Key, showing note text or one-time codes, deleting a vault ([rules](docs/security.md)) |
 | **someone sees the lock screen** | shows no vault names, no count and nothing of what is inside; only its icon and colour tell a vault apart |
 | **something is left behind on the device** | encodes camera photos in memory (never the photo library, no location data); videos, voice memos and files being played or sent exist only as copies in the app's private temporary folder, deleted when done, on lock and at every start |
 | **someone records your data now to break it with a quantum computer later** | follows a post-quantum rule: 256-bit symmetric keys, and every public-key step hybrid (classical **and** post-quantum, both must hold: ML-KEM-768 with X25519, ML-DSA-65 with Ed25519); what is not yet hybrid (the TLS to Google, which carries only sealed content and sign-in tokens) is listed openly ([rule](docs/security.md#quantum-computers-the-rule-owner-2026-11-06)) |
@@ -203,7 +203,11 @@ get hijacked, so this is checked on every build, in layers (details and limits:
   site from your vault or one typed or pasted, an account used before, a strong
   password already made. A two-factor code comes from its QR code (camera on iPhone and
   Android, or a screenshot; read in memory, never saved) or a pasted setup key; codes
-  in Google Authenticator move over all at once from its export QR codes.
+  in Google Authenticator move over all at once from its export QR codes. Logins from
+  another password manager come in from its CSV export (Chrome, Apple Passwords,
+  1Password, Bitwarden, Proton Pass, Firefox, KeePassXC), read on the device. Check
+  passwords lists the weak ones and those used for more than one login, without sending
+  anything. Codes can be hidden in lists (a tap still copies them).
   Format: [ADR 0009](docs/adr/0009-secure-items.md).
 - **Groups** (hidden for the beta, `app/lib/hidden_features.dart`; groups made before
   stay in the vault and in sync): put anything in one or more groups ("Passport": the

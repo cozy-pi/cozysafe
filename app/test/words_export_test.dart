@@ -97,7 +97,7 @@ void main() {
   test('every way out for the words is behind the switch', () {
     // Each function that copies, saves, shares or opens the words starts by checking it.
     final guarded = {
-      'lib/widgets/recovery_words.dart': ['Future<void> _copy(', 'Future<void> saveWordsFile('],
+      'lib/widgets/recovery_words.dart': ['Future<void> _copy(', 'Future<void> saveWordsFile(', 'Future<void> saveWordsPdf('],
       'lib/screens/emergency_kit.dart': ['Future<void> _copy(', 'Future<void> _share('],
       'lib/widgets/secret.dart': ['Future<String?> openWordsFile('],
       'lib/widgets/words_input.dart': <String>[],
@@ -112,12 +112,12 @@ void main() {
         expect(firstLines, contains('if (!wordsExport) return'), reason: '$path: $head');
       }
       // And nothing else in these files reaches the clipboard, a file or the share sheet.
-      final reaches = RegExp(r'Clipboard\.setData|SecureClipboard\.copy|SharePlus\.instance|getSaveLocation|writeAsString|openFile\(')
+      final reaches = RegExp(r'Clipboard\.setData|SecureClipboard\.copy|SharePlus\.instance|getSaveLocation|writeAsString|writeAsBytes|openFile\(')
           .allMatches(source)
           .length;
       final allowed = {
-        'lib/widgets/recovery_words.dart': 5, // _copy; saveWordsFile: save dialog, two writes, share
-        'lib/screens/emergency_kit.dart': 1, // _copy (_share goes through saveWordsFile)
+        'lib/widgets/recovery_words.dart': 5, // _copy; _saveOut (only from saveWordsFile and saveWordsPdf): save dialog, two writes, share
+        'lib/screens/emergency_kit.dart': 1, // _copy (_share and Print go through saveWordsFile / saveWordsPdf)
         'lib/widgets/secret.dart': 3, // _openFile, the picker it calls; Paste empties the clipboard
         'lib/widgets/words_input.dart': 3, // both empty the clipboard after a paste; _openFile calls openWordsFile
       }[path];

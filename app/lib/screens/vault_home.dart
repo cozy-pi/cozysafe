@@ -64,6 +64,7 @@ import '../bulk_text.dart';
 import '../send_names.dart';
 import '../widgets/working_card.dart';
 import '../hidden_features.dart';
+import '../entries/entry.dart';
 import '../item_kind.dart';
 import '../widgets/edge_swipe_back.dart';
 import '../widgets/selectable_row.dart';
@@ -82,6 +83,8 @@ import '../file_kinds.dart';
 import '../widgets/file_name.dart';
 import 'plain_text_view.dart';
 import 'entry_steps.dart';
+import 'password_check.dart';
+import 'password_import.dart';
 import 'entry_page.dart';
 import '../widgets/entry_row.dart';
 import '../widgets/code_row.dart';
@@ -227,6 +230,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   /// Sync, from the home page's cloud, its nudge or the wide window's left column: in a
   /// wide window it opens on the right, the left column stays (owner 2026-10-29: the
   /// cloud opened it over the whole window).
+  /// The sync banner comes and goes with the last automatic sync.
+  void _syncFailedChanged() {
+    if (mounted) setState(() {});
+  }
+
   void _openSync() {
     if (_wide) setState(_mainBack);
     pushPage<void>(_pageContext,
@@ -283,6 +291,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     rust.purgeExpired(nowMs: nowMs()).catchError((_) => 0).whenComplete(_reload);
     // Google Drive kept up to date while the vault is open, when turned on.
     AutoSync.start(onSynced: _reload);
+    AutoSync.failed.addListener(_syncFailedChanged);
     Settings.apply(); // screenshots allowed while a test build's test vault is open
     // A test build's test vault shows thumbnails clearly too (owner 2026-11-04).
     thumbsRevealed.value = false;
@@ -447,6 +456,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
 
   @override
   void dispose() {
+    AutoSync.failed.removeListener(_syncFailedChanged);
     AutoSync.stop();
     Settings.apply();
     PrivacyCover.onScreenshot = null;
@@ -825,6 +835,39 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     if (_entryKind != null && kind != _entryKind) setState(() => _entryKind = null);
     return Navigator.of(_pageContext).push<rust.ItemInfo>(
       MaterialPageRoute(builder: (_) => Readable(child: EntryWizard(kind: kind, items: _items, tagId: _tagId))));
+  }
+
+  /// A login's password to the clipboard, from its menu: read now, copied as on its
+  /// page (cleared after the set time).
+  Future<void> _copyPassword(rust.ItemInfo item) async {
+    final l = AppLocalizations.of(context);
+    String password;
+    try {
+      password = Entry.decode(ItemKind.login, (await rust.entryJson(id: item.id)).json).password;
+    } catch (e) {
+      if (mounted) showToast(context, withCode(l, l.errorStorage, e), icon: Icons.error_outline_rounded);
+      return;
+    }
+    if (!mounted || _locked) return;
+    if (password.isEmpty) {
+      showToast(context, l.copyPasswordNone, icon: Icons.info_outline_rounded);
+      return;
+    }
+    await copySecret(context, password);
+  }
+
+  /// Logins from another password manager's CSV export (a review by two test users,
+  /// 2026-12-11).
+  Future<void> _importPasswords() async {
+    await Navigator.of(_pageContext).push<int>(MaterialPageRoute(
+        builder: (_) => Readable(child: PasswordImportScreen(items: _items ?? const [], tagId: _tagId))));
+    if (mounted && !_locked) _reload();
+  }
+
+  /// Weak passwords and passwords used for several logins, found on this device.
+  Future<void> _checkPasswords() async {
+    await Navigator.of(_pageContext).push<void>(MaterialPageRoute(
+        builder: (_) => Readable(child: PasswordCheckScreen(items: () => _items ?? const [], onOpen: _openEntry))));
   }
 
   /// A secure item opens as a page of its own, in Top secret too (ADR 0009): its rows,
@@ -1661,6 +1704,13 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     }
     await showItemMenu(context, title: _shownName(l, item), from: viewer, entries: [
       if (open && all) MenuEntry(Icons.open_in_new_rounded, l.openItem, () => _openItem(item, media), key: const ValueKey('menu-open')),
+      // A login's two copies without opening it (a review by two test users, 2026-12-11).
+      // The password is read only when chosen, as its page reads it.
+      if (item.kind == ItemKind.login && item.deletedMs == null) ...[
+        if (item.account.isNotEmpty)
+          MenuEntry(Icons.person_outline_rounded, l.copyAccount, () => copySecret(context, item.account), key: const ValueKey('menu-copy-account')),
+        MenuEntry(Icons.key_outlined, l.copyPassword, () => _copyPassword(item), key: const ValueKey('menu-copy-password')),
+      ],
       if (all && selectShown)
         MenuEntry(Icons.check_circle_outline_rounded, l.select, () => setState(() {
               _selectMode = true;
@@ -2697,6 +2747,13 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                 key: const ValueKey('files-view'))
             : MenuEntry(Icons.grid_view_outlined, l.viewGrid, () => setState(() => Prefs.write(pref, 'grid')),
                 key: const ValueKey('files-view')),
+      if (_section == VaultSection.password && !_locked) ...[
+        // Top Secret takes new items by camera and Paste only (ADR 0009): no file import.
+        if (!TopSecretMode.on)
+          MenuEntry(Icons.upload_file_outlined, l.importCsvTitle, _importPasswords, key: const ValueKey('csv-import-menu')),
+        if ((_items ?? const <rust.ItemInfo>[]).any((i) => i.kind == ItemKind.login && i.deletedMs == null))
+          MenuEntry(Icons.health_and_safety_outlined, l.passwordCheckTitle, _checkPasswords, key: const ValueKey('password-check-menu')),
+      ],
       if (open != null) ...[
         MenuEntry(Icons.edit_outlined, l.renameTag, () => _renameTag(open), key: const ValueKey('rename-tag')),
         MenuEntry(Icons.delete_outline_rounded, l.deleteTag, () => _deleteTag(open), danger: true, key: const ValueKey('delete-tag')),
@@ -3206,6 +3263,38 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
               ),
             ),
           )
+        // The last automatic sync failed: said in words, with why and the way to fix it
+        // (a review by two test users, 2026-12-11: a red cloud and a red dot said nothing
+        // to someone who does not know them). Same place and colours as the other banners.
+        : !selecting && AutoSync.failed.value && AutoSync.enabled
+            ? Padding(
+                key: const ValueKey('sync-failed-banner'),
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 8),
+                child: Material(
+                  color: c.warnBg,
+                  borderRadius: BorderRadius.circular(Ui.groupRadius),
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 14, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.syncFailedBanner, style: TextStyle(color: c.warnInk, fontSize: CsType.footnote, fontWeight: FontWeight.w700)),
+                        Text(
+                          switch (AutoSync.failWhy) { 'drive-full' => l.syncDriveFull, 'sign-in' => l.syncSignInAgain, _ => l.syncFailedBannerLine },
+                          style: TextStyle(color: c.warnInk, fontSize: CsType.footnote),
+                        ),
+                        const SizedBox(height: 8),
+                        FilledButton(
+                          key: const ValueKey('sync-failed-open'),
+                          onPressed: _openSync,
+                          style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, minimumSize: const Size(0, 40)),
+                          child: Text(l.syncFailedOpen),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              )
         : !selecting && _backupNudge
             ? Padding(
                 key: const ValueKey('backup-nudge'),

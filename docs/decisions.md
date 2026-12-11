@@ -6,6 +6,32 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-11 — A review by two test users: moving in, a printed key, the way back in (1.1.6)
+
+**Owner:** "do all of it", after two agents played a careful security-minded switcher and an
+older, less technical user over the real screens. Done: CSV import of logins
+(`entries/csv_import.dart`, read on the device, the file's deletion urged after);
+Check passwords (weak by the vault password's own rule or score 0–1, reused; ids kept,
+never the passwords); the Recovery Key as a printable A4 PDF (`kit_pdf.dart`: drawn with
+the phone's fonts into one picture, written as a PDF by hand, no library); Hide codes in
+lists (off by default; turning it off asks for the owner, as every setting that shows more);
+Copy user name / Copy password in a login's menu (the password read only when chosen);
+"Forgot your password?" in the lock menu; the Face ID step says it is the way back in, and
+Not now asks once; a sync-failed banner on the home page; last sync time on the Drive page;
+the old device's path built from the Sync page's labels (`oldDevicePath`).
+
+Not done, for the owner:
+- **Export passwords** (CSV): ADR 0009 says a secure item leaves the vault only by a copy
+  that expires. Left as it is unless the owner reverses that.
+- **Changing the Recovery Key**: what happens to the copy on Google Drive and on other
+  devices is not said on the page; to check in code before writing it.
+- **Bigger work**: AutoFill (iOS extension, Android service), passkeys, a browser
+  extension on computers, version history in sync, document scanning (two sides as one
+  item), emergency access for a relative (against "no recovery", needs a design).
+- Seen in the review but already there: the system's text size is followed (no
+  `textScaler` override); a password page has Back when opened in the app (the shot had
+  no page under it).
+
 ## 2026-12-09 — The last twenty languages, right to left included (1.1.4, mockup)
 
 **Owner:** "do all 20 languages". The app, website and store pages now have Flip Match's

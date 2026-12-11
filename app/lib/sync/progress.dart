@@ -118,6 +118,11 @@ class _SyncProgressState extends State<SyncProgress>
 
   /// Ends that are not errors: no error code under them.
   static const _notErrors = {
+    // A mistyped password or word on the other device is the person's slip, not a fault
+    // to report: no code (a review by two test users, 2026-12-11: "peerWrongPassword"
+    // read as a programmer's word).
+    sync.SyncStep.peerWrongPassword,
+    sync.SyncStep.peerWrongWords,
     sync.SyncStep.done,
     sync.SyncStep.cancelled,
     sync.SyncStep.peerCancelled,
@@ -482,6 +487,13 @@ class _SyncProgressState extends State<SyncProgress>
         if (!_answered) ...[
           Text(l.syncConfirmHint, textAlign: TextAlign.center, style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.35)),
           _autoLine(l, c),
+          // Why three digits are enough (ADR 0003, P2P point 1; a review by two test users,
+          // 2026-12-11: a careful person took the number for the only guard).
+          const SizedBox(height: 14),
+          Text(l.syncConfirmWhy,
+              key: const ValueKey('sync-confirm-why'),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.35)),
         ],
         if (_answered) ...[
           const SizedBox(height: 24),

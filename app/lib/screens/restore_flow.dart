@@ -122,7 +122,7 @@ class _RestorePickScreenState extends State<RestorePickScreen> {
           key: const ValueKey('restore-device'),
           icon: Icons.devices_rounded,
           title: l.restoreFromDevice,
-          note: l.restoreFromDeviceInviteNote,
+          note: l.restoreFromDeviceInviteAt(oldDevicePath(l, invite: true)),
           // The old device: Sync → Local network → Set up a new device (ADR 0003, 11).
           onTap: () async {
             final vault = await restoreByCode(context, libraryDir: widget.libraryDir, dir: restoreTarget(widget.libraryDir));

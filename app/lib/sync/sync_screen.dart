@@ -588,7 +588,7 @@ class _AutoState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListenableBuilder(
-      listenable: Listenable.merge([AutoSync.failed, AutoSync.waiting, AutoSync.pending]),
+      listenable: Listenable.merge([AutoSync.failed, AutoSync.waiting, AutoSync.pending, AutoSync.lastOk]),
       builder: (context, _) {
         final failed = AutoSync.failed.value && AutoSync.enabled;
         final text = failed
@@ -597,6 +597,24 @@ class _AutoState extends StatelessWidget {
             : !AutoSync.pending.value
                 ? null
                 : switch (AutoSync.waiting.value) { SyncWait.wifi => l.syncWaitWifi, SyncWait.network => l.syncWaitNetwork, null => null };
+        // Nothing wrong and nothing waiting: when it last went through (a review by two
+        // test users, 2026-12-11: the page never said).
+        final last = AutoSync.lastOk.value;
+        if (text == null && last != null) {
+          final m = MaterialLocalizations.of(context);
+          final now = DateTime.now();
+          final today = last.year == now.year && last.month == now.month && last.day == now.day;
+          final when = today
+              ? m.formatTimeOfDay(TimeOfDay.fromDateTime(last), alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context))
+              : m.formatMediumDate(last);
+          return Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(l.syncLastAt(when),
+                key: const ValueKey('sync-last-ok'),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: CsType.subhead, color: CsColors.of(context).muted)),
+          );
+        }
         if (text == null) return const SizedBox.shrink();
         return Padding(
           padding: const EdgeInsets.only(top: 8),

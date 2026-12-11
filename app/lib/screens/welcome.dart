@@ -42,7 +42,7 @@ class WelcomeScreen extends StatelessWidget {
           key: const ValueKey('welcome-restore'),
           icon: Icons.settings_backup_restore_rounded,
           title: l.welcomeRestore,
-          note: l.welcomeRestoreNote,
+          note: l.welcomeRestoreWhere,
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
             builder: (_) => Readable(child: RestorePickScreen(libraryDir: libraryDir)),
           )),
