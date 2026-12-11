@@ -3,6 +3,11 @@ description: Install the pinned Flutter and flutter_rust_bridge_codegen, then ge
 runs:
   using: composite
   steps:
+    # flutter-action unpacks the SDK with unzip, which the Windows runner image dropped
+    # from Git Bash in December 2026 (exit 127 "unzip: command not found").
+    - if: runner.os == 'Windows'
+      shell: bash
+      run: command -v unzip >/dev/null || choco install unzip -y --no-progress
     - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
       with:
         channel: stable
