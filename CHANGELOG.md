@@ -4,15 +4,9 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
-## Next release
+## 1.1.7 (2026-12-14)
 
-### Changed
-- License: the source code stays public for anyone to read and check, under the PolyForm
-  Strict License 1.0.0 instead of GPL-3.0. It may no longer be reused, changed or
-  redistributed. The official apps stay free for anyone to use. 1.1.6 and earlier
-  remain GPL-3.0.
-
-## 1.1.6 (2026-12-11)
+What 1.1.6 brought to Cozy Safe Beta, now for everyone, and a new license.
 
 ### Added
 - Import passwords: logins from the CSV file another password manager exports (Chrome,
@@ -31,6 +25,10 @@ Versions before 1.0.0 were preview builds.
   opens Sync to fix it. The Google Drive page shows when it last synced.
 
 ### Changed
+- License: the source code stays public for anyone to read and check, under the PolyForm
+  Strict License 1.0.0 instead of GPL-3.0. It may no longer be reused, changed or
+  redistributed. The official apps stay free for anyone to use. 1.1.6 and earlier
+  remain GPL-3.0.
 - Creating a vault: the Face ID step says it is also the way back in after a forgotten
   password, and Not now asks once more.
 - Skipping the check of the 24 words: Check now is the main answer.
