@@ -147,7 +147,8 @@ class _ChangeKeyScreenState extends State<ChangeKeyScreen> with VaultLockAware {
       if (mounted) setState(() => _step = _Step.done);
     } catch (e) {
       // What went wrong, by name, after the plain sentence (Settings → Debug has the rest).
-      if (mounted) setState(() => _error = withCode(l, l.changeKeyFailed, e));
+      final text = e == rust.VaultError.keyChangePending ? l.closeAppTitle : l.changeKeyFailed;
+      if (mounted) setState(() => _error = withCode(l, text, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

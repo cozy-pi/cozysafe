@@ -4,6 +4,40 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.9 (unreleased)
+
+A security review of the whole app. Update every device: adding a device needs this version
+on both.
+
+### Added
+- Adding a device: the old device now shows 4 digits to type on the new one, after the
+  8-digit code. Before, another device on the same Wi-Fi could stand in for the old one and
+  be sent the vault password. The password alone opens nothing, but if you added a device on
+  a Wi-Fi you do not trust, change it.
+
+### Changed
+- Restore on the lock screen asks for the phone's owner (Face ID, fingerprint or passcode).
+  Restoring beside a vault, or giving a new vault or a changed password beside another one,
+  counts as a password try.
+- The vault locks at once even while a sync is running; what you were typing is still saved.
+- The vault also locks if you leave while it is opening, being made or being restored.
+- Top secret vaults always remove their 24 words from iCloud Keychain or the Google account,
+  and turning that copy off says so only once it is gone.
+- Copied passwords stay out of the Windows clipboard history, and text copied with the
+  keyboard is cleared like text copied from the menu.
+
+### Fixed
+- Changing the password after a Recovery Key change that was interrupted: the old password
+  no longer opens the vault, and the vault can no longer be lost.
+- A login being typed when the vault locks is no longer lost.
+- Items and previews are checked each time they are opened, so older content put back in
+  their place is refused. Damaged backups are refused before anything is restored.
+- Sync: a change that Google Drive did not show at first is picked up later instead of being
+  missed; after a vault is deleted from Google Drive and synced again, the other devices get
+  every new change; a device with a badly wrong clock no longer disturbs the others;
+  downloads larger than they should be are stopped.
+- A temporary problem opening a vault's index no longer rebuilds it.
+
 ## 1.1.8 (2026-12-16)
 
 New store pages; the app itself works as in 1.1.7.

@@ -1341,6 +1341,7 @@ pub fn drive_join(dir: String, token: String, words: String, password: String) -
     if cs_vault::Library::reset_if_empty(dir).is_err() {
         return join_result(JoinOutcome::Failed);
     }
+    let empty = super::vault::empty_before(dir);
     // Several vaults may share the Drive folder: the two secrets say which one.
     match cs_vault::Library::join_any(dir, &remote, &ids, key.clone(), &password) {
         Ok(Some(_)) => {}
@@ -1351,6 +1352,9 @@ pub fn drive_join(dir: String, token: String, words: String, password: String) -
     // Opened the usual way, from this device's folder with the two secrets; the items
     // come next, through drive_sync, with progress on screen.
     super::vault::use_secret(dir, key);
+    if empty {
+        super::vault::note_restored(dir);
+    }
     match super::vault::unlock(dir.to_string_lossy().into_owned(), password.to_string()) {
         Ok(Some(vault)) => {
             JOIN_MOVED.store(remote.moved(), Ordering::Relaxed);

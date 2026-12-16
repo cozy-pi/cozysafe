@@ -137,6 +137,9 @@ pub enum VaultError {
     /// A secure item changed (on another device, through sync) since it was read: the
     /// save is refused so that change is not overwritten; read it again.
     Changed,
+    /// A Recovery Key change of this run did not end: which words this device keeps is only
+    /// known after the app starts again. Nothing was changed.
+    KeyChangePending,
     Storage,
 }
 
@@ -152,6 +155,7 @@ pub(crate) fn error_word(e: &VaultError) -> &'static str {
         VaultError::WrongSecretKey => "wrong-secret-key",
         VaultError::BadBackup => "bad-backup",
         VaultError::LibraryExists => "library-exists",
+        VaultError::KeyChangePending => "key-change-pending",
         VaultError::WeakKdf => "weak-kdf",
         VaultError::RestartForMode => "restart-for-mode",
         VaultError::Changed => "changed",
@@ -171,6 +175,7 @@ impl From<cs_vault::Error> for VaultError {
             cs_vault::Error::WrongSecretKey => VaultError::WrongSecretKey,
             cs_vault::Error::BadBackup => VaultError::BadBackup,
             cs_vault::Error::LibraryExists => VaultError::LibraryExists,
+            cs_vault::Error::KeyChangePending => VaultError::KeyChangePending,
             cs_vault::Error::Crypto(cs_crypto::Error::KdfTooWeak) => VaultError::WeakKdf,
             _ => VaultError::Storage,
         }
@@ -305,11 +310,22 @@ pub fn library_opens_with(dir: String, password: String) -> Result<bool, VaultEr
     Ok(library(&dir)?.opens_with(&password)?)
 }
 
-/// Libraries filled by a restore in this run: the only ones [`discard_restored`] drops.
+/// Libraries a restore of this run filled, empty before it: the only ones
+/// [`discard_restored`] drops. One that held a vault already is never among them.
 static RESTORED: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
 
 fn restored() -> std::sync::MutexGuard<'static, Vec<PathBuf>> {
     RESTORED.lock().unwrap_or_else(|p| p.into_inner())
+}
+
+/// Whether `dir` holds no vault, asked before a restore goes into it.
+pub(crate) fn empty_before(dir: &Path) -> bool {
+    Library::vault_slots(dir).is_ok_and(|v| v.is_empty())
+}
+
+/// A restore filled `dir`, which was [`empty_before`]: it may be taken back.
+pub(crate) fn note_restored(dir: &Path) {
+    restored().push(dir.to_path_buf());
 }
 
 /// Take back a restore made in this run (the vault is on this device already, or its
@@ -708,7 +724,6 @@ pub fn forget_secret_key() {
 
 /// Use `key` for the library in `dir` (a restore just made it).
 pub(crate) fn use_secret(dir: &Path, key: SecretKey) {
-    restored().push(dir.to_path_buf());
     secrets().insert(dir.to_path_buf(), key);
 }
 
@@ -801,8 +816,11 @@ pub fn export_backup(dir: String, path: String) -> Result<u32, VaultError> {
 pub fn import_backup(path: String, dir: String) -> Result<u32, VaultError> {
     let f = std::fs::File::open(&path).map_err(|_| VaultError::BadBackup)?;
     let dir = super::run::library_dir(&dir)?;
+    let empty = empty_before(dir);
     let n = cs_vault::backup::import(f, dir)?;
-    restored().push(dir.to_path_buf());
+    if empty {
+        note_restored(dir);
+    }
     Ok(n)
 }
 
@@ -1780,6 +1798,16 @@ mod tests {
         assert!(discard_restored(dir.clone()).is_err(), "not while open");
         lock();
         assert!(discard_restored(main.into()).is_err(), "never restored");
+        // A library with a vault in it is not empty, so a restore into it (which fails, or
+        // joins what is there) can never mark it as one to drop.
+        assert!(!empty_before(Path::new(main)));
+        let file = root.join("backup").to_string_lossy().into_owned();
+        assert!(import_backup(file, main.into()).is_err());
+        use_secret(Path::new(main), key_from(key).unwrap());
+        assert!(
+            discard_restored(main.into()).is_err(),
+            "held a vault before"
+        );
         ok(discard_restored(dir.clone()));
         assert!(!Path::new(&dir).exists());
         let left = ok(unlock(main.into(), password.into())).expect("still here");
