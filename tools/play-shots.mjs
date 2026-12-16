@@ -14,8 +14,9 @@ import { join } from 'node:path';
 import { createSign } from 'node:crypto';
 
 const PKG = 'com.cozypi.cozysafe';
-const SCREENS = ['notes', 'files', 'voice', 'library', 'lock', 'settings'];
+const SCREENS = ['library', 'blur', 'home', 'passwords', 'lock', 'notes', 'files', 'sync', 'photo', 'voice'];
 const MODE = 'light';
+const MAX = 8; // Google Play takes at most 8 a kind: the first ones
 const KINDS = [['phoneScreenshots', 'play'], ['tenInchScreenshots', 'ipad']];
 
 const [keyPath, dir] = process.argv.slice(2);
@@ -62,7 +63,7 @@ async function api(method, url, body, type) {
   return text ? JSON.parse(text) : {};
 }
 
-const files = (device, lang) => SCREENS.map((n) => join(dir, `${device}-${n}-${lang}-${MODE}.png`)).filter((f) => existsSync(f));
+const files = (device, lang) => SCREENS.map((n) => join(dir, `${device}-${n}-${lang}-${MODE}.png`)).filter((f) => existsSync(f)).slice(0, MAX);
 for (const [, device] of KINDS) {
   if (!files(device, 'en').length) throw new Error(`No ${device} screenshots in ${dir}`);
 }

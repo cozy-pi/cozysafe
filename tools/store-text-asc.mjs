@@ -37,7 +37,17 @@ const mac = process.argv.includes('--mac');
 // Lines of store/text's description (same in every language) that a Mac does not do:
 // the app's own camera, recording voice memos, blocking screenshots (Top Secret Mode).
 const MAC_DROP = new Set([3, 6, 15]);
-const describe = (d) => (mac ? d.split('\n').filter((_, i) => !MAC_DROP.has(i)).join('\n') : d);
+// The sentence that names Windows and Linux stays off the App Store (App Review 2.3.10;
+// owner 2026-12-16): everything from the sentence end before "Windows". Google Play keeps it.
+function noOtherPlatforms(line) {
+  const at = line.indexOf('Windows');
+  if (at < 0) return line;
+  const ends = [...line.slice(0, at).matchAll(/[.।۔](?=\s)|。| (?=มีให้ใช้บน)/g)];
+  if (!ends.length) throw new Error(`No sentence end before "Windows": ${line}`);
+  const end = ends.at(-1);
+  return line.slice(0, end.index + 1).trimEnd();
+}
+const describe = (d) => d.split('\n').filter((_, i) => !(mac && MAC_DROP.has(i))).map(noOtherPlatforms).join('\n');
 const { KEY_ID, ISSUER, KEY_B64 } = process.env;
 if (!KEY_ID || !ISSUER || !KEY_B64) {
   console.error('Usage: KEY_ID=… ISSUER=… KEY_B64=… node tools/store-text-asc.mjs [--write]');
