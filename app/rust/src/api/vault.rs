@@ -1271,7 +1271,11 @@ pub fn list_items() -> Result<Vec<ItemInfo>, VaultError> {
 /// Decrypted preview (JPEG), empty when the item has none.
 pub fn item_thumbnail(id: String) -> Result<Vec<u8>, VaultError> {
     super::run::refuse_in_top_secret("thumbnail")?;
-    read_open(|v| Ok(v.read_thumbnail(&id)?.unwrap_or_default()))
+    // Taken out of its wiping wrapper, not copied: Dart gets the bytes themselves.
+    read_open(|v| {
+        let mut preview = v.read_thumbnail(&id)?.unwrap_or_default();
+        Ok(std::mem::take(&mut *preview))
+    })
 }
 
 /// Decrypted content. Kept in memory only; Dart shows it and drops it.

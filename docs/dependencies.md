@@ -366,7 +366,7 @@ Rust and Dart that ships in the app.
 | Rust [slab](https://crates.io/crates/slab/0.4.12) | 0.4.12 | 2026-01-31 | futures-util | carllerche, github:tokio-rs:core | cackle: unsafe |
 | Rust [smallvec](https://crates.io/crates/smallvec/1.16.3) | 1.16.3 | 2026-10-10 | rusqlite | Ms2ger, SimonSapin, alejandro-vaz, github:servo:cargo-publish | cackle: unsafe |
 | Rust [sponge-cursor](https://crates.io/crates/sponge-cursor/0.1.0) | 0.1.0 | 2026-05-08 | sha3 | github:rustcrypto:utils, newpavlov | cackle: unsafe |
-| Rust [subtle](https://crates.io/crates/subtle/2.6.1) | 2.6.1 | 2024-06-24 | ed25519-dalek | github:dalek-cryptography:subtle-maintainers, isislovecruft | cackle: unsafe |
+| Rust [subtle](https://crates.io/crates/subtle/2.6.1) | 2.6.1 | 2024-06-24 | direct | github:dalek-cryptography:subtle-maintainers, isislovecruft | cackle: unsafe |
 | Rust [thiserror](https://crates.io/crates/thiserror/2.0.21) | 2.0.21 | 2026-09-23 | direct | dtolnay | cackle: fs, build: fs, build: process |
 | Rust [threadpool](https://crates.io/crates/threadpool/1.8.1) | 1.8.1 | 2020-05-11 | flutter_rust_bridge | frewsxcv, github:rust-threadpool:publishers, github:servo:cargo-publish, huonw | cackle: unsafe |
 | Rust [tokio](https://crates.io/crates/tokio/1.53.3) | 1.53.3 | 2026-10-13 | flutter_rust_bridge | Darksonn, carllerche, github:tokio-rs:core | cackle: unsafe |

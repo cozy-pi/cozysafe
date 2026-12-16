@@ -50,7 +50,8 @@ flowchart TD
   computers. The vault identity keys and adding a new device on the Wi-Fi are hybrid
   (classical and post-quantum together). What is left: the TLS to Google (see
   [Post-quantum status](#post-quantum-status)).
-- **Pure Rust core**, no `unsafe`, keys wiped from memory when dropped (`zeroize`).
+- **Pure Rust core**, no `unsafe`, keys and the decrypted chunks of a file wiped from
+  memory when dropped (`zeroize`), keys compared in constant time (`subtle`).
   Memory is not locked, so keys may be paged out.
 
 ## 1. Primitives
@@ -188,6 +189,8 @@ iPhone, Android Keystore AES-GCM). PIN files of vaults that have a password are 
 
 `set_password` derives a new root from the new password, a new KEK with the **same**
 vault salt, and re-wraps the same Master Key. Nothing else changes, so it is instant.
+The new wrap is the only one left in the header, also after a Recovery Key change that was
+left half-way (below).
 Biometric unlock keeps working. Backups and sync locks made before still open with the
 old password.
 
@@ -196,13 +199,22 @@ old password.
 Crash-safe, in this order:
 
 1. Each password vault in the library keeps its old wrap in `prev_wrapped_master_key`
-   and gets a new wrap under the new words (`rewrap`). Every password vault must be
-   given its password first.
+   and gets a new wrap under the new words (`rewrap`), with their fingerprint beside it
+   (`secret_key`). Every password vault must be given its password first.
 2. `library.json` records both fingerprints (`prev_secret_key`).
 3. The app stores the new key in the keystore.
-4. The next open with the new key drops the old wrap and fingerprint.
+4. The next open with the new key drops the old wrap and fingerprint. A vault whose
+   header does not name the new key (a change made by 1.1.8 or older) keeps its old wrap,
+   and the library the old fingerprint, until its password has opened the new one.
 
-Stopped anywhere, the key the device holds still opens the vault.
+Stopped anywhere, the key the device holds still opens the vault, as long as nothing is
+re-wrapped meanwhile. Between steps 2 and 4 the run that made the change cannot tell which
+key the keystore has, so it refuses a password change or a change to yet another key
+(`KeyChangePending`; before 2026-12-16 it did not, and a password change at that moment
+could leave no wrap the new words open). After the app starts again the key read from the
+keystore is the one the device has: the new one finishes the change; with the old one, the
+change never arrived, and the next password change makes the old words the library's only
+ones again and drops both wraps of the change.
 
 ### Top Secret Mode
 
@@ -218,7 +230,8 @@ with what is inside the vault ([ADR 0006](adr/0006-top-secret-mode.md),
   vault is in.
 
 Source: `core/cs-crypto/src/kdf.rs`, `core/cs-core/src/vault.rs` (`create_unchecked_with`,
-`find_key`, `set_password`, `change_secret_key_all`, `rewrap`, `accept_key`,
+`find_key`, `set_password`, `holds_its_key`, `change_secret_key_all`, `rewrap`,
+`accept_key`, `finish_key_change`,
 `enable_biometric`, `unlock_biometric`, `identity_seed`, `p2p_key`),
 `core/cs-core/src/pin.rs`, `core/cs-core/src/items.rs` (`add_item_timed`, `unwrap_dek`),
 `app/lib/biometric.dart`, `app/lib/secret_key_store.dart`, `app/lib/key_backup.dart`,
@@ -292,7 +305,9 @@ cost below the floor.
 the same sealed bytes as on disk, plus sealed journal and head files and a plain lock.
 Records carry the SHA-256 of their sealed content (`data_hash`, `thumb_hash`), so a place
 cannot swap the content under a record without being caught. Records, journal entries and
-heads are refused above 1 MiB, and a note read whole for a conflict copy above 64 MiB.
+heads are refused above 1 MiB, a note read whole for a conflict copy above 64 MiB, a
+preview above 32 MiB, and content as soon as it is longer than its record's size comes to
+once encrypted.
 Google Drive access uses the `drive.file` scope (only the app's own files) over TLS 1.3. Details: [ADR 0003](adr/0003-sync.md).
 
 **Joining from a place.** A new device reads the newest lock, checks its Argon2 cost,
@@ -335,7 +350,7 @@ Google Block Store, both end-to-end encrypted by Apple / Google. Whoever takes o
 account gets the words but still needs the password.
 
 Source: `core/cs-vault/src/backup.rs`, `core/cs-vault/src/sync.rs` (`MAX_SMALL`,
-`MAX_NOTE`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
+`MAX_NOTE`, `MAX_THUMB`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
 `ADD_CODE_DIGITS`), `core/cs-net/src/drive.rs`, `app/lib/temp_files.dart`,
 `app/lib/lock_guard.dart`, `app/lib/key_backup.dart`, `app/lib/words_export.dart`.
 
@@ -414,6 +429,7 @@ Full list: [threat-model.md](threat-model.md). Rules for the app: [security.md](
 | Someone holds the locked phone | Password or biometrics needed; biometric key is useless off the device; iOS Data Protection. |
 | A tampered `library.json`, lock or backup with a cheaper Argon2 cost | Refused below `ACCEPTED_FLOOR`. |
 | Blobs swapped, reordered, truncated or moved between items or vaults | AEAD with AAD naming vault, item and role; STREAM counter and last-chunk flag. |
+| An older version of an item's content put back under it on the device | The same hashes, checked when the item, its preview or a kept version is read (a text preview of the first bytes of a file is not). An older record put back together with its content is not noticed (no rollback counter). |
 | A sync place rolling back or swapping content | `data_hash` / `thumb_hash` sealed in the record; files never overwritten. |
 | A stranger on the Wi-Fi | Cannot find or pair without a key from the vault or the 24 words; frames sealed and numbered. |
 | Someone in the middle while adding a device | Commitment + 8-digit code shown on the new device, typed and compared on the old one. |

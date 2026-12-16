@@ -185,6 +185,10 @@ pub struct VaultHeader {
     pub wrapped_master_key: String,
     /// During a Secret Key change: the Master Key wrapped with the old key.
     pub prev_wrapped_master_key: String,
+    /// During a Secret Key change: the fingerprint of the new key, which
+    /// `wrapped_master_key` is wrapped with. Absent otherwise, and in a change made by a
+    /// version before this field.
+    pub secret_key: Option<String>,
     /// [`VaultMeta`], sealed with the Master Key.
     pub meta: String,
 }
@@ -202,6 +206,10 @@ impl VaultHeader {
             .str("salt", &self.salt);
         let o = str_if(o, "wrapped_master_key", &self.wrapped_master_key);
         let o = str_if(o, "prev_wrapped_master_key", &self.prev_wrapped_master_key);
+        let o = match &self.secret_key {
+            Some(f) => o.str("secret_key", f),
+            None => o,
+        };
         o.str("meta", &self.meta).build()
     }
 
@@ -230,6 +238,7 @@ impl VaultHeader {
             prev_wrapped_master_key: may(f.str("prev_wrapped_master_key"), w)?
                 .unwrap_or_default()
                 .to_owned(),
+            secret_key: may(f.str("secret_key"), w)?.map(str::to_owned),
             meta: need(f.str("meta"), w)?.to_owned(),
         })
     }

@@ -35,6 +35,8 @@ struct SVaultHeader {
     wrapped_master_key: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     prev_wrapped_master_key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    secret_key: Option<String>,
     meta: String,
 }
 
@@ -155,6 +157,7 @@ fn vault(s: &SVaultHeader) -> VaultHeader {
         salt: s.salt.clone(),
         wrapped_master_key: s.wrapped_master_key.clone(),
         prev_wrapped_master_key: s.prev_wrapped_master_key.clone(),
+        secret_key: s.secret_key.clone(),
         meta: s.meta.clone(),
     }
 }
@@ -354,6 +357,7 @@ fn vault_header() {
             salt: r.string(),
             wrapped_master_key: r.string(),
             prev_wrapped_master_key: r.string(),
+            secret_key: r.opt_string(),
             meta: r.string(),
         };
         let (o, s2) = (

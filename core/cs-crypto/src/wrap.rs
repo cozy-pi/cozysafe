@@ -66,11 +66,12 @@ pub fn wrap_key(kek: &Key, key: &Key, aad: &[u8]) -> Vec<u8> {
 /// Unwrap a key produced by [`wrap_key`].
 pub fn unwrap_key(kek: &Key, wrapped: &[u8], aad: &[u8]) -> Result<Key> {
     let bytes = open(kek, wrapped, aad)?;
-    let arr: [u8; KEY_LEN] = bytes
-        .as_slice()
-        .try_into()
-        .map_err(|_| Error::Format("wrapped key has wrong length"))?;
-    Ok(Key::from_bytes(arr))
+    if bytes.len() != KEY_LEN {
+        return Err(Error::Format("wrapped key has wrong length"));
+    }
+    let mut key = Key([0u8; KEY_LEN]);
+    key.0.copy_from_slice(&bytes);
+    Ok(key)
 }
 
 fn with_version(aad: &[u8]) -> Vec<u8> {

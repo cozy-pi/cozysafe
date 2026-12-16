@@ -17,9 +17,11 @@
 //! The Secret Key is not stored here: the app keeps it in the platform keystore and
 //! passes it in (`docs/adr/0001-encryption.md`).
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, MutexGuard};
 
 use cs_crypto::kdf::{self, KdfParams};
 use cs_crypto::{wrap, Key, SecretKey, SALT_LEN};
@@ -122,9 +124,17 @@ impl OpenVault {
         identity_seed(&self.master_key, &self.id)
     }
 
-    /// Forget what was agreed with a sync place that starts empty again.
+    /// Forget what was agreed with a sync place made anew for one session between two
+    /// devices. A place other devices may have read before: [`OpenVault::restart_journal`].
     pub fn forget_sync_place(&self, key: &str) -> Result<()> {
         self.index.forget_remote(key)
+    }
+
+    /// The copy in a sync place was deleted: the next sync sends everything there again,
+    /// in a new journal of this device that the other devices read from its start.
+    pub fn restart_journal(&self, key: &str) -> Result<()> {
+        let journal = crate::hex::encode(&cs_crypto::generate_salt()[..8]);
+        self.index.restart_journal(key, &journal)
     }
 
     /// The connections this vault made, newest first (Settings → Sync shows them). Sealed
@@ -339,7 +349,7 @@ impl Library {
             // when the old key's 16 bits match too (one change in 65536): which one the
             // device holds cannot be told, so both stay accepted.
             Some(_) if current && header.prev_secret_key.is_some() && !prev => {
-                finish_key_change(dir, &mut header)?;
+                finish_key_change(dir, &mut header, &secret_key)?;
             }
             // The old key of a change the device has not taken up yet: still fine.
             Some(_) if current || prev => {}
@@ -355,6 +365,9 @@ impl Library {
             write_atomic(&header_path, &header.to_json_pretty())?;
         }
         let salt = decode_array::<SALT_LEN>(&header.salt, "library salt")?;
+        first_seen()
+            .entry((dir.to_path_buf(), salt))
+            .or_insert_with(|| changing(&header));
         Ok(Library {
             dir: dir.to_path_buf(),
             params,
@@ -495,6 +508,7 @@ impl Library {
         let header = VaultHeader {
             format: FORMAT,
             prev_wrapped_master_key: String::new(),
+            secret_key: None,
             salt: crate::hex::encode(vault_salt),
             wrapped_master_key: crate::hex::encode(wrap::wrap_key(
                 &kek,
@@ -527,7 +541,23 @@ impl Library {
             &self.salt,
             self.params,
         )?;
-        self.find_vault(&root)
+        let Some(found) = self.find_key(&root)? else {
+            return Ok(None);
+        };
+        // The current wrap opens with the key this device holds: the one kept from a key
+        // change has done its work (and may open with a password changed since).
+        if found.current
+            && !found.header.prev_wrapped_master_key.is_empty()
+            && self.holds_its_key().unwrap_or(false)
+        {
+            let mut header = found.header.clone();
+            header.prev_wrapped_master_key.clear();
+            header.secret_key = None;
+            // Not in the way of opening the vault: tried again at the next unlock.
+            let _ = write_atomic(&found.dir.join(HEADER_FILE), &header.to_json_pretty())
+                .and_then(|()| self.forget_old_key());
+        }
+        found.open().map(Some)
     }
 
     /// This library's folder.
@@ -549,16 +579,11 @@ impl Library {
     }
 
     fn find_vault(&self, root: &Key) -> Result<Option<OpenVault>> {
-        match self.find_key(root)? {
-            Some((id, path, header, master_key)) => {
-                open_with(id, path, &header, master_key).map(Some)
-            }
-            None => Ok(None),
-        }
+        self.find_key(root)?.map(Found::open).transpose()
     }
 
-    /// The vault `root` unwraps: its id, folder, header and master key.
-    fn find_key(&self, root: &Key) -> Result<Option<(String, PathBuf, VaultHeader, Key)>> {
+    /// The vault `root` unwraps.
+    fn find_key(&self, root: &Key) -> Result<Option<Found>> {
         let dir = match fs::read_dir(self.dir.join(VAULTS_DIR)) {
             Ok(d) => d,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
@@ -581,13 +606,23 @@ impl Library {
             // The current wrap, or the old one while a Secret Key change is under way.
             let opened = [&header.wrapped_master_key, &header.prev_wrapped_master_key]
                 .into_iter()
-                .filter(|w| !w.is_empty())
-                .filter_map(crate::hex::decode)
-                .find_map(|w| wrap::unwrap_key(&kek, &w, &aad(&id, "master-key")).ok());
-            let Some(master_key) = opened else {
+                .enumerate()
+                .filter(|(_, w)| !w.is_empty())
+                .filter_map(|(n, w)| Some((n, crate::hex::decode(w)?)))
+                .find_map(|(n, w)| {
+                    let key = wrap::unwrap_key(&kek, &w, &aad(&id, "master-key")).ok()?;
+                    Some((n == 0, key))
+                });
+            let Some((current, master_key)) = opened else {
                 continue;
             };
-            return Ok(Some((id, entry.path(), header, master_key)));
+            return Ok(Some(Found {
+                id,
+                dir: entry.path(),
+                header,
+                master_key,
+                current,
+            }));
         }
         Ok(None)
     }
@@ -668,6 +703,7 @@ impl Library {
         let header = VaultHeader {
             format: FORMAT,
             prev_wrapped_master_key: String::new(),
+            secret_key: None,
             salt: crate::hex::encode(cs_crypto::generate_salt()),
             wrapped_master_key: String::new(),
             meta: crate::hex::encode(wrap::seal(&master_key, &meta.to_json(), &aad(&id, "meta"))),
@@ -706,9 +742,19 @@ impl Library {
     /// Set or change this vault's password: re-wraps the Master Key, nothing else is
     /// re-encrypted, so it is instant whatever the vault's size. A password that already
     /// opens another vault is refused (the password picks the vault).
+    ///
+    /// The old password opens nothing here afterwards, also when a Recovery Key change was
+    /// left half-way: the new wrap replaces both of that change's. That is only safe with
+    /// the words this device keeps, so while that is not known
+    /// ([`Library::holds_its_key`]) it is refused with [`Error::KeyChangePending`]. The
+    /// header is written last and at once: stopped before it, the old password still
+    /// opens the vault.
     pub fn set_password(&self, vault: &OpenVault, password: &str) -> Result<()> {
         if check_new_password(password) != PasswordCheck::Ok {
             return Err(Error::WeakPassword);
+        }
+        if !self.holds_its_key()? {
+            return Err(Error::KeyChangePending);
         }
         let root = kdf::derive_root(
             password.as_bytes(),
@@ -724,12 +770,82 @@ impl Library {
         let mut header = read_header(&vault.dir).ok_or(Error::Corrupt("vault header"))?;
         let salt = decode_array::<SALT_LEN>(&header.salt, "vault salt")?;
         let kek = kdf::vault_kek(&root, &salt);
+        let mut lib = read_library_header(&self.dir)?;
+        if self.matches(&lib.prev_secret_key) {
+            // The change never reached this device: its words are still the old ones, and
+            // the library is theirs again. Any other vault keeps both its wraps; the old
+            // words open it as before.
+            lib.secret_key = Some(self.secret_key.fingerprint());
+            lib.prev_secret_key = None;
+            write_atomic(&self.dir.join(LIBRARY_FILE), &lib.to_json_pretty())?;
+        }
         header.wrapped_master_key = crate::hex::encode(wrap::wrap_key(
             &kek,
             &vault.master_key,
             &aad(&vault.id, "master-key"),
         ));
-        write_atomic(&vault.dir.join(HEADER_FILE), &header.to_json_pretty())
+        header.prev_wrapped_master_key.clear();
+        header.secret_key = None;
+        write_atomic(&vault.dir.join(HEADER_FILE), &header.to_json_pretty())?;
+        // The password is changed; what is left of a finished key change can wait.
+        let _ = self.forget_old_key();
+        Ok(())
+    }
+
+    fn matches(&self, fingerprint: &Option<String>) -> bool {
+        fingerprint
+            .as_deref()
+            .is_some_and(|f| self.secret_key.fingerprint_matches(f))
+    }
+
+    /// Whether the key this library was opened with is certainly the one this device
+    /// keeps. Not so from the moment a Recovery Key change is made until the app says the
+    /// new key is stored: this run still holds the old key, the keystore may have either.
+    /// When the change was already half-way the first time this run opened the library,
+    /// the key came from the keystore after it, so it is the one kept there.
+    fn holds_its_key(&self) -> Result<bool> {
+        let lib = read_library_header(&self.dir)?;
+        let current = self.matches(&lib.secret_key);
+        let Some(now) = changing(&lib) else {
+            if !current && lib.secret_key.is_some() {
+                return Err(Error::WrongSecretKey); // the change ended, this is the old key
+            }
+            return Ok(true);
+        };
+        if current && !self.matches(&lib.prev_secret_key) {
+            return Ok(true);
+        }
+        Ok(first_seen().get(&(self.dir.clone(), self.salt)) == Some(&Some(now)))
+    }
+
+    /// Whether a change to `new_key` may start: not over one whose end is not known, which
+    /// would drop the wrap of words this device may already keep. The same key again is
+    /// that change tried again.
+    fn may_change_to(&self, new_key: &SecretKey) -> Result<()> {
+        let current = read_library_header(&self.dir)?.secret_key;
+        if self.holds_its_key()? || current.is_some_and(|f| new_key.fingerprint_matches(&f)) {
+            return Ok(());
+        }
+        Err(Error::KeyChangePending)
+    }
+
+    /// With the new key in use and no vault keeping an old wrap, the library stops
+    /// accepting the old key.
+    fn forget_old_key(&self) -> Result<()> {
+        let mut lib = read_library_header(&self.dir)?;
+        if lib.prev_secret_key.is_none()
+            || !self.matches(&lib.secret_key)
+            || self.matches(&lib.prev_secret_key)
+        {
+            return Ok(());
+        }
+        for entry in fs::read_dir(self.dir.join(VAULTS_DIR))? {
+            if read_header(&entry?.path()).is_some_and(|h| !h.prev_wrapped_master_key.is_empty()) {
+                return Ok(());
+            }
+        }
+        lib.prev_secret_key = None;
+        write_atomic(&self.dir.join(LIBRARY_FILE), &lib.to_json_pretty())
     }
 
     /// Move this library to `new_key` (a new Recovery Key), keeping every item: the
@@ -751,6 +867,7 @@ impl Library {
         if self.password_vaults()?.iter().any(|id| *id != vault.id) {
             return Err(Error::Corrupt("another vault uses this Recovery Key"));
         }
+        self.may_change_to(new_key)?;
         if !self.rewrap(vault, password, new_key)? {
             return Ok(false);
         }
@@ -768,6 +885,7 @@ impl Library {
         passwords: &[&str],
         new_key: &SecretKey,
     ) -> Result<KeyChange> {
+        self.may_change_to(new_key)?;
         let mut opened: Vec<(OpenVault, &str)> = Vec::new();
         for &password in passwords {
             let Some(vault) = self.unlock(password)? else {
@@ -838,12 +956,15 @@ impl Library {
         header.prev_wrapped_master_key = old_wrap;
         header.wrapped_master_key =
             crate::hex::encode(wrap::wrap_key(&new_kek, &vault.master_key, &aad));
+        header.secret_key = Some(new_key.fingerprint());
         write_atomic(&vault.dir.join(HEADER_FILE), &header.to_json_pretty())?;
         Ok(true)
     }
 
     /// Step 2: the library accepts both keys.
     fn accept_key(&self, new_key: &SecretKey) -> Result<()> {
+        // From here on this run cannot tell which key the keystore has.
+        first_seen().insert((self.dir.clone(), self.salt), None);
         let mut lib = read_library_header(&self.dir)?;
         lib.prev_secret_key = Some(self.secret_key.fingerprint());
         lib.secret_key = Some(new_key.fingerprint());
@@ -915,17 +1036,65 @@ fn shorten_fingerprints(header: &mut LibraryHeader) -> bool {
     changed
 }
 
-/// The end of a Secret Key change: the old key no longer opens anything here.
-fn finish_key_change(dir: &Path, header: &mut LibraryHeader) -> Result<()> {
+/// A vault found by what it unwraps with ([`Library::find_key`]).
+struct Found {
+    id: String,
+    dir: PathBuf,
+    header: VaultHeader,
+    master_key: Key,
+    /// Opened by its current wrap, not the one kept during a Secret Key change.
+    current: bool,
+}
+
+impl Found {
+    fn open(self) -> Result<OpenVault> {
+        open_with(self.id, self.dir, &self.header, self.master_key)
+    }
+}
+
+/// A Secret Key change under way: the new and the old key's fingerprints.
+type Changing = Option<(String, String)>;
+
+fn changing(header: &LibraryHeader) -> Changing {
+    let old = header.prev_secret_key.clone()?;
+    Some((header.secret_key.clone().unwrap_or_default(), old))
+}
+
+/// What each library (by its folder and salt) was going through when this run first opened it
+/// ([`Library::holds_its_key`]). `None` also once this run made a change itself.
+fn first_seen() -> MutexGuard<'static, BTreeMap<(PathBuf, [u8; SALT_LEN]), Changing>> {
+    static SEEN: Mutex<BTreeMap<(PathBuf, [u8; SALT_LEN]), Changing>> = Mutex::new(BTreeMap::new());
+    SEEN.lock().unwrap_or_else(|p| p.into_inner())
+}
+
+/// The end of a Secret Key change, opened with the new key: the old one no longer opens
+/// anything here. A vault whose header does not say its current wrap is the new key's (a
+/// version before that field wrote it, perhaps with a password changed half-way, under the old
+/// key) keeps its old wrap, and the library the old key, until its password opens the
+/// current one ([`Library::unlock`]): the old wrap may be the only way in.
+fn finish_key_change(dir: &Path, header: &mut LibraryHeader, key: &SecretKey) -> Result<()> {
+    let mut all = true;
     if let Ok(entries) = fs::read_dir(dir.join(VAULTS_DIR)) {
         for entry in entries.flatten() {
             if let Some(mut h) = read_header(&entry.path()) {
-                if !h.prev_wrapped_master_key.is_empty() {
+                if h.prev_wrapped_master_key.is_empty() {
+                    continue;
+                }
+                if h.secret_key
+                    .as_deref()
+                    .is_some_and(|f| key.fingerprint_matches(f))
+                {
                     h.prev_wrapped_master_key.clear();
+                    h.secret_key = None;
                     write_atomic(&entry.path().join(HEADER_FILE), &h.to_json_pretty())?;
+                } else {
+                    all = false;
                 }
             }
         }
+    }
+    if !all {
+        return Ok(());
     }
     header.prev_secret_key = None;
     write_atomic(&dir.join(LIBRARY_FILE), &header.to_json_pretty())
@@ -1011,8 +1180,24 @@ impl OpenVault {
 /// to everyone: that vault is for trying the app, never for real things.
 pub const TEST_VAULT_PASSWORD: &str = "123456789";
 
+/// The most `library.json` or a `header.json` may hold (they are under 2 KB): a crafted
+/// one is refused before it is read into memory.
+pub const MAX_HEADER_LEN: u64 = 1 << 20;
+
+/// A header file's bytes, never more than [`MAX_HEADER_LEN`].
+fn read_header_file(path: &Path) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    fs::File::open(path)?
+        .take(MAX_HEADER_LEN + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > MAX_HEADER_LEN {
+        return Err(Error::Corrupt("header too long"));
+    }
+    Ok(bytes)
+}
+
 pub fn read_library_header(dir: &Path) -> Result<LibraryHeader> {
-    let header = LibraryHeader::from_json(&fs::read(dir.join(LIBRARY_FILE))?)
+    let header = LibraryHeader::from_json(&read_header_file(&dir.join(LIBRARY_FILE))?)
         .map_err(|_| Error::Corrupt("library.json"))?;
     if header.format != FORMAT {
         return Err(Error::Corrupt("unsupported library format"));
@@ -1043,7 +1228,7 @@ pub fn bucket_of(item_id: &str) -> Option<&str> {
 }
 
 pub fn read_header(vault_dir: &Path) -> Option<VaultHeader> {
-    let bytes = fs::read(vault_dir.join(HEADER_FILE)).ok()?;
+    let bytes = read_header_file(&vault_dir.join(HEADER_FILE)).ok()?;
     let header = VaultHeader::from_json(&bytes).ok()?;
     (header.format == FORMAT).then_some(header)
 }
@@ -1072,11 +1257,24 @@ pub fn open_with(
     vault.move_into_buckets()?;
     // Every vault from before the index, every restored backup, and any change the
     // index missed (the app stopped between the two writes) comes in here.
-    vault.sync_index()?;
+    let aside = vault.sync_index()?;
+    // Content whose replacement was cut short goes back, once per run and before this run
+    // can replace any: a later open may find one under way (a sync in another thread).
+    if settled().insert(vault.dir.clone()) {
+        for id in aside {
+            let _ = vault.settle_content(&id);
+        }
+    }
     // Secure items whose summary an older app dropped, or sync left behind, get it back.
     // Never in the way of opening the vault: a failure leaves the old summary.
     let _ = vault.restore_summaries();
     Ok(vault)
+}
+
+/// The vaults (by folder) this run has opened and settled ([`open_with`]).
+fn settled() -> MutexGuard<'static, BTreeSet<PathBuf>> {
+    static SETTLED: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
+    SETTLED.lock().unwrap_or_else(|p| p.into_inner())
 }
 
 pub fn remove_if_exists(path: &Path) -> Result<()> {
@@ -1218,6 +1416,11 @@ pub mod tests {
                 break p;
             }
         })
+    }
+
+    /// As when the app starts again: the vaults under `dir` are settled at their next open.
+    pub fn forget_settled(dir: &Path) {
+        settled().retain(|v| !v.starts_with(dir));
     }
 
     pub fn sk() -> SecretKey {
@@ -1460,6 +1663,159 @@ pub mod tests {
         assert!(Library::open_or_create(tmp.path(), FAST, k1).is_err());
         let l = Library::open_or_create(tmp.path(), FAST, k2).unwrap();
         assert!(l.unlock(pw_a()).unwrap().is_some());
+    }
+
+    /// The app starts again: what the last run knew of its libraries is gone.
+    fn start_again(dir: &Path) {
+        let salt = read_library_header(dir).unwrap().salt;
+        let salt = decode_array::<SALT_LEN>(&salt, "salt").unwrap();
+        first_seen().remove(&(dir.to_path_buf(), salt));
+    }
+
+    fn opens(dir: &Path, key: &SecretKey, password: &str) -> bool {
+        Library::open_or_create(dir, FAST, key.clone())
+            .is_ok_and(|l| l.unlock(password).unwrap().is_some())
+    }
+
+    #[test]
+    fn a_password_changed_after_a_key_change_that_never_arrived_is_the_only_one() {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path();
+        let (k0, k1) = (sk(), SecretKey::generate());
+        let l = lib(dir);
+        let v = l.create_vault("A", pw_a()).unwrap();
+        let other = l.create_vault("B", pw_b()).unwrap();
+        let change = l.change_secret_key_all(&[pw_a(), pw_b()], &k1).unwrap();
+        assert_eq!(change, KeyChange::Changed);
+        drop(other);
+        // The app stopped before the new key was stored: the next run holds the old one.
+        start_again(dir);
+        let l = lib(dir);
+        let header = fs::read(v.dir.join(HEADER_FILE)).unwrap();
+        l.set_password(&v, pw_c()).unwrap();
+        // Stopped before the vault's header: the old password still opens, and it can be
+        // changed again.
+        let done = fs::read(v.dir.join(HEADER_FILE)).unwrap();
+        fs::write(v.dir.join(HEADER_FILE), header).unwrap();
+        start_again(dir);
+        assert!(opens(dir, &k0, pw_a()));
+        fs::write(v.dir.join(HEADER_FILE), done).unwrap();
+        // Done: only the new password, with the words the device has; the other vault
+        // is as it was.
+        for _ in 0..2 {
+            assert!(!opens(dir, &k0, pw_a()));
+            assert!(opens(dir, &k0, pw_c()));
+            assert!(opens(dir, &k0, pw_b()));
+            start_again(dir);
+        }
+        // A key change afterwards works for both.
+        let k2 = SecretKey::generate();
+        let change = lib(dir).change_secret_key_all(&[pw_c(), pw_b()], &k2);
+        assert_eq!(change.unwrap(), KeyChange::Changed);
+        assert!(opens(dir, &k2, pw_c()) && opens(dir, &k2, pw_b()));
+        assert!(!opens(dir, &k0, pw_c()));
+    }
+
+    #[test]
+    fn a_password_is_not_changed_while_the_new_key_may_be_stored_already() {
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path();
+        let (k0, k1) = (sk(), SecretKey::generate());
+        let l = lib(dir);
+        let v = l.create_vault("A", pw_a()).unwrap();
+        assert!(l.change_secret_key(&v, pw_a(), &k1).unwrap());
+        // Stored or not, this run has not heard: nothing is wrapped with the old key.
+        for l in [&l, &lib(dir)] {
+            assert!(matches!(
+                l.set_password(&v, pw_b()),
+                Err(Error::KeyChangePending)
+            ));
+            // Nor does another change drop the wrap of the words it may have by now.
+            assert!(matches!(
+                l.change_secret_key(&v, pw_a(), &SecretKey::generate()),
+                Err(Error::KeyChangePending)
+            ));
+        }
+        // The same change tried again is fine.
+        assert!(l.change_secret_key(&v, pw_a(), &k1).unwrap());
+        assert!(opens(dir, &k0, pw_a()));
+        // It was stored: the next run opens with it, and the password changes then.
+        start_again(dir);
+        assert!(opens(dir, &k1, pw_a()));
+        Library::open_or_create(dir, FAST, k1.clone())
+            .unwrap()
+            .set_password(&v, pw_b())
+            .unwrap();
+        assert!(opens(dir, &k1, pw_b()) && !opens(dir, &k1, pw_a()));
+        // The old key's library object, kept too long, changes nothing.
+        assert!(matches!(
+            l.set_password(&v, pw_c()),
+            Err(Error::WrongSecretKey)
+        ));
+    }
+
+    #[test]
+    fn a_password_changed_after_a_key_change_cut_short_is_the_only_one() {
+        // Stopped between the vault's header and the library's: the old wrap is kept
+        // beside one no key opens.
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path();
+        let l = lib(dir);
+        let v = l.create_vault("A", pw_a()).unwrap();
+        let before = fs::read(dir.join(LIBRARY_FILE)).unwrap();
+        assert!(l
+            .change_secret_key(&v, pw_a(), &SecretKey::generate())
+            .unwrap());
+        fs::write(dir.join(LIBRARY_FILE), before).unwrap();
+        lib(dir).set_password(&v, pw_b()).unwrap();
+        assert!(opens(dir, &sk(), pw_b()) && !opens(dir, &sk(), pw_a()));
+    }
+
+    #[test]
+    fn the_end_of_a_key_change_keeps_a_wrap_it_cannot_vouch_for() {
+        // What a version before the header named its key left behind.
+        let unnamed = |v: &OpenVault| {
+            let mut h = read_header(&v.dir).unwrap();
+            h.secret_key = None;
+            fs::write(v.dir.join(HEADER_FILE), h.to_json_pretty()).unwrap();
+        };
+        let tmp = tempfile::tempdir().unwrap();
+        let dir = tmp.path();
+        let (k0, k1) = (sk(), SecretKey::generate());
+        let l = lib(dir);
+        let v = l.create_vault("A", pw_a()).unwrap();
+        assert!(l.change_secret_key(&v, pw_a(), &k1).unwrap());
+        unnamed(&v);
+        // A good change: the old wrap goes once the new key and the password opened it.
+        let half = fs::read(v.dir.join(HEADER_FILE)).unwrap();
+        let half_lib = fs::read(dir.join(LIBRARY_FILE)).unwrap();
+        start_again(dir);
+        let new = Library::open_or_create(dir, FAST, k1.clone()).unwrap();
+        assert_eq!(fs::read(v.dir.join(HEADER_FILE)).unwrap(), half);
+        assert!(new.unlock(pw_a()).unwrap().is_some());
+        assert!(read_header(&v.dir)
+            .unwrap()
+            .prev_wrapped_master_key
+            .is_empty());
+        assert!(!opens(dir, &k0, pw_a()));
+        // One whose password that version then changed under the old key: the new key
+        // opens nothing, the old words still do.
+        fs::write(dir.join(LIBRARY_FILE), half_lib).unwrap();
+        let mut h = VaultHeader::from_json(&half).unwrap();
+        let root = kdf::derive_root(pw_b().as_bytes(), &k0, &l.salt, FAST).unwrap();
+        let kek = kdf::vault_kek(&root, &decode_array(&h.salt, "salt").unwrap());
+        h.wrapped_master_key = crate::hex::encode(wrap::wrap_key(
+            &kek,
+            &v.master_key,
+            &aad(&v.id, "master-key"),
+        ));
+        fs::write(v.dir.join(HEADER_FILE), h.to_json_pretty()).unwrap();
+        start_again(dir);
+        assert!(!opens(dir, &k1, pw_b()));
+        start_again(dir);
+        assert!(opens(dir, &k0, pw_b()));
+        // And the old password went with that unlock.
+        assert!(!opens(dir, &k0, pw_a()));
     }
 
     #[test]

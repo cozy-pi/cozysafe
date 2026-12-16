@@ -16,6 +16,8 @@ use chacha20poly1305::aead::stream::{DecryptorBE32, EncryptorBE32};
 use chacha20poly1305::aead::{KeyInit, OsRng, Payload};
 use chacha20poly1305::XChaCha20Poly1305;
 
+use zeroize::Zeroizing;
+
 use crate::{Error, Key, Result};
 
 /// Plaintext bytes per chunk.
@@ -29,8 +31,9 @@ pub const HEADER_LEN: usize = 1 + PREFIX_LEN;
 /// Ciphertext length for a plaintext of `len` bytes.
 pub fn ciphertext_len(len: u64) -> u64 {
     // Every chunk is full except the last; an empty plaintext still has one (empty) chunk.
+    // Saturating: `len` may come from a record another device wrote.
     let chunks = len.div_ceil(CHUNK_LEN as u64).max(1);
-    HEADER_LEN as u64 + len + chunks * TAG_LEN as u64
+    len.saturating_add(HEADER_LEN as u64 + chunks * TAG_LEN as u64)
 }
 
 /// Encrypt everything from `reader` into `writer`. Returns plaintext bytes processed.
@@ -49,8 +52,9 @@ pub fn encrypt<R: Read, W: Write>(
     let mut enc = EncryptorBE32::from_aead(cipher, GenericArray::from_slice(&prefix));
     let aad = with_version(aad);
 
-    let mut cur = vec![0u8; CHUNK_LEN];
-    let mut next = vec![0u8; CHUNK_LEN];
+    // Plaintext: wiped however this returns, an error of the reader or writer included.
+    let mut cur = Zeroizing::new(vec![0u8; CHUNK_LEN]);
+    let mut next = Zeroizing::new(vec![0u8; CHUNK_LEN]);
     let mut cur_len = read_full(&mut reader, &mut cur)?;
     let mut total = 0u64;
     loop {
@@ -81,8 +85,6 @@ pub fn encrypt<R: Read, W: Write>(
         std::mem::swap(&mut cur, &mut next);
         cur_len = next_len;
     }
-    wipe(&mut cur);
-    wipe(&mut next);
     writer.flush()?;
     Ok(total)
 }
@@ -127,22 +129,21 @@ pub fn decrypt<R: Read, W: Write>(
                     msg: &cur[..cur_len],
                     aad: &aad,
                 })
+                .map(Zeroizing::new)
                 .map_err(|_| Error::Decrypt)?;
             writer.write_all(&pt)?;
             total += pt.len() as u64;
-            let mut pt = pt;
-            wipe(&mut pt);
             break;
         }
-        let mut pt = dec
+        let pt = dec
             .decrypt_next(Payload {
                 msg: &cur[..cur_len],
                 aad: &aad,
             })
+            .map(Zeroizing::new)
             .map_err(|_| Error::Decrypt)?;
         writer.write_all(&pt)?;
         total += pt.len() as u64;
-        wipe(&mut pt);
         std::mem::swap(&mut cur, &mut next);
         cur_len = next_len;
     }
@@ -169,11 +170,6 @@ fn with_version(aad: &[u8]) -> Vec<u8> {
     v.push(VERSION);
     v.extend_from_slice(aad);
     v
-}
-
-fn wipe(buf: &mut Vec<u8>) {
-    use zeroize::Zeroize;
-    buf.zeroize();
 }
 
 #[cfg(test)]
@@ -270,6 +266,11 @@ mod tests {
             self.0 = &self.0[1..];
             Ok(1)
         }
+    }
+
+    #[test]
+    fn the_length_of_an_impossible_size_does_not_overflow() {
+        assert_eq!(ciphertext_len(u64::MAX), u64::MAX);
     }
 
     #[test]

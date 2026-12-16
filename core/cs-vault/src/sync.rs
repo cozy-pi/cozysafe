@@ -26,7 +26,7 @@
 //! ([`HeadsSeen`]). Devices from before heads (0.1.80 and older) write none: their
 //! changes are only seen by a full sync.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -255,6 +255,129 @@ struct Entry {
     items: Vec<(String, String)>,
     #[serde(default)]
     gone: Vec<(String, i64)>,
+}
+
+/// A revision named by a journal entry whose record was not in the place
+/// (`<place>:waiting:<item>:<rev>` in `sync_meta`).
+#[derive(Serialize, Deserialize, Clone)]
+struct Waiting {
+    /// When it was first missed (ms).
+    since: i64,
+    /// Nothing to wonder about: another revision of the item was read, or the item was
+    /// deleted, so the record was most likely tidied away.
+    explained: bool,
+    /// The latest deletion of the item told since: an older revision does not bring it
+    /// back.
+    #[serde(default)]
+    gone: Option<i64>,
+}
+
+/// The revisions still waited for in one place. Every change is written at once: the
+/// cursor moves past their entries, so this is all that remembers them.
+struct WaitList<'a> {
+    index: &'a crate::db::Index,
+    prefix: String,
+    /// Item → revision → what is known of it.
+    rows: BTreeMap<String, BTreeMap<String, Waiting>>,
+    /// Item → the devices whose entries gave a revision of it in this sync.
+    read: HashMap<String, BTreeSet<String>>,
+}
+
+impl<'a> WaitList<'a> {
+    fn load(index: &'a crate::db::Index, place: &str) -> Result<WaitList<'a>> {
+        let prefix = format!("{place}:waiting:");
+        let mut rows: BTreeMap<String, BTreeMap<String, Waiting>> = BTreeMap::new();
+        for (k, v) in index.meta_prefixed(&prefix)? {
+            if let (Some((id, rev)), Ok(w)) =
+                (k[prefix.len()..].split_once(':'), serde_json::from_str(&v))
+            {
+                rows.entry(id.to_owned())
+                    .or_default()
+                    .insert(rev.to_owned(), w);
+            }
+        }
+        Ok(WaitList {
+            index,
+            prefix,
+            rows,
+            read: HashMap::new(),
+        })
+    }
+
+    fn put(&mut self, id: &str, rev: &str, w: Waiting) -> Result<()> {
+        self.index.meta_set(
+            &format!("{}{id}:{rev}", self.prefix),
+            &serde_json::to_string(&w).expect("json"),
+        )?;
+        self.rows
+            .entry(id.to_owned())
+            .or_default()
+            .insert(rev.to_owned(), w);
+        Ok(())
+    }
+
+    fn drop(&mut self, id: &str, rev: &str) -> Result<()> {
+        if let Some(revs) = self.rows.get_mut(id) {
+            if revs.remove(rev).is_some() {
+                self.index.meta_del(&format!("{}{id}:{rev}", self.prefix))?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The record of `rev` was not there. A revision `device` itself told before this one
+    /// explains nothing (this one is newer); one another device told may.
+    fn missed(&mut self, device: &str, id: &str, rev: &str, gone: Option<i64>) -> Result<()> {
+        if self.rows.get(id).is_some_and(|r| r.contains_key(rev)) {
+            return Ok(());
+        }
+        let explained = gone.is_some()
+            || self
+                .read
+                .get(id)
+                .is_some_and(|by| by.iter().any(|d| d != device));
+        let since = now_ms();
+        self.put(
+            id,
+            rev,
+            Waiting {
+                since,
+                explained,
+                gone,
+            },
+        )
+    }
+
+    /// `device` told `rev`, and it is here now.
+    fn arrived(&mut self, device: &str, id: &str, rev: &str) -> Result<()> {
+        self.drop(id, rev)?;
+        self.read
+            .entry(id.to_owned())
+            .or_default()
+            .insert(device.to_owned());
+        self.explain(id, None)
+    }
+
+    /// What is waited for of this item is explained: another revision came, or it was
+    /// deleted (`gone`).
+    fn explain(&mut self, id: &str, gone: Option<i64>) -> Result<()> {
+        for (rev, mut w) in self.rows.get(id).cloned().unwrap_or_default() {
+            if !w.explained || gone > w.gone {
+                w.explained = true;
+                w.gone = w.gone.max(gone);
+                self.put(id, &rev, w)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn unexplained(&self, now: i64) -> u32 {
+        self.rows
+            .values()
+            .flat_map(|r| r.values())
+            .filter(|w| !w.explained && now - w.since <= KEEP_OLD_MS)
+            .count() as u32
+    }
 }
 
 /// Where a sync is, for the screen.
@@ -543,6 +666,10 @@ pub struct SyncReport {
     pub repaired: u32,
     /// The same, for items whose copy here is not right either: nothing good to send.
     pub unrepaired: u32,
+    /// Revisions another device told about that the place did not show, with nothing to
+    /// explain it (no other revision, no deletion). Looked for again at every sync, and
+    /// counted here for the first 30 days.
+    pub waiting: u32,
 }
 
 /// Sync of a vault with a place (docs/adr/0003-sync.md), on top of the Top secret core.
@@ -615,6 +742,9 @@ impl VaultSync for OpenVault {
         // damage what that version wrote. The app says to update (docs/data-model.md).
         if self.place_level(&counted)? > SYNC_LEVEL {
             return Err(Error::Corrupt("sync needs newer app"));
+        }
+        if self.journal_lost(&counted)? {
+            self.restart_journal(&counted.key())?;
         }
         let synced = self
             .pull(&counted, &mut report, progress)
@@ -695,10 +825,10 @@ impl VaultSync for OpenVault {
                 },
             )?;
         }
-        let me = device_id(self.index())?;
+        let mine = [device_id(self.index())?, self.journal(place)?];
         let others = |m: &BTreeMap<String, u64>| -> BTreeMap<String, u64> {
             m.iter()
-                .filter(|(d, _)| **d != me)
+                .filter(|(d, _)| !mine.contains(d))
                 .map(|(d, v)| (d.clone(), *v))
                 .collect()
         };
@@ -709,6 +839,15 @@ impl VaultSync for OpenVault {
 /// The steps of [`VaultSync`].
 trait SyncSteps {
     fn sync_dir(&self) -> String;
+
+    /// The name this device's journal and head have in a place: the device id, until the
+    /// place was emptied; since then one of its own ([`OpenVault::restart_journal`]).
+    fn journal(&self, place: &str) -> Result<String>;
+
+    /// Whether the journal this device wrote there is gone, or began before the place was
+    /// emptied (by another device, or while this vault was closed). Entries are never
+    /// taken off a place, so the first and the last are there as long as the place is.
+    fn journal_lost(&self, remote: &dyn Remote) -> Result<bool>;
 
     fn log_aad(&self, device: &str, n: u64) -> Vec<u8>;
 
@@ -760,8 +899,21 @@ trait SyncSteps {
     fn fetch_blobs(&self, remote: &dyn Remote, id: &str, record: &ItemRecord) -> Result<()>;
 
     /// Merge revision `rev` of item `id` from another device into this vault.
-    fn take(&self, remote: &dyn Remote, id: &str, rev: &str, report: &mut SyncReport)
-        -> Result<()>;
+    fn take(
+        &self,
+        remote: &dyn Remote,
+        id: &str,
+        rev: &str,
+        report: &mut SyncReport,
+    ) -> Result<bool>;
+
+    /// Look again for the records that were not there when their entry was read.
+    fn take_waiting(
+        &self,
+        remote: &dyn Remote,
+        list: &mut WaitList<'_>,
+        report: &mut SyncReport,
+    ) -> Result<()>;
 
     fn merge(
         &self,
@@ -866,6 +1018,22 @@ impl SyncSteps for OpenVault {
         self.id.clone()
     }
 
+    fn journal(&self, place: &str) -> Result<String> {
+        match self.index().meta_get(&format!("{place}:journal"))? {
+            Some(journal) => Ok(journal),
+            None => device_id(self.index()),
+        }
+    }
+
+    fn journal_lost(&self, remote: &dyn Remote) -> Result<bool> {
+        let last = self.head(remote)?.n;
+        if last == 0 {
+            return Ok(false);
+        }
+        let dir = format!("{}/log/{}", self.sync_dir(), self.journal(&remote.key())?);
+        Ok(!remote.exists(&format!("{dir}/1"))? || !remote.exists(&format!("{dir}/{last}"))?)
+    }
+
     fn log_aad(&self, device: &str, n: u64) -> Vec<u8> {
         crate::aad(&self.id, &format!("sync/log/{device}/{n}"))
     }
@@ -892,8 +1060,8 @@ impl SyncSteps for OpenVault {
     }
 
     fn write_head(&self, remote: &dyn Remote) -> Result<()> {
-        let me = device_id(self.index())?;
         let rk = remote.key();
+        let me = self.journal(&rk)?;
         let json = serde_json::to_string(&self.head(remote)?).expect("json");
         let path = format!("{}/head/{me}", self.sync_dir());
         let written = format!("{rk}:head");
@@ -917,7 +1085,7 @@ impl SyncSteps for OpenVault {
         report: &mut SyncReport,
         progress: &dyn Fn(SyncProgress),
     ) -> Result<()> {
-        let me = device_id(self.index())?;
+        let mine = [device_id(self.index())?, self.journal(&remote.key())?];
         let base = self.sync_dir();
         // First every new journal entry (small), so the screen knows how much is coming.
         // Fetched several at once (owner 2026-10-26: a device that had not synced for a
@@ -925,12 +1093,12 @@ impl SyncSteps for OpenVault {
         let mut wanted: Vec<(String, u64)> = Vec::new();
         let mut devices = remote.list(&format!("{base}/log"))?;
         devices.sort();
-        for device in devices.into_iter().filter(|d| *d != me) {
+        for device in devices.into_iter().filter(|d| !mine.contains(d)) {
             if !device.bytes().all(|b| b.is_ascii_hexdigit()) {
                 continue;
             }
             let key = format!("{}:cursor:{device}", remote.key());
-            let cursor: u64 = self
+            let mut cursor: u64 = self
                 .index()
                 .meta_get(&key)?
                 .and_then(|v| v.parse().ok())
@@ -939,9 +1107,17 @@ impl SyncSteps for OpenVault {
                 .list(&format!("{base}/log/{device}"))?
                 .iter()
                 .filter_map(|n| n.parse().ok())
-                .filter(|n| *n > cursor)
                 .collect();
             entries.sort_unstable();
+            // Fewer than were read, and its own head says so too (a listing that lags does
+            // not): an earlier version of the app numbered its journal from 1 again after
+            // the place was emptied. Read from the start.
+            if entries.last().is_some_and(|last| *last < cursor)
+                && matches!(self.read_head(remote, &device), Ok(Some(h)) if h.n < cursor)
+            {
+                cursor = 0;
+            }
+            entries.retain(|n| *n > cursor);
             // In sequence only: a number missing from the listing (a place hiding an
             // entry, or a listing that lags) stops this device's journal there until it
             // shows, so the cursor never passes an entry that was not read.
@@ -1005,6 +1181,15 @@ impl SyncSteps for OpenVault {
                 total += self.sealed_record(id)?.is_some() as u32;
             }
         }
+        // Records missed before, then the new entries: those that are missing go on the
+        // list before the cursor passes their entry.
+        let mut waiting = WaitList::load(self.index(), &remote.key())?;
+        self.take_waiting(remote, &mut waiting, report)?;
+        let mut gone_soon: HashMap<String, i64> = HashMap::new();
+        for (id, hlc) in todo.iter().flat_map(|(_, _, e)| &e.gone) {
+            let latest = gone_soon.entry(id.clone()).or_insert(*hlc);
+            *latest = (*latest).max(*hlc);
+        }
         let mut done = 0u32;
         // Bringing in from the first byte (owner 2026-10-27: every step says what it does,
         // the sync runs in the background).
@@ -1041,7 +1226,12 @@ impl SyncSteps for OpenVault {
                     let counted = self.would_take(id, rev)?;
                     let taken = self.take(&ahead, id, rev, report);
                     ahead.clear();
-                    taken?;
+                    if taken? {
+                        waiting.arrived(&device, id, rev)?;
+                    } else {
+                        let gone = self.index().gone_hlc(id)?;
+                        waiting.missed(&device, id, rev, gone.max(gone_soon.get(id).copied()))?;
+                    }
                     if counted {
                         done += 1;
                         done_now.set(done);
@@ -1059,6 +1249,7 @@ impl SyncSteps for OpenVault {
             for (id, hlc) in entry.gone {
                 let counted = self.sealed_record(&id)?.is_some();
                 self.take_gone(remote, &id, hlc, report)?;
+                waiting.explain(&id, Some(hlc))?;
                 if counted {
                     done += 1;
                     progress(SyncProgress {
@@ -1072,6 +1263,46 @@ impl SyncSteps for OpenVault {
             }
             self.index()
                 .meta_set(&format!("{}:cursor:{device}", remote.key()), &n.to_string())?;
+        }
+        report.waiting = waiting.unexplained(now_ms());
+        Ok(())
+    }
+
+    fn take_waiting(
+        &self,
+        remote: &dyn Remote,
+        list: &mut WaitList<'_>,
+        report: &mut SyncReport,
+    ) -> Result<()> {
+        let rows: Vec<(String, String, Waiting)> = list
+            .rows
+            .iter()
+            .flat_map(|(id, revs)| {
+                revs.iter()
+                    .map(move |(rev, w)| (id.clone(), rev.clone(), w.clone()))
+            })
+            .collect();
+        for (id, rev, w) in rows {
+            let Some((theirs, _)) = self.remote_record(remote, &id, &rev)? else {
+                // Explained and gone for 30 days: it was tidied away. One nothing explains
+                // stays on the list, however long.
+                if w.explained && now_ms() - w.since > KEEP_OLD_MS {
+                    list.drop(&id, &rev)?;
+                }
+                continue;
+            };
+            let deleted_since = w.gone.is_some_and(|gone| gone >= theirs.hlc);
+            // Explained by a revision that is newer by its clock: it has nothing to add.
+            let passed = w.explained
+                && match self.sealed_record(&id)? {
+                    Some(sealed) => self.open_record(&id, &sealed)?.hlc >= theirs.hlc,
+                    None => false,
+                };
+            if !deleted_since && !passed {
+                self.take(remote, &id, &rev, report)?;
+                list.explain(&id, None)?;
+            }
+            list.drop(&id, &rev)?;
         }
         Ok(())
     }
@@ -1124,7 +1355,7 @@ impl SyncSteps for OpenVault {
                     continue;
                 }
                 let path = format!("{base}/blobs/{id}.{}.{ext}", record.data_rev);
-                let ok = fs::File::create(local)
+                let ok = CappedFile::create(local, blob_cap(ext, &record))
                     .ok()
                     .map(|mut f| remote.get(&path, &mut f).unwrap_or(false))
                     .unwrap_or(false);
@@ -1174,23 +1405,30 @@ impl SyncSteps for OpenVault {
     }
 
     fn fetch_blobs(&self, remote: &dyn Remote, id: &str, record: &ItemRecord) -> Result<()> {
-        self.keep_content(id)?; // the content it replaces, into the version history
+        let mut files = Vec::new();
         for ext in ["data", "thumb"] {
             if ext == "thumb" && !record.has_thumbnail {
                 continue;
             }
             let to = self.new_path(id, ext)?;
             let tmp = to.with_extension(format!("{ext}.tmp"));
-            let found = {
-                let mut f = fs::File::create(&tmp)?;
-                let found = remote.get(
-                    &format!("{}/blobs/{id}.{}.{ext}", self.sync_dir(), record.data_rev),
-                    &mut f,
-                )?;
-                f.sync_all()?;
-                found
-            };
-            if !found {
+            let mut f = CappedFile::create(&tmp, blob_cap(ext, record))?;
+            let got = remote.get(
+                &format!("{}/blobs/{id}.{}.{ext}", self.sync_dir(), record.data_rev),
+                &mut f,
+            );
+            let over = f.over;
+            let found = got.and_then(|found| {
+                f.file.sync_all()?;
+                Ok(found)
+            });
+            drop(f);
+            if over {
+                // More than its record says: not that content, whatever it is.
+                let _ = fs::remove_file(&tmp);
+                return Err(Error::Corrupt("sync content does not match its record"));
+            }
+            if !found? {
                 let _ = fs::remove_file(&tmp);
                 return Err(Error::Corrupt("sync content missing"));
             }
@@ -1204,6 +1442,12 @@ impl SyncSteps for OpenVault {
                 let _ = fs::remove_file(&tmp);
                 return Err(Error::Corrupt("sync content does not match its record"));
             }
+            files.push((tmp, to));
+        }
+        // All of it is here and right: only now does it replace what is there, which goes
+        // into the version history.
+        self.keep_content(id)?;
+        for (tmp, to) in files {
             fs::rename(tmp, to)?;
         }
         Ok(())
@@ -1215,17 +1459,17 @@ impl SyncSteps for OpenVault {
         id: &str,
         rev: &str,
         report: &mut SyncReport,
-    ) -> Result<()> {
+    ) -> Result<bool> {
         // Already this revision here: nothing to read (a device catching up reads many
         // entries naming revisions it already has).
         if let Some(sealed) = self.sealed_record(id)? {
             if self.open_record(id, &sealed)?.rev == rev {
                 self.index().set_synced(&remote.key(), id, rev)?;
-                return Ok(());
+                return Ok(true);
             }
         }
         let Some((theirs, _)) = self.remote_record(remote, id, rev)? else {
-            return Ok(()); // not uploaded yet, or cleaned up: a later entry will name it
+            return Ok(false); // held back, or cleaned up: the caller keeps it waiting
         };
         observe_hlc(self.index(), theirs.hlc)?;
         let ours = self
@@ -1237,7 +1481,7 @@ impl SyncSteps for OpenVault {
             // New here, unless this device deleted it for good after that revision.
             if let Some(gone_hlc) = self.index().gone_hlc(id)? {
                 if gone_hlc > theirs.hlc {
-                    return Ok(());
+                    return Ok(true);
                 }
                 self.index().forget_gone(id)?;
             }
@@ -1246,11 +1490,14 @@ impl SyncSteps for OpenVault {
             self.drop_held(id)?;
             self.index().set_synced(&remote.key(), id, rev)?;
             report.received += 1;
-            return Ok(());
+            return Ok(true);
         };
         if ours.rev == theirs.rev {
             self.index().set_synced(&remote.key(), id, rev)?;
-            return Ok(());
+            return Ok(true);
+        }
+        if synced.as_deref() == Some(rev) {
+            return Ok(true); // read before (the place was sent again): ours is built on it
         }
         let changed_here = synced.as_deref() != Some(ours.rev.as_str());
         let built_on_ours = theirs.base_rev.as_deref() == Some(ours.rev.as_str());
@@ -1262,7 +1509,7 @@ impl SyncSteps for OpenVault {
             let ours_built_on_theirs = ours.base_rev.as_deref() == Some(theirs.rev.as_str());
             let theirs_newer = (theirs.hlc, &theirs.device) > (ours.hlc, &ours.device);
             if ours_built_on_theirs || !theirs_newer {
-                return Ok(());
+                return Ok(true);
             }
         }
         if !changed_here || built_on_ours {
@@ -1273,10 +1520,10 @@ impl SyncSteps for OpenVault {
             self.store_record(id, &theirs)?;
             self.index().set_synced(&remote.key(), id, rev)?;
             report.received += 1;
-            return Ok(());
+            return Ok(true);
         }
         if ours.base_rev.as_deref() == Some(theirs.rev.as_str()) {
-            return Ok(()); // ours already builds on theirs; it goes up at the push
+            return Ok(true); // ours already builds on theirs; it goes up at the push
         }
         // Both changed it: field by field against the revision both last had.
         let base = match synced.as_deref() {
@@ -1288,7 +1535,7 @@ impl SyncSteps for OpenVault {
         // Agreed on theirs; ours (the merge) is the newer revision and goes up next.
         self.index().set_synced(&remote.key(), id, rev)?;
         report.received += 1;
-        Ok(())
+        Ok(true)
     }
 
     fn merge(
@@ -1373,6 +1620,8 @@ impl SyncSteps for OpenVault {
             out.has_thumbnail = theirs.has_thumbnail;
         }
         out.rev = theirs.rev.clone();
+        // Newer than both, however far ahead the other device's clock.
+        out.hlc = ours.hlc.max(theirs.hlc);
         out.data_rev = if take_theirs_data {
             theirs.data_rev.clone()
         } else {
@@ -1395,7 +1644,7 @@ impl SyncSteps for OpenVault {
         let mut plain = zeroize::Zeroizing::new(Vec::new());
         if from_remote {
             // A note or a secure item: small. Capped all the same, and checked against its record.
-            let mut sealed = Capped::new(MAX_NOTE);
+            let mut sealed = Capped::new(MAX_NOTE.min(blob_cap("data", loser) as usize));
             remote.get(
                 &format!("{}/blobs/{id}.{}.data", self.sync_dir(), loser.data_rev),
                 &mut sealed,
@@ -1528,6 +1777,10 @@ impl SyncSteps for OpenVault {
         let rk = remote.key();
         let base = self.sync_dir();
         self.push_lock(remote, &base)?;
+        // A new journal here: everything is told again (files still there are not sent
+        // again), until a push got to its end.
+        let resend_key = format!("{rk}:resend");
+        let resend = self.index().meta_get(&resend_key)?.is_some();
         // First what has changed here since this place last heard, so the screen knows
         // how much is going.
         let mut todo: Vec<(String, ItemRecord, Vec<u8>)> = Vec::new();
@@ -1593,7 +1846,8 @@ impl SyncSteps for OpenVault {
                 record.modified_ms = modified;
                 sealed = self.store_record(&id, &record)?;
             }
-            if self.index().synced_rev(&rk, &id)?.as_deref() == Some(record.rev.as_str()) {
+            if !resend && self.index().synced_rev(&rk, &id)?.as_deref() == Some(record.rev.as_str())
+            {
                 // The place has this revision: check it still holds every file of it.
                 held.push((id, record, sealed));
                 continue;
@@ -1696,6 +1950,9 @@ impl SyncSteps for OpenVault {
                 bytes: remote.bytes() - start,
                 bytes_total,
             });
+        }
+        if resend {
+            self.index().meta_del(&resend_key)?;
         }
         // The head last, after every entry it counts (and before tidying, which may take
         // a while once a day).
@@ -1979,8 +2236,8 @@ impl SyncSteps for OpenVault {
     }
 
     fn send_entry(&self, remote: &dyn Remote, entry: Entry, report: &mut SyncReport) -> Result<()> {
-        let me = device_id(self.index())?;
         let rk = remote.key();
+        let me = self.journal(&rk)?;
         let n: u64 = self
             .index()
             .meta_get(&format!("{rk}:seq"))?
@@ -2110,6 +2367,8 @@ fn each_at_once_ticking<J: Sync>(
 const MAX_SMALL: usize = 1 << 20;
 /// A note's content, read whole to keep a copy.
 const MAX_NOTE: usize = 64 << 20;
+/// A preview: the app makes them of a few dozen kilobytes.
+const MAX_THUMB: u64 = 32 << 20;
 
 /// A memory buffer that refuses to grow past its cap.
 /// The level of the sync format this version reads and writes. Raised (with
@@ -2137,6 +2396,51 @@ impl Write for Capped {
 
     fn flush(&mut self) -> std::io::Result<()> {
         Ok(())
+    }
+}
+
+/// The most bytes a blob of `record` may come to: for the content exactly what its size
+/// comes to once encrypted, for a preview (its size is in no record) [`MAX_THUMB`].
+fn blob_cap(ext: &str, record: &ItemRecord) -> u64 {
+    if ext == "data" {
+        cs_crypto::stream::ciphertext_len(record.size_bytes)
+    } else {
+        MAX_THUMB
+    }
+}
+
+/// A file being downloaded that refuses to grow past its cap: a place cannot fill the
+/// disk before the hash of what it sends is known to be wrong.
+struct CappedFile {
+    file: fs::File,
+    left: u64,
+    /// It tried to.
+    over: bool,
+}
+
+impl CappedFile {
+    fn create(path: &Path, cap: u64) -> Result<CappedFile> {
+        Ok(CappedFile {
+            file: fs::File::create(path)?,
+            left: cap,
+            over: false,
+        })
+    }
+}
+
+impl Write for CappedFile {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        if buf.len() as u64 > self.left {
+            self.over = true;
+            return Err(std::io::Error::other("sync: more than expected"));
+        }
+        let n = self.file.write(buf)?;
+        self.left -= n as u64;
+        Ok(n)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.file.flush()
     }
 }
 
@@ -2467,6 +2771,41 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_device_whose_clock_is_far_ahead_does_not_stop_the_others() {
+        let t = two();
+        let far = cs_core::clock::now_ms() + 20 * 365 * 24 * 60 * 60 * 1000;
+        let (one, two) = (note(&t.a, "One", "x"), note(&t.a, "Two", "x"));
+        for id in [&one, &two] {
+            let mut r = t.a.record(id).unwrap();
+            r.hlc = far;
+            t.a.store_record(id, &r).unwrap();
+        }
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        // B's own clock did not go there.
+        let sane = t.b.record(&note(&t.b, "Mine", "x")).unwrap().hlc;
+        assert!(sane < far);
+        // Its edits still follow what they change, and a merge is newer than both sides.
+        t.b.rename_item(&one, "One B").unwrap();
+        t.a.set_favorite(&one, true).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        for v in [&t.a, &t.b] {
+            let r = v.record(&one).unwrap();
+            assert_eq!((r.name.as_str(), r.is_favorite), ("One B", true));
+        }
+        // Deleted there, restored here: the restored one is newer than the deletion.
+        t.a.delete_item(&two).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.b.restore_held(&two).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(text(&t.a, &two), "x");
+    }
+
+    #[test]
     fn a_held_item_goes_for_good_on_delete_now_or_after_30_days() {
         let t = two();
         let one = note(&t.a, "One", "1");
@@ -2593,6 +2932,111 @@ pub(crate) mod tests {
         fs::rename(&away, &first).unwrap();
         assert_eq!(t.b.sync(&t.cloud).unwrap().received, 2);
         assert_eq!(names(&t.b), ["One", "Two"]);
+    }
+
+    /// The record file of `id` at its revision in `v`, in the place.
+    fn record_there(t: &Two, v: &OpenVault, id: &str) -> PathBuf {
+        let rev = v.record(id).unwrap().rev;
+        t.cloud
+            .root
+            .join(&t.a.id)
+            .join("records")
+            .join(id)
+            .join(rev)
+    }
+
+    fn waiting_rows(t: &Two, v: &OpenVault) -> Vec<(String, String)> {
+        v.index()
+            .meta_prefixed(&format!("{}:waiting:", t.cloud.key()))
+            .unwrap()
+    }
+
+    /// As if everything waited for had been missed `days` days earlier.
+    fn age_waiting(t: &Two, v: &OpenVault, days: i64) {
+        for (k, row) in waiting_rows(t, v) {
+            let mut w: Waiting = serde_json::from_str(&row).unwrap();
+            w.since -= days * 24 * 60 * 60 * 1000;
+            v.index()
+                .meta_set(&k, &serde_json::to_string(&w).unwrap())
+                .unwrap();
+        }
+    }
+
+    #[test]
+    fn a_record_held_back_is_taken_once_it_shows() {
+        let t = two();
+        let id = note(&t.a, "One", "first");
+        note(&t.a, "Two", "x");
+        t.a.sync(&t.cloud).unwrap();
+        let away = t._dirs.2.path().join("away");
+        let there = record_there(&t, &t.a, &id);
+        fs::rename(&there, &away).unwrap();
+        // Not passed over in silence, and the rest goes on.
+        let r = t.b.sync(&t.cloud).unwrap();
+        assert_eq!((r.received, r.waiting), (1, 1));
+        assert_eq!(t.b.sync(&t.cloud).unwrap().waiting, 1);
+        fs::rename(&away, &there).unwrap();
+        let r = t.b.sync(&t.cloud).unwrap();
+        assert_eq!((r.received, r.waiting), (1, 0));
+        assert_eq!(text(&t.b, &id), "first");
+        assert!(waiting_rows(&t, &t.b).is_empty());
+
+        // An edit held back after an older revision was taken: that one explains nothing.
+        t.a.rename_item(&id, "One, newer").unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        let there = record_there(&t, &t.a, &id);
+        fs::rename(&there, &away).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().waiting, 1);
+        // Never shown: no longer told of after 30 days, but still taken if it comes.
+        age_waiting(&t, &t.b, 31);
+        assert_eq!(t.b.sync(&t.cloud).unwrap(), SyncReport::default());
+        fs::rename(&away, &there).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().received, 1);
+        assert!(names(&t.b).contains(&"One, newer".to_owned()));
+    }
+
+    #[test]
+    fn records_tidied_away_are_not_waited_for_in_the_report() {
+        let t = two();
+        let id = note(&t.a, "One", "x");
+        t.a.sync(&t.cloud).unwrap();
+        let old = record_there(&t, &t.a, &id);
+        t.a.rename_item(&id, "One, newer").unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        // As the 30-day clean-up does.
+        fs::remove_file(old).unwrap();
+        let deleted = note(&t.a, "Gone", "x");
+        t.a.sync(&t.cloud).unwrap();
+        t.a.delete_item(&deleted).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        let r = t.b.sync(&t.cloud).unwrap();
+        assert_eq!((r.received, r.waiting), (1, 0));
+        assert_eq!(names(&t.b), ["One, newer"]);
+        // Forgotten after 30 days.
+        assert!(!waiting_rows(&t, &t.b).is_empty());
+        age_waiting(&t, &t.b, 31);
+        assert_eq!(t.b.sync(&t.cloud).unwrap(), SyncReport::default());
+        assert!(waiting_rows(&t, &t.b).is_empty());
+    }
+
+    #[test]
+    fn a_record_held_back_does_not_bring_back_a_deleted_item() {
+        let t = two();
+        let id = note(&t.a, "One", "x");
+        t.a.sync(&t.cloud).unwrap();
+        let away = t._dirs.2.path().join("away");
+        let there = record_there(&t, &t.a, &id);
+        fs::copy(&there, &away).unwrap();
+        fs::remove_file(&there).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().waiting, 1);
+        t.a.delete_item(&id).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().waiting, 0);
+        fs::create_dir_all(there.parent().unwrap()).unwrap();
+        fs::copy(&away, &there).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().received, 0);
+        assert!(names(&t.b).is_empty());
+        assert!(waiting_rows(&t, &t.b).is_empty());
     }
 
     #[test]
@@ -3199,6 +3643,77 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn content_longer_than_its_record_says_is_refused_on_the_way() {
+        let t = two();
+        // One alone, then several (fetched ahead).
+        for n in [1, 3] {
+            for i in 0..n {
+                note(&t.a, &format!("N{i}"), "x");
+            }
+            t.a.sync(&t.cloud).unwrap();
+            let good: Vec<_> = blobs_of(&t.cloud.root)
+                .into_iter()
+                .map(|p| (fs::read(&p).unwrap(), p))
+                .collect();
+            for (_, p) in &good {
+                fs::write(p, vec![0u8; 1 << 20]).unwrap();
+            }
+            let place = Tally {
+                inner: &t.cloud,
+                most: AtomicU64::new(0),
+            };
+            assert!(matches!(
+                t.b.sync(&place),
+                Err(Error::Corrupt("sync content does not match its record"))
+            ));
+            assert!(place.most.into_inner() < 1 << 20, "stopped on the way");
+            for (bytes, p) in good {
+                fs::write(p, bytes).unwrap();
+            }
+            assert_eq!(t.b.sync(&t.cloud).unwrap().received, n);
+        }
+    }
+
+    /// A place that remembers the most bytes one content file got through.
+    struct Tally<'a> {
+        inner: &'a FolderRemote,
+        most: AtomicU64,
+    }
+    impl Remote for Tally<'_> {
+        fn key(&self) -> String {
+            self.inner.key()
+        }
+        fn list(&self, dir: &str) -> Result<Vec<String>> {
+            self.inner.list(dir)
+        }
+        fn get(&self, path: &str, out: &mut dyn Write) -> Result<bool> {
+            let Some(mut f) = self.inner.open(path)? else {
+                return Ok(false);
+            };
+            let mut sent = 0u64;
+            let mut buf = [0u8; 1024];
+            loop {
+                let n = f.read(&mut buf)?;
+                if n == 0 {
+                    return Ok(true);
+                }
+                out.write_all(&buf[..n])?;
+                sent += n as u64;
+                self.most.fetch_max(sent, Ordering::Relaxed);
+            }
+        }
+        fn put(&self, path: &str, src: &mut dyn Read) -> Result<()> {
+            self.inner.put(path, src)
+        }
+        fn exists(&self, path: &str) -> Result<bool> {
+            self.inner.exists(path)
+        }
+        fn parallel(&self) -> usize {
+            4
+        }
+    }
+
+    #[test]
     fn an_oversized_record_is_refused_not_read() {
         let t = two();
         let id = note(&t.a, "N", "x");
@@ -3330,8 +3845,8 @@ pub(crate) mod tests {
             .meta_get(&format!("{key}:seq"))
             .unwrap()
             .is_some());
-        // Its copy there deleted (Settings → Google Drive): nothing about it is kept, so the
-        // next sync sends everything and numbers its journal from the start.
+        // A place made anew for one session between two devices: nothing about the last one
+        // is kept, and the journal is numbered from the start.
         t.a.forget_sync_place(&key).unwrap();
         for k in ["seq", "head", "heads-seen", "gc-at"] {
             assert!(
@@ -3342,6 +3857,84 @@ pub(crate) mod tests {
                 "{k}"
             );
         }
+    }
+
+    /// Everything in the place deleted, as deleting a vault from Google Drive does.
+    fn empty_place(t: &Two) {
+        fs::remove_dir_all(t._dirs.2.path().join(t.a.sync_dir())).unwrap();
+    }
+
+    /// A device that never synced: the vault as it was made, no items, no index.
+    fn joiner(t: &Two) -> (tempfile::TempDir, OpenVault) {
+        let dir = tempfile::tempdir().unwrap();
+        copy_dir(t._dirs.0.path(), dir.path());
+        let vault = dir
+            .path()
+            .join(t.a.dir().strip_prefix(t._dirs.0.path()).unwrap());
+        let _ = fs::remove_dir_all(vault.join("items"));
+        let v = Library::open_or_create(dir.path(), FAST, crate::tests::sk())
+            .unwrap()
+            .unlock(pw())
+            .unwrap()
+            .unwrap();
+        assert!(v.items().unwrap().is_empty());
+        (dir, v)
+    }
+
+    #[test]
+    fn after_the_place_is_emptied_every_device_gets_what_comes_next() {
+        let t = two();
+        // B read three entries of A's journal.
+        for i in 0..3 {
+            note(&t.a, &format!("N{i}"), "x");
+            t.a.sync(&t.cloud).unwrap();
+        }
+        let from_b = note(&t.b, "B", "b");
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        empty_place(&t);
+        t.a.restart_journal(&t.cloud.key()).unwrap();
+        let new = note(&t.a, "New", "after");
+        t.a.sync(&t.cloud).unwrap();
+        // No number of the journal B knows is used again: released versions, which go on
+        // after the last number they read, read the new one from its start.
+        let logs = t.cloud.list(&format!("{}/log", t.a.sync_dir())).unwrap();
+        assert_eq!(logs.len(), 1);
+        assert_ne!(logs[0], me(&t.a));
+        let r = t.b.sync(&t.cloud).unwrap();
+        assert_eq!((r.received, r.copies), (1, 0));
+        assert_eq!(text(&t.b, &new), "after");
+        // B noticed its own journal went too, and tells everything in a new one.
+        let last = note(&t.b, "Last", "from B");
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(text(&t.a, &last), "from B");
+        let (_dir, c) = joiner(&t);
+        c.sync(&t.cloud).unwrap();
+        assert_eq!(names(&c), names(&t.a));
+        assert_eq!(text(&c, &from_b), "b");
+        assert_eq!(names(&t.a), names(&t.b));
+        // Settled: nothing is told again and again.
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(t.a.sync(&t.cloud).unwrap(), SyncReport::default());
+        assert_eq!(t.b.sync(&t.cloud).unwrap(), SyncReport::default());
+    }
+
+    #[test]
+    fn a_journal_an_older_version_numbered_again_is_read_from_its_start() {
+        let t = two();
+        for i in 0..3 {
+            note(&t.a, &format!("N{i}"), "x");
+            t.a.sync(&t.cloud).unwrap();
+        }
+        t.b.sync(&t.cloud).unwrap();
+        // As released versions did: the same journal, from 1.
+        empty_place(&t);
+        t.a.forget_sync_place(&t.cloud.key()).unwrap();
+        let new = note(&t.a, "New", "after");
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().copies, 0);
+        assert_eq!(text(&t.b, &new), "after");
     }
 
     #[test]

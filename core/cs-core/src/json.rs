@@ -9,6 +9,7 @@
 //! Output matches serde_json byte for byte (`to_vec`, `to_vec_pretty`), so files written
 //! before and after the move to this module look the same; the tests compare the two.
 
+use std::collections::HashSet;
 use std::fmt::Write as _;
 
 /// Deepest nesting accepted (the vault files use 3).
@@ -113,6 +114,9 @@ impl Parser<'_> {
     fn object(&mut self, depth: usize) -> Result<Value, ParseError> {
         self.i += 1;
         let mut fields: Vec<(String, Value)> = Vec::new();
+        // A set, not a look through `fields`: a crafted object with a million keys would
+        // take minutes.
+        let mut seen: HashSet<String> = HashSet::new();
         self.ws();
         if self.peek() == Some(b'}') {
             self.i += 1;
@@ -125,7 +129,7 @@ impl Parser<'_> {
             }
             let at = self.i;
             let key = self.string()?;
-            if fields.iter().any(|(k, _)| *k == key) {
+            if !seen.insert(key.clone()) {
                 return Err(ParseError {
                     offset: at,
                     what: "key repeated",
@@ -528,6 +532,21 @@ mod tests {
     /// Our reading and writing against serde_json's, on the shapes the vault files use.
     /// Keys are in alphabetical order here only because serde_json's `Value` sorts them;
     /// we keep the order written, as serde does for a struct.
+    #[test]
+    fn an_object_with_very_many_keys_is_read_in_linear_time() {
+        // 400,000 keys: 80 billion comparisons when each key is looked for in a list.
+        let mut doc = String::from("{");
+        for i in 0..400_000 {
+            let _ = write!(doc, "\"{i}\":0,");
+        }
+        let repeated = format!("{doc}\"7\":0}}");
+        doc.push_str("\"end\":0}");
+        let start = std::time::Instant::now();
+        assert!(parse(doc.as_bytes()).is_ok());
+        assert_eq!(parse(repeated.as_bytes()).unwrap_err().what, "key repeated");
+        assert!(start.elapsed() < std::time::Duration::from_secs(20));
+    }
+
     #[test]
     fn same_bytes_as_serde_json() {
         let docs = [

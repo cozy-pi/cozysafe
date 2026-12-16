@@ -81,6 +81,7 @@ vaults/<vault id>/
   items/<bucket>/<item>.meta     sealed ItemRecord
   items/<bucket>/<item>.data     content, STREAM-encrypted with the item's own key
   items/<bucket>/<item>.thumb    optional preview, sealed with the item's key
+  items/<bucket>/<item>.data.old, .thumb.old   content being replaced (gone right after)
   items/<bucket>/<item>.held     record of an item deleted on another device, kept here
   history/<bucket>/<item>/...    older versions (section 6)
 ```
@@ -96,6 +97,9 @@ vaults/<vault id>/
 - Writes are atomic: a file is written as `<name>.tmp` and renamed (`write_atomic`).
   New content is written to `<item>.data.tmp` first. The `.meta` file is written last,
   so an item exists only once its content is on disk.
+- Content that replaces older content is renamed in before its record is written. The
+  older one waits as `<item>.data.old` (and `.thumb.old`) until then; after a stop in
+  between, the next start puts back the one the record names (`settle_content`).
 - Ids that reach a file name are checked to be exactly 32 lowercase hex digits
   (`id_name`), so nothing from sync or the UI can build another path.
 
@@ -107,7 +111,8 @@ Source: `core/cs-core/src/vault.rs` (`LIBRARY_FILE`, `VAULTS_DIR`, `HEADER_FILE`
 ## 2. Library and vault headers
 
 All JSON files are written by the small JSON writer in `core/cs-core/src/json.rs`.
-Unknown fields are ignored on read, so a file from a newer app still opens.
+Unknown fields are ignored on read, so a file from a newer app still opens. A header
+over 1 MiB (`MAX_HEADER_LEN`) is refused unread.
 
 ### `library.json` (`LibraryHeader`)
 
@@ -129,6 +134,7 @@ Nothing here is secret.
 | `salt` | hex (16 bytes) | yes | Vault salt (input to this vault's key-encryption key). |
 | `wrapped_master_key` | hex | no | Master Key wrapped by the password path. Left out (empty) for a PIN-only vault. |
 | `prev_wrapped_master_key` | hex | no | During a Recovery Key change: the Master Key wrapped with the old key. |
+| `secret_key` | 4 hex | no | During a Recovery Key change: the fingerprint of the new key, which `wrapped_master_key` is under. Absent otherwise, and in a change made by 1.1.8 or older (which ignore it). |
 | `meta` | hex | yes | `VaultMeta`, sealed with the Master Key. |
 
 `VaultMeta` (sealed, never on disk in the clear):
@@ -194,8 +200,8 @@ renames, favours or deletes an item never drops what a newer one added (since 0.
 | `hlc` | integer, only when not 0 | no | Hybrid logical clock reading (orders changes across devices). |
 | `device` | 16 hex | no | The device that wrote this revision. |
 | `data_rev` | 32 hex | no | The revision whose content this record points to. Same content keeps the same `data_rev` (a rename does not copy the content). |
-| `data_hash` | 64 hex | no | SHA-256 of the encrypted `.data` file. |
-| `thumb_hash` | 64 hex | no | SHA-256 of the encrypted `.thumb` file. |
+| `data_hash` | 64 hex | no | SHA-256 of the encrypted `.data` file. Checked on every full read; absent in records from before sync until their first sync. |
+| `thumb_hash` | 64 hex | no | SHA-256 of the encrypted `.thumb` file. Checked like `data_hash`. |
 | `summary` | object `{account, hosts, of}` | no | Secure items only: the account (user name or email) and the web sites' host names, so lists and search need not open the content. Never a password. `of` is the `data_hash` of the content it was read from; rebuilt from the content when missing, unreadable or naming other content (after sync or a restored version), without a new revision. |
 
 Format 1 also had `folder` (the folder an item was in). It is read into the tag list and
@@ -265,12 +271,15 @@ Keys in use:
 | Key | Value |
 |---|---|
 | `device` | This device's id in the vault (16 hex). |
-| `hlc` | Last hybrid logical clock reading. |
+| `hlc` | Last hybrid logical clock reading, at most about a year ahead of this device's time. |
 | `items-in-buckets` | `1` once old flat item files were moved into buckets. |
 | `history-days`, `history-max-bytes` | Version history limits (default 30 days, 1 GiB). |
 | `connection-log` | Sealed list (hex) of the last 50 sync connections (`CONNECTION_LOG_LEN`). |
 | `<place>:seq` | Number of this device's last journal entry in that place. |
-| `<place>:cursor:<device>` | Last journal entry of another device read here. |
+| `<place>:journal` | Name (16 hex) of this device's journal and head in that place, once the place was emptied; absent: the device id. |
+| `<place>:resend` | `1` while everything is still to be told again after that. |
+| `<place>:cursor:<journal>` | Last entry of another device's journal read here. |
+| `<place>:waiting:<item>:<rev>` | A revision another device told about whose record was not in the place: JSON `{"since": ms, "explained": bool, "gone": <clock of a deletion told since, or null>}`. Looked for again at every sync. |
 | `<place>:head`, `<place>:heads-seen`, `<place>:gc-at`, `<place>:gone-swept` | Sync bookkeeping for that place (head written, head versions seen, last clean-up). |
 
 `<place>` is the sync place's key (for example `google-drive`).
@@ -327,7 +336,9 @@ Primary key: (`remote`, `id`, `rev`).
 
 All tables use `CREATE TABLE IF NOT EXISTS`, so opening an older index adds what is
 missing. An index from a newer version, or a damaged one, is deleted and rebuilt from the
-`.meta` files. On every unlock `sync_index` compares file names with rows and fixes any
+`.meta` files (the sync state, the deletions not told yet and the history limits in it
+start over). Any other failure to open it (busy, no space, a disk error) is an error, and
+the file is kept. On every unlock `sync_index` compares file names with rows and fixes any
 difference.
 
 Source: `core/cs-core/src/db.rs` (`INDEX_FILE`, `SCHEMA_VERSION`, `SCHEMA`,
@@ -359,7 +370,8 @@ What it leaves out: `vault.db` (rebuilt on first unlock), `history/`, `biometric
 never be opened elsewhere).
 
 Restore accepts only the exact path shapes above, writes into `<library>.restoring`,
-checks the file count and the Argon2 cost, and only then moves the folder into place.
+checks the file count, the Argon2 cost and that `library.json` and every `header.json`
+read (at most 1 MiB each), and only then moves the folder into place.
 
 Source: `core/cs-vault/src/backup.rs` (`MAGIC`, `export`, `import`, `files`, `allowed`).
 
@@ -398,7 +410,8 @@ serves a folder. There is no iCloud Drive sync today. Details and rationale:
 <vault>/records/<item>/<rev>       sealed ItemRecord of that revision (same bytes as .meta)
 <vault>/blobs/<item>.<rev>.data    encrypted content written in revision <rev> (same bytes as .data)
 <vault>/blobs/<item>.<rev>.thumb   its preview
-<vault>/log/<device>/<n>           sealed journal entry n of one device
+<vault>/log/<device>/<n>           sealed journal entry n of one device (its id, or the name
+                                   its journal took after the place was emptied)
 <vault>/head/<device>              sealed: the device's last entry and what it has read
 <vault>/lock/<ms>-<sha256>.json    the vault's lock (to join from the place)
 <vault>/level                      sealed {"level": n}: the least sync level a device must

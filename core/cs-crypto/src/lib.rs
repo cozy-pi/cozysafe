@@ -25,6 +25,7 @@ pub mod wrap;
 
 use chacha20poly1305::aead::rand_core::RngCore;
 use chacha20poly1305::aead::OsRng;
+use subtle::ConstantTimeEq;
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
 /// Length of every symmetric key, in bytes.
@@ -79,8 +80,16 @@ impl From<std::io::Error> for Error {
 pub type Result<T> = std::result::Result<T, Error>;
 
 /// A 256-bit symmetric key. Never printed, wiped on drop.
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone)]
 pub struct Key([u8; KEY_LEN]);
+
+// Compared in constant time: how long it takes says nothing about where two keys differ.
+impl PartialEq for Key {
+    fn eq(&self, other: &Self) -> bool {
+        self.0.ct_eq(&other.0).into()
+    }
+}
+impl Eq for Key {}
 
 // Wiping written by hand: no zeroize-derive macro in the Top secret core.
 impl Drop for Key {
@@ -93,9 +102,9 @@ impl ZeroizeOnDrop for Key {}
 impl Key {
     /// A fresh random key from the OS CSPRNG.
     pub fn generate() -> Self {
-        let mut k = [0u8; KEY_LEN];
-        OsRng.fill_bytes(&mut k);
-        Key(k)
+        let mut k = Key([0u8; KEY_LEN]);
+        OsRng.fill_bytes(&mut k.0);
+        k
     }
 
     pub fn from_bytes(bytes: [u8; KEY_LEN]) -> Self {
@@ -116,10 +125,18 @@ impl std::fmt::Debug for Key {
 /// The Secret Key mixed into every unlock (people see it as the Recovery Key): 256 bits,
 /// shown as 24 words. Never printed, wiped on drop. (128-bit keys from before 2026-10-21
 /// are no longer read: owner 2026-11-02, nobody uses them.)
-#[derive(Clone, PartialEq, Eq)]
+#[derive(Clone)]
 pub struct SecretKey {
     bytes: [u8; SECRET_KEY_LEN],
 }
+
+// In constant time, like [`Key`].
+impl PartialEq for SecretKey {
+    fn eq(&self, other: &Self) -> bool {
+        self.bytes.ct_eq(&other.bytes).into()
+    }
+}
+impl Eq for SecretKey {}
 
 impl Drop for SecretKey {
     fn drop(&mut self) {
@@ -131,9 +148,11 @@ impl ZeroizeOnDrop for SecretKey {}
 impl SecretKey {
     /// A fresh 256-bit key.
     pub fn generate() -> Self {
-        let mut bytes = [0u8; SECRET_KEY_LEN];
-        OsRng.fill_bytes(&mut bytes);
-        SecretKey { bytes }
+        let mut k = SecretKey {
+            bytes: [0u8; SECRET_KEY_LEN],
+        };
+        OsRng.fill_bytes(&mut k.bytes);
+        k
     }
 
     pub fn from_bytes(bytes: [u8; SECRET_KEY_LEN]) -> Self {
@@ -197,6 +216,24 @@ pub fn generate_salt() -> [u8; SALT_LEN] {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keys_are_equal_only_when_every_byte_is() {
+        for at in [0, 15, 31] {
+            let mut other = [7; KEY_LEN];
+            other[at] ^= 1;
+            assert_ne!(Key::from_bytes([7; KEY_LEN]), Key::from_bytes(other));
+            assert_ne!(
+                SecretKey::from_bytes([7; KEY_LEN]),
+                SecretKey::from_bytes(other)
+            );
+        }
+        assert_eq!(Key::from_bytes([7; KEY_LEN]), Key::from_bytes([7; KEY_LEN]));
+        assert_eq!(
+            SecretKey::from_bytes([7; KEY_LEN]),
+            SecretKey::from_bytes([7; KEY_LEN])
+        );
+    }
 
     #[test]
     fn fingerprints_are_four_hex_and_old_long_ones_still_match() {

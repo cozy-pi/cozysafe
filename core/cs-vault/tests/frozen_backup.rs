@@ -109,8 +109,8 @@ fn a_backup_from_2026_10_22_still_restores() {
     );
     assert_eq!(read(&photo.id), PHOTO);
     assert_eq!(
-        v.read_thumbnail(&photo.id).unwrap().as_deref(),
-        Some(&b"thumb"[..])
+        v.read_thumbnail(&photo.id).unwrap().unwrap()[..],
+        b"thumb"[..]
     );
     assert_eq!(photo.tag_ids, vec![tag.id.clone()]);
     assert_eq!(read(&by("Wifi").id), NOTE.as_bytes());

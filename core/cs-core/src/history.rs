@@ -28,8 +28,6 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use cs_crypto::stream;
-
 use crate::items::{kind, ItemMeta, ItemRecord};
 use crate::vault::OpenVault;
 use crate::{Error, Result};
@@ -104,7 +102,7 @@ fn is_rev(s: &str) -> bool {
 }
 
 /// Hard link (free), or a copy where links are not possible.
-fn link_or_copy(from: &Path, to: &Path) -> Result<()> {
+pub(crate) fn link_or_copy(from: &Path, to: &Path) -> Result<()> {
     if to.exists() {
         return Ok(());
     }
@@ -134,7 +132,7 @@ impl OpenVault {
     }
 
     /// The item's history folder.
-    fn history_dir(&self, item: &str) -> Result<PathBuf> {
+    pub(crate) fn history_dir(&self, item: &str) -> Result<PathBuf> {
         let name = crate::vault::id_name(item).ok_or(Error::NoSuchItem)?;
         let bucket = crate::vault::bucket_of(&name).ok_or(Error::NoSuchItem)?;
         Ok(self.history_root().join(bucket).join(name))
@@ -160,8 +158,10 @@ impl OpenVault {
     }
 
     /// Before new content is renamed over the item's: keep the current content, linked
-    /// under its `data_rev`. Nothing to do for a new item or with history off.
+    /// under its `data_rev`. Nothing to keep for a new item or with history off. It is also
+    /// set aside until the new record is stored, in case that never happens.
     pub fn keep_content(&self, id: &str) -> Result<()> {
+        self.set_content_aside(id)?;
         if self.history_limits()?.days == 0 {
             return Ok(());
         }
@@ -296,8 +296,13 @@ impl OpenVault {
     pub fn read_history_item<W: Write>(&self, id: &str, rev: &str, out: W) -> Result<u64> {
         let record = self.kept_record(id, rev)?;
         let dek = self.unwrap_dek(id, &record)?;
-        let f = fs::File::open(self.kept_content(id, &record, "data")?)?;
-        Ok(stream::decrypt(&dek, &self.item_aad(id, "data"), f, out)?)
+        self.read_content(
+            id,
+            &record,
+            &dek,
+            &self.kept_content(id, &record, "data")?,
+            out,
+        )
     }
 
     /// Make a kept version the current one: a new version with its name, tags (those
@@ -313,15 +318,23 @@ impl OpenVault {
             } else {
                 None
             };
-            self.keep_content(id)?;
-            // Same item key, same sealed bytes: copied, not decrypted.
+            // Same item key, same sealed bytes: copied, not decrypted, but checked.
             let to = self.new_path(id, "data")?;
             let tmp = to.with_extension("data.tmp");
             fs::copy(&data, &tmp)?;
             fs::File::open(&tmp)?.sync_all()?;
+            if !old.data_hash.is_empty() {
+                let is = crate::items::file_sha256_hex(&tmp)?;
+                crate::items::check_hash(&old.data_hash, || is)?;
+            }
+            let thumb = thumb.map(fs::read).transpose()?;
+            if let Some(t) = &thumb {
+                crate::items::check_hash(&old.thumb_hash, || crate::items::sha256_hex(t))?;
+            }
+            self.keep_content(id)?;
             fs::rename(&tmp, &to)?;
             match thumb {
-                Some(t) => crate::vault::write_atomic(&self.new_path(id, "thumb")?, &fs::read(t)?)?,
+                Some(t) => crate::vault::write_atomic(&self.new_path(id, "thumb")?, &t)?,
                 None => crate::vault::remove_if_exists(&self.path(id, "thumb")?)?,
             }
             record.size_bytes = old.size_bytes;
