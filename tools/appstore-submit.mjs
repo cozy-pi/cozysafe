@@ -195,6 +195,22 @@ if (version) {
       console.log(`${write ? '✓ copied' : '  would copy'} App Review Information from the iPhone version`);
     }
   }
+  // The Mac's notes say what network.server is for (App Review asked, 2026-12-11).
+  if (PLATFORM === 'MAC_OS') {
+    const extra = readFileSync('store/review-notes-mac.txt', 'utf8').trim();
+    const detail = (await api('GET', `/appStoreVersions/${version.id}/appStoreReviewDetail`).catch(() => null))?.data;
+    const notes = detail?.attributes.notes ?? '';
+    if (!detail) {
+      console.log('  No App Review Information yet: the Mac note goes in with the next write');
+    } else if (notes.includes(extra)) {
+      console.log('  App Review notes already have the Mac note');
+    } else {
+      const all = `${extra}\n\n${notes}`.trim();
+      if (all.length > 4000) throw new Error(`App Review notes would be ${all.length} characters (4000 at most)`);
+      if (write) await api('PATCH', `/appStoreReviewDetails/${detail.id}`, { data: { type: 'appStoreReviewDetails', id: detail.id, attributes: { notes: all } } });
+      console.log(`${write ? '✓' : '  would put'} the Mac note in the App Review notes (${all.length} characters)`);
+    }
+  }
 } else {
   console.log(`Would write What's New in ${Object.keys(whatsNew).length} languages`);
 }
