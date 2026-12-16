@@ -26,6 +26,7 @@ use std::io::{Read, Write};
 use std::path::PathBuf;
 
 use cs_crypto::{stream, wrap, Key};
+use zeroize::Zeroizing;
 
 use crate::format::Summary;
 use crate::vault::{write_atomic, OpenVault};
@@ -794,14 +795,14 @@ impl OpenVault {
     }
 
     /// The decrypted preview, if the item has one.
-    pub fn read_thumbnail(&self, id: &str) -> Result<Option<Vec<u8>>> {
+    pub fn read_thumbnail(&self, id: &str) -> Result<Option<Zeroizing<Vec<u8>>>> {
         let (record, dek) = self.record_and_key(id)?;
         if !record.has_thumbnail {
             return Ok(None);
         }
         let sealed = fs::read(self.read_path(id, "thumb")?)?;
         let plain = wrap::open(&dek, &sealed, &self.item_aad(id, "thumb"))?;
-        Ok(Some(plain.to_vec()))
+        Ok(Some(plain))
     }
 
     /// Remove an item. The metadata goes first, so a crash midway never shows half an item.
@@ -1037,7 +1038,7 @@ mod tests {
         let mut out = Vec::new();
         v.read_item(&a.id, &mut out).unwrap();
         assert_eq!(out, big);
-        assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap(), b"thumb");
+        assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap()[..], b"thumb"[..]);
 
         v.delete_item(&a.id).unwrap();
         assert_eq!(v.items().unwrap().len(), 1);
@@ -1249,10 +1250,7 @@ mod tests {
         let mut out = Vec::new();
         r.read_item(&a.id, &mut out).unwrap();
         assert_eq!(out, b"first");
-        assert_eq!(
-            r.read_thumbnail(&a.id).unwrap().as_deref(),
-            Some(&b"thumb"[..])
-        );
+        assert_eq!(r.read_thumbnail(&a.id).unwrap().unwrap()[..], b"thumb"[..]);
         // A write through it fails, and the index is as it was.
         assert!(r.add_item(photo(b"second", 2)).is_err());
         assert_eq!(v.items().unwrap().len(), 1);
@@ -1384,7 +1382,10 @@ mod tests {
             (get(&real.id).size_bytes, get(&real.id).duration_ms),
             (42, Some(5))
         );
-        assert_eq!(v.read_thumbnail(&real.id).unwrap().unwrap(), b"thumb");
+        assert_eq!(
+            v.read_thumbnail(&real.id).unwrap().unwrap()[..],
+            b"thumb"[..]
+        );
         // Rewritten in format 2 when it changes.
         v.rename_item(&real.id, "IMG2.jpg").unwrap();
         let sealed = fs::read(v.path(&real.id, "meta").unwrap()).unwrap();
@@ -1562,7 +1563,7 @@ mod tests {
             let mut out = Vec::new();
             v.read_item(&m.id, &mut out).unwrap();
             assert_eq!(out, format!("photo {i}").as_bytes());
-            assert_eq!(v.read_thumbnail(&m.id).unwrap().unwrap(), b"thumb");
+            assert_eq!(v.read_thumbnail(&m.id).unwrap().unwrap()[..], b"thumb"[..]);
         }
         v.delete_item(&items[0].id).unwrap();
         assert!(!files_of(&v)

@@ -50,7 +50,8 @@ flowchart TD
   computers. The vault identity keys and adding a new device on the Wi-Fi are hybrid
   (classical and post-quantum together). What is left: the TLS to Google (see
   [Post-quantum status](#post-quantum-status)).
-- **Pure Rust core**, no `unsafe`, keys wiped from memory when dropped (`zeroize`).
+- **Pure Rust core**, no `unsafe`, keys and the decrypted chunks of a file wiped from
+  memory when dropped (`zeroize`), keys compared in constant time (`subtle`).
   Memory is not locked, so keys may be paged out.
 
 ## 1. Primitives
