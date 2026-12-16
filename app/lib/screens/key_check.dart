@@ -81,7 +81,7 @@ class _KeyCheckScreenState extends State<KeyCheckScreen> with VaultLockAware {
         // An Argon2id run, as when opening.
         _passwordOk = await rust.checkPassword(dir: widget.libraryDir, password: _password.text);
         if (_passwordOk == true) {
-          await PinStore.resetPasswordFails();
+          await PinStore.openVaultProved();
         } else {
           await PinStore.addPasswordFail();
         }
