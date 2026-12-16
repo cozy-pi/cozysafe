@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """The Top secret core builds from copies kept in third_party/rust/, never from the internet.
 
-  tools/check-vendor            check (CI, every build; reads the crates.io index for the
+  tools/check-vendor            check (ci.yml, so every release too; reads the crates.io index for the
                                 dependency graph, downloads no crate)
   tools/check-vendor --update   after a reviewed change to third_party/rust/: rewrite
                                 third_party/rust/RECORD and the [patch.crates-io] blocks
 
 Each third_party/rust/<name>-<version>/ is a crate exactly as published on crates.io
 (`cargo vendor`): its .cargo-checksum.json holds the sha256 of every file and of the
-published .crate. The check fails, naming the file, when:
+published .crate. That list is kept here too, so this check catches a slip, not someone who
+rewrites a file together with its list: tools/vendor-watch compares the same files with the
+.crate downloaded from crates.io (security.yml). This check fails, naming the file, when:
 
 1. a file differs from its recorded sha256, is missing, or was added;
 2. RECORD (name, version, sha256 of the .crate on crates.io) disagrees with the copies;
@@ -17,7 +19,7 @@ published .crate. The check fails, naming the file, when:
 4. a crate reaches the Top secret core (cs-crypto, SQLite and their dependencies, for every
    platform the app ships on) without being one of the copies, or a copy is unused.
 
-The weekly job (tools/vendor-watch) compares RECORD with crates.io and RustSec.
+tools/vendor-watch (weekly, and in security.yml) also compares RECORD with crates.io and RustSec.
 See docs/supply-chain.md, "Top secret means top secret".
 """
 
