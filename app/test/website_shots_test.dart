@@ -217,6 +217,19 @@ Future<void> _loadFonts() async {
   await (FontLoader('MaterialSymbolsRounded')..addFont(bytes(File('assets/fonts/MaterialSymbolsRounded.ttf')))).load();
 }
 
+/// Waits until every picture on screen is drawn: a slow machine (CI) took the Library with
+/// empty squares (1.1.8). A picture still missing after 30 seconds fails the run.
+Future<void> _photosDrawn(WidgetTester t) async {
+  bool missing() =>
+      find.byType(RawImage).evaluate().any((e) => (e.widget as RawImage).image == null) ||
+      find.byType(PrivateThumb).evaluate().any((e) => find.descendant(of: find.byWidget(e.widget), matching: find.byType(RawImage)).evaluate().isEmpty);
+  for (var i = 0; missing(); i++) {
+    if (i == 600) fail('A picture on screen was never drawn');
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await t.pump(const Duration(milliseconds: 50));
+  }
+}
+
 void main() {
   setUpAll(() async {
     RustLib.initMock(api: _Fake());
@@ -363,6 +376,7 @@ void main() {
                   await t.pump(const Duration(milliseconds: 100));
                 }
               }
+              await _photosDrawn(t);
               await expectLater(find.byType(MaterialApp), matchesGoldenFile('${_store ? 'store_raw' : 'website'}/$device-$name-$lang-${b.name}.png'));
               await t.pump(const Duration(seconds: 2));
             } finally {
