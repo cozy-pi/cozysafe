@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Geben Sie diesen Code auf Ihrem anderen Gerät ein",
   "addCodeSearching": "Suche nach Ihrem anderen Gerät in diesem WLAN…",
   "addCodeEnterTitle": "Code vom neuen Gerät eingeben",
+  "addCodeEnterBackTitle": "Code vom alten Gerät eingeben",
   "addCodeWrong": "Der Code stimmt nicht",
   "addCodeWrongLead": "Die Verbindung ist geschlossen. Beginnen Sie auf beiden Geräten von vorn.",
   "addPasswordWrong": "Falsches Passwort",

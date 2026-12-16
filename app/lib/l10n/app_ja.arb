@@ -700,6 +700,7 @@
   "addCodeShowTitle": "このコードをもう一方のデバイスで入力",
   "addCodeSearching": "このWi-Fiでもう一方のデバイスを探しています…",
   "addCodeEnterTitle": "新しいデバイスに表示されたコードを入力",
+  "addCodeEnterBackTitle": "以前の端末に表示されたコードを入力",
   "addCodeWrong": "コードが一致しません",
   "addCodeWrongLead": "接続を閉じました。両方の端末で最初からやり直してください。",
   "addPasswordWrong": "パスワードが違います",

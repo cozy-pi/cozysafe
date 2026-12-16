@@ -700,6 +700,7 @@
   "addCodeShowTitle": "在另一台设备上输入此代码",
   "addCodeSearching": "正在此 Wi-Fi 上查找你的另一台设备…",
   "addCodeEnterTitle": "输入新设备上显示的代码",
+  "addCodeEnterBackTitle": "输入旧设备上显示的代码",
   "addCodeWrong": "代码不匹配",
   "addCodeWrongLead": "连接已关闭。请在两台设备上重新开始。",
   "addPasswordWrong": "密码错误",

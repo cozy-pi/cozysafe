@@ -16,12 +16,18 @@ import 'progress.dart' show SyncLink;
 /// compares them itself and never sends them, so it knows the new device is the one in
 /// the person's hands: a device on the Wi-Fi that got there first shows its code to no
 /// one. Someone in the middle holds two different keys, so the digits the new device
-/// shows are not the ones the old device works out, however often they are typed. A
+/// shows are not the ones the old device works out, however often they are typed. Once
+/// they matched, the old device shows 4 digits of the same key and the person types them
+/// on the new one, before it asks for the vault password: a device that answered in the
+/// old one's place cannot make the old one show them. A
 /// wrong code ends the try; three wrong codes, or three wrong passwords, end the session
 /// (owner 2026-11-01: a typo should not mean starting again).
 
 /// How many digits the code has, and how it is shown: "1234 - 5678".
 const addCodeDigits = 8;
+
+/// How many the old device shows back ("1234").
+const addBackDigits = 4;
 
 String addCodeText(String digits) =>
     digits.length == addCodeDigits ? '${digits.substring(0, 4)} - ${digits.substring(4)}' : digits;
@@ -113,7 +119,8 @@ class _AddCodeSearchingState extends State<AddCodeSearching> {
   }
 }
 
-/// The new device once it found the old one: the code to type there.
+/// A code to type on the other device: the new one's 8 digits once it found the old one,
+/// then the 4 the old one shows back.
 class AddCodeShown extends StatelessWidget {
   const AddCodeShown({super.key, required this.code});
   final String code;
@@ -144,13 +151,14 @@ class AddCodeShown extends StatelessWidget {
   }
 }
 
-/// The old device once a new one connected: the 8 digits that one shows, typed.
-/// [onCode] gets the digits alone.
+/// The digits the other device shows, typed: the new one's 8 on the old device, then the
+/// old one's 4 on the new device ([back]). [onCode] gets the digits alone.
 class AddCodeEntry extends StatefulWidget {
-  const AddCodeEntry({super.key, required this.onCode, this.left});
+  const AddCodeEntry({super.key, required this.onCode, this.left, this.back = false});
   final ValueChanged<String> onCode;
   /// After a wrong code: how many tries are left.
   final int? left;
+  final bool back;
 
   @override
   State<AddCodeEntry> createState() => _AddCodeEntryState();
@@ -168,7 +176,8 @@ class _AddCodeEntryState extends State<AddCodeEntry> {
   }
 
   String get _digits => _text.text.replaceAll(RegExp(r'\D'), '');
-  bool get _ready => _digits.length == addCodeDigits;
+  int get _length => widget.back ? addBackDigits : addCodeDigits;
+  bool get _ready => _digits.length == _length;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +189,7 @@ class _AddCodeEntryState extends State<AddCodeEntry> {
       children: [
         const SyncLink(moving: false),
         const SizedBox(height: 22),
-        Text(l.addCodeEnterTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w700, height: 1.3)),
+        Text(widget.back ? l.addCodeEnterBackTitle : l.addCodeEnterTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w700, height: 1.3)),
         const SizedBox(height: 18),
         TextField(
           key: const ValueKey('add-code-field'),
@@ -190,13 +199,13 @@ class _AddCodeEntryState extends State<AddCodeEntry> {
           enableSuggestions: false,
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
-          inputFormatters: [_CodeFormatter()],
+          inputFormatters: [_CodeFormatter(_length)],
           style: const TextStyle(fontSize: CsType.title1, fontWeight: FontWeight.w700, letterSpacing: 2, fontFeatures: [FontFeature.tabularFigures()]),
           decoration: InputDecoration(
-            hintText: '0000 - 0000',
+            hintText: widget.back ? '0000' : '0000 - 0000',
             errorText: widget.left == null ? null : l.addCodeWrongLeft(widget.left!),
           ),
-          // The 8th digit is the answer; no Next to tap (owner 2026-11-02).
+          // The last digit is the answer; no Next to tap (owner 2026-11-02).
           onChanged: (_) {
             if (_ready && !_sent) {
               _sent = true;
@@ -209,12 +218,15 @@ class _AddCodeEntryState extends State<AddCodeEntry> {
   }
 }
 
-/// Digits only, at most [addCodeDigits], shown as "1234 - 5678".
+/// Digits only, at most [length], shown as "1234 - 5678" (or "1234").
 class _CodeFormatter extends TextInputFormatter {
+  _CodeFormatter(this.length);
+  final int length;
+
   @override
   TextEditingValue formatEditUpdate(TextEditingValue old, TextEditingValue value) {
     var d = value.text.replaceAll(RegExp(r'\D'), '');
-    if (d.length > addCodeDigits) d = d.substring(0, addCodeDigits);
+    if (d.length > length) d = d.substring(0, length);
     final text = d.length > 4 ? '${d.substring(0, 4)} - ${d.substring(4)}' : d;
     return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
   }

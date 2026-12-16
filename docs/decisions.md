@@ -6,6 +6,21 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-16 — Set up a new device: the new device checks the old one too
+
+A security review: since 0.3.1 the old device checked the new one's code, but the new
+device believed any device that said it matched. Someone on the same Wi-Fi during a restore
+could answer first and be given the vault password. Built for 1.1.9:
+
+- **Once the 8 digits matched, the old device shows 4 digits; the person types them on the
+  new device**, before it asks for the password ([ADR 0003](adr/0003-sync.md) point 11).
+  Four, not eight: only the old device's own screen can give the person a code to type.
+  Considered and not taken: a "did the other device accept it?" question (tapped through)
+  and typing the password on the old device (the longest thing to type, twice).
+- Mode 12; apps up to 1.1.8 are refused on both sides, no fallback.
+- A stranger who sends a byte now and then can no longer hold a wait past Cancel or its
+  end, and a run cancelled stays cancelled when another starts.
+
 ## 2026-12-16 — Store screenshots: Library first, the blur shown, a device and a headline
 
 **Owner:** too few pictures; the important ones first, the Library above all; the blurred

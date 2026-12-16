@@ -122,7 +122,7 @@ Subkey labels in use (`kdf::subkey`):
 | `identity/v1/<vault id>` | Master Key | Identity seed. |
 | `p2p/v1/<vault id>` | Master Key | Nearby-device pairing key. Only a device holding the vault can derive it. |
 | `hello/…`, `probe/…`, `session/to-joiner/…`, `session/to-host/…`, `session/check/…`, `session/restored/…`, `restore-proof/…` | Pairing key | Nearby-device handshake, per-direction session keys, the 3-digit check number. |
-| `p2p-add/v2/key/<T>`, `p2p-add/v2/code/<T>` | X-Wing shared secret; `T` = SHA-256 of the token, public key, ciphertext and both nonces | Adding a device: session key and 8-digit code. |
+| `p2p-add/v2/key/<T>`, `p2p-add/v2/code/<T>`, `p2p-add/v2/back/<T>` | X-Wing shared secret; `T` = SHA-256 of the token, public key, ciphertext and both nonces | Adding a device: session key, the 8-digit code and the 4 digits shown back. |
 
 Source: `core/cs-crypto/src/lib.rs` (`KEY_LEN`, `SECRET_KEY_LEN`, `SALT_LEN`,
 `SecretKey::fingerprint`), `core/cs-crypto/src/kdf.rs` (`KdfParams`, `derive_root`,
@@ -306,8 +306,10 @@ prove the Master Key before any item is served. **Adding a device** that has nei
 vault nor the words uses an X-Wing exchange (ML-KEM-768 + X25519; the new device sends
 its public key and commits to a nonce first) and an 8-digit code that the new device shows
 and the person types on the old device, which compares it in constant time and reads
-nothing from the new device before it matched (mode 11, since 0.3.1; the code never
-crosses); then the password and the 24 words cross that channel ([ADR 0010](adr/0010-post-quantum-device-add.md)).
+nothing from the new device before it matched (since 0.3.1; the code never crosses). The
+old device then shows 4 digits of the same exchange, typed and compared on the new one
+(mode 12, since 1.1.9), so a device standing in for the old one is never given the
+password; then the password and the 24 words cross that channel ([ADR 0010](adr/0010-post-quantum-device-add.md)).
 
 **Share inbox.** Not built. ADR 0001 describes one; there is no inbox code.
 
@@ -415,6 +417,7 @@ Full list: [threat-model.md](threat-model.md). Rules for the app: [security.md](
 | A sync place rolling back or swapping content | `data_hash` / `thumb_hash` sealed in the record; files never overwritten. |
 | A stranger on the Wi-Fi | Cannot find or pair without a key from the vault or the 24 words; frames sealed and numbered. |
 | Someone in the middle while adding a device | Commitment + 8-digit code shown on the new device, typed and compared on the old one. |
+| A device on the Wi-Fi that stands in for the old one | The new device sends no name and no password before the 4 digits the old one shows were typed on it and matched. |
 | A device on the Wi-Fi that claims to be the new one | The old device goes on only after the code typed on it matched; the claim alone gets no password try. |
 | A crafted backup writing outside the library | Only exact library path shapes are accepted. |
 | Not covered | Malware on the device, a forced unlock, losing both the words and the password, memory attacks on an unlocked phone. |

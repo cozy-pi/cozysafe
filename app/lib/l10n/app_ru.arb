@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Введите этот код на другом устройстве",
   "addCodeSearching": "Ищем ваше другое устройство в этой сети Wi-Fi…",
   "addCodeEnterTitle": "Введите код с нового устройства",
+  "addCodeEnterBackTitle": "Введите код со старого устройства",
   "addCodeWrong": "Код не совпадает",
   "addCodeWrongLead": "Соединение закрыто. Начните заново на обоих устройствах.",
   "addPasswordWrong": "Неверный пароль",

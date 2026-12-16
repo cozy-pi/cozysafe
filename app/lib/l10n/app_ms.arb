@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Taip kod ini pada peranti anda yang lain",
   "addCodeSearching": "Mencari peranti anda yang lain pada Wi-Fi ini…",
   "addCodeEnterTitle": "Taip kod yang ditunjukkan pada peranti baharu",
+  "addCodeEnterBackTitle": "Taip kod yang ditunjukkan pada peranti lama",
   "addCodeWrong": "Kod tidak sepadan",
   "addCodeWrongLead": "Sambungan ditutup. Mulakan semula pada kedua-dua peranti.",
   "addPasswordWrong": "Kata laluan salah",

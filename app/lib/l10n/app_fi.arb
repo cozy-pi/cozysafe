@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Kirjoita tämä koodi toiselle laitteellesi",
   "addCodeSearching": "Etsitään toista laitettasi tästä Wi-Fi-verkosta…",
   "addCodeEnterTitle": "Kirjoita uudella laitteella näkyvä koodi",
+  "addCodeEnterBackTitle": "Kirjoita vanhalla laitteella näkyvä koodi",
   "addCodeWrong": "Koodi ei täsmää",
   "addCodeWrongLead": "Yhteys on suljettu. Aloita alusta molemmilla laitteilla.",
   "addPasswordWrong": "Väärä salasana",

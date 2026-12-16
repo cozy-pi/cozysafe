@@ -791,13 +791,15 @@ class _SyncProgressState extends State<SyncProgress>
             ],
           ),
         sync.SyncStep.askPassword => _passwordCard(l, c, wrong: e.check > 0, left: e.check),
-        // Adding a device by its code (ADR 0003, point 11): shown on the new device,
-        // typed on the old one, which is the one that compares it.
+        // Adding a device by its codes (ADR 0003, point 11): the new device's typed on
+        // the old one, then the old one's typed on the new one; each compares what is
+        // typed on it.
         sync.SyncStep.addCode => AddCodeShown(code: e.name),
         sync.SyncStep.askCode => KeyedSubtree(
             key: ValueKey('add-code-try-${e.check}'),
             child: AddCodeEntry(
               left: e.check < 3 ? e.check : null,
+              back: widget.restoring,
               onCode: (c) => sync.p2PAddCode(code: c),
             ),
           ),

@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Escribe este código en tu otro dispositivo",
   "addCodeSearching": "Buscando tu otro dispositivo en esta Wi-Fi…",
   "addCodeEnterTitle": "Escribe el código que muestra el nuevo dispositivo",
+  "addCodeEnterBackTitle": "Escribe el código que muestra el dispositivo antiguo",
   "addCodeWrong": "El código no coincide",
   "addCodeWrongLead": "La conexión está cerrada. Empieza de nuevo en ambos dispositivos.",
   "addPasswordWrong": "Contraseña incorrecta",

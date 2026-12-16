@@ -700,6 +700,7 @@
   "addCodeShowTitle": "اكتب هذا الرمز على جهازك الآخر",
   "addCodeSearching": "جارٍ البحث عن جهازك الآخر على شبكة Wi-Fi هذه…",
   "addCodeEnterTitle": "اكتب الرمز المعروض على الجهاز الجديد",
+  "addCodeEnterBackTitle": "اكتب الرمز المعروض على الجهاز القديم",
   "addCodeWrong": "الرمز غير مطابق",
   "addCodeWrongLead": "أُغلق الاتصال. ابدأ من جديد على الجهازين.",
   "addPasswordWrong": "كلمة السر خاطئة",

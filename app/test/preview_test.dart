@@ -1923,6 +1923,13 @@ void main() {
     InvitePage.debugSeconds = 107;
     InvitePage.debugEvents = Stream.value(_named(SyncStep.askCode, '', 2));
   });
+  _screen('add-code-back-shown', 'Máy cũ · mã 8 số đã khớp: hiện 4 số để gõ lại trên máy mới', invite,
+      change: 'MỚI: máy cũ hiện mã 4 số sau khi mã 8 số khớp', marks: [() => find.byKey(const ValueKey('add-code-digits'))], setup: () {
+    InvitePage.debugSeconds = 107;
+    InvitePage.debugEvents = Stream.value(_named(SyncStep.addCode, '4821', 0));
+  });
+  _screen('add-code-back-entry', 'Máy mới · gõ 4 số máy cũ đang hiện, rồi mới tới mật khẩu két', () => added([_named(SyncStep.askCode, '', 3)]),
+      change: 'MỚI: máy mới hỏi mã 4 số của máy cũ trước khi hỏi mật khẩu', marks: [() => find.byKey(const ValueKey('add-code-field'))]);
   _screen('add-code-closed', 'Máy cũ · gõ sai mã 3 lần: mã không khớp, đóng kết nối', invite,
       setup: () {
     InvitePage.debugSeconds = 107;

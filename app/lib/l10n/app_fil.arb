@@ -700,6 +700,7 @@
   "addCodeShowTitle": "I-type ang code na ito sa iyong ibang device",
   "addCodeSearching": "Hinahanap ang iyong ibang device sa Wi-Fi na ito…",
   "addCodeEnterTitle": "I-type ang code na ipinapakita sa bagong device",
+  "addCodeEnterBackTitle": "I-type ang code na ipinapakita sa lumang device",
   "addCodeWrong": "Hindi tugma ang code",
   "addCodeWrongLead": "Sarado na ang koneksyon. Magsimula ulit sa dalawang device.",
   "addPasswordWrong": "Maling password",

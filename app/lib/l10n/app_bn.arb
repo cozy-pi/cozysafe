@@ -700,6 +700,7 @@
   "addCodeShowTitle": "এই কোডটি আপনার অন্য ডিভাইসে লিখুন",
   "addCodeSearching": "এই Wi-Fi-তে আপনার অন্য ডিভাইসটি খোঁজা হচ্ছে…",
   "addCodeEnterTitle": "নতুন ডিভাইসে দেখানো কোডটি লিখুন",
+  "addCodeEnterBackTitle": "পুরোনো ডিভাইসে দেখানো কোডটি লিখুন",
   "addCodeWrong": "কোডটি মিলছে না",
   "addCodeWrongLead": "সংযোগ বন্ধ হয়ে গেছে। দুটি ডিভাইসেই আবার শুরু করুন।",
   "addPasswordWrong": "পাসওয়ার্ড ভুল",

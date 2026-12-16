@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Írja be ezt a kódot a másik eszközén",
   "addCodeSearching": "A másik eszköz keresése ezen a Wi-Fi-n…",
   "addCodeEnterTitle": "Írja be az új eszközön látható kódot",
+  "addCodeEnterBackTitle": "Írja be a régi eszközön látható kódot",
   "addCodeWrong": "A kód nem egyezik",
   "addCodeWrongLead": "A kapcsolat megszakadt. Kezdje újra mindkét eszközön.",
   "addPasswordWrong": "Hibás jelszó",

@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Napíšte tento kód na druhom zariadení",
   "addCodeSearching": "Hľadá sa vaše druhé zariadenie v tejto sieti Wi-Fi…",
   "addCodeEnterTitle": "Napíšte kód zobrazený na novom zariadení",
+  "addCodeEnterBackTitle": "Napíšte kód zobrazený na starom zariadení",
   "addCodeWrong": "Kód sa nezhoduje",
   "addCodeWrongLead": "Pripojenie je ukončené. Začnite znova na oboch zariadeniach.",
   "addPasswordWrong": "Nesprávne heslo",

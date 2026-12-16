@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Typ deze code op je andere apparaat",
   "addCodeSearching": "Je andere apparaat zoeken op deze wifi…",
   "addCodeEnterTitle": "Typ de code die op het nieuwe apparaat staat",
+  "addCodeEnterBackTitle": "Typ de code die op het oude apparaat staat",
   "addCodeWrong": "De code klopt niet",
   "addCodeWrongLead": "De verbinding is gesloten. Begin op beide apparaten opnieuw.",
   "addPasswordWrong": "Verkeerd wachtwoord",

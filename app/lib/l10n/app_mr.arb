@@ -700,6 +700,7 @@
   "addCodeShowTitle": "हा कोड तुमच्या दुसऱ्या डिव्हाइसवर टाइप करा",
   "addCodeSearching": "या Wi-Fi वर तुमचे दुसरे डिव्हाइस शोधत आहे…",
   "addCodeEnterTitle": "नवीन डिव्हाइसवर दिसणारा कोड टाइप करा",
+  "addCodeEnterBackTitle": "जुन्या डिव्हाइसवर दिसणारा कोड टाइप करा",
   "addCodeWrong": "कोड जुळत नाही",
   "addCodeWrongLead": "कनेक्शन बंद झाले. दोन्ही डिव्हाइसवर पुन्हा सुरुवात करा.",
   "addPasswordWrong": "चुकीचा पासवर्ड",

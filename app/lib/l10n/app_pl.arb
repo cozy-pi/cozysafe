@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Wpisz ten kod na drugim urządzeniu",
   "addCodeSearching": "Szukam twojego drugiego urządzenia w tej sieci Wi-Fi…",
   "addCodeEnterTitle": "Wpisz kod pokazany na nowym urządzeniu",
+  "addCodeEnterBackTitle": "Wpisz kod pokazany na starym urządzeniu",
   "addCodeWrong": "Kod się nie zgadza",
   "addCodeWrongLead": "Połączenie zostało zamknięte. Zacznij od nowa na obu urządzeniach.",
   "addPasswordWrong": "Złe hasło",

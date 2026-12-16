@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Skriv inn denne koden på den andre enheten din",
   "addCodeSearching": "Ser etter den andre enheten din på dette Wi-Fi-nettet …",
   "addCodeEnterTitle": "Skriv inn koden som vises på den nye enheten",
+  "addCodeEnterBackTitle": "Skriv inn koden som vises på den gamle enheten",
   "addCodeWrong": "Koden stemmer ikke",
   "addCodeWrongLead": "Tilkoblingen er lukket. Start på nytt på begge enhetene.",
   "addPasswordWrong": "Feil passord",

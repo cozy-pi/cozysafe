@@ -84,20 +84,22 @@ pub enum SyncStep {
     Rejected,
     /// Host only, not the end: a device has just connected and is proving the vault.
     Knock,
-    /// Adding a device, not the end: the code typed here matched the new device's
-    /// (`name`), whose person types the vault password next. Cancel with [`p2p_cancel`].
+    /// Adding a device, not the end: both codes matched; the new device's (`name`) person
+    /// types the vault password next. Cancel with [`p2p_cancel`].
     Invited,
     /// Being added, not the end: type the vault password and give it with
     /// [`p2p_invite_password`]; `check` is the tries left after a wrong one (0 at first).
     AskPassword,
-    /// Being added, not the end: the old device was found; show the 8 digits in `name`
-    /// for the person to type on it (ADR 0003, point 11).
+    /// Show the digits in `name` for the person to type on the other device (ADR 0003,
+    /// point 11), not the end. Being added: 8, once the old device was found. Adding a
+    /// device: 4, once the new device's 8 were typed here and matched.
     AddCode,
-    /// Adding a device, not the end: a new device connected; type the 8 digits it shows
-    /// and give them with [`p2p_add_code`]; `check` is the tries left (3 at first).
+    /// Type the digits the other device shows and give them with [`p2p_add_code`], not
+    /// the end; `check` is the tries left (3 at first). Adding a device: the new one's 8,
+    /// once it connected. Being added: the old one's 4, once it took the 8.
     AskCode,
-    /// Adding a device ended, on either device: the code was typed wrong three times on
-    /// the old one (or someone was in the middle). Nothing crossed.
+    /// Adding a device ended, on either device: a code was typed wrong three times (or
+    /// someone was in the middle, or in the other device's place). Nothing crossed.
     AddWrongCode,
     /// Being added: two devices on this Wi-Fi are adding one; close one of them.
     AddSeveral,
@@ -216,8 +218,28 @@ pub struct Hosting {
 
 /// The sealed copy the waiting host serves, removed when the session ends.
 static MIRROR: Mutex<Option<PathBuf>> = Mutex::new(None);
-/// Set by Cancel.
-static STOP: AtomicBool = AtomicBool::new(false);
+/// What Cancel sets for one run. Each run has its own, so a run cancelled stays cancelled
+/// when the next one starts (one flag for all was cleared by that start, and the run
+/// before it, still on its way out, went on waiting with the vault held).
+type Stop = std::sync::Arc<AtomicBool>;
+static RUNS: Mutex<Vec<std::sync::Weak<AtomicBool>>> = Mutex::new(Vec::new());
+
+/// The flag of a run starting now.
+fn new_run() -> Stop {
+    let stop = Stop::default();
+    let mut runs = RUNS.lock().unwrap_or_else(|p| p.into_inner());
+    runs.retain(|r| r.strong_count() > 0);
+    runs.push(std::sync::Arc::downgrade(&stop));
+    stop
+}
+
+/// Cancel: every run under way stops.
+fn stop_runs() {
+    let mut runs = RUNS.lock().unwrap_or_else(|p| p.into_inner());
+    for run in runs.drain(..).filter_map(|r| r.upgrade()) {
+        run.store(true, Ordering::Relaxed);
+    }
+}
 /// Files a join moved into place in Drive (no screen of its own shows progress), told
 /// with the result of the sync that follows it.
 static JOIN_MOVED: AtomicU32 = AtomicU32::new(0);
@@ -265,10 +287,10 @@ fn setup_event(s: DriveSetup) -> SyncEvent {
     }
 }
 
-fn failure(e: cs_vault::Error) -> SyncEvent {
+fn failure(e: cs_vault::Error, stop: &AtomicBool) -> SyncEvent {
     let code = error_code(&e);
     let kind = match e {
-        _ if STOP.load(Ordering::Relaxed) => SyncStep::Cancelled,
+        _ if stop.load(Ordering::Relaxed) => SyncStep::Cancelled,
         cs_vault::Error::Corrupt("p2p code expired") => SyncStep::Expired,
         cs_vault::Error::Corrupt("p2p cancelled") => SyncStep::Cancelled,
         cs_vault::Error::Corrupt("p2p peer cancelled") => SyncStep::PeerCancelled,
@@ -355,7 +377,7 @@ impl p2p::Access for Held<'_> {
 }
 
 /// The device waiting now, from [`p2p_wait_start`] to [`p2p_wait_run`].
-static PENDING: Mutex<Option<p2p::Waiting>> = Mutex::new(None);
+static PENDING: Mutex<Option<(p2p::Waiting, Stop)>> = Mutex::new(None);
 
 /// The person allowed looking for their other device on the Wi-Fi where this device has
 /// `ip`. Copies the vault, sealed, into `mirror` (a private folder, emptied first) and
@@ -364,7 +386,7 @@ static PENDING: Mutex<Option<p2p::Waiting>> = Mutex::new(None);
 /// restoring with the 24 words may ask to join; the person allows it or not
 /// ([`SyncStep::AskRestore`]), and it gets the lock only until it proves the Master Key.
 pub fn p2p_wait_start(ip: String, mirror: String, name: String) -> Result<Hosting, VaultError> {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     let permit = Permit::listen_on(&ip).ok_or(VaultError::Storage)?;
     let dir = Path::new(&mirror);
     let _ = std::fs::remove_dir_all(dir);
@@ -379,17 +401,18 @@ pub fn p2p_wait_start(ip: String, mirror: String, name: String) -> Result<Hostin
         findable: waiting.findable(),
         seconds: p2p::WAIT_LIFETIME.as_secs() as u32,
     };
-    *PENDING.lock().unwrap_or_else(|p| p.into_inner()) = Some(waiting);
+    *PENDING.lock().unwrap_or_else(|p| p.into_inner()) = Some((waiting, stop));
     Ok(shown)
 }
 
 /// "Set up a new device" (ADR 0003, point 11): like [`p2p_wait_start`], but this device
 /// waits for a new device alone and answers nothing else. When one connects, it shows a
-/// code and this device asks for it ([`SyncStep::AskCode`]) and compares it here; then
-/// the vault password is typed there, and only both right make this device send the 24
+/// code and this device asks for it ([`SyncStep::AskCode`]) and compares it here, then
+/// shows one to type there ([`SyncStep::AddCode`]); then the vault password is typed
+/// there, and only all of it right makes this device send the 24
 /// words ([`p2p_wait_run`] runs it). Returns the seconds it waits.
 pub fn p2p_add_start(ip: String, mirror: String, name: String) -> Result<u32, VaultError> {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     *ADD_CODE.lock().unwrap_or_else(|p| p.into_inner()) = None;
     let permit = Permit::listen_on(&ip).ok_or(VaultError::Storage)?;
     let dir = Path::new(&mirror);
@@ -399,7 +422,7 @@ pub fn p2p_add_start(ip: String, mirror: String, name: String) -> Result<u32, Va
     let prepared = with_open(|v| Ok(p2p::host_add(v, &secret, &name, dir)?))?;
     *MIRROR.lock().unwrap_or_else(|p| p.into_inner()) = Some(dir.to_path_buf());
     let waiting = p2p::wait(prepared, permit, p2p::PORT)?;
-    *PENDING.lock().unwrap_or_else(|p| p.into_inner()) = Some(waiting);
+    *PENDING.lock().unwrap_or_else(|p| p.into_inner()) = Some((waiting, stop));
     Ok(p2p::ADD_LIFETIME.as_secs() as u32)
 }
 
@@ -437,6 +460,7 @@ fn picked() -> Option<p2p::Token> {
 /// other device saying no (`gone`) is no.
 fn ask(
     sink: &StreamSink<SyncEvent>,
+    stop: &AtomicBool,
     event: SyncEvent,
     limit: Duration,
     gone: &dyn Fn() -> bool,
@@ -449,7 +473,7 @@ fn ask(
         if let Some(a) = answer.take() {
             return a;
         }
-        if STOP.load(Ordering::Relaxed) || Instant::now() > until || gone() {
+        if stop.load(Ordering::Relaxed) || Instant::now() > until || gone() {
             return false;
         }
         answer = ANSWERED
@@ -482,6 +506,7 @@ fn named(kind: SyncStep, name: &str, check: u16) -> SyncEvent {
 /// name, once known, goes to the log.
 fn with_ask<T>(
     sink: &StreamSink<SyncEvent>,
+    stop: &AtomicBool,
     peer: &Mutex<String>,
     invited: bool,
     password: &dyn Fn(&str) -> bool,
@@ -492,6 +517,7 @@ fn with_ask<T>(
         remember(name);
         ask(
             sink,
+            stop,
             named(SyncStep::Confirm, name, check),
             p2p::CONFIRM_WAIT,
             gone,
@@ -508,6 +534,7 @@ fn with_ask<T>(
         }
         ask(
             sink,
+            stop,
             named(SyncStep::AskRestore, name, check),
             p2p::ALLOW_WAIT,
             &|| false,
@@ -527,7 +554,10 @@ fn with_ask<T>(
         confirm: &confirm,
         allow: &allow,
         password,
-        code: &|left, gone| typed_code(sink, left, gone),
+        code: &|left, gone| typed_code(sink, stop, left, gone),
+        back: &|digits| {
+            let _ = sink.add(named(SyncStep::AddCode, digits, 0));
+        },
         progress: &|p| {
             let _ = sink.add(progress_event(p));
         },
@@ -546,7 +576,7 @@ pub fn p2p_wait_run(ip: String, sink: StreamSink<SyncEvent>) {
     let event = match (waiting, &hold) {
         (None, _) => step(SyncStep::Expired),
         (Some(_), None) => step(SyncStep::Locked),
-        (Some(w), Some(h)) => {
+        (Some((w, stop)), Some(h)) => {
             let invited = w.adding();
             // An invited device's password: does it open this very vault (ADR 0003, 11)?
             let opens = |pw: &str| {
@@ -557,15 +587,15 @@ pub fn p2p_wait_run(ip: String, sink: StreamSink<SyncEvent>) {
                 });
                 yes
             };
-            let paired = with_ask(&sink, &peer, invited, &opens, |a| {
-                w.run(&Held(h), &|| Permit::scan_on(&ip), a, &STOP)
+            let paired = with_ask(&sink, &stop, &peer, invited, &opens, |a| {
+                w.run(&Held(h), &|| Permit::scan_on(&ip), a, &stop)
             });
             match paired {
                 Ok(p) => {
                     *peer.lock().unwrap_or_else(|p| p.into_inner()) = p.name.clone();
                     report(p.report)
                 }
-                Err(e) => failure(e),
+                Err(e) => failure(e, &stop),
             }
         }
     };
@@ -588,7 +618,7 @@ pub fn p2p_code_address(code: String) -> Option<String> {
 /// The person allowed connecting to the device whose QR they scanned (`name`: this
 /// device's). Both people then say Sync, as when the devices find each other.
 pub fn p2p_join(code: String, name: String, sink: StreamSink<SyncEvent>) {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     let Some(c) = PairCode::parse(&code) else {
         let _ = sink.add(step(SyncStep::Failed));
         return;
@@ -598,15 +628,15 @@ pub fn p2p_join(code: String, name: String, sink: StreamSink<SyncEvent>) {
         return;
     };
     let peer = Mutex::new(String::new());
-    let joined = with_ask(&sink, &peer, false, &|_| false, |a| {
-        p2p::join_code(&Held(&hold), Permit::connect_for(&c), &c, &name, a, &STOP)
+    let joined = with_ask(&sink, &stop, &peer, false, &|_| false, |a| {
+        p2p::join_code(&Held(&hold), Permit::connect_for(&c), &c, &name, a, &stop)
     });
     let event = match joined {
         Ok(p) => {
             *peer.lock().unwrap_or_else(|p| p.into_inner()) = p.name.clone();
             report(p.report)
         }
-        Err(e) => failure(e),
+        Err(e) => failure(e, &stop),
     };
     let name = peer.into_inner().unwrap_or_else(|p| p.into_inner());
     log_event(Some(&hold), "nearby", Some(&name), &event);
@@ -620,6 +650,7 @@ fn restored(
     key: cs_crypto::SecretKey,
     password: &str,
     r: cs_vault::Result<bool>,
+    stop: &AtomicBool,
 ) -> SyncEvent {
     match r {
         // Opened the usual way, from this device's folder with the two secrets.
@@ -635,7 +666,7 @@ fn restored(
         }
         Ok(false) => step(SyncStep::WrongPassword),
         Err(cs_vault::Error::WrongSecretKey) => step(SyncStep::WrongWords),
-        Err(e) => failure(e),
+        Err(e) => failure(e, stop),
     }
 }
 
@@ -652,7 +683,7 @@ pub fn p2p_restore_nearby(
     name: String,
     sink: StreamSink<SyncEvent>,
 ) {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     *PICK.lock().unwrap_or_else(|p| p.into_inner()) = None;
     let password = zeroize::Zeroizing::new(password);
     let words = zeroize::Zeroizing::new(words);
@@ -690,9 +721,9 @@ pub fn p2p_restore_nearby(
         &password,
         &name,
         &ask,
-        &STOP,
+        &stop,
     );
-    let event = restored(dir, key, &password, r);
+    let event = restored(dir, key, &password, r, &stop);
     // Half a restore (lock opened, items cut short) is still a vault here; the next sync
     // goes on. Nothing is left when the words or password were wrong.
     let name = peer.into_inner().unwrap_or_else(|p| p.into_inner());
@@ -710,7 +741,7 @@ pub fn p2p_restore(
     name: String,
     sink: StreamSink<SyncEvent>,
 ) {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     let password = zeroize::Zeroizing::new(password);
     let words = zeroize::Zeroizing::new(words);
     let (Some(c), Some(key)) = (
@@ -744,7 +775,7 @@ pub fn p2p_restore(
             let _ = sink.add(progress_event(p));
         },
     );
-    let event = restored(dir, key, &password, r);
+    let event = restored(dir, key, &password, r, &stop);
     let name = peer.into_inner().unwrap_or_else(|p| p.into_inner());
     log_event(None, "restore", Some(&name), &event);
     let _ = sink.add(event);
@@ -760,11 +791,12 @@ static INVITE_KEY: Mutex<Option<zeroize::Zeroizing<Vec<u8>>>> = Mutex::new(None)
 static ADD_CODE: Mutex<Option<Option<String>>> = Mutex::new(None);
 static ADD_TYPED: Condvar = Condvar::new();
 
-/// The old device asks for the code the new one shows ([`SyncStep::AskCode`], `left`
-/// tries) and waits for [`p2p_add_code`]. None: the person stopped, the wait ran out, or
-/// the new device went (`gone`).
+/// Ask for the code the other device shows ([`SyncStep::AskCode`], `left` tries) and wait
+/// for [`p2p_add_code`]. None: the person stopped, the wait ran out, or the other device
+/// went (`gone`).
 fn typed_code(
     sink: &StreamSink<SyncEvent>,
+    stop: &AtomicBool,
     left: u32,
     gone: &dyn Fn() -> bool,
 ) -> Option<zeroize::Zeroizing<String>> {
@@ -779,7 +811,7 @@ fn typed_code(
         if let Some(answer) = slot.take() {
             return answer.map(zeroize::Zeroizing::new);
         }
-        if STOP.load(Ordering::Relaxed) || Instant::now() > until || gone() {
+        if stop.load(Ordering::Relaxed) || Instant::now() > until || gone() {
             return None;
         }
         slot = ADD_TYPED
@@ -789,8 +821,8 @@ fn typed_code(
     }
 }
 
-/// The answer to [`SyncStep::AskCode`] on the old device: the 8 digits typed, compared
-/// on this device and never sent.
+/// The answer to [`SyncStep::AskCode`]: the digits typed, compared on this device and
+/// never sent.
 #[flutter_rust_bridge::frb(sync)]
 pub fn p2p_add_code(code: Option<String>) {
     *ADD_CODE.lock().unwrap_or_else(|p| p.into_inner()) = Some(code);
@@ -817,11 +849,12 @@ pub fn p2p_invite_key() -> Option<Vec<u8>> {
 
 /// A new device with no vault in `dir` is added: it looks on the Wi-Fi where it has `ip`
 /// for the device adding one, shows the code for the person to type there
-/// ([`SyncStep::AddCode`]), then asks the vault password ([`SyncStep::AskPassword`]), and
-/// once the old device took both, gets the 24 words and the vault. On Done the vault is
+/// ([`SyncStep::AddCode`]), asks for the one shown back there ([`SyncStep::AskCode`]),
+/// then the vault password ([`SyncStep::AskPassword`]), and once the old device took it, gets the 24 words and the vault. On Done the vault is
 /// open here and [`p2p_invite_key`] holds the words.
 pub fn p2p_add_restore(dir: String, ip: String, name: String, sink: StreamSink<SyncEvent>) {
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
+    *ADD_CODE.lock().unwrap_or_else(|p| p.into_inner()) = None;
     *INVITE_PASSWORD.lock().unwrap_or_else(|p| p.into_inner()) = None;
     *INVITE_KEY.lock().unwrap_or_else(|p| p.into_inner()) = None;
     let Ok(dir) = super::run::library_dir(&dir) else {
@@ -840,6 +873,7 @@ pub fn p2p_add_restore(dir: String, ip: String, name: String, sink: StreamSink<S
     let code = |digits: &str| {
         let _ = sink.add(named(SyncStep::AddCode, digits, 0));
     };
+    let back = |left: u32, gone: &dyn Fn() -> bool| typed_code(&sink, &stop, left, gone);
     let password = |left: u32| {
         let mut slot = INVITE_PASSWORD.lock().unwrap_or_else(|p| p.into_inner());
         *slot = None;
@@ -861,7 +895,7 @@ pub fn p2p_add_restore(dir: String, ip: String, name: String, sink: StreamSink<S
                 *typed.lock().unwrap_or_else(|p| p.into_inner()) = pw.clone();
                 return pw;
             }
-            if STOP.load(Ordering::Relaxed) || Instant::now() > until {
+            if stop.load(Ordering::Relaxed) || Instant::now() > until {
                 return None;
             }
             slot = INVITE_TYPED
@@ -876,13 +910,14 @@ pub fn p2p_add_restore(dir: String, ip: String, name: String, sink: StreamSink<S
     };
     let ask = p2p::AddAsk {
         code: &code,
+        back: &back,
         connected: &connected,
         password: &password,
         progress: &|p| {
             let _ = sink.add(progress_event(p));
         },
     };
-    let r = p2p::restore_add(dir, &|| Permit::scan_on(&ip), &name, &ask, &STOP);
+    let r = p2p::restore_add(dir, &|| Permit::scan_on(&ip), &name, &ask, &stop);
     let event = match r {
         // Opened the usual way, from this device's folder with the two secrets.
         Ok(Some(key)) => {
@@ -917,7 +952,7 @@ pub fn p2p_add_restore(dir: String, ip: String, name: String, sink: StreamSink<S
         Ok(None) => step(SyncStep::Cancelled),
         // The password refused here ends the run on the old device's side as well.
         Err(_) if clash.load(Ordering::Relaxed) => step(SyncStep::AlreadyHere),
-        Err(e) => failure(e),
+        Err(e) => failure(e, &stop),
     };
     let name = peer.into_inner().unwrap_or_else(|p| p.into_inner());
     log_event(None, "restore", Some(&name), &event);
@@ -932,7 +967,7 @@ pub fn drive_sync(token: String, sink: StreamSink<SyncEvent>) {
     // One run with Drive at a time: a check for junk running waits for this, and this
     // for it.
     let _run = DRIVE_RUN.lock().unwrap_or_else(|p| p.into_inner());
-    STOP.store(false, Ordering::Relaxed);
+    let stop = new_run();
     let token = zeroize::Zeroizing::new(token);
     let Some(hold) = hold_for_sync() else {
         let _ = sink.add(step(SyncStep::Locked));
@@ -961,10 +996,10 @@ pub fn drive_sync(token: String, sink: StreamSink<SyncEvent>) {
                 let _ = sink.add(e);
             })
         })
-        .map(|r| r.stop_on(&STOP));
+        .map(|r| r.stop_on(stop.clone()));
     mark("opened".into());
     let event = match remote {
-        Err(e) => drive_failure(e),
+        Err(e) => drive_failure(e, &stop),
         Ok(remote) => match hold.with(|v| {
             let r = v.sync_with(&remote, &|p| {
                 let e = progress_event(p);
@@ -981,7 +1016,7 @@ pub fn drive_sync(token: String, sink: StreamSink<SyncEvent>) {
                 moved: remote.moved() + JOIN_MOVED.swap(0, Ordering::Relaxed),
                 ..report(r)
             },
-            Err(e) => drive_failure(e),
+            Err(e) => drive_failure(e, &stop),
         },
     };
     mark(format!("end {:?}", event.kind));
@@ -1227,11 +1262,11 @@ pub fn drive_delete_vault(token: String, vault_id: String) -> Result<u32, VaultE
 }
 
 /// A dropped connection mid-way is an interruption (nothing lost), not a failure.
-fn drive_failure(e: cs_vault::Error) -> SyncEvent {
+fn drive_failure(e: cs_vault::Error, stop: &AtomicBool) -> SyncEvent {
     match e {
         cs_vault::Error::Corrupt("drive cancelled") => step(SyncStep::Cancelled),
         cs_vault::Error::Io(_) => step(SyncStep::Interrupted),
-        e => failure(e),
+        e => failure(e, stop),
     }
 }
 
@@ -1324,7 +1359,7 @@ pub fn drive_join(dir: String, token: String, words: String, password: String) -
 /// Stop waiting, or end the session under way.
 #[flutter_rust_bridge::frb(sync)]
 pub fn p2p_cancel() {
-    STOP.store(true, Ordering::Relaxed);
+    stop_runs();
     PENDING.lock().unwrap_or_else(|p| p.into_inner()).take();
     forget_mirror();
     p2p::cancel_live();
@@ -1546,12 +1581,29 @@ mod tests {
 
     #[test]
     fn a_full_drive_is_its_own_step_with_its_code() {
-        let e = failure(cs_vault::Error::Corrupt("drive full"));
+        let e = failure(
+            cs_vault::Error::Corrupt("drive full"),
+            &AtomicBool::new(false),
+        );
         assert!(matches!(e.kind, SyncStep::DriveFull));
         assert_eq!(e.code, "drive-full");
         // A cancel is not a fault: no code.
-        assert!(failure(cs_vault::Error::Corrupt("p2p cancelled"))
-            .code
-            .is_empty());
+        assert!(failure(
+            cs_vault::Error::Corrupt("p2p cancelled"),
+            &AtomicBool::new(false)
+        )
+        .code
+        .is_empty());
+    }
+
+    #[test]
+    fn a_cancelled_run_stays_cancelled_when_another_starts() {
+        let first = new_run();
+        stop_runs();
+        let second = new_run();
+        assert!(first.load(Ordering::Relaxed));
+        assert!(!second.load(Ordering::Relaxed));
+        stop_runs();
+        assert!(second.load(Ordering::Relaxed));
     }
 }

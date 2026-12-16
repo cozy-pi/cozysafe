@@ -862,6 +862,7 @@
   "addCodeShowTitle": "Type this code on your other device",
   "addCodeSearching": "Looking for your other device on this Wi-Fi…",
   "addCodeEnterTitle": "Type the code shown on the new device",
+  "addCodeEnterBackTitle": "Type the code shown on the old device",
   "addCodeWrong": "The code does not match",
   "addCodeWrongLead": "The connection is closed. Start again on both devices.",
   "addPasswordWrong": "Wrong password",

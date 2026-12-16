@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Bu kodu diğer cihazınıza girin",
   "addCodeSearching": "Diğer cihazınız bu Wi-Fi'da aranıyor…",
   "addCodeEnterTitle": "Yeni cihazda görünen kodu girin",
+  "addCodeEnterBackTitle": "Eski cihazda görünen kodu girin",
   "addCodeWrong": "Kod eşleşmiyor",
   "addCodeWrongLead": "Bağlantı kapandı. İki cihazda da baştan başlayın.",
   "addPasswordWrong": "Yanlış parola",

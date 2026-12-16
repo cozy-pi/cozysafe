@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Upišite ovaj kôd na drugom uređaju",
   "addCodeSearching": "Traženje vašeg drugog uređaja na ovoj Wi-Fi mreži…",
   "addCodeEnterTitle": "Upišite kôd prikazan na novom uređaju",
+  "addCodeEnterBackTitle": "Upišite kôd prikazan na starom uređaju",
   "addCodeWrong": "Kôd se ne podudara",
   "addCodeWrongLead": "Veza je zatvorena. Počnite ispočetka na oba uređaja.",
   "addPasswordWrong": "Pogrešna lozinka",

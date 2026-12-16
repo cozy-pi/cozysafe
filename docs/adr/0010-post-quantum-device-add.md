@@ -82,6 +82,12 @@ Both devices need this version; there is no fallback to X25519 alone.
 connection closed on its mode 10 hello and reads that as "p2p add old version"; a 0.3.1
 new device meeting such an app adding it is closed on the same way. Mode 8 is answered
 `[2, 11]` as it was `[2, 10]`.
+
+**1.1.9: mode 12.** The exchange is unchanged again; one more code comes out of it
+(`p2p-add/v2/back/<T>`, 4 digits), shown by the old device and typed on the new one before
+the password (ADR 0003 point 11). Mode 11 is refused as mode 10 is, and mode 8 is answered
+`[2, 12]`.
+
 - Both cases show the app's ordinary "could not" screen; there is no screen yet that says
   "update the app".
 

@@ -1,5 +1,5 @@
-// Setting up a new device by a code (ADR 0003, point 11): the new device shows the
-// code, the person types it on the old one, which is the one that compares it, and the
+// Setting up a new device by two codes (ADR 0003, point 11): the new device's is typed
+// on the old one, then the old one's on the new one, each compared where it is typed; the
 // old device asks who is holding it before it starts.
 
 import 'dart:io';
@@ -91,6 +91,28 @@ void main() {
     await t.pump();
     expect(find.text('1234 - 5678'), findsOneWidget);
     expect(_fake.codes, ['12345678']);
+  });
+
+  testWidgets('the old device shows its 4 digits once the first code matched', (t) async {
+    await t.pumpWidget(progress(ev(SyncStep.addCode, name: '4821'), restoring: false));
+    await t.pump();
+    expect(find.text('Type this code on your other device'), findsOneWidget);
+    expect(find.text('4821'), findsOneWidget);
+    expect(find.byKey(const ValueKey('add-code-field')), findsNothing);
+  });
+
+  testWidgets('the new device asks for those before any password; the 4th digit gives them', (t) async {
+    await t.pumpWidget(progress(ev(SyncStep.askCode, check: 3), restoring: true));
+    await t.pump();
+    expect(find.text('Type the code shown on the old device'), findsOneWidget);
+    expect(find.byKey(const ValueKey('invite-password-field')), findsNothing);
+    await t.enterText(find.byKey(const ValueKey('add-code-field')), '482');
+    await t.pump();
+    expect(_fake.codes, isEmpty);
+    await t.enterText(find.byKey(const ValueKey('add-code-field')), '48219');
+    await t.pump();
+    expect(find.text('4821'), findsOneWidget);
+    expect(_fake.codes, ['4821']);
   });
 
   testWidgets('a wrong code on the old device says how many tries are left', (t) async {

@@ -480,10 +480,13 @@ attack. Moving a vault is done by the app's own backup file or sync.
   (0.3.1). Face ID, fingerprint or passcode every time before the 2-minute wait starts
   (it can end with the 24 words leaving the device). The new device shows 8 digits; the
   person types them on the old device, which compares them itself: 3 tries, then it
-  closes. Only then does it take the vault password from the new device (3 tries). A
+  closes. Then the old device shows 4 digits, typed and compared on the new one (1.1.9),
+  so the new device knows it too is talking to the device in the person's hands; only
+  after that is the vault password typed and sent (3 tries). A
   device on the Wi-Fi that merely says it is the new one gets nothing: no one types its
   code. Up to 0.3.0 the code was typed and checked on the new device, and the old one
-  believed it ([ADR 0003](adr/0003-sync.md), point 11).
+  believed it; from 0.3.1 to 1.1.8 the new device believed whoever said its code matched,
+  and could be made to send a stranger the password ([ADR 0003](adr/0003-sync.md), point 11).
 - **Both people confirm, comparing a number** (0.1.73), like Bluetooth pairing: both
   screens ask "Sync with iPhone 15 Pro Max?" next to the same 3-digit number, and nothing
   is served until both tapped Sync; Cancel on either stops both. Strangers are already
@@ -553,7 +556,7 @@ Where things stand ([details](cryptography.md#post-quantum-status)):
 | Password guessing | Argon2id, 128 MiB per try | Yes (not realistic inside a quantum computer) |
 | Sync between devices that hold the vault (nearby, Google Drive) | keys from the Master Key by HKDF; content sealed before it leaves | Yes |
 | Vault identity (ADR 0008) | Ed25519 + ML-DSA-65, X-Wing | Yes (hybrid) |
-| Adding a new device on the Wi-Fi | X-Wing (ML-KEM-768 + X25519) with a commitment and an 8-digit code, shown on the new device and typed on the old ([ADR 0010](adr/0010-post-quantum-device-add.md)); X25519 alone until 0.2.27 | Yes (hybrid) since 0.2.28 |
+| Adding a new device on the Wi-Fi | X-Wing (ML-KEM-768 + X25519) with a commitment and two codes, the new device's typed on the old one and the old one's on the new ([ADR 0010](adr/0010-post-quantum-device-add.md)); X25519 alone until 0.2.27 | Yes (hybrid) since 0.2.28 |
 | HTTPS to Google Drive | TLS 1.3, classical key exchange (`rustls` + `ring`) | Content: yes (sealed before it leaves). The OAuth tokens: no. The hybrid X25519MLKEM768 group needs `rustls`' `aws-lc-rs` provider; the app uses `ring`, which has none |
 | Face ID / fingerprint wraps | Secure Enclave / Keystore, never leave the device | Not exposed |
 

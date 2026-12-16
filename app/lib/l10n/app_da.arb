@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Skriv denne kode på din anden enhed",
   "addCodeSearching": "Leder efter din anden enhed på dette Wi-Fi…",
   "addCodeEnterTitle": "Skriv koden, der vises på den nye enhed",
+  "addCodeEnterBackTitle": "Skriv koden, der vises på den gamle enhed",
   "addCodeWrong": "Koden passer ikke",
   "addCodeWrongLead": "Forbindelsen er lukket. Start forfra på begge enheder.",
   "addPasswordWrong": "Forkert adgangskode",

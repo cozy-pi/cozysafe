@@ -32,7 +32,7 @@ use std::io::{Read, Write};
 use std::ops::Bound;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{mpsc, Mutex};
+use std::sync::{mpsc, Arc, Mutex};
 
 use cs_vault::audit::{self, Class, PlaceAudit, PlaceFile, PlaceKnowledge};
 use cs_vault::bucket_of;
@@ -172,7 +172,7 @@ pub struct DriveRemote<A: DriveApi> {
     /// Paths being uploaded right now (items go up a few at once).
     uploading: Mutex<HashSet<String>>,
     /// Set by Cancel: the next request ends the sync (what was done is kept).
-    stop: Option<&'static AtomicBool>,
+    stop: Option<Arc<AtomicBool>>,
     /// Files of an earlier layout moved into place on open.
     moved: u32,
     /// File id → the SHA-256 Google listed for it on open (files sent since have none yet).
@@ -554,13 +554,17 @@ impl<A: DriveApi> DriveRemote<A> {
     }
 
     /// Stop at the next request once `stop` is set.
-    pub fn stop_on(mut self, stop: &'static AtomicBool) -> Self {
+    pub fn stop_on(mut self, stop: Arc<AtomicBool>) -> Self {
         self.stop = Some(stop);
         self
     }
 
     fn go_on(&self) -> Result<()> {
-        if self.stop.is_some_and(|s| s.load(Ordering::Relaxed)) {
+        if self
+            .stop
+            .as_ref()
+            .is_some_and(|s| s.load(Ordering::Relaxed))
+        {
             return Err(Error::Corrupt("drive cancelled"));
         }
         Ok(())

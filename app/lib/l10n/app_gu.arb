@@ -700,6 +700,7 @@
   "addCodeShowTitle": "આ કોડ તમારા બીજા ડિવાઇસ પર ટાઇપ કરો",
   "addCodeSearching": "આ Wi-Fi પર તમારું બીજું ડિવાઇસ શોધી રહ્યા છીએ…",
   "addCodeEnterTitle": "નવા ડિવાઇસ પર દેખાતો કોડ ટાઇપ કરો",
+  "addCodeEnterBackTitle": "જૂના ડિવાઇસ પર દેખાતો કોડ ટાઇપ કરો",
   "addCodeWrong": "કોડ મેળ ખાતો નથી",
   "addCodeWrongLead": "કનેક્શન બંધ થયું. બંને ડિવાઇસ પર ફરી શરૂ કરો.",
   "addPasswordWrong": "ખોટો પાસવર્ડ",

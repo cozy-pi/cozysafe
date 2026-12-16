@@ -700,6 +700,7 @@
   "addCodeShowTitle": "To kodo vnesite v drugi napravi",
   "addCodeSearching": "Iskanje vaše druge naprave v tem omrežju Wi-Fi …",
   "addCodeEnterTitle": "Vnesite kodo, prikazano v novi napravi",
+  "addCodeEnterBackTitle": "Vnesite kodo, prikazano v stari napravi",
   "addCodeWrong": "Koda se ne ujema",
   "addCodeWrongLead": "Povezava je zaprta. Začnite znova v obeh napravah.",
   "addPasswordWrong": "Napačno geslo",

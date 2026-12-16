@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Escriu aquest codi a l'altre dispositiu",
   "addCodeSearching": "S'està cercant l'altre dispositiu en aquesta Wi-Fi…",
   "addCodeEnterTitle": "Escriu el codi que es mostra al dispositiu nou",
+  "addCodeEnterBackTitle": "Escriu el codi que es mostra al dispositiu antic",
   "addCodeWrong": "El codi no coincideix",
   "addCodeWrongLead": "La connexió s'ha tancat. Torna a començar als dos dispositius.",
   "addPasswordWrong": "Contrasenya incorrecta",

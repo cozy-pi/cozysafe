@@ -700,6 +700,7 @@
   "addCodeShowTitle": "הקלידו את הקוד הזה במכשיר השני שלכם",
   "addCodeSearching": "מחפש את המכשיר השני שלכם ברשת ה-Wi-Fi הזו…",
   "addCodeEnterTitle": "הקלידו את הקוד שמוצג במכשיר החדש",
+  "addCodeEnterBackTitle": "הקלידו את הקוד שמוצג במכשיר הישן",
   "addCodeWrong": "הקוד לא תואם",
   "addCodeWrongLead": "החיבור נסגר. התחילו מחדש בשני המכשירים.",
   "addPasswordWrong": "סיסמה שגויה",

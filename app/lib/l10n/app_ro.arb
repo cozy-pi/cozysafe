@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Introduceți acest cod pe celălalt dispozitiv",
   "addCodeSearching": "Se caută celălalt dispozitiv pe acest Wi-Fi…",
   "addCodeEnterTitle": "Introduceți codul afișat pe dispozitivul nou",
+  "addCodeEnterBackTitle": "Introduceți codul afișat pe dispozitivul vechi",
   "addCodeWrong": "Codul nu se potrivește",
   "addCodeWrongLead": "Conexiunea s-a închis. Începeți din nou pe ambele dispozitive.",
   "addPasswordWrong": "Parolă greșită",

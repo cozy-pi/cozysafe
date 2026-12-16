@@ -700,6 +700,7 @@
   "addCodeShowTitle": "Ketik kode ini di perangkat Anda yang lain",
   "addCodeSearching": "Mencari perangkat Anda yang lain di Wi-Fi ini…",
   "addCodeEnterTitle": "Ketik kode yang tampil di perangkat baru",
+  "addCodeEnterBackTitle": "Ketik kode yang tampil di perangkat lama",
   "addCodeWrong": "Kode tidak cocok",
   "addCodeWrongLead": "Koneksi ditutup. Mulai lagi di kedua perangkat.",
   "addPasswordWrong": "Kata sandi salah",
