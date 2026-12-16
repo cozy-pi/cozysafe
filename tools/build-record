@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Which builds carry Test sign-in, so that none of them reaches everyone.
+
+  tools/build-record name <build> <true|false>   the tag release.yml records a build with
+  tools/build-record check <build>               may it go to production? (exit 1: no)
+
+GitHub's API does not show what a run was started with, so release.yml writes it down before
+it builds: the tag build/<number>/public, or build/<number>/test-login when the Play bundle
+has the Test sign-in button (docs/threat-model.md, "Test builds"). play-production.yml
+asks here first. A build with no record is refused, except one older than the first record:
+those were made before there were any, and are named in the log to be checked by hand.
+`check` needs gh, GH_TOKEN (contents: read) and GITHUB_REPOSITORY."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+
+def verdict(build, refs):
+    """(may it go, why) from the list of refs/tags/build/... names."""
+    records = {}
+    for ref in refs:
+        m = re.fullmatch(r"refs/tags/build/([0-9]+)/([a-z-]+)", ref)
+        if m:
+            records.setdefault(int(m.group(1)), set()).add(m.group(2))
+    mine = records.get(build)
+    if mine == {"public"}:
+        return True, f"Build {build} was made without Test sign-in."
+    if mine and "test-login" in mine:
+        return False, f"Build {build} carries Test sign-in: it is for closed testing only."
+    if mine:
+        return False, f"Build {build} has an unknown record: {', '.join(sorted(mine))}."
+    if not records or build < min(records):
+        return True, (f"Build {build} is older than these records; "
+                      "check its run was not started with test_login.")
+    return False, f"Build {build} has no record of how it was made (tag build/{build}/...)."
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) < 2 or not re.fullmatch(r"[0-9]+", args[1]):
+        sys.exit(__doc__)
+    build = int(args[1])
+    if args[0] == "name" and len(args) == 3 and args[2] in ("true", "false"):
+        print(f"build/{build}/{'test-login' if args[2] == 'true' else 'public'}")
+    elif args[0] == "check" and len(args) == 2:
+        r = subprocess.run(
+            ["gh", "api", "--paginate", "--slurp",
+             f"repos/{os.environ['GITHUB_REPOSITORY']}/git/matching-refs/tags/build/"],
+            capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f"::error::Could not read the build records: {r.stderr.strip()}")
+        ok, why = verdict(build, [ref["ref"] for page in json.loads(r.stdout) for ref in page])
+        print(why if ok else f"::error::{why}")
+        sys.exit(0 if ok else 1)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

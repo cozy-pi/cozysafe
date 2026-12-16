@@ -57,6 +57,14 @@ jobs:
         with:
           sparse-checkout: tools
           persist-credentials: false
+      # release.yml records every build; one with the Test sign-in button stops here.
+      - name: The build was made without Test sign-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -o pipefail
+          tools/build-record check "$BUILD" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Google Play, the build into production
         env:
           SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}

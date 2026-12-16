@@ -49,7 +49,7 @@ on:
       # Off unless asked for: the app is public, and play-production.yml can put any build
       # in front of everyone. A build with it shows a button that opens a test vault.
       test_login:
-        description: "Android: show Test sign-in (only for a closed-testing build, never a public one)"
+        description: "Android: show Test sign-in (only with closed_test or beta; such a build cannot go to production)"
         type: boolean
         default: false
       beta:
@@ -66,6 +66,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Test sign-in only where the docs allow it (docs/threat-model.md, "Test builds"): the
+  # closed test, or Cozy Safe Beta, an app of its own.
+  asked:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - if: inputs.test_login && !(inputs.beta || github.ref_name == 'beta' || (inputs.closed_test && !inputs.internal_only))
+        run: |
+          echo "::error::test_login=true needs closed_test=true (without internal_only) or beta=true"
+          exit 1
+
   # Every independent scanner first (security.yml): a finding stops the release.
   security:
     uses: ./.github/workflows/security.yml
@@ -81,10 +92,10 @@ jobs:
       contents: read
 
   version:
-    needs: [security, ci]
+    needs: [asked, security, ci]
     runs-on: ubuntu-latest
     permissions:
-      contents: write # the used/v… tag
+      contents: write # the used/v… and build/… tags
     outputs:
       name: ${{ steps.v.outputs.name }}
       build: ${{ steps.v.outputs.build }}
@@ -95,6 +106,7 @@ jobs:
       - id: v
         env:
           BUMP: ${{ inputs.bump }}
+          TEST_LOGIN: ${{ inputs.test_login && 'true' || 'false' }}
           INTERNAL: ${{ (inputs.internal_only || inputs.beta || github.ref_name == 'beta') && 'yes' || '' }}
         run: |
           # Base: the highest vX.Y.Z tag, or used/vX.Y.Z (a name a run took that never
@@ -109,12 +121,16 @@ jobs:
             IFS=. read -r ma mi pa <<< "$last"
             if [ "$BUMP" = minor ]; then name="$ma.$((mi + 1)).0"; else name="$ma.$mi.$((pa + 1))"; fi
           fi
+          # How this build is made, for play-production.yml to ask before it sends it to
+          # everyone (tools/build-record). Before anything is built: no record, no build.
+          build=$((1000 + GITHUB_RUN_NUMBER))
+          git push origin "$GITHUB_SHA:refs/tags/$(tools/build-record name "$build" "$TEST_LOGIN")"
           # Taken now, whatever happens to this run.
           git tag "used/v$name" "$GITHUB_SHA"
           git push origin "refs/tags/used/v$name"
           echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "build=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
-          echo "### Cozy Safe $name (build $((1000 + GITHUB_RUN_NUMBER)))${INTERNAL:+, internal testers only}" >> "$GITHUB_STEP_SUMMARY"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "### Cozy Safe $name (build $build)${INTERNAL:+, internal testers only}" >> "$GITHUB_STEP_SUMMARY"
 
   ios:
     needs: version
