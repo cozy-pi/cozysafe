@@ -616,6 +616,9 @@ impl VaultSync for OpenVault {
         if self.place_level(&counted)? > SYNC_LEVEL {
             return Err(Error::Corrupt("sync needs newer app"));
         }
+        if self.journal_lost(&counted)? {
+            self.restart_journal(&counted.key())?;
+        }
         let synced = self
             .pull(&counted, &mut report, progress)
             .and_then(|()| self.push(&counted, &mut report, progress));
@@ -695,10 +698,10 @@ impl VaultSync for OpenVault {
                 },
             )?;
         }
-        let me = device_id(self.index())?;
+        let mine = [device_id(self.index())?, self.journal(place)?];
         let others = |m: &BTreeMap<String, u64>| -> BTreeMap<String, u64> {
             m.iter()
-                .filter(|(d, _)| **d != me)
+                .filter(|(d, _)| !mine.contains(d))
                 .map(|(d, v)| (d.clone(), *v))
                 .collect()
         };
@@ -709,6 +712,15 @@ impl VaultSync for OpenVault {
 /// The steps of [`VaultSync`].
 trait SyncSteps {
     fn sync_dir(&self) -> String;
+
+    /// The name this device's journal and head have in a place: the device id, until the
+    /// place was emptied; since then one of its own ([`OpenVault::restart_journal`]).
+    fn journal(&self, place: &str) -> Result<String>;
+
+    /// Whether the journal this device wrote there is gone, or began before the place was
+    /// emptied (by another device, or while this vault was closed). Entries are never
+    /// taken off a place, so the first and the last are there as long as the place is.
+    fn journal_lost(&self, remote: &dyn Remote) -> Result<bool>;
 
     fn log_aad(&self, device: &str, n: u64) -> Vec<u8>;
 
@@ -866,6 +878,22 @@ impl SyncSteps for OpenVault {
         self.id.clone()
     }
 
+    fn journal(&self, place: &str) -> Result<String> {
+        match self.index().meta_get(&format!("{place}:journal"))? {
+            Some(journal) => Ok(journal),
+            None => device_id(self.index()),
+        }
+    }
+
+    fn journal_lost(&self, remote: &dyn Remote) -> Result<bool> {
+        let last = self.head(remote)?.n;
+        if last == 0 {
+            return Ok(false);
+        }
+        let dir = format!("{}/log/{}", self.sync_dir(), self.journal(&remote.key())?);
+        Ok(!remote.exists(&format!("{dir}/1"))? || !remote.exists(&format!("{dir}/{last}"))?)
+    }
+
     fn log_aad(&self, device: &str, n: u64) -> Vec<u8> {
         crate::aad(&self.id, &format!("sync/log/{device}/{n}"))
     }
@@ -892,8 +920,8 @@ impl SyncSteps for OpenVault {
     }
 
     fn write_head(&self, remote: &dyn Remote) -> Result<()> {
-        let me = device_id(self.index())?;
         let rk = remote.key();
+        let me = self.journal(&rk)?;
         let json = serde_json::to_string(&self.head(remote)?).expect("json");
         let path = format!("{}/head/{me}", self.sync_dir());
         let written = format!("{rk}:head");
@@ -917,7 +945,7 @@ impl SyncSteps for OpenVault {
         report: &mut SyncReport,
         progress: &dyn Fn(SyncProgress),
     ) -> Result<()> {
-        let me = device_id(self.index())?;
+        let mine = [device_id(self.index())?, self.journal(&remote.key())?];
         let base = self.sync_dir();
         // First every new journal entry (small), so the screen knows how much is coming.
         // Fetched several at once (owner 2026-10-26: a device that had not synced for a
@@ -925,12 +953,12 @@ impl SyncSteps for OpenVault {
         let mut wanted: Vec<(String, u64)> = Vec::new();
         let mut devices = remote.list(&format!("{base}/log"))?;
         devices.sort();
-        for device in devices.into_iter().filter(|d| *d != me) {
+        for device in devices.into_iter().filter(|d| !mine.contains(d)) {
             if !device.bytes().all(|b| b.is_ascii_hexdigit()) {
                 continue;
             }
             let key = format!("{}:cursor:{device}", remote.key());
-            let cursor: u64 = self
+            let mut cursor: u64 = self
                 .index()
                 .meta_get(&key)?
                 .and_then(|v| v.parse().ok())
@@ -939,9 +967,17 @@ impl SyncSteps for OpenVault {
                 .list(&format!("{base}/log/{device}"))?
                 .iter()
                 .filter_map(|n| n.parse().ok())
-                .filter(|n| *n > cursor)
                 .collect();
             entries.sort_unstable();
+            // Fewer than were read, and its own head says so too (a listing that lags does
+            // not): an earlier version of the app numbered its journal from 1 again after
+            // the place was emptied. Read from the start.
+            if entries.last().is_some_and(|last| *last < cursor)
+                && matches!(self.read_head(remote, &device), Ok(Some(h)) if h.n < cursor)
+            {
+                cursor = 0;
+            }
+            entries.retain(|n| *n > cursor);
             // In sequence only: a number missing from the listing (a place hiding an
             // entry, or a listing that lags) stops this device's journal there until it
             // shows, so the cursor never passes an entry that was not read.
@@ -1265,6 +1301,9 @@ impl SyncSteps for OpenVault {
             self.index().set_synced(&remote.key(), id, rev)?;
             return Ok(());
         }
+        if synced.as_deref() == Some(rev) {
+            return Ok(()); // read before (the place was sent again): ours is built on it
+        }
         let changed_here = synced.as_deref() != Some(ours.rev.as_str());
         let built_on_ours = theirs.base_rev.as_deref() == Some(ours.rev.as_str());
         if !changed_here && !built_on_ours {
@@ -1543,6 +1582,10 @@ impl SyncSteps for OpenVault {
         let rk = remote.key();
         let base = self.sync_dir();
         self.push_lock(remote, &base)?;
+        // A new journal here: everything is told again (files still there are not sent
+        // again), until a push got to its end.
+        let resend_key = format!("{rk}:resend");
+        let resend = self.index().meta_get(&resend_key)?.is_some();
         // First what has changed here since this place last heard, so the screen knows
         // how much is going.
         let mut todo: Vec<(String, ItemRecord, Vec<u8>)> = Vec::new();
@@ -1608,7 +1651,8 @@ impl SyncSteps for OpenVault {
                 record.modified_ms = modified;
                 sealed = self.store_record(&id, &record)?;
             }
-            if self.index().synced_rev(&rk, &id)?.as_deref() == Some(record.rev.as_str()) {
+            if !resend && self.index().synced_rev(&rk, &id)?.as_deref() == Some(record.rev.as_str())
+            {
                 // The place has this revision: check it still holds every file of it.
                 held.push((id, record, sealed));
                 continue;
@@ -1711,6 +1755,9 @@ impl SyncSteps for OpenVault {
                 bytes: remote.bytes() - start,
                 bytes_total,
             });
+        }
+        if resend {
+            self.index().meta_del(&resend_key)?;
         }
         // The head last, after every entry it counts (and before tidying, which may take
         // a while once a day).
@@ -1994,8 +2041,8 @@ impl SyncSteps for OpenVault {
     }
 
     fn send_entry(&self, remote: &dyn Remote, entry: Entry, report: &mut SyncReport) -> Result<()> {
-        let me = device_id(self.index())?;
         let rk = remote.key();
+        let me = self.journal(&rk)?;
         let n: u64 = self
             .index()
             .meta_get(&format!("{rk}:seq"))?
@@ -3498,8 +3545,8 @@ pub(crate) mod tests {
             .meta_get(&format!("{key}:seq"))
             .unwrap()
             .is_some());
-        // Its copy there deleted (Settings → Google Drive): nothing about it is kept, so the
-        // next sync sends everything and numbers its journal from the start.
+        // A place made anew for one session between two devices: nothing about the last one
+        // is kept, and the journal is numbered from the start.
         t.a.forget_sync_place(&key).unwrap();
         for k in ["seq", "head", "heads-seen", "gc-at"] {
             assert!(
@@ -3510,6 +3557,84 @@ pub(crate) mod tests {
                 "{k}"
             );
         }
+    }
+
+    /// Everything in the place deleted, as deleting a vault from Google Drive does.
+    fn empty_place(t: &Two) {
+        fs::remove_dir_all(t._dirs.2.path().join(t.a.sync_dir())).unwrap();
+    }
+
+    /// A device that never synced: the vault as it was made, no items, no index.
+    fn joiner(t: &Two) -> (tempfile::TempDir, OpenVault) {
+        let dir = tempfile::tempdir().unwrap();
+        copy_dir(t._dirs.0.path(), dir.path());
+        let vault = dir
+            .path()
+            .join(t.a.dir().strip_prefix(t._dirs.0.path()).unwrap());
+        let _ = fs::remove_dir_all(vault.join("items"));
+        let v = Library::open_or_create(dir.path(), FAST, crate::tests::sk())
+            .unwrap()
+            .unlock(pw())
+            .unwrap()
+            .unwrap();
+        assert!(v.items().unwrap().is_empty());
+        (dir, v)
+    }
+
+    #[test]
+    fn after_the_place_is_emptied_every_device_gets_what_comes_next() {
+        let t = two();
+        // B read three entries of A's journal.
+        for i in 0..3 {
+            note(&t.a, &format!("N{i}"), "x");
+            t.a.sync(&t.cloud).unwrap();
+        }
+        let from_b = note(&t.b, "B", "b");
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        empty_place(&t);
+        t.a.restart_journal(&t.cloud.key()).unwrap();
+        let new = note(&t.a, "New", "after");
+        t.a.sync(&t.cloud).unwrap();
+        // No number of the journal B knows is used again: released versions, which go on
+        // after the last number they read, read the new one from its start.
+        let logs = t.cloud.list(&format!("{}/log", t.a.sync_dir())).unwrap();
+        assert_eq!(logs.len(), 1);
+        assert_ne!(logs[0], me(&t.a));
+        let r = t.b.sync(&t.cloud).unwrap();
+        assert_eq!((r.received, r.copies), (1, 0));
+        assert_eq!(text(&t.b, &new), "after");
+        // B noticed its own journal went too, and tells everything in a new one.
+        let last = note(&t.b, "Last", "from B");
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(text(&t.a, &last), "from B");
+        let (_dir, c) = joiner(&t);
+        c.sync(&t.cloud).unwrap();
+        assert_eq!(names(&c), names(&t.a));
+        assert_eq!(text(&c, &from_b), "b");
+        assert_eq!(names(&t.a), names(&t.b));
+        // Settled: nothing is told again and again.
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(t.a.sync(&t.cloud).unwrap(), SyncReport::default());
+        assert_eq!(t.b.sync(&t.cloud).unwrap(), SyncReport::default());
+    }
+
+    #[test]
+    fn a_journal_an_older_version_numbered_again_is_read_from_its_start() {
+        let t = two();
+        for i in 0..3 {
+            note(&t.a, &format!("N{i}"), "x");
+            t.a.sync(&t.cloud).unwrap();
+        }
+        t.b.sync(&t.cloud).unwrap();
+        // As released versions did: the same journal, from 1.
+        empty_place(&t);
+        t.a.forget_sync_place(&t.cloud.key()).unwrap();
+        let new = note(&t.a, "New", "after");
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(t.b.sync(&t.cloud).unwrap().copies, 0);
+        assert_eq!(text(&t.b, &new), "after");
     }
 
     #[test]

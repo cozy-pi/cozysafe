@@ -312,6 +312,13 @@ impl Index {
         Ok(())
     }
 
+    pub fn meta_del(&self, key: &str) -> Result<()> {
+        self.db
+            .execute("DELETE FROM sync_meta WHERE key = ?1", [key])
+            .map_err(sql)?;
+        Ok(())
+    }
+
     /// Every sync meta entry whose key starts with `prefix`, sorted by key.
     pub fn meta_prefixed(&self, prefix: &str) -> Result<Vec<(String, String)>> {
         let mut st = self
@@ -425,7 +432,28 @@ impl Index {
         Ok(())
     }
 
-    /// Forget what was agreed with `remote` (it is a new, empty place).
+    /// The place behind `remote` was emptied: from here on this device writes a new journal
+    /// there, `journal`, from entry 1. The old one's numbers are never used again, as the
+    /// other devices remember how far they read it. Everything is told again, deletions
+    /// too (`<remote>:resend`, taken away once that is done). What was read there, and the
+    /// revisions last agreed on, stay.
+    pub fn restart_journal(&self, remote: &str, journal: &str) -> Result<()> {
+        self.transaction(|| {
+            for table in ["sync_gone_sent", "sync_rev_clock"] {
+                self.db
+                    .execute(&format!("DELETE FROM {table} WHERE remote = ?1"), [remote])
+                    .map_err(sql)?;
+            }
+            for k in ["seq", "head", "heads-seen", "gc-at", "gone-swept"] {
+                self.meta_del(&format!("{remote}:{k}"))?;
+            }
+            self.meta_set(&format!("{remote}:journal"), journal)?;
+            self.meta_set(&format!("{remote}:resend"), "1")
+        })
+    }
+
+    /// Forget what was agreed with `remote` (it is a new, empty place, which no other
+    /// device has read yet; one that others have read: [`Index::restart_journal`]).
     pub fn forget_remote(&self, remote: &str) -> Result<()> {
         self.db
             .execute("DELETE FROM sync_items WHERE remote = ?1", [remote])

@@ -124,9 +124,17 @@ impl OpenVault {
         identity_seed(&self.master_key, &self.id)
     }
 
-    /// Forget what was agreed with a sync place that starts empty again.
+    /// Forget what was agreed with a sync place made anew for one session between two
+    /// devices. A place other devices may have read before: [`OpenVault::restart_journal`].
     pub fn forget_sync_place(&self, key: &str) -> Result<()> {
         self.index.forget_remote(key)
+    }
+
+    /// The copy in a sync place was deleted: the next sync sends everything there again,
+    /// in a new journal of this device that the other devices read from its start.
+    pub fn restart_journal(&self, key: &str) -> Result<()> {
+        let journal = crate::hex::encode(&cs_crypto::generate_salt()[..8]);
+        self.index.restart_journal(key, &journal)
     }
 
     /// The connections this vault made, newest first (Settings → Sync shows them). Sealed

@@ -276,7 +276,9 @@ Keys in use:
 | `history-days`, `history-max-bytes` | Version history limits (default 30 days, 1 GiB). |
 | `connection-log` | Sealed list (hex) of the last 50 sync connections (`CONNECTION_LOG_LEN`). |
 | `<place>:seq` | Number of this device's last journal entry in that place. |
-| `<place>:cursor:<device>` | Last journal entry of another device read here. |
+| `<place>:journal` | Name (16 hex) of this device's journal and head in that place, once the place was emptied; absent: the device id. |
+| `<place>:resend` | `1` while everything is still to be told again after that. |
+| `<place>:cursor:<journal>` | Last entry of another device's journal read here. |
 | `<place>:head`, `<place>:heads-seen`, `<place>:gc-at`, `<place>:gone-swept` | Sync bookkeeping for that place (head written, head versions seen, last clean-up). |
 
 `<place>` is the sync place's key (for example `google-drive`).
@@ -407,7 +409,8 @@ serves a folder. There is no iCloud Drive sync today. Details and rationale:
 <vault>/records/<item>/<rev>       sealed ItemRecord of that revision (same bytes as .meta)
 <vault>/blobs/<item>.<rev>.data    encrypted content written in revision <rev> (same bytes as .data)
 <vault>/blobs/<item>.<rev>.thumb   its preview
-<vault>/log/<device>/<n>           sealed journal entry n of one device
+<vault>/log/<device>/<n>           sealed journal entry n of one device (its id, or the name
+                                   its journal took after the place was emptied)
 <vault>/head/<device>              sealed: the device's last entry and what it has read
 <vault>/lock/<ms>-<sha256>.json    the vault's lock (to join from the place)
 <vault>/level                      sealed {"level": n}: the least sync level a device must
