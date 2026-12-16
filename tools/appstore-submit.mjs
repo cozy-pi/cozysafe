@@ -199,8 +199,8 @@ if (version) {
   console.log(`Would write What's New in ${Object.keys(whatsNew).length} languages`);
 }
 
-// The screenshots (store/README.md's order; the Mac has no voice memos).
-const SCREENS = ['notes', 'files', 'voice', 'library', 'lock', 'settings'];
+// The screenshots (store/README.md's order; at most 10 a set; the Mac has no voice memos).
+const SCREENS = ['library', 'home', 'passwords', 'photo', 'notes', 'files', 'sync', 'lock', 'voice', 'settings'];
 const SETS = PLATFORM === 'MAC_OS'
   ? [['mac', 'APP_DESKTOP']]
   : [['iphone', 'APP_IPHONE_61'], ['ipad', 'APP_IPAD_PRO_3GEN_129']];

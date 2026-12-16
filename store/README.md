@@ -23,7 +23,11 @@ Both stores carry the same name and the same description.
 
 ## Screenshots, in this order (app/test/store, see docs/release-public.md)
 
-1. `notes` · 2. `files` · 3. `voice` · 4. `library` · 5. `lock` · 6. `settings`
+1. `library` · 2. `home` · 3. `passwords` · 4. `photo` · 5. `notes` · 6. `files` · 7. `sync` ·
+8. `lock` · 9. `voice` · 10. `settings`
+
+The App Store takes 10, Google Play the first 8; the Mac has no `voice`. The order is also in
+`tools/appstore-submit.mjs` and `tools/play-shots.mjs` (`SCREENS`).
 (`group` is not used: groups are hidden in this version.)
 
 ## App Review notes (App Store)

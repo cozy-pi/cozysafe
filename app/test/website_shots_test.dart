@@ -22,7 +22,11 @@ import 'package:cozysafe/screens/unlock.dart';
 import 'package:cozysafe/screens/vault_home.dart';
 import 'package:cozysafe/src/rust/api/vault.dart';
 import 'package:cozysafe/src/rust/frb_generated.dart';
+import 'package:cozysafe/sync/auto_sync.dart';
+import 'package:cozysafe/sync/sync_screen.dart';
 import 'package:cozysafe/theme.dart';
+import 'package:cozysafe/widgets/private_thumb.dart';
+import 'package:cozysafe/widgets/readable.dart';
 import 'package:cozysafe/widgets/vault_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +37,9 @@ import 'package:package_info_plus/package_info_plus.dart';
 const _enabled = bool.fromEnvironment('SHOTS');
 final _now = DateTime.now().millisecondsSinceEpoch;
 const _day = 86400000;
+
+/// The photo the `photo` screen opens, counted in the Library.
+const _openedPhoto = 3;
 
 const _store = bool.fromEnvironment('STORE');
 
@@ -56,7 +63,7 @@ const _devices = _store
       };
 
 ItemInfo _item(String id, String kind, String name, int sizeBytes,
-        {int ago = 0, int? duration, List<String> tags = const []}) =>
+        {int ago = 0, int? duration, List<String> tags = const [], String account = '', bool fav = false}) =>
     ItemInfo(
       id: id.padRight(32, '_'),
       kind: kind,
@@ -66,8 +73,8 @@ ItemInfo _item(String id, String kind, String name, int sizeBytes,
       sizeBytes: BigInt.from(sizeBytes),
       durationMs: duration,
       tagIds: [for (final t in tags) t.padRight(32, '_')],
-      isFavorite: false,
-      modifiedMs: _now - ago, account: '', hosts: const [],
+      isFavorite: fav,
+      modifiedMs: _now - ago, account: account, hosts: const [],
     );
 
 /// What people keep in a vault, named in each language: (en, vi).
@@ -82,13 +89,14 @@ List<ItemInfo> _items(String lang) {
     _item('t6', ItemKind.tag, n(('Home', 'Nhà cửa')), 0),
     _item('t7', ItemKind.tag, n(('Passwords', 'Mật khẩu')), 0),
     _item('t8', ItemKind.tag, n(('Work', 'Công việc')), 0),
-    for (var i = 0; i < 5; i++)
+    // Full rows of four in the Library, the stores' first picture: 8 today, 4 yesterday.
+    for (var i = 0; i < 7; i++)
       _item('p$i', ItemKind.photo, 'IMG_${4810 + i}.HEIC', 2400000 + i * 90000, ago: i * 600000,
           tags: i == 2 ? ['t1', 't2'] : (i < 2 ? ['t4'] : [])),
     _item('v1', ItemKind.video, n(('Birthday party.MOV', 'Sinh nhật bé Na.MOV')), 38400000, ago: 3600000, duration: 42000, tags: ['t4']),
-    for (var i = 5; i < 9; i++) _item('p$i', ItemKind.photo, 'IMG_${4790 + i}.HEIC', 2100000, ago: _day + i * 300000),
-    _item('v2', ItemKind.video, n(('Beach trip.MOV', 'Đi biển Quy Nhơn.MOV')), 126000000, ago: _day * 2, duration: 197000, tags: ['t3', 't4']),
-    for (var i = 9; i < 16; i++)
+    for (var i = 7; i < 10; i++) _item('p$i', ItemKind.photo, 'IMG_${4790 + i}.HEIC', 2100000, ago: _day + i * 300000),
+    _item('v2', ItemKind.video, n(('Beach trip.MOV', 'Đi biển Quy Nhơn.MOV')), 126000000, ago: _day + 3600000, duration: 197000, tags: ['t3', 't4']),
+    for (var i = 10; i < 16; i++)
       _item('p$i', ItemKind.photo, 'IMG_${4700 + i}.HEIC', 1900000, ago: _day * (20 + i), tags: i < 13 ? ['t3'] : []),
     _item('a1', ItemKind.audio, n(('Meeting with the lawyer.m4a', 'Cuộc họp với luật sư.m4a')), 6100000, ago: 7200000, duration: 768000, tags: ['t8']),
     _item('a2', ItemKind.audio, n(('Doctor on Mum\'s medicine.m4a', 'Bác sĩ dặn về thuốc của mẹ.m4a')), 1500000, ago: _day, duration: 185000, tags: ['t5']),
@@ -113,10 +121,27 @@ List<ItemInfo> _items(String lang) {
     _item('f5', ItemKind.file, n(('Will-draft.docx', 'Di-chuc-nhap.docx')), 42000, ago: _day * 20),
     _item('f6', ItemKind.file, n(('ID-card-front.jpg', 'CCCD-mat-truoc.jpg')), 1840000, ago: _day * 33, tags: ['t1']),
     _item('f7', ItemKind.file, n(('Job-application.zip', 'Ho-so-xin-viec.zip')), 15600000, ago: _day * 50, tags: ['t8']),
+    // Secure items: logins and one-time codes. No real service's name, in the stores' pictures.
+    _item('k1', ItemKind.login, n(('Email', 'Email')), 420, ago: 3600000, account: n(('anna@example.com', 'lan@example.com')), fav: true),
+    _item('k2', ItemKind.login, n(('Online banking', 'Ngân hàng trực tuyến')), 300, ago: _day * 4, account: n(('anna.miller', 'lan.nguyen'))),
+    _item('k3', ItemKind.login, n(('School portal', 'Cổng thông tin trường của con')), 260, ago: _day * 6, account: n(('miller.family', 'phuhuynh.na'))),
+    _item('k4', ItemKind.login, n(('Electricity bill', 'Tiền điện')), 240, ago: _day * 12, account: n(('anna@example.com', 'lan@example.com'))),
+    _item('o1', ItemKind.otp, n(('Email', 'Email')), 160, ago: _day, account: n(('anna@example.com', 'lan@example.com'))),
+    _item('o2', ItemKind.otp, n(('Work account', 'Tài khoản công ty')), 160, ago: _day * 3, account: n(('anna@work.example', 'lan@congty.example'))),
+    _item('o3', ItemKind.otp, n(('Online shop', 'Mua sắm online')), 160, ago: _day * 5, account: n(('anna.miller', 'lan.nguyen'))),
+    _item('c1', ItemKind.codes, n(('Email · backup codes', 'Email · mã dự phòng')), 400, ago: _day * 20, account: n(('anna@example.com', 'lan@example.com'))),
   ];
 }
 
+/// Made-up keys of the one-time codes above.
+const _otpKeys = {
+  'o1': 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',
+  'o2': 'MFRGGZDFMZTWQ2LKNNWG23TPOBYXE43U',
+  'o3': 'KRSXG5CTMVRXEZLUKN2XAZLSKNSWG4TF',
+};
+
 String _lang = 'en';
+bool _biometrics = true;
 final Map<int, Uint8List> _photos = {};
 final _thumbnails = <int, Uint8List>{};
 
@@ -136,6 +161,11 @@ class _Fake implements RustLibApi {
     if (n.contains('ListHeld')) return Future<List<ItemInfo>>.value(const []);
     if (n.contains('ListTrash')) return Future<List<ItemInfo>>.value(const []);
     if (n.contains('PurgeExpired')) return Future<int>.value(0);
+    if (n.contains('EntryJson')) {
+      final key = _otpKeys[(call.namedArguments[#id] as String).replaceAll('_', '')];
+      final doc = {'v': 1, if (key != null) ...{'secret': key, 'algo': 'SHA1', 'digits': 6, 'period': 30}};
+      return Future<EntryDoc>.value(EntryDoc(json: jsonEncode(doc), rev: '1'));
+    }
     if (n.contains('ItemContent')) {
       final id = call.namedArguments[#id] as String;
       final m = media.indexWhere((x) => x.id == id);
@@ -168,6 +198,7 @@ Future<void> _loadFonts() async {
   }
   await roboto.load();
   await (FontLoader('MaterialIcons')..addFont(bytes(File('${dir.path}/MaterialIcons-Regular.otf')))).load();
+  await (FontLoader('MaterialSymbolsRounded')..addFont(bytes(File('assets/fonts/MaterialSymbolsRounded.ttf')))).load();
 }
 
 void main() {
@@ -201,7 +232,7 @@ void main() {
   Widget settings() => SettingsScreen(
         libraryDir: '',
         vault: () => vault,
-        canBiometric: true,
+        canBiometric: _biometrics,
         biometricOn: () => true,
         onToggleBiometric: () async {},
         onPassword: () async {},
@@ -213,6 +244,23 @@ void main() {
         onNewVault: () async {},
       );
 
+  // The Sync page, with a Google Drive account and automatic sync on.
+  Widget sync() => Readable(
+        child: Builder(
+          builder: (context) => Scaffold(
+            appBar: pageBar(context, AppLocalizations.of(context).syncTitle),
+            body: SafeArea(top: false, child: SyncScreen(libraryDir: '', onSynced: () {})),
+          ),
+        ),
+      );
+  Future<void> openPhoto(WidgetTester t) async {
+    await t.tap(find.byType(PrivateThumb).at(_openedPhoto));
+    for (var i = 0; i < 6; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
   final screens = <String, (Widget Function(), String?, Future<void> Function(WidgetTester)?)>{
     'lock': (lock, null, null),
     'library': (home, 'library', null),
@@ -221,6 +269,13 @@ void main() {
     'files': (home, 'file', null),
     // No 'group' screen: groups are hidden in the app (lib/hidden_features.dart).
     'settings': (settings, null, null),
+    // The stores' pictures only (store/README.md): the site does not show these.
+    if (_store) ...{
+      'home': (home, 'home', null),
+      'passwords': (home, 'password', null),
+      'photo': (home, 'library', openPhoto),
+      'sync': (sync, null, null),
+    },
   };
 
   for (final MapEntry(key: device, value: (size, top, bottom, ratio)) in _devices.entries) {
@@ -236,9 +291,27 @@ void main() {
             Prefs.write(blurThumbsPref, '0');
             Prefs.write('blur-tip-seen', '1');
             Prefs.write('last-backup', '${DateTime.now().millisecondsSinceEpoch}'); // no backup reminder
+            SyncScreen.debugDrive = name == 'sync';
+            SyncScreen.debugAccount = name == 'sync' ? (lang == 'vi' ? 'lan@example.com' : 'anna@example.com') : null;
+            SyncScreen.debugLog = name == 'sync' ? const [] : null;
+            if (name == 'sync') Prefs.write(AutoSync.pref, '1');
+            // One-time codes turn red when they are about to change: early in their 30 seconds.
+            if (name == 'passwords') {
+              final s = DateTime.now().second % 30;
+              if (s > 12) await t.runAsync(() => Future<void>.delayed(Duration(seconds: 31 - s)));
+            }
             VaultHomeScreen.debugReveal = false;
             debugVoice = device != 'mac' && device != 'windows'; // voice memos: phones and tablets only
-            BiometricUnlock.debugKind = device == 'android' || device == 'play' ? BiometricKind.fingerprint : BiometricKind.face;
+            // What each device has: Face ID, a fingerprint, Touch ID on a Mac; none on Windows.
+            BiometricUnlock.debugKind = switch (device) {
+              'android' || 'play' || 'mac' => BiometricKind.fingerprint,
+              'windows' => null,
+              _ => BiometricKind.face,
+            };
+            MacBioKey.debug = device == 'mac'
+                ? (available: () async => true, wrap: (k) async => k, unwrap: (blob, reason) async => blob)
+                : null;
+            _biometrics = device != 'windows';
             debugDisableShadows = false;
             try {
               t.view.physicalSize = size * ratio;
