@@ -49,7 +49,7 @@ on:
       # Off unless asked for: the app is public, and play-production.yml can put any build
       # in front of everyone. A build with it shows a button that opens a test vault.
       test_login:
-        description: "Android: show Test sign-in (only for a closed-testing build, never a public one)"
+        description: "Android: show Test sign-in (only with closed_test or beta; such a build cannot go to production)"
         type: boolean
         default: false
       beta:
@@ -57,16 +57,26 @@ on:
         type: boolean
         default: false
 
+# Each job below asks for what it needs beyond this.
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
+  # Test sign-in only where the docs allow it (docs/threat-model.md, "Test builds"): the
+  # closed test, or Cozy Safe Beta, an app of its own.
+  asked:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - if: inputs.test_login && !(inputs.beta || github.ref_name == 'beta' || (inputs.closed_test && !inputs.internal_only))
+        run: |
+          echo "::error::test_login=true needs closed_test=true (without internal_only) or beta=true"
+          exit 1
+
   # Every independent scanner first (security.yml): a finding stops the release.
   security:
     uses: ./.github/workflows/security.yml
@@ -74,9 +84,18 @@ jobs:
       contents: read
       security-events: write
 
+  # The tests and the supply-chain checks (ci.yml), on the commit being released: the run
+  # its push to main started may have failed, or been cancelled by a later push.
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   version:
-    needs: security
+    needs: [asked, security, ci]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # the used/v… and build/… tags
     outputs:
       name: ${{ steps.v.outputs.name }}
       build: ${{ steps.v.outputs.build }}
@@ -87,6 +106,7 @@ jobs:
       - id: v
         env:
           BUMP: ${{ inputs.bump }}
+          TEST_LOGIN: ${{ inputs.test_login && 'true' || 'false' }}
           INTERNAL: ${{ (inputs.internal_only || inputs.beta || github.ref_name == 'beta') && 'yes' || '' }}
         run: |
           # Base: the highest vX.Y.Z tag, or used/vX.Y.Z (a name a run took that never
@@ -101,16 +121,23 @@ jobs:
             IFS=. read -r ma mi pa <<< "$last"
             if [ "$BUMP" = minor ]; then name="$ma.$((mi + 1)).0"; else name="$ma.$mi.$((pa + 1))"; fi
           fi
+          # How this build is made, for play-production.yml to ask before it sends it to
+          # everyone (tools/build-record). Before anything is built: no record, no build.
+          build=$((1000 + GITHUB_RUN_NUMBER))
+          record=$(tools/build-record name "$build" "$TEST_LOGIN")
+          git push origin "$GITHUB_SHA:refs/tags/$record"
           # Taken now, whatever happens to this run.
           git tag "used/v$name" "$GITHUB_SHA"
           git push origin "refs/tags/used/v$name"
           echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "build=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
-          echo "### Cozy Safe $name (build $((1000 + GITHUB_RUN_NUMBER)))${INTERNAL:+, internal testers only}" >> "$GITHUB_STEP_SUMMARY"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "### Cozy Safe $name (build $build)${INTERNAL:+, internal testers only}" >> "$GITHUB_STEP_SUMMARY"
 
   ios:
     needs: version
     uses: ./.github/workflows/testflight.yml
+    permissions:
+      contents: read
     with:
       upload: true # a release always uploads; never rely on a default here
       version: ${{ needs.version.outputs.name }}
@@ -129,6 +156,10 @@ jobs:
   builds:
     needs: version
     uses: ./.github/workflows/build.yml
+    permissions: # for its last job, which attests and publishes; the others only read
+      contents: write
+      id-token: write
+      attestations: write
     with:
       version: ${{ needs.version.outputs.name }}
       build: ${{ needs.version.outputs.build }}
@@ -160,10 +191,10 @@ jobs:
   # Screenshots rendered again from this release (website and every store's sizes): the
   # site's pictures are committed and deployed when they changed. Not for test builds.
   shots:
-    needs: builds
+    needs: [version, builds]
     # Even when one store's job failed (1.1.0: the Mac App Store upload): the pictures
-    # depend on the code, not on the uploads.
-    if: ${{ !cancelled() && !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
+    # depend on the code, not on the uploads. Not when the checks stopped the release.
+    if: ${{ !cancelled() && needs.version.result == 'success' && !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
     uses: ./.github/workflows/shots.yml
     permissions:
       contents: write

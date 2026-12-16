@@ -84,8 +84,8 @@ path: what it needs beyond those is written here, in our own code.
   again at any time. A change we need goes in a separate patch file, never into the
   copy. Only the compilers (Rust, Xcode, the Android NDK) come from outside, pinned by
   version. Since 2026-11-02 the network's own cryptography is a copy too: `ring` (X25519
-  and SHA-256 for adding a device, TLS for Google Drive) and `untrusted`, checked byte for
-  byte like the core; only the Windows API declarations ring takes on Windows on ARM
+  and SHA-256 for adding a device, TLS for Google Drive) and `untrusted`, checked the same
+  way as the core; only the Windows API declarations ring takes on Windows on ARM
   (`windows-sys` and its link libraries) come from crates.io, pinned by the lock file.
   How: the copies are wired in with `[patch.crates-io]` (`Cargo.toml`,
   `app/rust/Cargo.toml`), so the app is built from them too; CI builds
@@ -95,18 +95,29 @@ path: what it needs beyond those is written here, in our own code.
   dependency of `argon2` even when it stays off, so they are kept to download nothing.
   The core no longer takes `rayon` (Argon2 runs its lanes one after another; a computer
   unlocks in about 0.9 s instead of 0.3 s, same key) nor any derive macro.
-- **Checked on every build:** `tools/check-vendor` recomputes the sha256 of every file in
-  `third_party/rust/` and compares it with the published crate's list
-  (`.cargo-checksum.json`) and `third_party/rust/RECORD`; one changed byte, an added or
-  missing file, a crate reaching the core that is not a copy, or a copy no longer used
-  stops the build and names it. cargo-vet treats the copies as crates.io crates
-  (`audit-as-crates-io`).
+- **Checked in two steps**, on every push to main, every pull request and every release
+  (`release.yml` builds nothing until `ci.yml` and `security.yml` pass on that commit):
+  1. *Against our own list* (`ci.yml`, `tools/check-vendor`): the sha256 of every file in
+     `third_party/rust/` is compared with the list kept beside it (`.cargo-checksum.json`)
+     and with `third_party/rust/RECORD`. One changed byte, an added or missing file, a
+     crate reaching the core that is not a copy, or a copy no longer used stops the run and
+     names it. The list is in this repository too, so this alone would not notice a file
+     changed together with its list.
+  2. *Against crates.io* (`security.yml`, `tools/vendor-watch`): every `.crate` is
+     downloaded again, its sha256 compared with RECORD and with the one crates.io states,
+     and every file of our copy with the file inside it. The only differences allowed are
+     the list itself and a `.gitignore` or `.gitattributes` that `cargo vendor` leaves out.
+     A change to a file, its list and RECORD together fails here.
+
+  Neither runs in the build jobs, or in a build started by hand with `build.yml` or
+  `testflight.yml` (those publish no GitHub release). cargo-vet treats the copies as
+  crates.io crates (`audit-as-crates-io`).
 - **Upstream watched every week and before each release** (a separate CI job, since the
-  build itself is offline): `tools/vendor-watch` compares every copy with crates.io (same
-  sha256, not yanked, newer versions) and RustSec (an advisory on our version) and gives
-  one recommendation per crate: 🔴 update now (fails security.yml, so the release
-  waits), 🟡 should update, ⚪ no need. `vendor-watch.yml` keeps one open issue with the
-  latest report every Monday.
+  core's build itself downloads no crate): `tools/vendor-watch` also asks crates.io whether
+  our version was yanked and which are newer, and RustSec for an advisory on it, and gives
+  one recommendation per crate: 🔴 update now (a difference from the published crate
+  counts; fails security.yml, so the release waits), 🟡 should update, ⚪ no need.
+  `vendor-watch.yml` keeps one open issue with the latest report every Monday.
   Updating is always done by hand: fetch, check the signature, read the diff, record
   the review.
 - **Kept that way by CI:** a check fails the build when any crate outside this list
@@ -266,11 +277,44 @@ platforms' own tools, and each platform still ships as soon as it is ready:
 | macOS | `macos`: built ad-hoc signed | `macos-sign` (Developer ID; `codesign`, `hdiutil`) → `macos-notarize` (App Store Connect key; `notarytool`, `stapler`) |
 | iOS | `ios` (testflight.yml): distribution certificate, needed by Xcode to export | `upload` (App Store Connect key; `altool`) |
 
-Build jobs only read the repository; attestations and the GitHub release come from the
-`release` job. The iOS distribution certificate stays in its build job: re-signing an iOS
+What the jobs that run other people's code can reach:
+
+- **The repository: read only**, and their checkout keeps no token. Two jobs may write to
+  it, and neither runs a package's code: `version` (release.yml, the tags) and
+  `website-commit` (shots.yml), which takes the website's pictures from the job that
+  renders them, accepts only whole WebP files with the names and widths the site expects
+  (`tools/take-site-shots`) and commits them to main. The GitHub release and the
+  attestations come from the `release` job, which takes each platform's one file from that
+  platform's artifact by name.
+- **Not nothing.** The iOS build job holds the distribution certificate (below), and the
+  computer builds the Google sign-in client of installed apps (not confidential, it ships
+  in the app). Every job of a run can also write to the Actions cache and to the run's
+  artifacts: a hijacked package in one build job could still try to replace what another
+  job hands on.
+- **The website's token** is seen by one step that downloads nothing: wrangler comes from
+  `website/package-lock.json` (`npm ci`, install scripts off) in a step before it. The
+  14-day rule and the allowlists do not cover npm; nothing from npm is in the app.
+
+The iOS distribution certificate stays in its build job: re-signing an iOS
 app outside the export is fragile, the certificate can be revoked, and without the App
 Store Connect key nothing can be uploaded with it. Run by hand, `testflight.yml` can
 validate a build with Apple instead of uploading it (`upload: false`).
+
+## From a build to everyone
+
+- **Test sign-in stays with testers.** `release.yml` takes `test_login` only for the closed
+  test or Cozy Safe Beta, and records every build before making it: the tag
+  `build/<number>/public` or `build/<number>/test-login`. `play-production.yml` refuses a
+  build recorded with it, or one with no record (`tools/build-record`); builds older than
+  the first record pass, with a note to check their run. Google Play's own console does not
+  ask.
+- **Store screenshots** come only from a run of `shots.yml` or `release.yml` on main of this
+  repository (`tools/store-shots-run`): any other run, a fork's too, can make an artifact
+  by the same name.
+- **Gradle itself** is checked against the SHA-256 in `gradle-wrapper.properties`
+  (Gradle's published value) when it is downloaded.
+- **No home directory in a tracked file** (`tools/check-home-paths`, `ci.yml`): compiled
+  files carry the path of the computer that made them.
 
 ## Limits
 

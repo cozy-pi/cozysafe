@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""No tracked file names a home directory of a real person (/Users/<name>/, /home/<name>/,
+C:\\Users\\<name>\\): compiled files, logs and generated code carry the path of the computer
+they were made on. Text and binary files alike; third_party/ is upstream's.
+  tools/check-home-paths      exit 1 and the file (with the line, in text) when one is found"""
+
+import os
+import re
+import subprocess
+import sys
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+HOME = re.compile(rb"(?:/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2})([A-Za-z0-9._-]+)[/\\]")
+# GitHub's runners (tools/semgrep-requirements.txt is written on one), and the made-up
+# name the tests use.
+KNOWN = {b"runner", b"runneradmin", b"someone"}
+
+files = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.split(b"\0")
+bad = 0
+for f in files:
+    if not f or f.startswith(b"third_party/") or not os.path.lexists(f):
+        continue
+    if os.path.islink(f):
+        data = os.fsencode(os.readlink(f)) + b"/"
+    elif os.path.isfile(f):
+        with open(f, "rb") as fh:
+            data = fh.read()
+    else:
+        continue
+    for m in HOME.finditer(data):
+        if m.group(1) in KNOWN:
+            continue
+        where = "binary" if b"\0" in data else f"line {data.count(bytes([10]), 0, m.start()) + 1}"
+        print(f"::error::{os.fsdecode(f)} ({where}) holds the path of a home directory")
+        bad += 1
+        break
+print(f"{len(files) - 1} files checked, {bad} with a home directory in them")
+sys.exit(1 if bad else 0)

@@ -26,6 +26,12 @@ jobs:
           persist-credentials: false
       - name: Build the pages
         run: python3 website/build.py
+      # wrangler and everything it needs, exactly as in website/package-lock.json (each file
+      # checked against its hash), with no package's install script run and before the token
+      # is anywhere near. The deploy step below downloads nothing.
+      - name: Install wrangler from the lock file
+        working-directory: website
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Deploy to Cloudflare
         working-directory: website
         env:
@@ -37,4 +43,4 @@ jobs:
             echo "::notice::No CLOUDFLARE_API_TOKEN secret: website not deployed"
             exit 0
           fi
-          npx --yes wrangler@4.171.1 deploy
+          ./node_modules/.bin/wrangler deploy
