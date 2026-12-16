@@ -266,7 +266,7 @@ Keys in use:
 | Key | Value |
 |---|---|
 | `device` | This device's id in the vault (16 hex). |
-| `hlc` | Last hybrid logical clock reading. |
+| `hlc` | Last hybrid logical clock reading, at most about a year ahead of this device's time. |
 | `items-in-buckets` | `1` once old flat item files were moved into buckets. |
 | `history-days`, `history-max-bytes` | Version history limits (default 30 days, 1 GiB). |
 | `connection-log` | Sealed list (hex) of the last 50 sync connections (`CONNECTION_LOG_LEN`). |

@@ -738,6 +738,8 @@ impl OpenVault {
     pub fn restore_held(&self, id: &str) -> Result<()> {
         let mut record = self.held_record(id)?;
         record.deleted_ms = None;
+        // After the deletion itself, however far ahead the clock of the device that made it.
+        record.hlc = record.hlc.max(self.index.gone_hlc(id)?.unwrap_or(0));
         self.write_record(id, &record)?;
         self.index.forget_gone(id)?;
         crate::vault::remove_if_exists(&self.path(id, "held")?)?;

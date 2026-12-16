@@ -1373,6 +1373,8 @@ impl SyncSteps for OpenVault {
             out.has_thumbnail = theirs.has_thumbnail;
         }
         out.rev = theirs.rev.clone();
+        // Newer than both, however far ahead the other device's clock.
+        out.hlc = ours.hlc.max(theirs.hlc);
         out.data_rev = if take_theirs_data {
             theirs.data_rev.clone()
         } else {
@@ -2464,6 +2466,41 @@ pub(crate) mod tests {
         t.b.sync(&t.cloud).unwrap();
         assert_eq!(t.a.sync(&t.cloud).unwrap().received, 1);
         assert_eq!(text(&t.a, &id), "PIN 4821");
+    }
+
+    #[test]
+    fn a_device_whose_clock_is_far_ahead_does_not_stop_the_others() {
+        let t = two();
+        let far = cs_core::clock::now_ms() + 20 * 365 * 24 * 60 * 60 * 1000;
+        let (one, two) = (note(&t.a, "One", "x"), note(&t.a, "Two", "x"));
+        for id in [&one, &two] {
+            let mut r = t.a.record(id).unwrap();
+            r.hlc = far;
+            t.a.store_record(id, &r).unwrap();
+        }
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        // B's own clock did not go there.
+        let sane = t.b.record(&note(&t.b, "Mine", "x")).unwrap().hlc;
+        assert!(sane < far);
+        // Its edits still follow what they change, and a merge is newer than both sides.
+        t.b.rename_item(&one, "One B").unwrap();
+        t.a.set_favorite(&one, true).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        for v in [&t.a, &t.b] {
+            let r = v.record(&one).unwrap();
+            assert_eq!((r.name.as_str(), r.is_favorite), ("One B", true));
+        }
+        // Deleted there, restored here: the restored one is newer than the deletion.
+        t.a.delete_item(&two).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.b.restore_held(&two).unwrap();
+        t.b.sync(&t.cloud).unwrap();
+        t.a.sync(&t.cloud).unwrap();
+        assert_eq!(text(&t.a, &two), "x");
     }
 
     #[test]
