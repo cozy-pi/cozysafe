@@ -1,5 +1,6 @@
-# Installable builds for every desktop and Android. Runs on demand and on `v*` tags;
-# a tag also publishes a GitHub release with all files attached. File names carry
+# Installable builds for every desktop and Android. On demand it only builds; a GitHub
+# release with all files attached comes from release.yml alone, after its checks (a pushed
+# `v*` tag used to publish one too, with no check at all). File names carry
 # no version, so https://github.com/cozy-pi/cozysafe/releases/latest/download/<file>
 # (used by safe.cozypi.com) always serves the newest release.
 #
@@ -15,8 +16,6 @@ on:
         description: "Android: Cozy Safe Beta (com.cozypi.cozysafe.beta), installs next to Cozy Safe"
         type: boolean
         default: false
-  push:
-    tags: ["v*"]
   # From release.yml: one version name for every platform.
   workflow_call:
     inputs:
@@ -580,7 +579,7 @@ jobs:
           { echo "### Google Play"; echo '```'; cat play.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   release:
-    if: (startsWith(github.ref, 'refs/tags/') || inputs.publish) && !inputs.internal_only
+    if: inputs.publish && !inputs.internal_only
     needs: [android-sign, linux, windows, macos-notarize]
     runs-on: ubuntu-latest
     permissions:
@@ -599,7 +598,7 @@ jobs:
           subject-path: CozySafe-*
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+          TAG: ${{ format('v{0}', inputs.version) }}
         run: |
           # Install links on the release page (owner 2026-12-06): the stores' own badges, used
           # as Apple, Google and Microsoft allow (unchanged, linking to this app, with their trademark

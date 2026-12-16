@@ -57,10 +57,9 @@ on:
         type: boolean
         default: false
 
+# Each job below asks for what it needs beyond this.
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 
 concurrency:
   group: release
@@ -74,9 +73,18 @@ jobs:
       contents: read
       security-events: write
 
+  # The tests and the supply-chain checks (ci.yml), on the commit being released: the run
+  # its push to main started may have failed, or been cancelled by a later push.
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
   version:
-    needs: security
+    needs: [security, ci]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # the used/v… tag
     outputs:
       name: ${{ steps.v.outputs.name }}
       build: ${{ steps.v.outputs.build }}
@@ -111,6 +119,8 @@ jobs:
   ios:
     needs: version
     uses: ./.github/workflows/testflight.yml
+    permissions:
+      contents: read
     with:
       upload: true # a release always uploads; never rely on a default here
       version: ${{ needs.version.outputs.name }}
@@ -129,6 +139,10 @@ jobs:
   builds:
     needs: version
     uses: ./.github/workflows/build.yml
+    permissions: # for its last job, which attests and publishes; the others only read
+      contents: write
+      id-token: write
+      attestations: write
     with:
       version: ${{ needs.version.outputs.name }}
       build: ${{ needs.version.outputs.build }}

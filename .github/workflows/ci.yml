@@ -4,12 +4,16 @@ on:
   push:
     branches: [main]
   pull_request:
+  # From release.yml: a release waits for all of this, on the very commit it builds.
+  workflow_call:
 
 permissions:
   contents: read
 
+# Per calling workflow, as in security.yml: a push to main must not cancel the checks a
+# release is waiting on. In a called workflow github.workflow is the caller's name.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
