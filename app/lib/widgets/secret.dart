@@ -10,6 +10,7 @@ import '../lock_guard.dart';
 import '../lock_resume.dart';
 import '../platform.dart';
 import '../theme.dart';
+import 'text_styles.dart';
 import '../words_export.dart';
 
 /// A secret shown for people (the Secret Key): hidden until "Show" is tapped, hidden again
@@ -74,7 +75,7 @@ class _SecretTextState extends State<SecretText> with WidgetsBindingObserver, Va
         if (widget.builder != null)
           widget.builder!(context, _shown)
         else if (_shown)
-          SelectableText(widget.text, textAlign: TextAlign.center, style: widget.style)
+          CopyAware(child: SelectableText(widget.text, contextMenuBuilder: copyAwareMenu, textAlign: TextAlign.center, style: widget.style))
         else
           Text(masked, textAlign: TextAlign.center, style: widget.style.copyWith(color: c.muted)),
         const SizedBox(height: 8),

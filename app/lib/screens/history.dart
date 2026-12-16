@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../src/rust/api/history.dart' as hist;
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
+import '../widgets/text_styles.dart';
 import '../widgets/confirm_delete.dart';
 import '../widgets/toast.dart';
 import '../widgets/vault_bar.dart';
@@ -300,10 +301,13 @@ class _VersionPageState extends State<_VersionPage> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Ui.groupRadius)),
-        child: SelectableText(
-          text,
-          key: const ValueKey('history-text'),
-          style: const TextStyle(fontSize: CsType.callout, height: 1.45),
+        child: CopyAware(
+          child: SelectableText(
+            text,
+            key: const ValueKey('history-text'),
+            contextMenuBuilder: copyAwareMenu,
+            style: const TextStyle(fontSize: CsType.callout, height: 1.45),
+          ),
         ),
       );
     }
