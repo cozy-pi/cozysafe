@@ -200,7 +200,7 @@ if (version) {
 }
 
 // The screenshots (store/README.md's order; at most 10 a set; the Mac has no voice memos).
-const SCREENS = ['library', 'home', 'passwords', 'photo', 'notes', 'files', 'sync', 'lock', 'voice', 'settings'];
+const SCREENS = ['library', 'blur', 'home', 'passwords', 'lock', 'notes', 'files', 'sync', 'photo', 'voice'];
 const SETS = PLATFORM === 'MAC_OS'
   ? [['mac', 'APP_DESKTOP']]
   : [['iphone', 'APP_IPHONE_61'], ['ipad', 'APP_IPAD_PRO_3GEN_129']];

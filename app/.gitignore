@@ -58,5 +58,6 @@ app.*.map.json
 test/preview/
 test/website/
 test/store/
+test/store_raw/
 test/preview_assets
 web/preview/

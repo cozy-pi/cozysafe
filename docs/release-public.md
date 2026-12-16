@@ -90,7 +90,7 @@ To do:
 - [x] Google Play: the closed test has run 14 days with 12 testers (Dashboard shows the count).
 - [ ] Google Play → App content: seller (trader) status declared. Shown publicly: the owner fills it in.
 - [ ] Sample photos in `app/test/preview_assets/*.jpg` (free photos, not in git): the
-      `library` screenshot needs them. Twelve square ones are enough, for example
+      `library` screenshot needs them. 36 square ones are enough, for example
       `https://picsum.photos/id/<n>/1200/1200.jpg` (Unsplash licence).
 - [x] `beta` branch's CI changes merged into `main` (Cozy Safe Beta keeps working after 1.0.0).
 

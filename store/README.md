@@ -23,8 +23,11 @@ Both stores carry the same name and the same description.
 
 ## Screenshots, in this order (app/test/store, see docs/release-public.md)
 
-1. `library` · 2. `home` · 3. `passwords` · 4. `photo` · 5. `notes` · 6. `files` · 7. `sync` ·
-8. `lock` · 9. `voice` · 10. `settings`
+1. `library` · 2. `blur` · 3. `home` · 4. `passwords` · 5. `lock` · 6. `notes` · 7. `files` ·
+8. `sync` · 9. `photo` · 10. `voice`
+
+Each is the app's real screen on a drawn device, under a headline (`app/test/store_frame.dart`).
+The words never name a price or another platform (App Review 2.3.7, 2.3.10).
 
 The App Store takes 10, Google Play the first 8; the Mac has no `voice`. The order is also in
 `tools/appstore-submit.mjs` and `tools/play-shots.mjs` (`SCREENS`).

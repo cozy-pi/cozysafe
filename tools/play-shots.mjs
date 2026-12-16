@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { createSign } from 'node:crypto';
 
 const PKG = 'com.cozypi.cozysafe';
-const SCREENS = ['library', 'home', 'passwords', 'photo', 'notes', 'files', 'sync', 'lock', 'voice', 'settings'];
+const SCREENS = ['library', 'blur', 'home', 'passwords', 'lock', 'notes', 'files', 'sync', 'photo', 'voice'];
 const MODE = 'light';
 const MAX = 8; // Google Play takes at most 8 a kind: the first ones
 const KINDS = [['phoneScreenshots', 'play'], ['tenInchScreenshots', 'ipad']];

@@ -6,6 +6,17 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-16 — Store screenshots: Library first, the blur shown, a device and a headline
+
+**Owner:** too few pictures; the important ones first, the Library above all; the blurred
+thumbnails were missing; a frame around each picture.
+
+- Order: `store/README.md`. The Library, then the same Library blurred (its default).
+- Each picture is the app's real screen on a drawn device, under a headline in English or
+  Vietnamese (`app/test/store_frame.dart`). Without words a blurred grid reads as a fault.
+- The headlines and the promotional text never name a price or another platform (App Review
+  2.3.7 and 2.3.10); "Free" left the promotional text in every language.
+
 ## 2026-12-11 — Source available, not open source (PolyForm Strict 1.0.0)
 
 **Owner:** the code stays public so anyone can check it, but nobody may reuse it. The licence

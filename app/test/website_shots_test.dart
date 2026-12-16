@@ -5,7 +5,8 @@
 // Output: test/website/<device>-<screen>-<lang>-<light|dark>.png (not committed);
 // website/shots.sh turns them into the site's WebP files.
 // The same screens in the sizes the stores ask for (add --dart-define=STORE=true):
-//   test/store/<device>-<screen>-<lang>-<light|dark>.png (not committed)
+//   test/store/<device>-<screen>-<lang>-light.png (not committed): the screen on a device,
+//   under a headline (store_frame.dart); the bare screens stay in test/store_raw.
 //   iphone 1206x2622 (App Store 6.3"), ipad 2064x2752 (App Store 13"), play 1080x1920 (Google Play, 9:16),
 //   mac 2880x1800 (Mac App Store), windows 1920x1080 (Microsoft Store), since 2026-12-08.
 import 'dart:convert';
@@ -34,9 +35,17 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'store_frame.dart';
+
 const _enabled = bool.fromEnvironment('SHOTS');
 final _now = DateTime.now().millisecondsSinceEpoch;
 const _day = 86400000;
+
+/// The sample photos (tools/sample-photos) in the order the Library shows them.
+const _photoOrder = [
+  '20', '13', '15', '14', '16', '18', '24', '19', '17', '23', '02', '21', '05', '22', '03', '04', '11', '01', //
+  '31', '30', '35', '33', '25', '28', '36', '32', '27', '29', '26', '34', '10', '08', '09', '06', '07',
+];
 
 /// The photo the `photo` screen opens, counted in the Library.
 const _openedPhoto = 3;
@@ -98,6 +107,12 @@ List<ItemInfo> _items(String lang) {
     _item('v2', ItemKind.video, n(('Beach trip.MOV', 'Đi biển Quy Nhơn.MOV')), 126000000, ago: _day + 3600000, duration: 197000, tags: ['t3', 't4']),
     for (var i = 10; i < 16; i++)
       _item('p$i', ItemKind.photo, 'IMG_${4700 + i}.HEIC', 1900000, ago: _day * (20 + i), tags: i < 13 ? ['t3'] : []),
+    // A wider grid needs more to look full: 12 today, 6 yesterday, 12 last month.
+    if (_wide) ...[
+      for (var i = 16; i < 20; i++) _item('p$i', ItemKind.photo, 'IMG_${4830 + i}.HEIC', 2000000, ago: 4200000 + i * 60000),
+      for (var i = 20; i < 22; i++) _item('p$i', ItemKind.photo, 'IMG_${4780 + i}.HEIC', 2000000, ago: _day + 4200000 + i * 60000),
+      for (var i = 22; i < 28; i++) _item('p$i', ItemKind.photo, 'IMG_${4690 + i}.HEIC', 2000000, ago: _day * 37 + i * 60000),
+    ],
     _item('a1', ItemKind.audio, n(('Meeting with the lawyer.m4a', 'Cuộc họp với luật sư.m4a')), 6100000, ago: 7200000, duration: 768000, tags: ['t8']),
     _item('a2', ItemKind.audio, n(('Doctor on Mum\'s medicine.m4a', 'Bác sĩ dặn về thuốc của mẹ.m4a')), 1500000, ago: _day, duration: 185000, tags: ['t5']),
     _item('a3', ItemKind.audio, n(('House deposit agreement.m4a', 'Thoả thuận đặt cọc nhà.m4a')), 11600000, ago: _day * 8, duration: 1450000, tags: ['t6']),
@@ -142,6 +157,7 @@ const _otpKeys = {
 
 String _lang = 'en';
 bool _biometrics = true;
+bool _wide = false;
 final Map<int, Uint8List> _photos = {};
 final _thumbnails = <int, Uint8List>{};
 
@@ -220,6 +236,13 @@ void main() {
     if (dir.existsSync()) {
       final files = dir.listSync().whereType<File>().where((f) => f.path.endsWith('.jpg')).toList()
         ..sort((a, b) => a.path.compareTo(b.path));
+      // The liveliest first; whatever else is there follows.
+      int rank(File f) {
+        final at = _photoOrder.indexOf(f.uri.pathSegments.last.split('-').first);
+        return at < 0 ? _photoOrder.length : at;
+      }
+
+      files.sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.path.compareTo(b.path));
       for (final (i, f) in files.indexed) {
         _photos[i] = f.readAsBytesSync();
       }
@@ -271,6 +294,7 @@ void main() {
     'settings': (settings, null, null),
     // The stores' pictures only (store/README.md): the site does not show these.
     if (_store) ...{
+      'blur': (home, 'library', null), // the Library as it is by default: thumbnails blurred
       'home': (home, 'home', null),
       'passwords': (home, 'password', null),
       'photo': (home, 'library', openPhoto),
@@ -281,14 +305,15 @@ void main() {
   for (final MapEntry(key: device, value: (size, top, bottom, ratio)) in _devices.entries) {
     for (final MapEntry(key: name, value: (screen, section, act)) in screens.entries) {
       for (final lang in ['en', 'vi']) {
-        for (final b in [Brightness.light, Brightness.dark]) {
+        for (final b in [Brightness.light, if (!_store) Brightness.dark]) {
           testWidgets('$device $name $lang ${b.name}', skip: !_enabled, (t) async {
             _lang = lang;
+            _wide = _store && (device == 'ipad' || device == 'mac' || device == 'windows');
             Prefs.dir = Directory.systemTemp.createTempSync('prefs').path;
             if (section != null) Prefs.write('vault-section', section);
             Prefs.write('add-column-hint', '3');
             // The photos themselves, as after a tap on the eye, and no first-time tip over them.
-            Prefs.write(blurThumbsPref, '0');
+            Prefs.write(blurThumbsPref, name == 'blur' ? '1' : '0');
             Prefs.write('blur-tip-seen', '1');
             Prefs.write('last-backup', '${DateTime.now().millisecondsSinceEpoch}'); // no backup reminder
             SyncScreen.debugDrive = name == 'sync';
@@ -338,13 +363,39 @@ void main() {
                   await t.pump(const Duration(milliseconds: 100));
                 }
               }
-              await expectLater(find.byType(MaterialApp), matchesGoldenFile('${_store ? 'store' : 'website'}/$device-$name-$lang-${b.name}.png'));
+              await expectLater(find.byType(MaterialApp), matchesGoldenFile('${_store ? 'store_raw' : 'website'}/$device-$name-$lang-${b.name}.png'));
               await t.pump(const Duration(seconds: 2));
             } finally {
               debugDisableShadows = true;
             }
           });
         }
+      }
+    }
+  }
+
+  // Then each bare screen on its device, under its headline.
+  for (final MapEntry(key: device, value: (size, top, _, ratio)) in _devices.entries) {
+    for (final name in storeCaptions.keys) {
+      for (final lang in ['en', 'vi']) {
+        testWidgets('framed $device $name $lang', skip: !_enabled || !_store, (t) async {
+          final raw = File('test/store_raw/$device-$name-$lang-light.png');
+          // Voice memos: phones and tablets only.
+          if (!raw.existsSync() || (name == 'voice' && (device == 'mac' || device == 'windows'))) return;
+          debugDisableShadows = false;
+          try {
+            t.view.physicalSize = size * ratio;
+            t.view.devicePixelRatio = ratio;
+            addTearDown(t.view.reset);
+            final image = MemoryImage(raw.readAsBytesSync());
+            await t.pumpWidget(StoreFrame(device: device, screen: name, lang: lang, size: size, top: top, image: image));
+            await t.runAsync(() => precacheImage(image, t.element(find.byType(StoreFrame))));
+            await t.pump();
+            await expectLater(find.byType(StoreFrame), matchesGoldenFile('store/$device-$name-$lang-light.png'));
+          } finally {
+            debugDisableShadows = true;
+          }
+        });
       }
     }
   }
