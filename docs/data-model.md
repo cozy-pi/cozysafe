@@ -107,7 +107,8 @@ Source: `core/cs-core/src/vault.rs` (`LIBRARY_FILE`, `VAULTS_DIR`, `HEADER_FILE`
 ## 2. Library and vault headers
 
 All JSON files are written by the small JSON writer in `core/cs-core/src/json.rs`.
-Unknown fields are ignored on read, so a file from a newer app still opens.
+Unknown fields are ignored on read, so a file from a newer app still opens. A header
+over 1 MiB (`MAX_HEADER_LEN`) is refused unread.
 
 ### `library.json` (`LibraryHeader`)
 
@@ -359,7 +360,8 @@ What it leaves out: `vault.db` (rebuilt on first unlock), `history/`, `biometric
 never be opened elsewhere).
 
 Restore accepts only the exact path shapes above, writes into `<library>.restoring`,
-checks the file count and the Argon2 cost, and only then moves the folder into place.
+checks the file count, the Argon2 cost and that `library.json` and every `header.json`
+read (at most 1 MiB each), and only then moves the folder into place.
 
 Source: `core/cs-vault/src/backup.rs` (`MAGIC`, `export`, `import`, `files`, `allowed`).
 

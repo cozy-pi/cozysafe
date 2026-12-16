@@ -18,7 +18,7 @@
 //! passes it in (`docs/adr/0001-encryption.md`).
 
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use cs_crypto::kdf::{self, KdfParams};
@@ -1011,8 +1011,24 @@ impl OpenVault {
 /// to everyone: that vault is for trying the app, never for real things.
 pub const TEST_VAULT_PASSWORD: &str = "123456789";
 
+/// The most `library.json` or a `header.json` may hold (they are under 2 KB): a crafted
+/// one is refused before it is read into memory.
+pub const MAX_HEADER_LEN: u64 = 1 << 20;
+
+/// A header file's bytes, never more than [`MAX_HEADER_LEN`].
+fn read_header_file(path: &Path) -> Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    fs::File::open(path)?
+        .take(MAX_HEADER_LEN + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > MAX_HEADER_LEN {
+        return Err(Error::Corrupt("header too long"));
+    }
+    Ok(bytes)
+}
+
 pub fn read_library_header(dir: &Path) -> Result<LibraryHeader> {
-    let header = LibraryHeader::from_json(&fs::read(dir.join(LIBRARY_FILE))?)
+    let header = LibraryHeader::from_json(&read_header_file(&dir.join(LIBRARY_FILE))?)
         .map_err(|_| Error::Corrupt("library.json"))?;
     if header.format != FORMAT {
         return Err(Error::Corrupt("unsupported library format"));
@@ -1043,7 +1059,7 @@ pub fn bucket_of(item_id: &str) -> Option<&str> {
 }
 
 pub fn read_header(vault_dir: &Path) -> Option<VaultHeader> {
-    let bytes = fs::read(vault_dir.join(HEADER_FILE)).ok()?;
+    let bytes = read_header_file(&vault_dir.join(HEADER_FILE)).ok()?;
     let header = VaultHeader::from_json(&bytes).ok()?;
     (header.format == FORMAT).then_some(header)
 }

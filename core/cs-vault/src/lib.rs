@@ -31,7 +31,7 @@ pub use sync::VaultSync;
 pub(crate) use cs_core::format::{KdfJson, LibraryHeader, VaultHeader};
 pub(crate) use cs_core::vault::{
     aad, decode_array, id_name, open_with, read_header, read_library_header, write_atomic,
-    HEADER_FILE, LIBRARY_FILE, VAULTS_DIR,
+    HEADER_FILE, LIBRARY_FILE, MAX_HEADER_LEN, VAULTS_DIR,
 };
 pub(crate) use cs_crypto::SALT_LEN;
 
