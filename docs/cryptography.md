@@ -425,6 +425,7 @@ Full list: [threat-model.md](threat-model.md). Rules for the app: [security.md](
 | Someone holds the locked phone | Password or biometrics needed; biometric key is useless off the device; iOS Data Protection. |
 | A tampered `library.json`, lock or backup with a cheaper Argon2 cost | Refused below `ACCEPTED_FLOOR`. |
 | Blobs swapped, reordered, truncated or moved between items or vaults | AEAD with AAD naming vault, item and role; STREAM counter and last-chunk flag. |
+| An older version of an item's content put back under it on the device | The same hashes, checked when the item, its preview or a kept version is read (a text preview of the first bytes of a file is not). An older record put back together with its content is not noticed (no rollback counter). |
 | A sync place rolling back or swapping content | `data_hash` / `thumb_hash` sealed in the record; files never overwritten. |
 | A stranger on the Wi-Fi | Cannot find or pair without a key from the vault or the 24 words; frames sealed and numbered. |
 | Someone in the middle while adding a device | Commitment + 8-digit code shown on the new device, typed and compared on the old one. |

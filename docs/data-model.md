@@ -81,6 +81,7 @@ vaults/<vault id>/
   items/<bucket>/<item>.meta     sealed ItemRecord
   items/<bucket>/<item>.data     content, STREAM-encrypted with the item's own key
   items/<bucket>/<item>.thumb    optional preview, sealed with the item's key
+  items/<bucket>/<item>.data.old, .thumb.old   content being replaced (gone right after)
   items/<bucket>/<item>.held     record of an item deleted on another device, kept here
   history/<bucket>/<item>/...    older versions (section 6)
 ```
@@ -96,6 +97,9 @@ vaults/<vault id>/
 - Writes are atomic: a file is written as `<name>.tmp` and renamed (`write_atomic`).
   New content is written to `<item>.data.tmp` first. The `.meta` file is written last,
   so an item exists only once its content is on disk.
+- Content that replaces older content is renamed in before its record is written. The
+  older one waits as `<item>.data.old` (and `.thumb.old`) until then; after a stop in
+  between, the next start puts back the one the record names (`settle_content`).
 - Ids that reach a file name are checked to be exactly 32 lowercase hex digits
   (`id_name`), so nothing from sync or the UI can build another path.
 
@@ -196,8 +200,8 @@ renames, favours or deletes an item never drops what a newer one added (since 0.
 | `hlc` | integer, only when not 0 | no | Hybrid logical clock reading (orders changes across devices). |
 | `device` | 16 hex | no | The device that wrote this revision. |
 | `data_rev` | 32 hex | no | The revision whose content this record points to. Same content keeps the same `data_rev` (a rename does not copy the content). |
-| `data_hash` | 64 hex | no | SHA-256 of the encrypted `.data` file. |
-| `thumb_hash` | 64 hex | no | SHA-256 of the encrypted `.thumb` file. |
+| `data_hash` | 64 hex | no | SHA-256 of the encrypted `.data` file. Checked on every full read; absent in records from before sync until their first sync. |
+| `thumb_hash` | 64 hex | no | SHA-256 of the encrypted `.thumb` file. Checked like `data_hash`. |
 | `summary` | object `{account, hosts, of}` | no | Secure items only: the account (user name or email) and the web sites' host names, so lists and search need not open the content. Never a password. `of` is the `data_hash` of the content it was read from; rebuilt from the content when missing, unreadable or naming other content (after sync or a restored version), without a new revision. |
 
 Format 1 also had `folder` (the folder an item was in). It is read into the tag list and

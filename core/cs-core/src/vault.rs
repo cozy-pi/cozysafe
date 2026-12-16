@@ -17,7 +17,7 @@
 //! The Secret Key is not stored here: the app keeps it in the platform keystore and
 //! passes it in (`docs/adr/0001-encryption.md`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -1249,11 +1249,24 @@ pub fn open_with(
     vault.move_into_buckets()?;
     // Every vault from before the index, every restored backup, and any change the
     // index missed (the app stopped between the two writes) comes in here.
-    vault.sync_index()?;
+    let aside = vault.sync_index()?;
+    // Content whose replacement was cut short goes back, once per run and before this run
+    // can replace any: a later open may find one under way (a sync in another thread).
+    if settled().insert(vault.dir.clone()) {
+        for id in aside {
+            let _ = vault.settle_content(&id);
+        }
+    }
     // Secure items whose summary an older app dropped, or sync left behind, get it back.
     // Never in the way of opening the vault: a failure leaves the old summary.
     let _ = vault.restore_summaries();
     Ok(vault)
+}
+
+/// The vaults (by folder) this run has opened and settled ([`open_with`]).
+fn settled() -> MutexGuard<'static, BTreeSet<PathBuf>> {
+    static SETTLED: Mutex<BTreeSet<PathBuf>> = Mutex::new(BTreeSet::new());
+    SETTLED.lock().unwrap_or_else(|p| p.into_inner())
 }
 
 pub fn remove_if_exists(path: &Path) -> Result<()> {
@@ -1395,6 +1408,11 @@ pub mod tests {
                 break p;
             }
         })
+    }
+
+    /// As when the app starts again: the vaults under `dir` are settled at their next open.
+    pub fn forget_settled(dir: &Path) {
+        settled().retain(|v| !v.starts_with(dir));
     }
 
     pub fn sk() -> SecretKey {
