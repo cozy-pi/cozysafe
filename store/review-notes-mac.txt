@@ -1,7 +1,4 @@
-com.apple.security.network.server (Guideline 2.4.5(i)): the app accepts incoming connections in two places, both started by the person.
-
-1. Sync between the person's own devices on the local network. Where: Settings > Sync > Local network > "Sync with your vault on another device" or "Set up a new device". While that screen is waiting, the Mac listens on one TCP port (47823, or a free port if it is taken) on its local network address, so the person's other device can connect. It stops after 2 to 5 minutes or when the sync ends. The two devices prove they hold the same vault, or the person enters a code, before anything is sent; everything sent is end-to-end encrypted.
-
-2. Google Drive sign-in (optional). Where: Settings > Sync > Google Drive. Google's sign-in opens in the browser and returns to a loopback address (127.0.0.1, a free port) on the same Mac. It listens only during the sign-in, at most 5 minutes.
-
-Without this entitlement neither feature works on a Mac. The app has no other server.
+com.apple.security.network.server (2.4.5(i)): the app accepts incoming connections in two places, both started by the person.
+1. Settings > Sync > Local network: the person's own devices sync over Wi-Fi. While that screen waits (2 to 5 minutes), the Mac listens on one TCP port (47823, or a free one) on its local address for the other device. Both prove they hold the same vault, or the person enters a code; all data is end-to-end encrypted.
+2. Settings > Sync > Google Drive (optional): the browser sign-in returns to a loopback address (127.0.0.1) on the same Mac. It listens only during sign-in, 5 minutes at most.
+Without this entitlement neither works on a Mac.
