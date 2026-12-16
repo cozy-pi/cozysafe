@@ -587,12 +587,31 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      # Each platform's artifact by name, in a folder of its own, and from each the one file
+      # people download: unpacked together, a file in one could replace another platform's.
+      # (The .aab is for Google Play, the .msix for the Microsoft Store and the .pkg for the
+      # Mac App Store: none installs from a download.)
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          merge-multiple: true
-      # The .aab is for Google Play, the .msix for the Microsoft Store (signed by the store) and
-      # the .pkg for the Mac App Store: none installs from a download.
-      - run: rm -f CozySafe-*.aab CozySafe-*.msix CozySafe-*-appstore.pkg && sha256sum CozySafe-* > SHA256SUMS.txt
+          name: android
+          path: from/android
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux
+          path: from/linux
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: from/windows
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos
+          path: from/macos
+      - run: |
+          mv from/android/CozySafe-android.apk from/linux/CozySafe-linux-x64.tar.gz \
+            from/windows/CozySafe-windows-x64.zip from/macos/CozySafe-macos.dmg .
+          rm -r from
+          sha256sum CozySafe-* > SHA256SUMS.txt
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: CozySafe-*
