@@ -328,7 +328,9 @@ Primary key: (`remote`, `id`, `rev`).
 
 All tables use `CREATE TABLE IF NOT EXISTS`, so opening an older index adds what is
 missing. An index from a newer version, or a damaged one, is deleted and rebuilt from the
-`.meta` files. On every unlock `sync_index` compares file names with rows and fixes any
+`.meta` files (the sync state, the deletions not told yet and the history limits in it
+start over). Any other failure to open it (busy, no space, a disk error) is an error, and
+the file is kept. On every unlock `sync_index` compares file names with rows and fixes any
 difference.
 
 Source: `core/cs-core/src/db.rs` (`INDEX_FILE`, `SCHEMA_VERSION`, `SCHEMA`,
