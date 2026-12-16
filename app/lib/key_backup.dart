@@ -166,6 +166,7 @@ abstract final class KeyBackup {
       if (ok) {
         Prefs.write(_pref(fp), '1');
         Prefs.write(_savedPref(fp), '${DateTime.now().millisecondsSinceEpoch}');
+        _due({..._dueNow()}..remove(fp)); // kept again: no longer to be taken out
         if (vault != null) Prefs.write(_namedPref(vault), '$fp/${icon ?? ''}/${color ?? ''}');
       }
       return ok;
@@ -195,13 +196,64 @@ abstract final class KeyBackup {
     await save(key, vault: vault, icon: icon, color: color);
   }
 
-  /// Take the set with [key] out (from every device signed in to the account).
-  static Future<void> remove(Uint8List key) async {
+  /// Take the set with [key] out (from every device signed in to the account), whatever
+  /// this device remembers of it: another one, or an install before, may have put it there.
+  /// True once nothing is found there any more, and only then does this device say "off".
+  /// Not confirmed (offline, the store not answering): with [later] it is tried again at
+  /// the next openings ([finishRemovals]).
+  static Future<bool> remove(Uint8List key, {bool later = true}) async {
+    if (!supported) return true;
     final fp = rust.secretKeyFingerprint(key: key);
-    Prefs.write(_pref(fp), '0');
+    if (fp.isEmpty) return true;
+    var gone = false;
     try {
-      await _delete('$_prefix$fp');
-    } catch (_) {}
+      gone = await _take('$_prefix$fp', key);
+      // The one copy of before ADR 0008, when it is this set.
+      if (_parse(await _read(_legacy)) case final old? when listEquals(old.key, key)) {
+        gone = await _take(_legacy, key) && gone;
+      }
+    } catch (_) {
+      gone = false;
+    }
+    if (gone) {
+      Prefs.write(_pref(fp), '0');
+      _due({..._dueNow()}..remove(fp));
+    } else if (later) {
+      _due({..._dueNow(), fp});
+    }
+    return gone;
+  }
+
+  /// Delete [name] and look again. Another set under the same short name (one in 65 536)
+  /// is not this one's to delete.
+  static Future<bool> _take(String name, Uint8List? key) async {
+    final had = await _read(name);
+    if (had == null) return true;
+    if (key != null) {
+      if (_parse(had) case final copy? when !listEquals(copy.key, key)) return true;
+    }
+    await _delete(name);
+    return await _read(name) == null;
+  }
+
+  static const _duePref = 'key-backup-due';
+  static Set<String> _dueNow() => (Prefs.read(_duePref) ?? '').split(',').where((fp) => fp.isNotEmpty).toSet();
+  static void _due(Set<String> fps) {
+    if (!setEquals(fps, _dueNow())) Prefs.write(_duePref, fps.join(','));
+  }
+
+  /// Copies that had to go and were not confirmed gone: tried again. As a vault opens.
+  static Future<void> finishRemovals() async {
+    if (!supported) return;
+    for (final fp in _dueNow()) {
+      try {
+        if (!await _take('$_prefix$fp', null)) continue;
+        // Kept again meanwhile by the person: save() took it off the list.
+        if (!_dueNow().contains(fp)) continue;
+        Prefs.write(_pref(fp), '0');
+        _due({..._dueNow()}..remove(fp));
+      } catch (_) {} // still due
+    }
   }
 
   /// On a new phone: every set kept there, the one-copy form of before ADR 0008 too.
