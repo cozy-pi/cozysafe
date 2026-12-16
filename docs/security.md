@@ -69,7 +69,23 @@ that needs a provisioning profile the Developer ID build does not have. Instead:
   picker (`LockGuard.forPicking`; past 60 s the photos chosen were lost); 2 minutes
   after a password, account or code is copied (`LockGuard.afterCopy`, not in Top Secret
   Mode), to paste it and come back for the next. Coming back is measured against the
-  time given, on a computer too; never coming back, it locks when that time is up.
+  time given, on a computer too; never coming back, it locks when that time is up. Both
+  are measured on `AwayClock` (below), so setting the date back does not stretch them.
+- **Locking does not wait for a save** (2026-12). Note text not written yet used to be
+  saved before the vault closed, and a save waits for a running sync: the vault stayed
+  open and on screen for as long as that took. Now nothing can be read or changed from
+  the moment it locks and the lock screen comes up at once (`rust.beginLock`); only what
+  was typed before is still written behind it, then the keys go (`endLock`,
+  `lib/vault_close.dart`). Until then the Master Key stays in memory, as for a sync
+  finishing behind the lock. Another vault opened meanwhile stops that sync and waits for
+  the save, so nothing typed lands in the wrong one.
+- **A vault open before its page is there locks too** (`lib/open_guard.dart`, 2026-12): the
+  opening animation, the Face ID question, the last step of a new vault, a restore still
+  bringing items down. Same rules: leaving locks, and so does the auto-lock time without
+  a touch. The system's own Face ID or passcode prompt is not leaving; a sync at work
+  gets the auto-lock time when the app is left.
+- **Pictures decoded from the vault are forgotten on lock** (Flutter's image cache), as at
+  the end of a run.
 - **Nothing decrypted stays above the lock screen** (iPhone, 0.3.1). "Open in another
   app" shows a decrypted copy in Quick Look, in a card over the app, or in a share
   sheet; Share puts a share sheet there too. They are the system's, not Flutter pages,
@@ -172,7 +188,8 @@ running."
   choice wins. On: Android uses FLAG_SECURE; iOS has no official switch, so the app
   window's layer sits inside a secure text field's layer (AppDelegate `applySecure`),
   which iOS leaves out of screenshots and recordings, as banking and dating apps do. The
-  24 words, the Secret Key and the device code are blocked whatever the switch. Off:
+  24 words, the Secret Key and the device code are blocked whatever the switch, on Android
+  and iPhone only: on computers nothing here blocks capture, the words included. Off:
   after a screenshot the app warns that it is in Photos, unencrypted (iOS, and Android 14+
   through `registerScreenCaptureCallback`; Android 13 and older cannot tell). While the
   screen is recorded or mirrored, iOS covers the app (page colour and dial). Turning the
@@ -191,7 +208,8 @@ running."
   network); leaving for the browser gives the same 60 seconds before the vault locks as
   the share sheet.
 - PINs show as dots only, one per digit, no count of the remaining digits.
-- **Copied secrets are wiped:** anything copied out (`LockGuard.copied`) is removed from
+- **Copied secrets are wiped:** anything copied out, from the menu or with the keyboard
+  (`copyAwareMenu`, `CopyAware`, `LockGuard.copied`), is removed from
   the clipboard after 60 seconds and when the vault locks, if the clipboard still holds
   it (something copied since is left alone). On Android an app that is not in front is
   shown an empty clipboard, and the vault locks as the app leaves: the compare never
@@ -212,6 +230,13 @@ running."
   app is in front, the time left is waited out or, if it is past, the clipboard is
   cleared when it still holds the app's own copy. Until the app is opened again the
   password stays on the clipboard: nothing of the app is running to remove it.
+  On Windows (2026-12) the copy carries `ExcludeClipboardContentFromMonitorProcessing`,
+  `CanIncludeInClipboardHistory` 0 and `CanUploadToCloudClipboard` 0
+  (`flutter_window.cpp`): not in Win+V, not on other devices, not in managers that
+  respect them. On Linux there is no such rule: the copy carries
+  `x-kde-passwordManagerHint` (`my_application.cc`), which KDE's and some other clipboard
+  managers follow and others ignore. On both, a timer in the app clears it: an app closed
+  before that leaves it there.
   The editor's own fields copy the same way, never to the plain clipboard.
 - **Secure items** (ADR 0009): passwords and recovery codes are masked (always the same
   dots), revealed one tap at a time, hidden again after 30 seconds, when the app leaves
@@ -261,7 +286,10 @@ By case:
   says so first and offers Check your 24 words (it went on one tap of the switch, with
   no owner check). A new Recovery Key replaces it. **Never for a Top secret vault**: none is offered, the
   switch is hidden, a Top secret vault never shares a set that has a copy (it gets its
-  own), and opening a Top secret vault takes its set's copy out. The PIN's device key
+  own), and every opening of a Top secret vault takes its set's copy out, whatever this
+  device remembers of it. The app says "off" only once nothing is found there; a removal
+  that could not be confirmed (offline) is tried again at the next openings, and in
+  Settings the switch stays on with a message. The PIN's device key
   never goes there.
 - **The 24 words in Google Block Store** (Android, same rules): the same copy kept by
   Google Block Store (`BlockStore.kt`, one entry per set) with cloud backup, and only
@@ -303,6 +331,22 @@ By case:
   count: with the vault open, the password could be guessed there for free), and since
   0.3.1 the new Recovery Key page, which asks for the password again after a lock or
   for another vault's (`change_key.dart`; the same hole).
+- **What else says whether a password is right** (2026-12). A restored vault, a new one
+  or a changed password may not use one that opens another vault here, and the app says
+  so: that was an answer with no count and no wait, reached from the lock screen's menu
+  with any file. Now a restore first opens what it brought with its own words and
+  password, and only then are the vaults here compared, as one try of the same count,
+  taken before the answer (`lib/password_tries.dart`); a clash takes the restore back. A
+  restore on a device with no vault counts nothing. Restore on the lock screen asks for
+  the phone's owner first, like Vaults and New vault (a device with no screen lock has
+  nothing to ask).
+- **Whose opening clears the count** (2026-12). It is one count for all vaults, since a
+  guess is aimed at all of them. Any opening used to clear it, so a vault of one's own
+  restored here gave 9 free guesses each time. Now the vaults that were here before clear
+  it, and so does Face ID or a fingerprint; a vault added later clears it at most once an
+  hour of the app's use, until one of those opens and takes it in
+  (`PinStore.opened`). A vault opened every day, either way, is never locked out by its
+  owner's old misses. A count the keystore cannot read is never written over.
 - **A password tried while it is typed counts** (2026-11-14). The lock screen opens on
   the right password without Enter, so it tries what is typed after a pause. A miss is
   not counted while the person goes on typing from it (a long password typed slowly must
@@ -373,12 +417,12 @@ built with `--dart-define=WORDS_EXPORT=false`). The cost is accepted: the clipbo
 disk in practice (Android keyboards keep a history, an iPhone hands it to a nearby Mac;
 the app empties it after 60 s and on lock, and since 2026-11-14 copies the words as it
 copies a password, `SecureClipboard`: marked sensitive on Android, this device only and
-expiring by itself on iPhone and Mac, for 60 s whatever the setting for passwords says), and a saved file or the share sheet puts the
+expiring by itself on iPhone and Mac, out of the clipboard history on Windows, for 60 s whatever the setting for passwords says), and a saved file or the share sheet puts the
 words where the app can never wipe them (Notes, Drive, a chat). The words alone open
 nothing: the vault password is needed as well. The copy in the iCloud Keychain / Google
 Block Store was kept off then; it is offered when a vault is made since 2026-11-05. The pages that show the words stay on and keep the vault from locking
-for 3 minutes after the last touch, and block screenshots and recordings whatever
-Settings says (`widgets/words_awake.dart`). The word typed back to confirm is kept out
+for 3 minutes after the last touch, and on Android and iPhone block screenshots and
+recordings whatever Settings says (`widgets/words_awake.dart`); on a computer they do not. The word typed back to confirm is kept out
 of the keyboard's learning. `test/words_export_test.dart` fails if a new way out is not
 behind the switch.
 

@@ -124,7 +124,7 @@ class _DeleteVaultScreenState extends State<DeleteVaultScreen> with VaultLockAwa
         }
         return;
       }
-      await PinStore.resetPasswordFails();
+      await PinStore.opened(_id);
       // Then ten seconds to change one's mind (owner 2026-10-25).
       if (!mounted) return;
       if (!await confirmCountdown(context, title: l.deleteVaultTitle) || !mounted) {
@@ -149,7 +149,6 @@ class _DeleteVaultScreenState extends State<DeleteVaultScreen> with VaultLockAwa
         }
         return;
       }
-      await PinStore.resetPasswordFails();
       _pw.clear();
       // The cloud copy of the 24 words goes only with the vault's copy in Google Drive:
       // a copy left there (or a backup file) opens with those words and nothing else.

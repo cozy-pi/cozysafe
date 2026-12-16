@@ -7,7 +7,9 @@ import 'package:flutter/services.dart';
 import '../biometric.dart';
 import '../platform.dart';
 import '../l10n/app_localizations.dart';
+import '../open_guard.dart';
 import '../secret_key_store.dart';
+import '../vault_close.dart';
 import '../src/rust/api/vault.dart' as rust;
 import '../prefs.dart';
 import '../sync/status.dart';
@@ -228,7 +230,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
       if (vault != null && mounted && !_leaving && !_busy) {
         setState(() => _busy = true);
         try {
-          return await _open(vault);
+          return await _open(vault, owner: true);
         } finally {
           if (mounted && !_leaving) setState(() => _busy = false);
         }
@@ -393,7 +395,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
         }
       }
       if (vault != null) {
-        await PinStore.resetPasswordFails();
+        await PinStore.quietTryOut(false);
         // Filled from the password manager or typed: nothing new to keep here (one field,
         // no account to keep it under; the new vault screen keeps it, ADR 0008).
         TextInput.finishAutofillContext(shouldSave: false);
@@ -422,8 +424,21 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
 
   // ---------- open ----------
 
-  Future<void> _open(rust.VaultInfo vault, {bool offerBiometric = false}) async {
+  /// [owner]: opened with Face ID or a fingerprint.
+  Future<void> _open(rust.VaultInfo vault, {bool offerBiometric = false, bool owner = false}) async {
     _leaving = true;
+    // Until its page is there the vault is watched from here: left now, it locks and this
+    // page is the lock screen again.
+    final here = ModalRoute.of(context);
+    final opening = OpenGuard.opened(onLock: () {
+      if (!mounted) return;
+      if (here != null) Navigator.of(context).popUntil((r) => r == here || r.isFirst);
+      setState(() {
+        _leaving = _busy = _checking = false;
+        _pin = '';
+        _tried = null; // the same password is typed again
+      });
+    });
     // Opened (password, PIN or Face ID): felt as well as seen (owner 2026-10-29).
     HapticFeedback.mediumImpact();
     _debounce?.cancel();
@@ -435,15 +450,19 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
     // Opened another way (Face ID, a PIN) over a password half typed: nothing is owed.
     // The owner is the one here, so wrong passwords from before are forgotten too, as a
     // right password does (owner 2026-11-19: Face ID opened every day, and the count of
-    // old misses still made the lock screen say "too many tries").
+    // old misses still made the lock screen say "too many tries"). Not for a vault someone
+    // else may have brought: PinStore.opened.
     _quietMiss = null;
-    await PinStore.resetPasswordFails();
-    if (!mounted) return;
+    await PinStore.quietTryOut(false);
+    await PinStore.opened(vault.id, owner: owner);
+    if (vault.id != widget.resumeVaultId) await VaultClose.settle();
+    if (!mounted || opening.locked) return;
     TopSecretMode.opened(vault);
     final nav = Navigator.of(context);
     await playVaultSpin(context, opening: true, quick: vault.id == widget.resumeVaultId,
         behind: revealIconOn() ? VaultBadge(icon: vault.icon, color: vault.color, size: 120) : null,
         glow: colorById(vault.color).color, onCovered: () {
+      if (opening.locked || !mounted) return;
       if (vault.id == widget.resumeVaultId) {
         nav.pop(vault);
         return;
@@ -759,11 +778,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
             key: const ValueKey('lock-restore'),
             style: _menuItem,
             leadingIcon: const Icon(Icons.settings_backup_restore_rounded),
-            onPressed: _busy
-                ? null
-                : () => Navigator.of(context).push(MaterialPageRoute<void>(
-                      builder: (_) => Readable(child: RestorePickScreen(libraryDir: widget.libraryDir, offerNew: false)),
-                    )),
+            onPressed: _busy ? null : _restore,
             child: Text(l.welcomeRestore),
           ),
         ],
@@ -820,6 +835,16 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
       _anyPassword = rust.anyPassword(dir: widget.libraryDir);
       _bioOn = BiometricUnlock.platformSupported && rust.hasBiometricUnlock(dir: widget.libraryDir);
     });
+  }
+
+  /// Restore beside the vaults here: the phone's owner check first, as for the two above.
+  /// It puts a vault on this device and compares its password with the ones here.
+  Future<void> _restore() async {
+    final l = AppLocalizations.of(context);
+    if (!await confirmOwner(l.ownerCheckVaults, context: context) || !mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => Readable(child: RestorePickScreen(libraryDir: widget.libraryDir, offerNew: false)),
+    ));
   }
 
   /// Only the owner of the phone makes vaults here (Face ID, fingerprint or the

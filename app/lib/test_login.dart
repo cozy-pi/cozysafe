@@ -8,6 +8,7 @@ import 'screens/vault_home.dart';
 import 'secret_key_store.dart';
 import 'src/rust/api/vault.dart' as rust;
 import 'top_secret_mode.dart';
+import 'vault_close.dart';
 import 'widgets/readable.dart';
 import 'widgets/toast.dart';
 
@@ -71,6 +72,7 @@ abstract final class TestLogin {
         vault = await rust.createTestVault(dir: libraryDir);
       }
       await _storage.write(key: _vault, value: vault.id);
+      await VaultClose.settle();
       TopSecretMode.opened(vault);
       final opened = vault;
       nav.pushAndRemoveUntil(

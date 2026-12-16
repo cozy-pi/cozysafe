@@ -6,8 +6,10 @@
 
 import 'package:cozysafe/entries/secure_clipboard.dart';
 import 'package:cozysafe/lock_guard.dart';
+import 'package:cozysafe/platform.dart';
+import 'package:cozysafe/widgets/text_styles.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -142,5 +144,41 @@ void main() {
     await LockGuard.clearCopied(); // the vault locks as the person goes to paste it
     expect(nativeClears, 0);
     expect(clip, 'hunter2-password');
+  });
+
+  for (final key in [LogicalKeyboardKey.keyC, LogicalKeyboardKey.keyX]) {
+    testWidgets('copied with the keyboard (${key.keyLabel}), it is wiped like from the menu', (t) async {
+      mock(t);
+      final text = TextEditingController(text: 'note text');
+      addTearDown(text.dispose);
+      await t.pumpWidget(MaterialApp(
+        home: Scaffold(body: CopyAware(child: TextField(controller: text, autofocus: true, contextMenuBuilder: copyAwareMenu))),
+      ));
+      await t.pump();
+      text.selection = const TextSelection(baseOffset: 0, extentOffset: 4);
+      await t.pump();
+      await t.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await t.sendKeyEvent(key);
+      await t.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await t.pump();
+      expect(clip, 'note');
+      expect(text.text, key == LogicalKeyboardKey.keyX ? ' text' : 'note text');
+      await t.pump(const Duration(seconds: 61));
+      expect(clip, '');
+    });
+  }
+
+  testWidgets('a password on a computer goes through the native clipboard, which marks it', (t) async {
+    mock(t);
+    Device.debugDesktop = true;
+    addTearDown(() => Device.debugDesktop = null);
+    Map<Object?, Object?>? sent;
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('cozysafe/clipboard'), (call) async {
+      sent = call.arguments as Map<Object?, Object?>;
+      return true;
+    });
+    await SecureClipboard.copy('hunter2-password', lasting: 0);
+    expect(sent, {'text': 'hunter2-password', 'seconds': 0});
+    expect(clip, isNull, reason: 'not put there again without its marks');
   });
 }

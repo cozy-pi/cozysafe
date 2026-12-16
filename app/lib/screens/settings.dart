@@ -466,8 +466,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
     if (choice != _KeyBackupOff.remove) return;
     final key = await SecretKeyStore.readOpen();
-    if (key != null) await KeyBackup.remove(key);
-    if (mounted) setState(() => _keyBackup = false);
+    final gone = key == null || await KeyBackup.remove(key, later: false);
+    if (!mounted) return;
+    // Still there (offline, the store not answering): the switch says so.
+    if (!gone) return showToast(context, withCode(l, l.debugDriveFailed, 'key-backup'), icon: Icons.error_outline_rounded);
+    setState(() => _keyBackup = false);
   }
 
   // Seven taps on the version turn on debug mode, with no owner check: it shows no keys

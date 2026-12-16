@@ -117,7 +117,7 @@ class _ChangeKeyScreenState extends State<ChangeKeyScreen> with VaultLockAware {
         if (r.step == rust.KeyChangeStep.wrongPassword) {
           await PinStore.addPasswordFail();
         } else {
-          await PinStore.resetPasswordFails();
+          await PinStore.openVaultProved();
         }
       }
       if (!mounted) return;
