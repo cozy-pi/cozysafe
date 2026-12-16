@@ -6,7 +6,10 @@ import '../biometric.dart';
 import '../key_backup.dart';
 import '../l10n/app_localizations.dart';
 import '../prefs.dart';
+import '../open_guard.dart';
+import '../password_tries.dart';
 import '../secret_key_store.dart';
+import '../vault_close.dart';
 import '../src/rust/api/run.dart' as run_api;
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
@@ -82,6 +85,8 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
   final _pw = TextEditingController();
   final _pwAgain = TextEditingController();
   rust.VaultInfo? _vault;
+  /// The vault open here, before its own page ([OpenGuard]).
+  OpenStretch? _open;
   /// [_Step.keys]: a new set of 24 words for this vault, or the device's set.
   bool _ownKey = false;
 
@@ -242,6 +247,17 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
       _error = null;
     });
     try {
+      // It may not be another vault's here, and saying so is a try at that one's.
+      if (_vault == null && rust.hasVaults(dir: widget.libraryDir)) {
+        final wait = await PasswordTries.take(l);
+        if (!mounted) return;
+        if (wait != null) {
+          return setState(() {
+            _busy = false;
+            _error = wait;
+          });
+        }
+      }
       _vault = _vault == null
           ? await rust.createVaultWithPassword(
               dir: await _libraryForNew(),
@@ -275,6 +291,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
       return;
     }
     final vault = _vault!;
+    _open = OpenGuard.opened();
     TextInput.finishAutofillContext(shouldSave: !vault.topSecret);
     // A copy made, then the vault turned Top secret on the review: it is taken out.
     if (_cloudKey case final key? when !_cloudOn) {
@@ -298,7 +315,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
     }
     if (_checkSkipped) Prefs.write(wordsUncheckedPref(vault.id), '1');
     _bioKind ??= await BiometricUnlock.available();
-    if (!mounted) return;
+    if (!mounted || _open!.locked) return;
     setState(() => _busy = false);
     _bioKind != null && !_bioTaken ? _go(_Step.biometric) : await _enter();
   }
@@ -311,20 +328,25 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
     final vault = _vault!;
     if (_busy) return;
     setState(() => _busy = true);
+    await VaultClose.settle();
+    if (!mounted || (_open?.locked ?? false)) return;
     TopSecretMode.opened(vault);
     // The root: from a computer's right-hand pane the vault replaces the whole window.
     final nav = Navigator.of(context, rootNavigator: true);
     await playVaultSpin(
       context,
       opening: true,
-      onCovered: () => nav.pushAndRemoveUntil(
-        PageRouteBuilder<void>(
-          transitionDuration: Duration.zero,
-          // A short tour of the basics once the vault is open (owner 2026-10-25).
-          pageBuilder: (_, _, _) => VaultHomeScreen(libraryDir: widget.libraryDir, vault: vault, tour: TourKind.created),
-        ),
-        (_) => false,
-      ),
+      onCovered: () {
+        if (_open?.locked ?? false) return;
+        nav.pushAndRemoveUntil(
+          PageRouteBuilder<void>(
+            transitionDuration: Duration.zero,
+            // A short tour of the basics once the vault is open (owner 2026-10-25).
+            pageBuilder: (_, _, _) => VaultHomeScreen(libraryDir: widget.libraryDir, vault: vault, tour: TourKind.created),
+          ),
+          (_) => false,
+        );
+      },
     );
   }
 

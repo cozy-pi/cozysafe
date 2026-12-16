@@ -2,6 +2,7 @@
 // SecureClipboard, a live one-time code, recovery codes marked used, and Top Secret
 // Mode opening a login in the app.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -65,6 +66,8 @@ class _Fake implements RustLibApi {
   final revs = <String, int>{};
   /// The next save finds the item changed on another device.
   bool changedElsewhere = false;
+  /// A save waits for this, as it does for a sync holding the vault.
+  Completer<void>? saving;
   /// An older version's document, by its revision.
   final versions = <String, String>{};
   final restored = <String>[];
@@ -89,7 +92,7 @@ class _Fake implements RustLibApi {
       docs[id] = doc;
       final it = _info(id, a<String>('kind'), a<String>('name'), doc);
       items.add(it);
-      return Future<ItemInfo>.value(it);
+      return (saving?.future ?? Future<void>.value()).then((_) => it);
     }
     if (n.contains('UpdateEntry')) {
       final id = a<String>('id');
@@ -987,6 +990,26 @@ void main() {
     await chord(LogicalKeyboardKey.keyC);
     expect(_clipboard, ['hunter', 'hunter'], reason: 'a masked secret is not copied');
     await t.pump(const Duration(seconds: SecureClipboard.standard + 1));
+  });
+
+  testWidgets('a login typed as the vault locks is saved with its password, then the field is empty', (t) async {
+    await pushed(t, const EntryEditor(kind: ItemKind.login));
+    await t.enterText(find.byKey(const ValueKey('entry-name')), 'Acme');
+    await t.enterText(find.byKey(const ValueKey('entry-password-input')), 'typed-1');
+    await t.pump();
+    final sync = _fake.saving = Completer<void>();
+    // As the vault locks: the saves start, and the pages are locked without waiting.
+    final saved = LockGuard.saveBeforeLock();
+    vaultLock.set(true);
+    await t.pump();
+    sync.complete();
+    await saved;
+    await t.pump();
+    expect(_fake.docs[_fake.items.single.id]!['password'], 'typed-1');
+    expect(t.widget<TextField>(find.byKey(const ValueKey('entry-password-input'))).controller!.text, isEmpty);
+    vaultLock.set(false);
+    _fake.saving = null;
+    await _settle(t, 2);
   });
 
   testWidgets('saving on lock over a change made elsewhere keeps both, the typing as a new item', (t) async {

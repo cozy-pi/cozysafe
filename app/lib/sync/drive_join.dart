@@ -8,9 +8,11 @@ import '../key_backup.dart';
 import '../biometric.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/common.dart';
-import '../screens/restore_flow.dart' show restoreClash;
+import '../screens/restore_flow.dart' show dropRestored, restoreClash;
 import '../screens/tour.dart' show TourKind;
 import '../screens/vault_home.dart';
+import '../open_guard.dart';
+import '../password_tries.dart';
 import '../secret_key_store.dart';
 import '../src/rust/api/sync.dart' as sync;
 import '../src/rust/api/run.dart' as run_api;
@@ -24,6 +26,7 @@ import 'drive.dart';
 import 'progress.dart';
 import '../widgets/readable.dart';
 import '../top_secret_mode.dart';
+import '../vault_close.dart';
 
 /// A new device with no vault: open the one kept in Google Drive with the 24 words and
 /// the vault password, no backup file (owner 2026-10-24). Sign in, allow the
@@ -40,6 +43,10 @@ class DriveJoinScreen extends StatefulWidget {
   /// For the mockup renders: signed in as this account, nothing asked.
   static String? debugAccount;
 
+  /// For tests: signed in already with this session.
+  @visibleForTesting
+  static DriveSession? debugSession;
+
   @override
   State<DriveJoinScreen> createState() => _DriveJoinScreenState();
 }
@@ -47,7 +54,7 @@ class DriveJoinScreen extends StatefulWidget {
 class _DriveJoinScreenState extends State<DriveJoinScreen> {
   final _words = TextEditingController();
   final _password = TextEditingController();
-  DriveSession? _session;
+  DriveSession? _session = DriveJoinScreen.debugSession;
   bool _busy = false;
   String? _error;
   String? _target;
@@ -110,16 +117,32 @@ class _DriveJoinScreenState extends State<DriveJoinScreen> {
       _error = null;
     });
     try {
-      final clash = await restoreClash(l, widget.libraryDir, words, password);
-      if (clash != null) {
-        if (mounted) setState(() => _error = clash);
-        return;
+      final others = rust.hasVaults(dir: widget.libraryDir);
+      if (others) {
+        if (await PasswordTries.waiting(l) case final wait?) {
+          if (mounted) setState(() => _error = wait);
+          return;
+        }
       }
       // This device's library while it holds no vault, else a new one for these words.
       final target = _target ??= rust.libraryHasVaults(dir: widget.libraryDir)
           ? (run_api.newLibraryDir() ?? widget.libraryDir)
           : widget.libraryDir;
       final r = await sync.driveJoin(dir: target, token: session.token, words: words, password: password);
+      // It opened with its own words and password: only then are the vaults here asked.
+      final opened = r.outcome == sync.JoinOutcome.joined || r.outcome == sync.JoinOutcome.restart;
+      final opening = r.vault != null ? OpenGuard.opened() : null;
+      if (opened && others) {
+        final clash = await restoreClash(l, target, words, password);
+        if (clash != null) {
+          rust.lock();
+          OpenGuard.handedOver();
+          await dropRestored(target);
+          _target = null;
+          if (mounted) setState(() => _error = clash);
+          return;
+        }
+      }
       if (!mounted) return;
       // In, but Top secret after an everyday vault in this run: keep its words, start again.
       if (r.outcome == sync.JoinOutcome.restart) {
@@ -157,10 +180,11 @@ class _DriveJoinScreenState extends State<DriveJoinScreen> {
           ),
         )),
       ));
-      if (!mounted) return;
+      await VaultClose.settle();
+      if (!mounted || (opening?.locked ?? false)) return;
       TopSecretMode.opened(vault);
       await offerBiometric(context);
-      if (!mounted) return;
+      if (!mounted || (opening?.locked ?? false)) return;
       await Navigator.of(context, rootNavigator: true).pushAndRemoveUntil(
         MaterialPageRoute<void>(
             builder: (_) => VaultHomeScreen(libraryDir: widget.libraryDir, vault: vault, tour: TourKind.restored)),

@@ -48,7 +48,7 @@ class _Fake implements RustLibApi {
   final stuck = <String>{};
   /// What reading a note gives: bytes, an error, or a wait that never ends.
   Object? content;
-  final clashAsked = Completer<PasswordClash>();
+  final importing = Completer<int>();
 
   @override
   dynamic noSuchMethod(Invocation call) {
@@ -72,9 +72,10 @@ class _Fake implements RustLibApi {
       }
     }
     if (n.contains('ParseSecretKey')) return Uint8List(32);
-    if (n.contains('PasswordClash')) {
-      calls.add('PasswordClash');
-      return clashAsked.future;
+    if (n.contains('HasVaults')) return false;
+    if (n.contains('ImportBackup')) {
+      calls.add('ImportBackup');
+      return importing.future;
     }
     return null;
   }
@@ -245,7 +246,7 @@ void main() {
       t.widget<TextField>(password).onSubmitted!('');
       await t.pump();
     }
-    expect(_fake.calls.where((c) => c == 'PasswordClash'), hasLength(1));
+    expect(_fake.calls.where((c) => c == 'ImportBackup'), hasLength(1));
   });
 
   testWidgets('the working card follows the count, and goes when the work ends', (t) async {

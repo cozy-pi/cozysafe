@@ -9,6 +9,7 @@ import 'error_log.dart';
 import 'l10n/app_localizations.dart';
 import 'language.dart';
 import 'offline.dart';
+import 'open_guard.dart';
 import 'platform.dart' show nowMs;
 import 'screens/settings.dart';
 import 'screens/restore.dart';
@@ -50,13 +51,17 @@ Future<void> main() async {
   try {
     final dirs = {libraryDir, ...run_api.libraryDirs()};
     if (!dirs.any((d) => rust.libraryHasVaults(dir: d))) await PinStore.forgetTriesWithoutVaults();
+    await PinStore.vouch();
   } catch (_) {}
   await AppLanguage.load();
   await NativeBar.probe(); // iOS 26: the system's own bottom bar
   DebugLog.sync(); // keep debug lines only if debug mode is on
   Appearance.load();
+  OpenGuard.start(navigator: _navigator, libraryDir: libraryDir);
   runApp(CozySafeApp(libraryDir: libraryDir, hasSecretKey: hasKey));
 }
+
+final _navigator = GlobalKey<NavigatorState>();
 
 /// Hand this device's Secret Key to Rust.
 Future<bool> loadSecretKey(String libraryDir) async {
@@ -95,6 +100,7 @@ class CozySafeApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([vaultTint, AppLanguage.current, Appearance.mode]),
       builder: (context, _) => MaterialApp(
+      navigatorKey: _navigator,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       // From the system launch screen to the first screen without a jump.
       builder: (context, child) => LaunchHandoff(child: child ?? const SizedBox.shrink()),

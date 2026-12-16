@@ -40,13 +40,20 @@ abstract final class PrivacyCover {
 
   /// Run [ask] (a biometric prompt) without the cover coming up for it.
   static Future<T> whileAsking<T>(Future<T> Function() ask) async {
-    await _set(true);
+    _asking++;
     try {
+      await _set(true);
       return await ask();
     } finally {
+      _asking--;
       await _set(false);
     }
   }
+
+  static int _asking = 0;
+
+  /// The system is asking who holds the phone, now.
+  static bool get asking => _asking > 0;
 
   static Future<void> _set(bool suspended) async {
     if (!Device.iOS) return;

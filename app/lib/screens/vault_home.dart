@@ -74,6 +74,8 @@ import '../sync/auto_sync.dart';
 import '../sync/sync_screen.dart';
 import '../sync/sync_status.dart';
 import 'history.dart';
+import '../open_guard.dart';
+import '../vault_close.dart';
 import 'wide_home.dart';
 import '../widgets/readable.dart';
 import '../top_secret_mode.dart';
@@ -303,6 +305,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       if (mounted) setState(() => _canBio = k != null);
     });
     LockGuard.onActivity = _touch;
+    // From here on this page locks the vault; until now that was the guard of the opening.
+    OpenGuard.handedOver();
+    PinStore.vouch();
     // A vault opening here: pages another vault kept under the lock are gone.
     vaultLock.reset();
     // iOS says when a screenshot was taken (it can't stop one): blocked, it came out black,
@@ -492,8 +497,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   }
 
   Duration get _awayLimit => Duration(minutes: Settings.autoLockMinutes);
-  /// Until when the app had allowed leaving, as it left ([LockGuard.until]).
-  DateTime? _awayUntil;
+  /// How long the app had allowed leaving for, as it left ([LockGuard.left]).
+  Duration? _awayAllowed;
+  /// The closing animation is under way: what locks once it covers the vault. Leaving the
+  /// app stops the animation, so leaving runs it at once.
+  VoidCallback? _closing;
 
   /// A computer's window hidden this long counts as leaving (see didChangeAppLifecycleState).
   static const _windowGrace = Duration(seconds: 3);
@@ -501,8 +509,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      _closing?.call();
       if (_locked || _away != null) return;
-      _awayUntil = LockGuard.away ? LockGuard.until : null;
+      _awayAllowed = LockGuard.left;
       final leaveLocks = Settings.lockOnLeave;
       // Leaving locks at once (the default), unless the app itself sent the person out.
       // On a computer the window reports itself hidden for a moment while it is resized,
@@ -520,11 +529,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       }
       // Sent out by the app (a picker, a copy): it locks when that time is up even if the
       // person never comes back, so the vault is not left open in the background.
-      final until = _awayUntil;
-      if (leaveLocks && until != null) {
+      final allowed = _awayAllowed;
+      if (leaveLocks && allowed != null) {
         _idleTimer?.cancel();
         _awayTimer?.cancel();
-        _awayTimer = Timer(until.difference(DateTime.now()), () {
+        _awayTimer = Timer(allowed, () {
           if (mounted && _away != null) _lock(animate: false);
         });
         return;
@@ -546,9 +555,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       // Back in time: the vault shows again. Too late: it locks before anything shows.
       // Sent out by the app itself (a picker, a copy): the time it was given counts, on a
       // computer too (its 3-second window grace is for resizing, not for a picker).
-      final allowed = _awayUntil;
-      _awayUntil = null;
-      final late = allowed == null || DateTime.now().isAfter(allowed);
+      final allowed = _awayAllowed;
+      _awayAllowed = null;
+      final late = allowed == null || gone > allowed;
       final tooLong = Settings.lockOnLeave
           ? (allowed != null ? late : gone > (Device.desktop ? _windowGrace : const Duration(seconds: 60)))
           : gone >= _awayLimit && late;
@@ -593,31 +602,53 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     _idleTimer?.cancel();
     _awayTimer?.cancel();
     _away = null;
-    _awayUntil = null;
+    _awayAllowed = null;
     // Whatever leave the app had given ends with the lock.
     LockGuard.clear();
     forgetOwnerCheck();
     final nav = Navigator.of(context);
+    var gone = false;
     void go() async {
+      if (gone) return;
+      gone = true;
+      _closing = null;
+      // First of all: nothing in the vault can be read from here on. Unsaved note text and
+      // a recording in progress are still written, behind the lock screen: a sync at work
+      // can hold those up for minutes, and the vault stayed on screen meanwhile. A failed
+      // write is logged; locking goes on.
+      final recorder = _recorder.currentState;
+      final left = NoteScreen.lastSave;
+      final saved = VaultClose.start([
+        if (recorder != null)
+          () async {
+            LockGuard.filesSaving++;
+            try {
+              await recorder.stopAndSave();
+            } finally {
+              LockGuard.filesSaving--;
+            }
+          },
+        // A note left a moment ago, its last words still being written.
+        if (left != null) () => left,
+      ]);
       // The pages kept under the lock let go first: players pause, typed passwords and
       // shown words go. A sync moving items goes on with its own hold on the vault, out of
       // the app's reach, and the lock screen shows how far it is.
       vaultLock.set(true);
-      // Unsaved note text is written before the key is dropped.
-      // A recording in progress is saved before the key goes.
-      try {
-        await _recorder.currentState?.stopAndSave();
-      } catch (_) {}
-      await LockGuard.saveBeforeLock(); // a failed write is logged; locking goes on
-      rust.lock();
       thumbsRevealed.value = false;
       Settings.apply();
       LockGuard.clearCopied();
       closeOpened(); // Quick Look or a share sheet showing a decrypted copy (iPhone), first
-      clearTemp(); // the video being played, and anything else decrypted for a moment
+      // The video being played, and anything else decrypted for a moment; not yet while a
+      // recording is being encrypted from there, then once it is in.
+      if (LockGuard.filesSaving == 0) clearTemp();
+      saved.then((_) {
+        if (_locked) clearTemp();
+      });
       _thumbnails.clear();
       _thumbReady.clear();
       _previews.clear(); // note text, decrypted
+      dropDecodedPictures();
       // The lock covers the pages; what floats over them closes (as Cancel), and the item
       // names go until the vault opens again.
       nav.popUntil(keptOnLock);
@@ -636,6 +667,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         _vault = opened;
         _locked = false;
       });
+      OpenGuard.handedOver();
       vaultLock.set(false);
       Settings.apply();
       _reload();
@@ -648,6 +680,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     }
 
     if (animate) {
+      _closing = go;
       playVaultSpin(context, opening: false, onCovered: go);
     } else {
       go();

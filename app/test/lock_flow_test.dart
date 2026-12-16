@@ -12,6 +12,7 @@ import 'package:cozysafe/entries/qr.dart';
 import 'package:cozysafe/l10n/app_localizations.dart';
 import 'package:cozysafe/lock_guard.dart';
 import 'package:cozysafe/lock_resume.dart';
+import 'package:cozysafe/open_guard.dart';
 import 'package:cozysafe/prefs.dart';
 import 'package:cozysafe/screens/kit_password.dart';
 import 'package:cozysafe/screens/note.dart';
@@ -47,6 +48,10 @@ class _Fake implements RustLibApi {
   int notesAdded = 0;
   int notesUpdated = 0;
   int syncCancels = 0;
+  /// A save waits for this, as it does for a sync holding the vault.
+  Completer<void>? saving;
+  /// Locks and saves, in the order the core saw them.
+  final seen = <String>[];
 
   T _arg<T>(Invocation c, String name) => c.namedArguments[Symbol(name)] as T;
 
@@ -78,9 +83,14 @@ class _Fake implements RustLibApi {
       id: 'n1', kind: 'note', name: '', mime: 'text/plain', createdMs: 0,
       sizeBytes: BigInt.zero, tagIds: const [], isFavorite: false, modifiedMs: 0, account: '', hosts: const [],
     );
+    if (name.contains('BeginLock')) return seen.add('begin');
+    if (name.contains('EndLock')) return seen.add('end');
     if (name.contains('AddNote')) {
       notesAdded++;
-      return Future<ItemInfo>.value(note);
+      return (saving?.future ?? Future<void>.value()).then((_) {
+        seen.add('note');
+        return note;
+      });
     }
     if (name.contains('UpdateNote')) {
       notesUpdated++;
@@ -156,7 +166,9 @@ void main() {
       ..biometricCalls = 0
       ..notesAdded = 0
       ..notesUpdated = 0
-      ..syncCancels = 0;
+      ..syncCancels = 0
+      ..saving = null
+      ..seen.clear();
     BiometricUnlock.debugKind = null;
     FlutterSecureStorage.setMockInitialValues({
       'pin-device-key': base64Encode(List.filled(16, 7)),
@@ -211,8 +223,17 @@ void main() {
   // there: it could only say "restore on a fresh install". Now it opens the restore that
   // works beside the vaults already here.
   testWidgets('Restore from a backup on the lock screen opens the restore that works beside a vault', (t) async {
+    addTearDown(() => debugOwnerConfirmed = false);
     await _pump(t, _app(const UnlockScreen(libraryDir: 'lib')));
     await t.pump();
+    await t.tap(find.byKey(const ValueKey('more-button')));
+    await t.pumpAndSettle();
+    // It asks for the phone's owner first, as Vaults does: someone else holding the phone
+    // could bring a vault of their own and use it to guess the one here.
+    await t.tap(find.byKey(const ValueKey('lock-restore')));
+    await _settle(t);
+    expect(find.byType(RestorePickScreen), findsNothing);
+    debugOwnerConfirmed = true;
     await t.tap(find.byKey(const ValueKey('more-button')));
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('lock-restore')));
@@ -528,6 +549,70 @@ void main() {
     expect(_fake.notesUpdated, 1);
   });
 
+  testWidgets('a sync holding the vault up does not hold up the lock, and the note is still written', (t) async {
+    await _pump(t, _app(const UnlockScreen(libraryDir: 'lib')));
+    await t.pump();
+    await _tapDigits(t, _pin);
+    await _settle(t);
+    Navigator.of(t.element(find.byType(VaultHomeScreen))).push(MaterialPageRoute<void>(builder: (_) => const NoteScreen()));
+    await _settle(t);
+    await t.enterText(find.byType(TextField), 'Typed during a sync');
+    await t.pump();
+    final sync = _fake.saving = Completer<void>();
+    await leaveAndComeBack(t);
+    expect(find.byType(UnlockScreen), findsOneWidget);
+    expect(vaultLock.locked, isTrue);
+    expect(_fake.seen, ['begin'], reason: 'out of reach at once, the note not written yet');
+    sync.complete();
+    await _settle(t);
+    expect(_fake.seen, ['begin', 'note', 'end'], reason: 'written, then the vault goes');
+    await _tapDigits(t, _pin);
+    await _settle(t);
+    expect(find.text('Typed during a sync'), findsOneWidget);
+  });
+
+  testWidgets('pictures decoded from the vault are forgotten as it locks', (t) async {
+    await _pump(t, _app(const UnlockScreen(libraryDir: 'lib')));
+    await t.pump();
+    await _tapDigits(t, _pin);
+    await _settle(t);
+    final cache = PaintingBinding.instance.imageCache;
+    final picture = OneFrameImageStreamCompleter(Completer<ImageInfo>().future);
+    cache.putIfAbsent('a photo', () => picture);
+    expect(cache.containsKey('a photo'), isTrue);
+    await leaveAndComeBack(t);
+    expect(cache.containsKey('a photo'), isFalse);
+  });
+
+  testWidgets('leaving while the vault is still opening locks it: its page never shows', (t) async {
+    OpenGuard.start(navigator: GlobalKey<NavigatorState>(), libraryDir: 'lib');
+    addTearDown(OpenGuard.stop);
+    await _pump(t, _app(const UnlockScreen(libraryDir: 'lib')));
+    await t.pump();
+    await _tapDigits(t, _pin);
+    await t.pump(const Duration(milliseconds: 50)); // open, its animation running
+    await t.pump(const Duration(milliseconds: 50));
+    expect(find.byType(VaultHomeScreen), findsNothing);
+    // The system's own prompt only makes the app inactive: nothing locks.
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await t.pump();
+    expect(_fake.seen, isEmpty);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await t.pump();
+    expect(_fake.seen, ['begin', 'end']);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await _settle(t);
+    expect(find.byType(VaultHomeScreen), findsNothing);
+    expect(find.byType(UnlockScreen), findsOneWidget);
+    // The lock screen works as before.
+    await _tapDigits(t, _pin);
+    await _settle(t);
+    expect(find.byType(VaultHomeScreen), findsOneWidget);
+  });
+
   testWidgets('shown words are hidden again when the vault locks', (t) async {
     const words = 'bounce announce episode wreck engine define poet hand figure slide beef confirm frown notice actor mom surround nurse feature ski gadget volume cousin cancel';
     addTearDown(() => vaultLock.set(false));
@@ -664,6 +749,16 @@ void main() {
       await t.pump(LockGuard.afterCopy + const Duration(seconds: 1));
       await comeBack(t);
       expect(find.byType(UnlockScreen), findsOneWidget, reason: 'the time given ran out in the background');
+    });
+
+    testWidgets('on: setting the clock back does not make an allowed leave longer', (t) async {
+      await open(t);
+      LockGuard.allowAway(LockGuard.afterCopy);
+      await leave(t);
+      mono += const Duration(minutes: 5);
+      wall = wall.subtract(const Duration(hours: 5));
+      await comeBack(t);
+      expect(find.byType(UnlockScreen), findsOneWidget);
     });
 
     testWidgets('playing a video or recording counts as use', (t) async {
