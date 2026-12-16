@@ -283,7 +283,17 @@ const open = (await api('GET', `/reviewSubmissions?filter[app]=${app.id}&filter[
 const sub = open ?? (await api('POST', '/reviewSubmissions', {
   data: { type: 'reviewSubmissions', attributes: { platform: PLATFORM }, relationships: { app: { data: { type: 'apps', id: app.id } } } },
 })).data;
-try {
+// A rejected version goes back in the submission Apple answered on (it takes no new items):
+// its items are marked resolved, then the same submission is sent again.
+const again = open?.attributes.state === 'UNRESOLVED_ISSUES';
+if (again) {
+  for (const item of (await api('GET', `/reviewSubmissions/${sub.id}/items?limit=50`)).data) {
+    console.log(`  Rejected submission ${sub.id}: item ${item.attributes.state}`);
+    if (item.attributes.state === 'REJECTED') {
+      await api('PATCH', `/reviewSubmissionItems/${item.id}`, { data: { type: 'reviewSubmissionItems', id: item.id, attributes: { resolved: true } } });
+    }
+  }
+} else try {
   await api('POST', '/reviewSubmissionItems', {
     data: {
       type: 'reviewSubmissionItems',
