@@ -124,7 +124,8 @@ jobs:
           # How this build is made, for play-production.yml to ask before it sends it to
           # everyone (tools/build-record). Before anything is built: no record, no build.
           build=$((1000 + GITHUB_RUN_NUMBER))
-          git push origin "$GITHUB_SHA:refs/tags/$(tools/build-record name "$build" "$TEST_LOGIN")"
+          record=$(tools/build-record name "$build" "$TEST_LOGIN")
+          git push origin "$GITHUB_SHA:refs/tags/$record"
           # Taken now, whatever happens to this run.
           git tag "used/v$name" "$GITHUB_SHA"
           git push origin "refs/tags/used/v$name"
@@ -190,10 +191,10 @@ jobs:
   # Screenshots rendered again from this release (website and every store's sizes): the
   # site's pictures are committed and deployed when they changed. Not for test builds.
   shots:
-    needs: builds
+    needs: [version, builds]
     # Even when one store's job failed (1.1.0: the Mac App Store upload): the pictures
-    # depend on the code, not on the uploads.
-    if: ${{ !cancelled() && !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
+    # depend on the code, not on the uploads. Not when the checks stopped the release.
+    if: ${{ !cancelled() && needs.version.result == 'success' && !(inputs.internal_only || inputs.beta || github.ref_name == 'beta') }}
     uses: ./.github/workflows/shots.yml
     permissions:
       contents: write
