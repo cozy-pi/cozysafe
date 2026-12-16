@@ -6,6 +6,8 @@ on:
   pull_request:
   # From release.yml: a release waits for all of this, on the very commit it builds.
   workflow_call:
+  # By hand, on a branch before it is merged.
+  workflow_dispatch:
 
 permissions:
   contents: read
