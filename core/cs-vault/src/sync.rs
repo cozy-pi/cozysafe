@@ -1124,7 +1124,7 @@ impl SyncSteps for OpenVault {
                     continue;
                 }
                 let path = format!("{base}/blobs/{id}.{}.{ext}", record.data_rev);
-                let ok = fs::File::create(local)
+                let ok = CappedFile::create(local, blob_cap(ext, &record))
                     .ok()
                     .map(|mut f| remote.get(&path, &mut f).unwrap_or(false))
                     .unwrap_or(false);
@@ -1174,23 +1174,30 @@ impl SyncSteps for OpenVault {
     }
 
     fn fetch_blobs(&self, remote: &dyn Remote, id: &str, record: &ItemRecord) -> Result<()> {
-        self.keep_content(id)?; // the content it replaces, into the version history
+        let mut files = Vec::new();
         for ext in ["data", "thumb"] {
             if ext == "thumb" && !record.has_thumbnail {
                 continue;
             }
             let to = self.new_path(id, ext)?;
             let tmp = to.with_extension(format!("{ext}.tmp"));
-            let found = {
-                let mut f = fs::File::create(&tmp)?;
-                let found = remote.get(
-                    &format!("{}/blobs/{id}.{}.{ext}", self.sync_dir(), record.data_rev),
-                    &mut f,
-                )?;
-                f.sync_all()?;
-                found
-            };
-            if !found {
+            let mut f = CappedFile::create(&tmp, blob_cap(ext, record))?;
+            let got = remote.get(
+                &format!("{}/blobs/{id}.{}.{ext}", self.sync_dir(), record.data_rev),
+                &mut f,
+            );
+            let over = f.over;
+            let found = got.and_then(|found| {
+                f.file.sync_all()?;
+                Ok(found)
+            });
+            drop(f);
+            if over {
+                // More than its record says: not that content, whatever it is.
+                let _ = fs::remove_file(&tmp);
+                return Err(Error::Corrupt("sync content does not match its record"));
+            }
+            if !found? {
                 let _ = fs::remove_file(&tmp);
                 return Err(Error::Corrupt("sync content missing"));
             }
@@ -1204,6 +1211,12 @@ impl SyncSteps for OpenVault {
                 let _ = fs::remove_file(&tmp);
                 return Err(Error::Corrupt("sync content does not match its record"));
             }
+            files.push((tmp, to));
+        }
+        // All of it is here and right: only now does it replace what is there, which goes
+        // into the version history.
+        self.keep_content(id)?;
+        for (tmp, to) in files {
             fs::rename(tmp, to)?;
         }
         Ok(())
@@ -1397,7 +1410,7 @@ impl SyncSteps for OpenVault {
         let mut plain = zeroize::Zeroizing::new(Vec::new());
         if from_remote {
             // A note or a secure item: small. Capped all the same, and checked against its record.
-            let mut sealed = Capped::new(MAX_NOTE);
+            let mut sealed = Capped::new(MAX_NOTE.min(blob_cap("data", loser) as usize));
             remote.get(
                 &format!("{}/blobs/{id}.{}.data", self.sync_dir(), loser.data_rev),
                 &mut sealed,
@@ -2112,6 +2125,8 @@ fn each_at_once_ticking<J: Sync>(
 const MAX_SMALL: usize = 1 << 20;
 /// A note's content, read whole to keep a copy.
 const MAX_NOTE: usize = 64 << 20;
+/// A preview: the app makes them of a few dozen kilobytes.
+const MAX_THUMB: u64 = 32 << 20;
 
 /// A memory buffer that refuses to grow past its cap.
 /// The level of the sync format this version reads and writes. Raised (with
@@ -2139,6 +2154,51 @@ impl Write for Capped {
 
     fn flush(&mut self) -> std::io::Result<()> {
         Ok(())
+    }
+}
+
+/// The most bytes a blob of `record` may come to: for the content exactly what its size
+/// comes to once encrypted, for a preview (its size is in no record) [`MAX_THUMB`].
+fn blob_cap(ext: &str, record: &ItemRecord) -> u64 {
+    if ext == "data" {
+        cs_crypto::stream::ciphertext_len(record.size_bytes)
+    } else {
+        MAX_THUMB
+    }
+}
+
+/// A file being downloaded that refuses to grow past its cap: a place cannot fill the
+/// disk before the hash of what it sends is known to be wrong.
+struct CappedFile {
+    file: fs::File,
+    left: u64,
+    /// It tried to.
+    over: bool,
+}
+
+impl CappedFile {
+    fn create(path: &Path, cap: u64) -> Result<CappedFile> {
+        Ok(CappedFile {
+            file: fs::File::create(path)?,
+            left: cap,
+            over: false,
+        })
+    }
+}
+
+impl Write for CappedFile {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        if buf.len() as u64 > self.left {
+            self.over = true;
+            return Err(std::io::Error::other("sync: more than expected"));
+        }
+        let n = self.file.write(buf)?;
+        self.left -= n as u64;
+        Ok(n)
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.file.flush()
     }
 }
 
@@ -3233,6 +3293,77 @@ pub(crate) mod tests {
         // B did not take revision 2 with the swapped content: it stays at revision 1.
         assert_eq!(t.b.record(&id).unwrap().rev, rev1);
         assert_eq!(text(&t.b, &id), "old 1234");
+    }
+
+    #[test]
+    fn content_longer_than_its_record_says_is_refused_on_the_way() {
+        let t = two();
+        // One alone, then several (fetched ahead).
+        for n in [1, 3] {
+            for i in 0..n {
+                note(&t.a, &format!("N{i}"), "x");
+            }
+            t.a.sync(&t.cloud).unwrap();
+            let good: Vec<_> = blobs_of(&t.cloud.root)
+                .into_iter()
+                .map(|p| (fs::read(&p).unwrap(), p))
+                .collect();
+            for (_, p) in &good {
+                fs::write(p, vec![0u8; 1 << 20]).unwrap();
+            }
+            let place = Tally {
+                inner: &t.cloud,
+                most: AtomicU64::new(0),
+            };
+            assert!(matches!(
+                t.b.sync(&place),
+                Err(Error::Corrupt("sync content does not match its record"))
+            ));
+            assert!(place.most.into_inner() < 1 << 20, "stopped on the way");
+            for (bytes, p) in good {
+                fs::write(p, bytes).unwrap();
+            }
+            assert_eq!(t.b.sync(&t.cloud).unwrap().received, n);
+        }
+    }
+
+    /// A place that remembers the most bytes one content file got through.
+    struct Tally<'a> {
+        inner: &'a FolderRemote,
+        most: AtomicU64,
+    }
+    impl Remote for Tally<'_> {
+        fn key(&self) -> String {
+            self.inner.key()
+        }
+        fn list(&self, dir: &str) -> Result<Vec<String>> {
+            self.inner.list(dir)
+        }
+        fn get(&self, path: &str, out: &mut dyn Write) -> Result<bool> {
+            let Some(mut f) = self.inner.open(path)? else {
+                return Ok(false);
+            };
+            let mut sent = 0u64;
+            let mut buf = [0u8; 1024];
+            loop {
+                let n = f.read(&mut buf)?;
+                if n == 0 {
+                    return Ok(true);
+                }
+                out.write_all(&buf[..n])?;
+                sent += n as u64;
+                self.most.fetch_max(sent, Ordering::Relaxed);
+            }
+        }
+        fn put(&self, path: &str, src: &mut dyn Read) -> Result<()> {
+            self.inner.put(path, src)
+        }
+        fn exists(&self, path: &str) -> Result<bool> {
+            self.inner.exists(path)
+        }
+        fn parallel(&self) -> usize {
+            4
+        }
     }
 
     #[test]

@@ -305,7 +305,9 @@ cost below the floor.
 the same sealed bytes as on disk, plus sealed journal and head files and a plain lock.
 Records carry the SHA-256 of their sealed content (`data_hash`, `thumb_hash`), so a place
 cannot swap the content under a record without being caught. Records, journal entries and
-heads are refused above 1 MiB, and a note read whole for a conflict copy above 64 MiB.
+heads are refused above 1 MiB, a note read whole for a conflict copy above 64 MiB, a
+preview above 32 MiB, and content as soon as it is longer than its record's size comes to
+once encrypted.
 Google Drive access uses the `drive.file` scope (only the app's own files) over TLS 1.3. Details: [ADR 0003](adr/0003-sync.md).
 
 **Joining from a place.** A new device reads the newest lock, checks its Argon2 cost,
@@ -346,7 +348,7 @@ Google Block Store, both end-to-end encrypted by Apple / Google. Whoever takes o
 account gets the words but still needs the password.
 
 Source: `core/cs-vault/src/backup.rs`, `core/cs-vault/src/sync.rs` (`MAX_SMALL`,
-`MAX_NOTE`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
+`MAX_NOTE`, `MAX_THUMB`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
 `ADD_CODE_DIGITS`), `core/cs-net/src/drive.rs`, `app/lib/temp_files.dart`,
 `app/lib/lock_guard.dart`, `app/lib/key_backup.dart`, `app/lib/words_export.dart`.
 
