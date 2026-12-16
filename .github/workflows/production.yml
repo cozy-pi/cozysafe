@@ -39,15 +39,18 @@ jobs:
         run: |
           [ "$CONFIRM" = production ] || { echo "::error::confirm must be: production"; exit 1; }
           case "$BUILD" in ''|*[!0-9]*) echo "::error::build must be a number"; exit 1;; esac
-      # The run holding the newest store-shots artifact.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+      # The run holding the newest store-shots artifact, from shots.yml or release.yml on
+      # main only: any other run can make an artifact by that name.
       - id: shots
         if: inputs.shots == 'new'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=store-shots&per_page=20" \
-            -q '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .workflow_run.id // empty')
-          [ -n "$RUN" ] || { echo "::error::No store-shots artifact: run shots.yml first, or shots=keep"; exit 1; }
+          RUN=$(tools/store-shots-run)
           echo "run=$RUN" >> "$GITHUB_OUTPUT"
           echo "Screenshots from run $RUN" >> "$GITHUB_STEP_SUMMARY"
     outputs:

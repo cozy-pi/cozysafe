@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""The run whose `store-shots` artifact may go to the stores.
+
+  tools/store-shots-run            print the id of the newest one
+  tools/store-shots-run <run id>   check that one (exit 1 when it may not be used)
+
+Any run can upload an artifact by that name, a pull request from a fork too. Only runs of
+this repository, on main, of shots.yml or release.yml, started by hand, are taken.
+Needs gh, GH_TOKEN (actions: read) and GITHUB_REPOSITORY."""
+
+import json
+import os
+import subprocess
+import sys
+
+WORKFLOWS = {".github/workflows/shots.yml", ".github/workflows/release.yml"}
+REPO = os.environ["GITHUB_REPOSITORY"]
+
+
+def api(path):
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"::error::GitHub does not answer for {path}: {r.stderr.strip()}")
+    return json.loads(r.stdout)
+
+
+def refused(run):
+    """Why this run's pictures may not be used; None when they may."""
+    if (run.get("head_repository") or {}).get("full_name") != REPO or run["repository"]["full_name"] != REPO:
+        return "it is from another repository"
+    if run.get("head_branch") != "main":
+        return f"it ran on {run.get('head_branch')!r}, not main"
+    if run.get("path", "").split("@")[0] not in WORKFLOWS:
+        return f"it is a run of {run.get('path')!r}, not shots.yml or release.yml"
+    if run.get("event") != "workflow_dispatch":
+        return f"it was started by {run.get('event')!r}"
+    return None
+
+
+def main():
+    if len(sys.argv) > 1:
+        if not (sys.argv[1].isascii() and sys.argv[1].isdigit()):
+            sys.exit("::error::the run id must be a number")
+        why = refused(api(f"actions/runs/{sys.argv[1]}"))
+        if why:
+            sys.exit(f"::error::Screenshots of run {sys.argv[1]} refused: {why}")
+        print(sys.argv[1])
+        return
+    found = [a for a in api("actions/artifacts?name=store-shots&per_page=100")["artifacts"]
+             if not a["expired"] and a.get("workflow_run")]
+    for a in sorted(found, key=lambda a: a["created_at"], reverse=True):
+        run = a["workflow_run"]["id"]
+        why = refused(api(f"actions/runs/{run}"))
+        if not why:
+            print(run)
+            return
+        print(f"run {run} passed over: {why}", file=sys.stderr)
+    sys.exit("::error::No store-shots artifact from main: run shots.yml first, or shots=keep")
+
+
+if __name__ == "__main__":
+    main()
