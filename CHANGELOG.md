@@ -4,6 +4,14 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.8 (2026-12-16)
+
+New store pages; the app itself works as in 1.1.7.
+
+### Changed
+- Store screenshots: the Library comes first, with more screens (the blurred Library, files,
+  sync, one photo), each in a device frame with a short headline.
+
 ## 1.1.7 (2026-12-14)
 
 What 1.1.6 brought to Cozy Safe Beta, now for everyone, and a new license.
