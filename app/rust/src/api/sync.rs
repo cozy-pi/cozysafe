@@ -224,6 +224,12 @@ static STOP: AtomicBool = AtomicBool::new(false);
 static JOIN_MOVED: AtomicU32 = AtomicU32::new(0);
 
 fn report(r: SyncReport) -> SyncEvent {
+    if r.waiting > 0 {
+        // The sync worked, but the place did not show everything it was told to hold.
+        super::errors::note("sync", "records-waiting");
+        let n = r.waiting;
+        super::vault::debug_line(|| format!("sync: {n} records told of are not there yet"));
+    }
     SyncEvent {
         received: r.received,
         sent: r.sent,

@@ -279,6 +279,7 @@ Keys in use:
 | `<place>:journal` | Name (16 hex) of this device's journal and head in that place, once the place was emptied; absent: the device id. |
 | `<place>:resend` | `1` while everything is still to be told again after that. |
 | `<place>:cursor:<journal>` | Last entry of another device's journal read here. |
+| `<place>:waiting:<item>:<rev>` | A revision another device told about whose record was not in the place: JSON `{"since": ms, "explained": bool, "gone": <clock of a deletion told since, or null>}`. Looked for again at every sync. |
 | `<place>:head`, `<place>:heads-seen`, `<place>:gc-at`, `<place>:gone-swept` | Sync bookkeeping for that place (head written, head versions seen, last clean-up). |
 
 `<place>` is the sync place's key (for example `google-drive`).
