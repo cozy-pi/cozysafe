@@ -260,8 +260,8 @@ pub(crate) fn password_on_device(password: &str) -> bool {
     password_used(password, None).is_ok_and(|d| d.is_some())
 }
 
-/// What a vault password would clash with on this device, asked before a restore or a
-/// new vault.
+/// What a vault password would clash with on this device, asked once a restored vault is
+/// in.
 pub enum PasswordClash {
     /// No vault here opens with it.
     Free,
@@ -271,8 +271,10 @@ pub enum PasswordClash {
     OtherVault,
 }
 
-/// Whether a vault on this device already opens with `password` (`words`: the 24 words
-/// the new or restored vault will have, when known). Opens nothing.
+/// Whether a vault on this device, outside the library `dir` the restored one went into,
+/// already opens with `password` (`words`: the restored vault's 24 words, when known).
+/// Opens nothing. The answer says whether a password is right for a vault here, so every
+/// caller counts it as a wrong password first (lib/password_tries.dart).
 pub fn password_clash(
     dir: String,
     words: Option<String>,
@@ -280,8 +282,8 @@ pub fn password_clash(
 ) -> Result<PasswordClash, VaultError> {
     let password = Zeroizing::new(password);
     let words = words.map(Zeroizing::new);
-    super::run::library_dir(&dir)?;
-    let Some(found) = password_used(&password, None)? else {
+    let restored = super::run::library_dir(&dir)?;
+    let Some(found) = password_used(&password, Some(restored))? else {
         return Ok(PasswordClash::Free);
     };
     let same = words
@@ -293,6 +295,42 @@ pub fn password_clash(
     } else {
         PasswordClash::OtherVault
     })
+}
+
+/// Whether `password` opens a vault in the library `dir` itself: asked of a restored one
+/// before anything here is compared with it. Looks in no other library; opens nothing.
+/// Runs Argon2id: call it off the UI thread.
+pub fn library_opens_with(dir: String, password: String) -> Result<bool, VaultError> {
+    let password = Zeroizing::new(password);
+    Ok(library(&dir)?.opens_with(&password)?)
+}
+
+/// Libraries filled by a restore in this run: the only ones [`discard_restored`] drops.
+static RESTORED: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+
+fn restored() -> std::sync::MutexGuard<'static, Vec<PathBuf>> {
+    RESTORED.lock().unwrap_or_else(|p| p.into_inner())
+}
+
+/// Take back a restore made in this run (the vault is on this device already, or its
+/// password is another vault's): the library `dir` goes with what was restored into it.
+/// Refused for any other library, and while its vault is open.
+pub fn discard_restored(dir: String) -> Result<(), VaultError> {
+    let path = super::run::library_dir(&dir)?.to_path_buf();
+    let open_here = OPEN
+        .glance()
+        .is_some_and(|g| Path::new(&g.info.library_dir) == path);
+    if open_here || !restored().contains(&path) {
+        debug_line(|| "discard refused: open, or not restored in this run".into());
+        return Err(VaultError::Storage);
+    }
+    // By library, not by vault id: the same vault may be in another one too.
+    for slot in Library::vault_slots(&path)? {
+        Library::destroy_unopened(&path, &slot.id)?;
+    }
+    reset_empty_library(dir)?;
+    restored().retain(|d| *d != path);
+    Ok(())
 }
 
 /// The library holding the vault `vault_id`, among this run's.
@@ -455,11 +493,14 @@ pub fn set_top_secret(top_secret: bool) -> Result<VaultInfo, VaultError> {
 }
 
 /// Open the vault this password belongs to, in any library of this run (each costs one
-/// Argon2id); `None` when no vault matches.
+/// Argon2id); `None` when no vault matches. `dir`'s own library is tried first: after a
+/// restore, the vault that came in opens, never another one here with that password.
 pub fn unlock(dir: String, password: String) -> Result<Option<VaultInfo>, VaultError> {
     let password = Zeroizing::new(password);
-    super::run::library_dir(&dir)?;
-    for (d, key) in libraries_with_vaults() {
+    let first = super::run::library_dir(&dir)?;
+    let mut all = libraries_with_vaults();
+    all.sort_by_key(|(d, _)| d != first);
+    for (d, key) in all {
         let library = Library::open_or_create(&d, params_for_this_device(), key)?;
         if let Some(v) = library.unlock(&password)? {
             return set_open(v).map(Some);
@@ -667,6 +708,7 @@ pub fn forget_secret_key() {
 
 /// Use `key` for the library in `dir` (a restore just made it).
 pub(crate) fn use_secret(dir: &Path, key: SecretKey) {
+    restored().push(dir.to_path_buf());
     secrets().insert(dir.to_path_buf(), key);
 }
 
@@ -686,7 +728,7 @@ pub fn set_secret_key(dir: String, key: Vec<u8>) -> bool {
     };
     match key_from(&key) {
         Some(sk) => {
-            use_secret(dir, sk);
+            secrets().insert(dir.to_path_buf(), sk);
             true
         }
         None => false,
@@ -758,7 +800,10 @@ pub fn export_backup(dir: String, path: String) -> Result<u32, VaultError> {
 /// Restore a backup file into `dir` (which must have no library yet).
 pub fn import_backup(path: String, dir: String) -> Result<u32, VaultError> {
     let f = std::fs::File::open(&path).map_err(|_| VaultError::BadBackup)?;
-    Ok(cs_vault::backup::import(f, super::run::library_dir(&dir)?)?)
+    let dir = super::run::library_dir(&dir)?;
+    let n = cs_vault::backup::import(f, dir)?;
+    restored().push(dir.to_path_buf());
+    Ok(n)
 }
 
 /// Digits of the PIN set on this device (for the dots), 0 when there is none.
@@ -936,6 +981,22 @@ pub fn lock() {
     OPEN.clear();
 }
 
+/// Lock, with text that may not be written yet: from this call on nothing of the vault
+/// can be read or changed; only what the person made before (a note, an entry, a
+/// recording) can still be saved, until [`end_lock`]. A sync at work can make such a save
+/// wait for minutes, so the lock does not wait for it.
+#[flutter_rust_bridge::frb(sync)]
+pub fn begin_lock() {
+    OPEN.begin_close();
+}
+
+/// The saves of [`begin_lock`] are done: the vault goes, its keys wiped (or as soon as a
+/// running sync lets go of it). Does not touch a vault opened meanwhile.
+#[flutter_rust_bridge::frb(sync)]
+pub fn end_lock() {
+    OPEN.end_close();
+}
+
 /// The vault open now, if any (e.g. right after a restore from another device).
 #[flutter_rust_bridge::frb(sync)]
 pub fn open_vault_info() -> Option<VaultInfo> {
@@ -1034,6 +1095,14 @@ pub(crate) fn with_open<T>(
     OPEN.with(f).unwrap_or(Err(VaultError::Locked))
 }
 
+/// [`with_open`] for writing what the person made: it also works on the vault being locked
+/// ([`begin_lock`]), and a save the lock finds waiting for a sync is still written.
+pub(crate) fn save_open<T>(
+    f: impl FnOnce(&OpenVault) -> Result<T, VaultError>,
+) -> Result<T, VaultError> {
+    OPEN.save(f).unwrap_or(Err(VaultError::Locked))
+}
+
 /// [`with_open`] for a call that only reads (open, preview, list): it does not wait for a
 /// sync working with the vault (owner 2026-11-01: a note stayed on its spinner while
 /// Drive uploaded two videos).
@@ -1080,7 +1149,7 @@ pub fn add_photo(
     .map_err(|_| VaultError::Storage)?;
     let jpeg = Zeroizing::new(photo.jpeg);
     let thumb = Zeroizing::new(photo.thumbnail);
-    with_open(|v| {
+    save_open(|v| {
         Ok(v.add_item(NewItem {
             kind: cs_vault::items::kind::PHOTO,
             name: &name,
@@ -1115,7 +1184,7 @@ pub fn add_file(
     let f = std::fs::File::open(&path).map_err(|_| VaultError::Storage)?;
     let thumb = thumb_bytes(thumbnail);
     let waited = std::time::Instant::now();
-    with_open(|v| {
+    save_open(|v| {
         let wait_ms = waited.elapsed().as_millis();
         let (meta, t) = v.add_item_timed(NewItem {
             kind: &kind,
@@ -1142,7 +1211,7 @@ pub fn add_file(
 /// A new note; `title` is what the list shows (the app passes the first line).
 pub fn add_note(title: String, text: String, created_ms: i64) -> Result<ItemInfo, VaultError> {
     let text = Zeroizing::new(text);
-    with_open(|v| {
+    save_open(|v| {
         Ok(v.add_item(NewItem {
             kind: cs_vault::items::kind::NOTE,
             name: &title,
@@ -1158,7 +1227,7 @@ pub fn add_note(title: String, text: String, created_ms: i64) -> Result<ItemInfo
 /// Save an edited note in place.
 pub fn update_note(id: String, title: String, text: String) -> Result<ItemInfo, VaultError> {
     let text = Zeroizing::new(text);
-    with_open(|v| Ok(v.replace_item(&id, &title, text.as_bytes())?.into()))
+    save_open(|v| Ok(v.replace_item(&id, &title, text.as_bytes())?.into()))
 }
 
 /// A new secure item (docs/adr/0009-secure-items.md): `kind` is "login", "otp" or
@@ -1170,7 +1239,7 @@ pub fn add_entry(
     created_ms: i64,
 ) -> Result<ItemInfo, VaultError> {
     let json = Zeroizing::new(json);
-    with_open(|v| {
+    save_open(|v| {
         Ok(v.add_entry(&kind, &name, json.as_bytes(), created_ms)?
             .into())
     })
@@ -1186,7 +1255,7 @@ pub fn update_entry(
     rev: String,
 ) -> Result<ItemInfo, VaultError> {
     let json = Zeroizing::new(json);
-    with_open(|v| {
+    save_open(|v| {
         if v.record(&id)?.data_rev != rev {
             debug_line(|| "entry save refused: changed since read".into());
             return Err(VaultError::Changed);
@@ -1363,7 +1432,7 @@ pub fn item_plain_text(id: String) -> Result<String, VaultError> {
     })
 }
 
-fn readable_in_app(v: &OpenVault, id: &str) -> Result<(), VaultError> {
+pub(crate) fn readable_in_app(v: &OpenVault, id: &str) -> Result<(), VaultError> {
     let kind = v.record(id)?.kind;
     // A secure item is read through `entry_json` alone, by its own page: never as raw
     // content a viewer or a share could pick up (ADR 0009).
@@ -1395,7 +1464,7 @@ pub fn rename_tag(tag_id: String, name: String) -> Result<ItemInfo, VaultError> 
 
 /// Put a tag on items (`tagged`) or take it off them.
 pub fn set_tag(item_ids: Vec<String>, tag_id: String, tagged: bool) -> Result<(), VaultError> {
-    with_open(|v| {
+    save_open(|v| {
         for id in &item_ids {
             v.set_tag(id, &tag_id, tagged)?;
         }
@@ -1418,7 +1487,7 @@ pub fn set_item_favorite(id: String, is_favorite: bool) -> Result<(), VaultError
 }
 
 pub fn set_item_duration(id: String, duration_ms: i64) -> Result<(), VaultError> {
-    with_open(|v| Ok(v.set_duration(&id, duration_ms)?))
+    save_open(|v| Ok(v.set_duration(&id, duration_ms)?))
 }
 
 /// Move to Recently deleted (kept 30 days, still encrypted).
@@ -1625,6 +1694,95 @@ mod tests {
         r.unwrap_or_else(|_| panic!("vault call failed"))
     }
 
+    /// Locked, nothing is read; what was typed before is still written.
+    fn lock_lets_typed_text_in(main: &str, password: &str) {
+        ok(unlock(main.into(), password.into())).expect("opens");
+        let note = ok(add_note("a".into(), "before".into(), 1));
+        begin_lock();
+        assert!(open_vault_info().is_none());
+        assert!(matches!(
+            item_content(note.id.clone()),
+            Err(VaultError::Locked)
+        ));
+        assert!(matches!(list_items(), Err(VaultError::Locked)));
+        ok(update_note(note.id.clone(), "a".into(), "after".into()));
+        end_lock();
+        assert!(matches!(
+            update_note(note.id.clone(), "a".into(), "late".into()),
+            Err(VaultError::Locked)
+        ));
+        ok(unlock(main.into(), password.into())).expect("opens");
+        assert_eq!(ok(item_content(note.id)), b"after");
+        lock();
+    }
+
+    /// Top Secret Mode hands out an older note, never an older file (ADR 0006).
+    fn top_secret_history(dir: &str, password: &str) {
+        ok(unlock(dir.into(), password.into())).expect("opens");
+        let note = ok(add_note("a".into(), "one".into(), 1));
+        ok(update_note(note.id.clone(), "a".into(), "two".into()));
+        let src = Path::new(dir).join("plain.bin");
+        std::fs::write(&src, b"file one").unwrap();
+        let file = ok(add_file(
+            src.to_string_lossy().into_owned(),
+            "file".into(),
+            "plain.bin".into(),
+            "application/octet-stream".into(),
+            1,
+            None,
+        ));
+        let _ = std::fs::remove_file(&src);
+        ok(with_open(|v| {
+            Ok(v.replace_item(&file.id, "plain.bin", &b"file two"[..])?)
+        }));
+        let older = |id: &str| {
+            let rev = ok(super::super::history::item_history(id.into()))[0]
+                .rev
+                .clone();
+            super::super::history::history_content(id.into(), rev)
+        };
+        assert_eq!(ok(older(&file.id)), b"file one");
+        run::force_mode(RunMode::TopSecret);
+        assert_eq!(ok(older(&note.id)), b"one");
+        assert!(matches!(older(&file.id), Err(VaultError::Storage)));
+        run::force_mode(RunMode::Everyday);
+        lock();
+    }
+
+    /// A restore beside a vault: the restored one answers for itself first, is the one
+    /// that opens, and can be taken back without touching the vault it is a copy of.
+    fn restored_beside(root: &Path, main: &str, id: &str, password: &str, key: &[u8]) {
+        let file = root.join("backup").to_string_lossy().into_owned();
+        ok(export_backup(main.into(), file.clone()));
+        let dir = run::new_library_dir().unwrap();
+        ok(import_backup(file, dir.clone()));
+        assert!(set_secret_key(dir.clone(), key.to_vec()));
+        assert!(ok(library_opens_with(dir.clone(), password.into())));
+        assert!(!ok(library_opens_with(dir.clone(), suggest_passphrase())));
+        let words = Some(secret_key_text(key.to_vec()));
+        assert!(matches!(
+            ok(password_clash(dir.clone(), words.clone(), password.into())),
+            PasswordClash::SameVault
+        ));
+        assert!(matches!(
+            ok(password_clash(dir.clone(), words, suggest_passphrase())),
+            PasswordClash::Free
+        ));
+        let opened = ok(unlock(dir.clone(), password.into())).expect("opens");
+        assert_eq!(
+            opened.library_dir, dir,
+            "the restored one, not the first here"
+        );
+        assert!(discard_restored(dir.clone()).is_err(), "not while open");
+        lock();
+        assert!(discard_restored(main.into()).is_err(), "never restored");
+        ok(discard_restored(dir.clone()));
+        assert!(!Path::new(&dir).exists());
+        let left = ok(unlock(main.into(), password.into())).expect("still here");
+        assert_eq!(left.id, id);
+        lock();
+    }
+
     /// The only test here that touches this run's state (RUN, SECRET, OPEN).
     #[test]
     fn each_set_of_words_has_its_own_library() {
@@ -1701,6 +1859,10 @@ mod tests {
             ok(unlock(main.clone(), pb.clone())).is_none(),
             "the old password"
         );
+
+        lock_lets_typed_text_in(&main, &pa);
+        top_secret_history(&other, &pb2);
+        restored_beside(&root, &main, &a.id, &pa, &k1);
 
         // Each set of words fits its own library only.
         assert!(secret_key_fits(other.clone(), k2.clone()));
