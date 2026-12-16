@@ -90,7 +90,7 @@ Cozy Safe does about it; the details are in the linked documents.
 | **something is left behind on the device** | encodes camera photos in memory (never the photo library, no location data); videos, voice memos and files being played or sent exist only as copies in the app's private temporary folder, deleted when done, on lock and at every start |
 | **someone records your data now to break it with a quantum computer later** | follows a post-quantum rule: 256-bit symmetric keys, and every public-key step hybrid (classical **and** post-quantum, both must hold: ML-KEM-768 with X25519, ML-DSA-65 with Ed25519); what is not yet hybrid (the TLS to Google, which carries only sealed content and sign-in tokens) is listed openly ([rule](docs/security.md#quantum-computers-the-rule-owner-2026-11-06)) |
 | **a library tries to send data out** | no server of ours and no analytics: only one part of the app can open a connection, only when you allow it, only to a device on your Wi‑Fi or to Google Drive's API (if you turn Drive sync on), and only encrypted files ever leave; network calls switched off everywhere else, and every library reviewed before it gets in ([below](#no-library-can-send-your-data-out)) |
-| **someone tampers with a build** | builds in the open on GitHub, with every third-party action pinned to an exact commit; signing and store keys never reach the jobs that run other people's build code; every release file carries a build-provenance attestation, and the macOS app is notarized by Apple ([supply chain](docs/supply-chain.md)) |
+| **someone tampers with a build** | builds in the open on GitHub, with every third-party action pinned to an exact commit; the Android and Mac signing keys and every store key stay out of the jobs that run other people's build code (the iPhone build needs its signing certificate); every release file carries a build-provenance attestation, and the macOS app is notarized by Apple ([supply chain](docs/supply-chain.md)) |
 
 How it stays that way:
 
@@ -310,7 +310,8 @@ Releases are one button: `gh workflow run release.yml -R cozy-pi/cozysafe` picks
 the next version name (1.0.0, 1.0.1, …; `-f bump=minor` for 1.1.0) and publishes it
 everywhere at once: TestFlight, Google Play internal testing, and a GitHub release
 with the desktop builds and the APK. Each platform ships as soon as its build is done;
-signing and store keys never reach the build jobs ([supply chain](docs/supply-chain.md)).
+signing and store keys stay out of the build jobs, except the iPhone certificate, which
+Xcode needs there ([supply chain](docs/supply-chain.md)).
 Write the changes under that version in [CHANGELOG.md](CHANGELOG.md) first.
 Google Play production takes a build from there with `play-production.yml`; the closed
 test (alpha) is no longer fed (`-f closed_test=true` if it is ever needed again). New work is

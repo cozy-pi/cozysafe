@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 members = ["core/cs-crypto", "core/cs-identity", "core/cs-core", "core/cs-vault", "core/cs-photo", "core/cs-net"]
-# The Flutter app's FFI crate joins once the app scaffold exists (bootstrap workflow).
+# The Flutter app's FFI crate (app/rust) is a workspace of its own.
 # third_party/rust/: the crates the Top secret core is built from, as published (not
 # members: their tests and lints are upstream's).
 exclude = ["app", "third_party"]
