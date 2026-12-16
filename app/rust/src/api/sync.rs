@@ -186,6 +186,7 @@ pub(crate) fn error_code(e: &cs_vault::Error) -> String {
         E::NoSuchItem => "no such item".into(),
         E::BadBackup => "bad backup".into(),
         E::WrongSecretKey => "wrong secret key".into(),
+        E::KeyChangePending => "key change pending".into(),
         _ => "other".into(),
     };
     // "io TimedOut" -> "io-timed-out"

@@ -189,6 +189,8 @@ iPhone, Android Keystore AES-GCM). PIN files of vaults that have a password are 
 
 `set_password` derives a new root from the new password, a new KEK with the **same**
 vault salt, and re-wraps the same Master Key. Nothing else changes, so it is instant.
+The new wrap is the only one left in the header, also after a Recovery Key change that was
+left half-way (below).
 Biometric unlock keeps working. Backups and sync locks made before still open with the
 old password.
 
@@ -197,13 +199,22 @@ old password.
 Crash-safe, in this order:
 
 1. Each password vault in the library keeps its old wrap in `prev_wrapped_master_key`
-   and gets a new wrap under the new words (`rewrap`). Every password vault must be
-   given its password first.
+   and gets a new wrap under the new words (`rewrap`), with their fingerprint beside it
+   (`secret_key`). Every password vault must be given its password first.
 2. `library.json` records both fingerprints (`prev_secret_key`).
 3. The app stores the new key in the keystore.
-4. The next open with the new key drops the old wrap and fingerprint.
+4. The next open with the new key drops the old wrap and fingerprint. A vault whose
+   header does not name the new key (a change made by 1.1.8 or older) keeps its old wrap,
+   and the library the old fingerprint, until its password has opened the new one.
 
-Stopped anywhere, the key the device holds still opens the vault.
+Stopped anywhere, the key the device holds still opens the vault, as long as nothing is
+re-wrapped meanwhile. Between steps 2 and 4 the run that made the change cannot tell which
+key the keystore has, so it refuses a password change or a change to yet another key
+(`KeyChangePending`; before 2026-12-16 it did not, and a password change at that moment
+could leave no wrap the new words open). After the app starts again the key read from the
+keystore is the one the device has: the new one finishes the change; with the old one, the
+change never arrived, and the next password change makes the old words the library's only
+ones again and drops both wraps of the change.
 
 ### Top Secret Mode
 
@@ -219,7 +230,8 @@ with what is inside the vault ([ADR 0006](adr/0006-top-secret-mode.md),
   vault is in.
 
 Source: `core/cs-crypto/src/kdf.rs`, `core/cs-core/src/vault.rs` (`create_unchecked_with`,
-`find_key`, `set_password`, `change_secret_key_all`, `rewrap`, `accept_key`,
+`find_key`, `set_password`, `holds_its_key`, `change_secret_key_all`, `rewrap`,
+`accept_key`, `finish_key_change`,
 `enable_biometric`, `unlock_biometric`, `identity_seed`, `p2p_key`),
 `core/cs-core/src/pin.rs`, `core/cs-core/src/items.rs` (`add_item_timed`, `unwrap_dek`),
 `app/lib/biometric.dart`, `app/lib/secret_key_store.dart`, `app/lib/key_backup.dart`,

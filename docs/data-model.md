@@ -130,6 +130,7 @@ Nothing here is secret.
 | `salt` | hex (16 bytes) | yes | Vault salt (input to this vault's key-encryption key). |
 | `wrapped_master_key` | hex | no | Master Key wrapped by the password path. Left out (empty) for a PIN-only vault. |
 | `prev_wrapped_master_key` | hex | no | During a Recovery Key change: the Master Key wrapped with the old key. |
+| `secret_key` | 4 hex | no | During a Recovery Key change: the fingerprint of the new key, which `wrapped_master_key` is under. Absent otherwise, and in a change made by 1.1.8 or older (which ignore it). |
 | `meta` | hex | yes | `VaultMeta`, sealed with the Master Key. |
 
 `VaultMeta` (sealed, never on disk in the clear):
