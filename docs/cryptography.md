@@ -349,8 +349,9 @@ Source: `core/cs-vault/src/backup.rs`, `core/cs-vault/src/sync.rs` (`MAX_SMALL`,
 - **Wrong tries:** after 9 wrong passwords in a row (only tries of 8 characters or more
   count), the app makes you wait, longer each time (1, 5, 15, then 60 minutes), with a
   countdown the phone's clock cannot shorten. The count is the app's (the keystore), one
-  for every page that takes the password; a password tried while it is typed counts even
-  if the app is closed on it (`docs/security.md`).
+  for every page that says whether a password opens a vault here, a restore beside one
+  included; a password tried while it is typed counts even if the app is closed on it. A
+  vault brought here later cannot clear it more than once an hour (`docs/security.md`).
 
 Source: `core/cs-crypto/src/secret_key_text.rs`, `core/cs-core/src/passwords.rs`
 (`MIN_PASSWORD_LEN`, `MIN_DISTINCT_CHARS`), `core/cs-vault/src/passphrase.rs`
