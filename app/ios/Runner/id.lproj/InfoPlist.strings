@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Buka brankas Anda dengan Face ID.";
 "NSLocalNetworkUsageDescription" = "Sinkronkan brankas dengan perangkat Anda yang lain di Wi-Fi yang sama, hanya saat Anda memulainya. Perangkat lain hanya bisa bergabung jika memiliki brankas ini dan kode sekali pakai yang Anda tunjukkan. Semua yang dikirim terenkripsi.";
 "NSMicrophoneUsageDescription" = "Memo suara yang Anda rekam langsung masuk ke brankas terenkripsi Anda.";
+"NSPhotoLibraryAddUsageDescription" = "Simpan foto dan video dari brankas Anda kembali ke Foto jika Anda minta.";
 "NSPhotoLibraryUsageDescription" = "Pindahkan foto dan video ke brankas terenkripsi Anda, dan hapus aslinya dari Foto jika Anda minta.";

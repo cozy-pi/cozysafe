@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Open uw kluis met Face ID.";
 "NSLocalNetworkUsageDescription" = "Synchroniseer uw kluis met uw andere apparaat op hetzelfde wifi-netwerk, alleen wanneer u dat start. Het andere apparaat kan alleen meedoen als het deze kluis heeft en de eenmalige code kent die u het toont. Alles wat wordt verzonden, is versleuteld.";
 "NSMicrophoneUsageDescription" = "Spraakmemo's die u opneemt, gaan rechtstreeks naar uw versleutelde kluis.";
+"NSPhotoLibraryAddUsageDescription" = "Bewaar op uw verzoek foto's en video's uit uw kluis weer in Foto's.";
 "NSPhotoLibraryUsageDescription" = "Verplaats foto's en video's naar uw versleutelde kluis en verwijder op uw verzoek de originelen uit Foto's.";

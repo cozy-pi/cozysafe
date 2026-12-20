@@ -430,6 +430,18 @@ Not covered by that switch: the copy of the words in iCloud Keychain / Google Bl
 Store (above, on by default for an everyday vault since 2026-11-05); it is the system's
 encrypted store, not a file.
 
+## Filling passwords into other apps (Android, 2026-12-20)
+
+- The Autofill service never opens a vault: it finds the username and password fields and
+  offers one line. The vault opens only in AutofillActivity, with the fingerprint, in its
+  own process, with screenshots blocked and out of recent apps.
+- Only the login the person taps is decrypted and handed to Android to fill; the vault
+  locks at once. Leaving the page locks it too.
+- A web site is trusted only from a known browser; for any other app the login list is
+  headed by the app's package name, so a look-alike app cannot have a bank's login offered
+  as "for this site".
+- Top Secret vaults never fill. Nothing is saved from other apps.
+
 ## Things from outside, and temporary files (2026-10-30)
 
 Every byte that comes from outside is hostile: a photo, video, PDF or any file the

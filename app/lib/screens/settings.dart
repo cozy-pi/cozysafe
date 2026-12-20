@@ -11,7 +11,9 @@ import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../autofill.dart';
 import '../debug_log.dart';
+import 'autofill_page.dart';
 import '../biometric.dart';
 import '../key_backup.dart';
 import '../l10n/app_localizations.dart';
@@ -256,6 +258,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (_lastSizes[widget.vault().id] case final last?) _figures.value = last;
     _measure();
     _loadLastSync();
+    _readAutofill();
     TestLogin.isOpen().then((test) {
       if (mounted && test) setState(() => _testVault = true);
     });
@@ -374,6 +377,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   /// What opens this vault again on a new phone (from its row here and from its card in
   /// Vaults on this device).
+  /// Whether the device has Cozy Safe as a password provider, for the row's value.
+  bool? _autofillOn;
+  Future<void> _readAutofill() async {
+    if (!Autofill.supported) return;
+    final on = await Autofill.enabled();
+    if (mounted) setState(() => _autofillOn = on);
+  }
+
+  Future<void> _openAutofill() async {
+    final l = AppLocalizations.of(context);
+    await pushPage<void>(context, title: l.autofillTitle, builder: (_) => AutofillPage(vault: widget.vault(), bioKind: _bioKind));
+    _readAutofill();
+  }
+
   Future<void> _openReopen() {
     final l = AppLocalizations.of(context);
     final vault = widget.vault();
@@ -1073,6 +1090,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: clipboardChoice(l, SecureClipboard.seconds),
                   onTap: _pickClipboard,
                 ),
+              ),
+            // Filling logins into other apps (owner 2026-12-20); never from a Top Secret
+            // vault, so the row is not there (ADR 0009).
+            if (!TopSecretMode.on && Autofill.supported)
+              SettingsRow(
+                key: const ValueKey('autofill-row'),
+                icon: Icons.password_rounded,
+                color: SettingsHue.green,
+                title: l.autofillTitle,
+                value: switch (_autofillOn) { null => null, true => l.autofillOn, false => l.autofillOff },
+                onTap: _openAutofill,
               ),
             SettingsRow(
               key: const ValueKey('settings-screen'),

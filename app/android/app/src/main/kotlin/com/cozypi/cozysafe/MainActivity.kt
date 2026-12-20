@@ -65,6 +65,10 @@ class MainActivity : FlutterFragmentActivity() {
     private lateinit var savePdf: ActivityResultLauncher<String>
     private var saveResult: MethodChannel.Result? = null
     private var saveBytes: ByteArray? = null
+    // Android 9 and older: leave to write to shared storage before saving to the gallery
+    // (10+ adds to MediaStore without any permission).
+    private lateinit var askWrite: ActivityResultLauncher<String>
+    private var writeAsked: ((Boolean) -> Unit)? = null
 
     /// Where the system's Save dialog put the file: write the bytes held for it.
     private fun saved(uri: android.net.Uri?) {
@@ -99,6 +103,10 @@ class MainActivity : FlutterFragmentActivity() {
         saveDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { saved(it) }
         savePdf = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { saved(it) }
         qr = QrCode(this)
+        askWrite = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+            writeAsked?.invoke(ok)
+            writeAsked = null
+        }
         openWith = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             openResult?.success(true)
             openResult = null
@@ -331,9 +339,35 @@ class MainActivity : FlutterFragmentActivity() {
                 }
                 "delete" -> delete(call.argument<List<String>>("ids") ?: emptyList(), result)
                 "release" -> result.success(null)
+                "saveToPhotos" -> {
+                    @Suppress("UNCHECKED_CAST")
+                    val files = (call.arguments as? List<Map<String, Any?>>) ?: emptyList()
+                    saveToPhotos(files, result)
+                }
                 else -> result.notImplemented()
             }
         } }
+        // "cozysafe/autofill" (lib/autofill.dart): whether Cozy Safe is the Autofill service,
+        // and Android's own request to become it (CozyAutofillService).
+        MethodChannel(messenger, "cozysafe/autofill").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "enabled" -> result.success(
+                    Build.VERSION.SDK_INT >= 26 &&
+                        getSystemService(android.view.autofill.AutofillManager::class.java)?.hasEnabledAutofillServices() == true
+                )
+                "openSettings" -> {
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        try {
+                            startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:$packageName")))
+                        } catch (_: Throwable) {
+                            try { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) } catch (_: Throwable) {}
+                        }
+                    }
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
     }
 
     private var askedNotifications = false
@@ -469,6 +503,77 @@ class MainActivity : FlutterFragmentActivity() {
             else -> null
         } ?: return null
         return ContentUris.withAppendedId(collection, id)
+    }
+
+    /// Decrypted copies the vault exported, added to the gallery under "Cozy Safe" (a review
+    /// on the App Store asked for many at once, 2026-12-17). Answers how many were added;
+    /// `denied` when Android 9 or older refused leave to write.
+    private fun saveToPhotos(files: List<Map<String, Any?>>, result: MethodChannel.Result) {
+        if (Build.VERSION.SDK_INT < 29 &&
+            checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            writeAsked = { ok -> if (ok) saveToPhotos(files, result) else result.error("denied", null, null) }
+            try { askWrite.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE) } catch (_: Throwable) {
+                writeAsked = null
+                result.error("denied", null, null)
+            }
+            return
+        }
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        Thread {
+            var saved = 0
+            var failure: Throwable? = null
+            for (f in files) {
+                val path = f["path"] as? String ?: continue
+                val video = f["video"] as? Boolean ?: false
+                try {
+                    addToGallery(File(path), video)
+                    saved++
+                } catch (e: Throwable) {
+                    failure = e
+                }
+            }
+            main.post {
+                val e = failure
+                if (saved == 0 && e != null) result.error("failed", e.toString(), null) else result.success(saved)
+            }
+        }.start()
+    }
+
+    private fun addToGallery(file: File, video: Boolean) {
+        val ext = file.extension.lowercase()
+        val mime = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)
+            ?: if (video) "video/mp4" else "image/jpeg"
+        val values = android.content.ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, file.name)
+            put(MediaStore.MediaColumns.MIME_TYPE, mime)
+        }
+        val collection = if (video) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+        if (Build.VERSION.SDK_INT >= 29) {
+            val folder = if (video) android.os.Environment.DIRECTORY_MOVIES else android.os.Environment.DIRECTORY_PICTURES
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH, "$folder/Cozy Safe")
+            values.put(MediaStore.MediaColumns.IS_PENDING, 1)
+        } else {
+            @Suppress("DEPRECATION")
+            val base = android.os.Environment.getExternalStoragePublicDirectory(
+                if (video) android.os.Environment.DIRECTORY_MOVIES else android.os.Environment.DIRECTORY_PICTURES)
+            val dir = File(base, "Cozy Safe").apply { mkdirs() }
+            var target = File(dir, file.name)
+            var n = 1
+            while (target.exists()) target = File(dir, "${file.nameWithoutExtension} ($n).${file.extension}").also { n++ }
+            @Suppress("DEPRECATION")
+            values.put(MediaStore.MediaColumns.DATA, target.absolutePath)
+        }
+        val uri = contentResolver.insert(collection, values) ?: throw java.io.IOException("insert")
+        try {
+            contentResolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } }
+                ?: throw java.io.IOException("open")
+            if (Build.VERSION.SDK_INT >= 29) {
+                contentResolver.update(uri, android.content.ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+            }
+        } catch (e: Throwable) {
+            try { contentResolver.delete(uri, null, null) } catch (_: Throwable) {}
+            throw e
+        }
     }
 
     private fun delete(ids: List<String>, result: MethodChannel.Result) {

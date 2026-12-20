@@ -194,6 +194,7 @@ import Vision
         case "stopCopy": self.stopCopying(); result(nil)
         case "delete": self.deleteOriginals(args?["ids"] as? [String] ?? [], photos: args?["photos"] as? Bool ?? true, result)
         case "release": self.releaseFiles(); result(nil)
+        case "saveToPhotos": self.saveToPhotos(call.arguments as? [[String: Any]] ?? [], result)
         default: result(FlutterMethodNotImplemented)
         }
       }
@@ -473,6 +474,43 @@ import Vision
       PHPhotoLibrary.shared().performChanges({ PHAssetChangeRequest.deleteAssets(assets) }) { ok, _ in
         DispatchQueue.main.async {
           result(["deleted": ok ? found : 0, "failed": ids.count - found, "cancelled": !ok])
+        }
+      }
+    }
+  }
+
+  /// Decrypted copies the vault exported, added to Photos (a review on the App Store asked
+  /// for many at once, 2026-12-17). Asks only for leave to add, never to read the library.
+  /// Answers how many were added; `denied` when that leave is refused.
+  private func saveToPhotos(_ files: [[String: Any]], _ result: @escaping FlutterResult) {
+    PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+      guard status == .authorized || status == .limited else {
+        return DispatchQueue.main.async { result(FlutterError(code: "denied", message: nil, details: nil)) }
+      }
+      var saved = 0
+      var lastError: Error?
+      // One change per file: a file Photos cannot read does not stop the others.
+      for f in files {
+        guard let path = f["path"] as? String else { continue }
+        let url = URL(fileURLWithPath: path)
+        let video = f["video"] as? Bool ?? false
+        do {
+          try PHPhotoLibrary.shared().performChangesAndWait {
+            let request = PHAssetCreationRequest.forAsset()
+            let options = PHAssetResourceCreationOptions()
+            options.originalFilename = url.lastPathComponent
+            request.addResource(with: video ? .video : .photo, fileURL: url, options: options)
+          }
+          saved += 1
+        } catch {
+          lastError = error
+        }
+      }
+      DispatchQueue.main.async {
+        if saved == 0, let e = lastError {
+          result(FlutterError(code: "failed", message: e.localizedDescription, details: nil))
+        } else {
+          result(saved)
         }
       }
     }

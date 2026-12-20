@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Buka peti besi anda dengan Face ID.";
 "NSLocalNetworkUsageDescription" = "Segerakkan peti besi anda dengan peranti anda yang lain pada Wi‑Fi yang sama, hanya apabila anda memulakannya. Peranti lain hanya boleh menyertai jika ia mempunyai peti besi ini dan kod sekali guna yang anda tunjukkan. Semua yang dihantar disulitkan.";
 "NSMicrophoneUsageDescription" = "Memo suara yang anda rakam terus masuk ke peti besi tersulit anda.";
+"NSPhotoLibraryAddUsageDescription" = "Simpan foto dan video dari peti besi anda kembali ke Foto apabila anda minta.";
 "NSPhotoLibraryUsageDescription" = "Alihkan foto dan video ke peti besi tersulit anda, dan buang yang asal daripada Foto apabila anda minta.";

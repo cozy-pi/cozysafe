@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'appearance.dart';
+import 'autofill_main.dart';
 import 'debug_log.dart';
 import 'error_log.dart';
 import 'l10n/app_localizations.dart';
@@ -60,6 +61,10 @@ Future<void> main() async {
   OpenGuard.start(navigator: _navigator, libraryDir: libraryDir);
   runApp(CozySafeApp(libraryDir: libraryDir, hasSecretKey: hasKey));
 }
+
+/// Android's Autofill page (AutofillActivity starts this instead of [main]).
+@pragma('vm:entry-point')
+Future<void> autofillMain() => runAutofill();
 
 final _navigator = GlobalKey<NavigatorState>();
 

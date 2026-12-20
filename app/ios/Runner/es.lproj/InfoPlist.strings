@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Abre tu caja fuerte con Face ID.";
 "NSLocalNetworkUsageDescription" = "Sincroniza tu caja fuerte con tu otro dispositivo en la misma Wi-Fi, solo cuando tú lo inicias. El otro dispositivo solo puede unirse si tiene esta caja fuerte y el código de un solo uso que le muestras. Todo lo que se envía va cifrado.";
 "NSMicrophoneUsageDescription" = "Las notas de voz que grabas van directamente a tu caja fuerte cifrada.";
+"NSPhotoLibraryAddUsageDescription" = "Guarda fotos y vídeos de tu caja fuerte de nuevo en Fotos cuando lo pidas.";
 "NSPhotoLibraryUsageDescription" = "Mueve fotos y vídeos a tu caja fuerte cifrada y elimina los originales de Fotos cuando lo pidas.";

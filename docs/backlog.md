@@ -88,8 +88,13 @@ judged low):
 - A browser extension on computers; a relative's emergency access (needs a design that
   keeps "no recovery").
 - Document scanning: two sides of an ID as one item, named as it is taken.
-- Autofill: iOS AutoFill credential provider, Android Autofill service (off in Top
-  Secret).
+- Autofill on iOS and macOS: an AutoFill credential provider extension. Needs an App Group
+  shared by the app and the extension (made by hand in the Apple developer portal: the App
+  Store Connect API cannot) and a native picker. Android's Autofill service is done
+  (2026-12-20).
+- Passkeys as a provider (Android 14+ Credential Manager, iOS 17+), and "Save to Cozy Safe"
+  when a browser offers to save a login (owner 2026-12-20: wanted, its own round with a
+  mockup).
 - More kinds: bank cards, bank accounts, IDs with expiry reminders, Wi-Fi, crypto seed
   phrases, SSH and API keys, passkeys.
 - The password editor's form is centred, leaving a gap above short kinds.

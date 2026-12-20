@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Deblocați seiful cu Face ID.";
 "NSLocalNetworkUsageDescription" = "Sincronizați seiful cu celălalt dispozitiv din aceeași rețea Wi‑Fi, doar când porniți dvs. sincronizarea. Celălalt dispozitiv se poate alătura doar dacă are acest seif și cunoaște codul unic pe care i-l arătați. Tot ce se trimite este criptat.";
 "NSMicrophoneUsageDescription" = "Notițele vocale pe care le înregistrați ajung direct în seiful dvs. criptat.";
+"NSPhotoLibraryAddUsageDescription" = "Salvați la cerere fotografii și videoclipuri din seif înapoi în Poze.";
 "NSPhotoLibraryUsageDescription" = "Mutați fotografii și videoclipuri în seiful criptat și, la cerere, ștergeți originalele din Poze.";

@@ -10,6 +10,9 @@ void main() {
     const allowed = {
       // Encrypting an import: closing it mid-way would lose track of the files.
       'lib/screens/vault_home.dart': 1,
+      // Android's Autofill page: Back answers "cancel" and locks, rather than leaving the
+      // vault open in that process.
+      'lib/autofill_main.dart': 1,
       // The countdown before deleting a vault: only Cancel stops it, on purpose.
       'lib/widgets/countdown.dart': 1,
       // The card while a slow call runs (deleting from Google Drive): it goes when done.

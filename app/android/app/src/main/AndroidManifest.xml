@@ -10,6 +10,9 @@
     <!-- Android 14+: told when a screenshot is taken, to warn it is not encrypted. -->
     <uses-permission android:name="android.permission.DETECT_SCREEN_CAPTURE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Android 9 and older only: saving photos from the vault into the gallery (10+ needs
+         no permission for that). -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
     <!-- Off for now (owner 2026-10-25), until Google Play's foreground service declaration
          is filed with its video; turn on with SYNC_SERVICE in MainActivity.kt and
          androidSyncService in lib/sync/awake.dart. A sync (Google Drive or a nearby
@@ -49,6 +52,33 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Filling logins into other apps and browsers (lib/autofill.dart). The service reads
+             only the form's fields; the vault is opened by AutofillActivity, in a process of
+             its own so that it never touches a vault open in the app. -->
+        <service
+            android:name=".CozyAutofillService"
+            android:label="${appLabel}"
+            android:exported="true"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE"
+            tools:targetApi="o">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service"/>
+        </service>
+        <activity
+            android:name=".AutofillActivity"
+            android:process=":autofill"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/NormalTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize"
+            tools:targetApi="o"/>
         <!-- With the permissions above (off for now):
         <service
             android:name=".SyncService"

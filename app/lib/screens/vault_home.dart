@@ -1573,6 +1573,95 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     _trashed(moved, failed: ids.length - moved.length);
   }
 
+  /// Every chosen item is a photo or video: they can go to the phone's photo library.
+  bool get _selectedMedia =>
+      Originals.canSave &&
+      _selected.isNotEmpty &&
+      (_items ?? const <rust.ItemInfo>[]).where((i) => _selected.contains(i.id)).every((i) => i.kind == ItemKind.photo || i.kind == ItemKind.video);
+
+  /// The chosen photos and videos into the phone's photo library at once (a review on the
+  /// App Store, 2026-12-17, wanted them back in Photos with one tap). One question first:
+  /// the copies there are not encrypted, and the vault can let go of them in the same step
+  /// (to Recently deleted, 30 days, as any deletion).
+  Future<void> _saveSelected() async {
+    final l = AppLocalizations.of(context);
+    final items = (_items ?? const <rust.ItemInfo>[])
+        .where((i) => _selected.contains(i.id) && (i.kind == ItemKind.photo || i.kind == ItemKind.video))
+        .toList();
+    if (items.isEmpty) return;
+    var remove = false;
+    final ok = await askSheet<bool>(
+      context,
+      boxKey: const ValueKey('save-photos-ask'),
+      title: l.saveToPhotosTitle(items.length),
+      body: [l.saveToPhotosBody],
+      content: StatefulBuilder(
+        builder: (context, set) => CsSwitchLine(
+          key: const ValueKey('save-photos-remove'),
+          title: l.saveToPhotosRemove,
+          value: remove,
+          onChanged: (v) => set(() => remove = v),
+        ),
+      ),
+      actions: [AskAction.main(l.saveToPhotos, true, key: const ValueKey('save-photos-go')), AskAction.quiet(l.cancel, false)],
+    );
+    if (ok != true || !mounted) return;
+    final fake = Originals.debugSave;
+    final dir = fake == null ? await (await privateTemp()).createTemp('photos') : null;
+    if (!mounted) return;
+    LockGuard.allowAway(); // the system may ask for leave to add photos
+    var saved = 0;
+    try {
+      final names = sendNames([for (final it in items) (name: it.name, note: false)]);
+      final progress = ValueNotifier(l.savingToPhotos(0, items.length));
+      try {
+        await whileWorking(context, progress.value, live: progress, () async {
+          if (fake != null || dir == null) {
+            saved = await fake!(items.length);
+            return;
+          }
+          final files = <({String path, bool video})>[];
+          for (final (n, it) in items.indexed) {
+            final path = '${dir.path}${Platform.pathSeparator}${names[n]}';
+            await rust.exportItem(id: it.id, path: path);
+            files.add((path: path, video: it.kind == ItemKind.video));
+            progress.value = l.savingToPhotos(n + 1, items.length);
+            LockGuard.activity();
+          }
+          saved = await Originals.saveToPhotos(files);
+        });
+      } finally {
+        progress.dispose();
+      }
+    } on PlatformException catch (e) {
+      if (mounted) _snack(e.code == 'denied' ? l.saveToPhotosDenied : withCode(l, l.errorStorage, e));
+      return;
+    } catch (e) {
+      if (mounted) _snack(withCode(l, l.errorStorage, e));
+      return;
+    } finally {
+      LockGuard.clear();
+      try {
+        dir?.deleteSync(recursive: true);
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    // Only what reached Photos leaves the vault; a part saved keeps everything.
+    if (remove && saved == items.length) {
+      final now = nowMs();
+      for (final it in items) {
+        try {
+          await rust.trashItem(id: it.id, nowMs: now);
+        } catch (_) {}
+      }
+      if (!mounted) return;
+      _reload();
+    }
+    setState(_endSelect);
+    showToast(context, remove && saved == items.length ? l.savedToPhotosRemoved(saved) : l.savedToPhotos(saved),
+        icon: Icons.check_circle_rounded);
+  }
+
   /// Decrypted copies of the selection go to the share sheet, then the copies are wiped.
   Future<void> _sendSelected() async {
     final l = AppLocalizations.of(context);
@@ -1764,6 +1853,8 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         // A secure item is never handed to another app (ADR 0009).
         if (!secure)
           MenuEntry(Icons.ios_share, l.sendOut, () => _onlyThis(item, _sendSelected), key: const ValueKey('menu-send')),
+        if ((item.kind == ItemKind.photo || item.kind == ItemKind.video) && Originals.canSave)
+          MenuEntry(Icons.download_rounded, l.saveToPhotos, () => _onlyThis(item, _saveSelected), key: const ValueKey('menu-save-photos')),
         delete,
       ],
     ]);
@@ -2821,6 +2912,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                 allSelected: _allShownSelected,
                 onSelectAll: _toggleSelectAll,
                 onSend: _selectedSecure ? null : _sendSelected,
+                onSave: _selectedMedia ? _saveSelected : null,
                 onTag: _tagSelected,
                 onRename: _renamable == null ? null : _renameSelected,
                 onDelete: _deleteSelected)
@@ -3400,6 +3492,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                 allSelected: _allShownSelected,
                 onSelectAll: _toggleSelectAll,
                 onSend: _selectedSecure ? null : _sendSelected,
+                onSave: _selectedMedia ? _saveSelected : null,
                 onTag: _tagSelected,
                 onRename: _renamable == null ? null : _renameSelected,
                 onDelete: _deleteSelected)
@@ -3747,6 +3840,7 @@ class _SelectionBar extends StatelessWidget {
     required this.onSelectAll,
     required this.allSelected,
     this.onSend,
+    this.onSave,
     required this.onTag,
     required this.onDelete,
     this.onRename,
@@ -3761,6 +3855,8 @@ class _SelectionBar extends StatelessWidget {
   final bool enabled;
   /// None while a secure item is among the chosen: those never leave the app.
   final VoidCallback? onSend;
+  /// Only when every chosen item is a photo or video, on a phone: into its photo library.
+  final VoidCallback? onSave;
   final VoidCallback onTag;
   /// Only with one item selected that has a name of its own.
   final VoidCallback? onRename;
@@ -3776,6 +3872,7 @@ class _SelectionBar extends StatelessWidget {
       enabled: enabled,
       actions: [
         if (onSend case final send?) SelectionAction(Icons.ios_share, l.sendOut, send),
+        if (onSave case final save?) SelectionAction(Icons.download_rounded, l.saveToPhotos, save, key: const ValueKey('select-save-photos')),
         if (groupsShown) SelectionAction(Icons.sell_rounded, l.tagAction, onTag, key: const ValueKey('select-group')),
         if (onRename case final rename?) SelectionAction(Icons.edit_rounded, l.rename, rename),
         SelectionAction(Icons.delete_rounded, l.delete, onDelete, color: recordRed(context), key: const ValueKey('select-delete')),

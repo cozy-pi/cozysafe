@@ -63,7 +63,7 @@ Not done, for the owner:
   that expires. Left as it is unless the owner reverses that.
 - **Changing the Recovery Key**: what happens to the copy on Google Drive and on other
   devices is not said on the page; to check in code before writing it.
-- **Bigger work**: AutoFill (iOS extension, Android service), passkeys, a browser
+- **Bigger work**: AutoFill on iOS and macOS (Android done 2026-12-20), passkeys, a browser
   extension on computers, version history in sync, document scanning (two sides as one
   item), emergency access for a relative (against "no recovery", needs a design).
 - Seen in the review but already there: the system's text size is followed (no
@@ -1222,3 +1222,28 @@ before relying on it.
   items, MB, speed and time left. Android keeps syncing with the phone locked (a
   foreground service with a notification); iPhone continues by itself on return.
 - Google Drive reuses one HTTPS connection (keep-alive).
+
+## Filling passwords into other apps (2026-12-20)
+
+Asked for by many testers; on by default once the person picks Cozy Safe in the system's
+settings (owner 2026-12-20).
+- Android first: an Autofill service (CozyAutofillService) that reads only the form and
+  offers one line, "Cozy Safe". Tapping it opens AutofillActivity in a process of its own
+  (`:autofill`), so a vault open in the app is never touched or locked by it.
+- The fingerprint opens the vault every time (biometric unlock must be on); the vault locks
+  again as soon as a login is picked or the page is left. Only the picked login's password
+  is read.
+- Sites are matched only for browsers (a fixed list of packages): any other app could claim
+  a bank's domain on its own fields, so an app is named by its package and the person picks.
+- A Top Secret vault never fills; each vault can be left out (Settings, Fill passwords).
+- Nothing is saved from other apps yet (no SaveInfo). Saving and passkeys are their own round.
+- iOS and macOS wait for an App Group made by hand in the Apple developer portal; the row in
+  Settings shows only on Android until then.
+
+## Save to Photos (2026-12-20)
+
+An App Store review asked to select many photos and move them back to Photos at once.
+Select is shown again (hidden since 2026-10-29). Each item is exported to the app's private
+temp folder, handed to Photos (iOS asks only for leave to add) or MediaStore (Android 10+
+needs no permission; 9 and older ask to write), and the temp copy is deleted. Items leave the
+vault only if the person turned that on and every one was saved.

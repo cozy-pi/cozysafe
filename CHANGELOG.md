@@ -10,6 +10,13 @@ A security review of the whole app. Update every device: adding a device needs t
 on both.
 
 ### Added
+- Save to Photos: select photos and videos (Select is back in the vault) and save them all
+  to the phone's photo library at once, or one from its menu. You can have them leave the
+  vault once they are saved. Asked for in an App Store review.
+- Android: fill passwords into other apps and browsers. Choose Cozy Safe as the Autofill
+  service (Settings, Fill passwords); a login field then offers "Cozy Safe", which opens
+  with your fingerprint and fills only the login you pick. A vault in Top Secret Mode never
+  fills, and each vault can be left out. iPhone, iPad and Mac come later.
 - Adding a device: the old device now shows 4 digits to type on the new one, after the
   8-digit code. Before, another device on the same Wi-Fi could stand in for the old one and
   be sent the vault password. The password alone opens nothing, but if you added a device on
