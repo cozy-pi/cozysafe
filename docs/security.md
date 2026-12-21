@@ -463,6 +463,10 @@ encrypted store, not a file.
 - Verification codes (iOS 18): filled only after Face ID, one at a time; the code is
   worked out inside the Rust core, which never hands the secret out. iOS's suggestion list
   holds the site and the login's name for logins with a code, never the code.
+- Saving passwords (iOS 26.2): iOS hands the form's account and password to the extension
+  only when the person picks Cozy Safe; nothing is written before Face ID opens the vault,
+  and the password goes straight into the Rust core, which encrypts it like any edit. Only
+  the site and account name go to iOS's suggestion list afterwards.
 
 ## Things from outside, and temporary files (2026-10-30)
 

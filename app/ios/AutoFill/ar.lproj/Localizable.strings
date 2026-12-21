@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "تعذّر حفظ مفتاح المرور. افتح Cozy Safe وحاول مجددًا.";
 "Verification codes" = "رموز التحقق";
 "No verification code for this site" = "لا يوجد رمز تحقق لهذا الموقع";
+"Save to Cozy Safe" = "الحفظ في Cozy Safe";
+"Update password" = "تحديث كلمة السر";
+"Keep both" = "الاحتفاظ بالاثنين";
+"Save" = "حفظ";
+"Couldn't save the vault. Check free space and try again." = "تعذّر حفظ الخزنة. تحقّق من المساحة الفارغة وحاول مرة أخرى.";

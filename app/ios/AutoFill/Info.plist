@@ -36,6 +36,9 @@
 				<!-- iOS 18 and later: verification codes (TOTP) kept in the vault. -->
 				<key>ProvidesOneTimeCodes</key>
 				<true/>
+				<!-- iOS 26.2 and later: save passwords a site's form had. -->
+				<key>SupportsSavePasswordCredentials</key>
+				<true/>
 			</dict>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>

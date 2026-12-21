@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Kan de toegangssleutel niet opslaan. Open Cozy Safe en probeer het opnieuw.";
 "Verification codes" = "Verificatiecodes";
 "No verification code for this site" = "Geen verificatiecode voor deze site";
+"Save to Cozy Safe" = "Opslaan in Cozy Safe";
+"Update password" = "Wachtwoord bijwerken";
+"Keep both" = "Beide houden";
+"Save" = "Opslaan";
+"Couldn't save the vault. Check free space and try again." = "Kan de kluis niet opslaan. Controleer de vrije ruimte en probeer het opnieuw.";

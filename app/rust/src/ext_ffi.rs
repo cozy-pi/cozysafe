@@ -244,6 +244,89 @@ pub unsafe extern "C" fn cs_ext_code(id: *const c_char) -> *mut c_char {
     }
 }
 
+/// A login's document with `password` set: `doc` (an existing login's, its other fields
+/// untouched), or a new one with the account and the site.
+fn with_password(doc: Option<&[u8]>, user: &str, password: &str, host: &str) -> Option<Vec<u8>> {
+    use cs_vault::json::{self, Value};
+    let mut doc = match doc {
+        Some(raw) => json::parse(raw).ok()?,
+        None => {
+            let mut fields = vec![
+                ("v".into(), Value::Int(1)),
+                ("username".into(), Value::String(user.into())),
+            ];
+            if !host.is_empty() {
+                fields.push((
+                    "urls".into(),
+                    Value::Array(vec![Value::String(format!("https://{host}"))]),
+                ));
+            }
+            Value::Object(fields)
+        }
+    };
+    let Value::Object(fields) = &mut doc else {
+        return None;
+    };
+    match fields.iter_mut().find(|(k, _)| k == "password") {
+        Some((_, v)) => *v = Value::String(password.into()),
+        None => fields.push(("password".into(), Value::String(password.into()))),
+    }
+    Some(json::to_vec(&doc))
+}
+
+/// Save a password a site's form had (iOS 26.2): into the login `login_id` (its other
+/// fields untouched), or a new login named `name` for `host`: `{"itemId"}`, or null.
+///
+/// # Safety
+/// Every pointer as in [`arg`]; `login_id` may be null.
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_save_password(
+    login_id: *const c_char,
+    name: *const c_char,
+    user: *const c_char,
+    password: *const c_char,
+    host: *const c_char,
+) -> *mut c_char {
+    use cs_vault::items::kind;
+    use zeroize::Zeroizing;
+    let (Some(name), Some(user), Some(password), Some(host)) =
+        (arg(name), arg(user), arg(password), arg(host))
+    else {
+        return std::ptr::null_mut();
+    };
+    let password = Zeroizing::new(password);
+    let login_id = arg(login_id);
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0);
+    let saved = vault::save_open(|v| {
+        if let Some(id) = &login_id {
+            let record = v.record(id)?;
+            if record.kind != kind::LOGIN {
+                return Err(vault::VaultError::Storage);
+            }
+            let mut raw = Zeroizing::new(Vec::new());
+            v.read_item(id, &mut *raw)?;
+            let out = Zeroizing::new(
+                with_password(Some(&raw), &user, &password, &host)
+                    .ok_or(vault::VaultError::Storage)?,
+            );
+            v.replace_entry(id, &record.name, &out)?;
+            Ok(id.clone())
+        } else {
+            let out = Zeroizing::new(
+                with_password(None, &user, &password, &host).ok_or(vault::VaultError::Storage)?,
+            );
+            Ok(v.add_entry(kind::LOGIN, &name, &out, now)?.id)
+        }
+    });
+    match saved {
+        Ok(id) => out(format!(r#"{{"itemId":{}}}"#, esc(&id))),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
 /// Close the open vault and wipe its keys.
 #[no_mangle]
 pub extern "C" fn cs_ext_lock() {
@@ -263,12 +346,28 @@ pub unsafe extern "C" fn cs_ext_free(s: *mut c_char) {
 
 #[cfg(test)]
 mod tests {
-    use super::esc;
+    use super::{esc, with_password};
 
     #[test]
     fn strings_are_json() {
         assert_eq!(esc(r#"a"b\c"#), r#""a\"b\\c""#);
         assert_eq!(esc("x\ny\u{1}"), "\"x\\ny\\u0001\"");
         assert_eq!(esc("Kiên"), "\"Kiên\"");
+    }
+
+    #[test]
+    fn a_saved_password_keeps_the_rest_of_a_login() {
+        let old = br#"{"v":1,"username":"kien","password":"old","notes":"n","passkeys":[]}"#;
+        let new = with_password(Some(old), "x", "new", "github.com").unwrap();
+        assert_eq!(
+            String::from_utf8(new).unwrap(),
+            r#"{"v":1,"username":"kien","password":"new","notes":"n","passkeys":[]}"#
+        );
+        let made = with_password(None, "kien", "pw", "github.com").unwrap();
+        assert_eq!(
+            String::from_utf8(made).unwrap(),
+            r#"{"v":1,"username":"kien","urls":["https://github.com"],"password":"pw"}"#
+        );
+        assert!(with_password(Some(b"[]"), "a", "b", "c").is_none());
     }
 }

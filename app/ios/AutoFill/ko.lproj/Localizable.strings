@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "패스키를 저장하지 못했습니다. Cozy Safe를 열고 다시 시도하세요.";
 "Verification codes" = "확인 코드";
 "No verification code for this site" = "이 사이트에 대한 확인 코드가 없습니다";
+"Save to Cozy Safe" = "Cozy Safe에 저장";
+"Update password" = "비밀번호 업데이트";
+"Keep both" = "둘 다 유지";
+"Save" = "저장";
+"Couldn't save the vault. Check free space and try again." = "금고를 저장하지 못했습니다. 남은 저장 공간을 확인하고 다시 시도하세요.";

@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Chưa lưu được passkey. Mở Cozy Safe rồi thử lại.";
 "Verification codes" = "Mã xác minh";
 "No verification code for this site" = "Chưa có mã xác minh nào cho trang này";
+"Save to Cozy Safe" = "Lưu vào Cozy Safe";
+"Update password" = "Cập nhật mật khẩu";
+"Keep both" = "Giữ cả hai";
+"Save" = "Lưu";
+"Couldn't save the vault. Check free space and try again." = "Không lưu được két. Kiểm tra dung lượng trống rồi thử lại.";

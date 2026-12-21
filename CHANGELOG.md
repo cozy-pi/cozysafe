@@ -26,6 +26,9 @@ on both.
   fingerprint. A login shows its passkeys; the key itself never leaves the vault.
 - iPhone and iPad with iOS 18: verification codes too. In a code field, pick Cozy Safe
   and the site's two-factor code fills in after Face ID.
+- iPhone and iPad with iOS 26.2: save passwords too. When Safari or an app offers to save
+  a new password, pick Cozy Safe; Face ID opens the vault, and if the site's account is
+  already there you update its password or keep both.
 - Android: save logins from other apps and browsers. After you sign in somewhere, Android
   asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
   check the name and account before saving. If the vault already has that account for the

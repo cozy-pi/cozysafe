@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "পাসকি সেভ করা যায়নি। Cozy Safe খুলে আবার চেষ্টা করুন।";
 "Verification codes" = "যাচাইকরণ কোড";
 "No verification code for this site" = "এই সাইটের জন্য কোনো যাচাইকরণ কোড নেই";
+"Save to Cozy Safe" = "Cozy Safe-এ সেভ করুন";
+"Update password" = "পাসওয়ার্ড আপডেট করুন";
+"Keep both" = "দুটোই রাখুন";
+"Save" = "সেভ করুন";
+"Couldn't save the vault. Check free space and try again." = "ভল্টটি সেভ করা যায়নি। খালি জায়গা দেখে নিয়ে আবার চেষ্টা করুন।";

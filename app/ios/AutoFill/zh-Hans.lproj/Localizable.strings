@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "无法保存通行密钥。请打开 Cozy Safe 后重试。";
 "Verification codes" = "验证码";
 "No verification code for this site" = "此网站没有验证码";
+"Save to Cozy Safe" = "保存到 Cozy Safe";
+"Update password" = "更新密码";
+"Keep both" = "两者都保留";
+"Save" = "保存";
+"Couldn't save the vault. Check free space and try again." = "无法保存保险箱。请检查可用空间后重试。";

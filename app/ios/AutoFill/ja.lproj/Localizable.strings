@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "パスキーを保存できませんでした。Cozy Safe を開いてもう一度お試しください。";
 "Verification codes" = "確認コード";
 "No verification code for this site" = "このサイトの確認コードはありません";
+"Save to Cozy Safe" = "Cozy Safe に保存";
+"Update password" = "パスワードを更新";
+"Keep both" = "両方を残す";
+"Save" = "保存";
+"Couldn't save the vault. Check free space and try again." = "金庫を保存できませんでした。空き容量を確認して、もう一度お試しください。";

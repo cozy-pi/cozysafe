@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Couldn't save the passkey. Open Cozy Safe and try again.";
 "Verification codes" = "Verification codes";
 "No verification code for this site" = "No verification code for this site";
+"Save to Cozy Safe" = "Save to Cozy Safe";
+"Update password" = "Update password";
+"Keep both" = "Keep both";
+"Save" = "Save";
+"Couldn't save the vault. Check free space and try again." = "Couldn't save the vault. Check free space and try again.";

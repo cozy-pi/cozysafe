@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Kunne ikke lagre passnøkkelen. Åpne Cozy Safe og prøv igjen.";
 "Verification codes" = "Bekreftelseskoder";
 "No verification code for this site" = "Ingen bekreftelseskode for dette nettstedet";
+"Save to Cozy Safe" = "Lagre i Cozy Safe";
+"Update password" = "Oppdater passord";
+"Keep both" = "Behold begge";
+"Save" = "Lagre";
+"Couldn't save the vault. Check free space and try again." = "Kunne ikke lagre hvelvet. Sjekk ledig plass og prøv igjen.";

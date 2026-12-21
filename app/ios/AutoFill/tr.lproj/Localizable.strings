@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Geçiş anahtarı kaydedilemedi. Cozy Safe'i açıp tekrar deneyin.";
 "Verification codes" = "Doğrulama kodları";
 "No verification code for this site" = "Bu site için doğrulama kodu yok";
+"Save to Cozy Safe" = "Cozy Safe'e kaydet";
+"Update password" = "Parolayı güncelle";
+"Keep both" = "İkisini de tut";
+"Save" = "Kaydet";
+"Couldn't save the vault. Check free space and try again." = "Kasa kaydedilemedi. Boş alanı kontrol edip tekrar deneyin.";

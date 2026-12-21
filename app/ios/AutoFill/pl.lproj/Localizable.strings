@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Nie udało się zapisać klucza dostępu. Otwórz Cozy Safe i spróbuj ponownie.";
 "Verification codes" = "Kody weryfikacyjne";
 "No verification code for this site" = "Brak kodu weryfikacyjnego dla tej witryny";
+"Save to Cozy Safe" = "Zapisz w Cozy Safe";
+"Update password" = "Zaktualizuj hasło";
+"Keep both" = "Zachowaj oba";
+"Save" = "Zapisz";
+"Couldn't save the vault. Check free space and try again." = "Nie udało się zapisać sejfu. Sprawdź wolne miejsce i spróbuj ponownie.";

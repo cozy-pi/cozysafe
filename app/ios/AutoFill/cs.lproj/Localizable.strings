@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Přístupový klíč se nepodařilo uložit. Otevřete Cozy Safe a zkuste to znovu.";
 "Verification codes" = "Ověřovací kódy";
 "No verification code for this site" = "Pro tento web není žádný ověřovací kód";
+"Save to Cozy Safe" = "Uložit do Cozy Safe";
+"Update password" = "Aktualizovat heslo";
+"Keep both" = "Ponechat obojí";
+"Save" = "Uložit";
+"Couldn't save the vault. Check free space and try again." = "Trezor se nepodařilo uložit. Zkontrolujte volné místo a zkuste to znovu.";

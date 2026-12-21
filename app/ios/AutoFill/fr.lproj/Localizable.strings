@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Impossible d'enregistrer la clé d'accès. Ouvrez Cozy Safe et réessayez.";
 "Verification codes" = "Codes de validation";
 "No verification code for this site" = "Aucun code de validation pour ce site";
+"Save to Cozy Safe" = "Enregistrer dans Cozy Safe";
+"Update password" = "Mettre à jour le mot de passe";
+"Keep both" = "Garder les deux";
+"Save" = "Enregistrer";
+"Couldn't save the vault. Check free space and try again." = "Impossible d'enregistrer le coffre. Vérifiez l'espace libre et réessayez.";

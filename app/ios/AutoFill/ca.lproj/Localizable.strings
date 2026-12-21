@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "No s'ha pogut desar la clau d'accés. Obre Cozy Safe i torna-ho a provar.";
 "Verification codes" = "Codis de verificació";
 "No verification code for this site" = "No hi ha cap codi de verificació per a aquest lloc";
+"Save to Cozy Safe" = "Desa a Cozy Safe";
+"Update password" = "Actualitza la contrasenya";
+"Keep both" = "Conserva'ls tots dos";
+"Save" = "Desa";
+"Couldn't save the vault. Check free space and try again." = "No s'ha pogut desar la caixa forta. Comprova l'espai lliure i torna-ho a provar.";

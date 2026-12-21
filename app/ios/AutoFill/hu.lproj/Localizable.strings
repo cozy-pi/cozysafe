@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Nem sikerült menteni a jelkulcsot. Nyissa meg a Cozy Safe-et, és próbálja újra.";
 "Verification codes" = "Ellenőrző kódok";
 "No verification code for this site" = "Ehhez a webhelyhez nincs ellenőrző kód";
+"Save to Cozy Safe" = "Mentés a Cozy Safe-be";
+"Update password" = "Jelszó frissítése";
+"Keep both" = "Mindkettő megtartása";
+"Save" = "Mentés";
+"Couldn't save the vault. Check free space and try again." = "Nem sikerült menteni a széfet. Ellenőrizze a szabad tárhelyet, és próbálja újra.";

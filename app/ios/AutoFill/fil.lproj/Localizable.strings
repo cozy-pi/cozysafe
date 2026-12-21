@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Hindi ma-save ang passkey. Buksan ang Cozy Safe at subukan ulit.";
 "Verification codes" = "Mga verification code";
 "No verification code for this site" = "Walang verification code para sa site na ito";
+"Save to Cozy Safe" = "I-save sa Cozy Safe";
+"Update password" = "I-update ang password";
+"Keep both" = "Itago ang dalawa";
+"Save" = "I-save";
+"Couldn't save the vault. Check free space and try again." = "Hindi ma-save ang vault. Tingnan kung may sapat na espasyo at subukang muli.";

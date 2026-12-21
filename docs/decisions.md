@@ -1270,6 +1270,12 @@ settings (owner 2026-12-20).
   there. A login's summary says whether it has a code (`otp`), so the app can hand iOS each
   of its sites as a code suggestion (site and name, never the code). Strong password
   suggestions stay Apple's own: iOS does not offer them to other apps.
+- Saving passwords on iOS 26.2 (owner 2026-12-21, on iOS 26): the extension declares
+  `SupportsSavePasswordCredentials` and answers `ASSavePasswordRequest` with the same page
+  as making a passkey: the account and site, then (when the vault has that account for the
+  site) Update password or Keep both, as Android's save page. Never without Face ID. Rust
+  writes it (`cs_ext_save_password`), keeping a login's other fields. Generating passwords
+  (`ASGeneratePasswordsRequest`) waits: its capability key is not documented yet.
 - iOS (2026-12-21): a credential provider extension (`app/ios/AutoFill`, bundle id
   `<app>.autofill`). An extension gets about 120 MB, too little for Flutter, so it is native
   Swift over a second copy of the Rust library built for it alone (`build-rust.sh`, C

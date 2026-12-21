@@ -51,6 +51,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         case make(rp: String, user: String, handle: Data, hash: Data)
         /// A verification code (iOS 18): a one-time code field.
         case code
+        /// Save a password a site's form had (iOS 26.2): the account and the password.
+        case save(user: String, password: String)
     }
 
     private var ask = Ask.fill
@@ -255,6 +257,23 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         unlock()
     }
 
+    // MARK: Saving passwords (iOS 26.2)
+
+    /// iOS offers to save what a form had: never without Face ID.
+    @available(iOS 26.2, *)
+    override func performWithoutUserInteractionIfPossible(savePasswordRequest: ASSavePasswordRequest) {
+        extensionContext.cancelRequest(withError: NSError(
+            domain: ASExtensionErrorDomain, code: ASExtensionError.userInteractionRequired.rawValue))
+    }
+
+    /// The person picked Cozy Safe to save it: Face ID, then where it goes.
+    @available(iOS 26.2, *)
+    override func prepareInterface(for savePasswordRequest: ASSavePasswordRequest) {
+        host = Self.hostOf(savePasswordRequest.serviceIdentifier) ?? ""
+        ask = .save(user: savePasswordRequest.credential.user, password: savePasswordRequest.credential.password)
+        unlock()
+    }
+
     /// `github.com` from a domain or a web address, without "www.".
     private static func hostOf(_ s: ASCredentialServiceIdentifier) -> String? {
         let raw = s.type == .URL ? (URL(string: s.identifier)?.host ?? s.identifier) : s.identifier
@@ -363,12 +382,18 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
                 Self.matches(host, $0.hosts) && $0.account.caseInsensitiveCompare(user) == .orderedSame
             }
             attach = existing != nil
+        case .save(let user, _):
+            existing = all.first {
+                $0.kind == "login" && Self.matches(host, $0.hosts)
+                    && $0.account.caseInsensitiveCompare(user) == .orderedSame
+            }
+            attach = existing != nil
         }
         mine = all.filter { Self.matches(host, $0.hosts) || $0.passkeys.contains { $0.rp == host } }
         others = all.filter { l in !mine.contains { $0.id == l.id } }
-        if making {
+        if form {
             table.tableHeaderView = nil
-            navItem?.title = text("Save a passkey")
+            navItem?.title = making ? text("Save a passkey") : text("Save to Cozy Safe")
         }
         view.viewWithTag(1)?.isHidden = true
         table.isHidden = false
@@ -402,12 +427,15 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     }
 
     private var making: Bool { if case .make = ask { return true } else { return false } }
+    private var saving: Bool { if case .save = ask { return true } else { return false } }
+    /// Making a passkey or saving a password: one page that asks where it goes.
+    private var form: Bool { making || saving }
     private var passkeyAsk: Bool { if case .passkey = ask { return true } else { return false } }
     private var codeAsk: Bool { if case .code = ask { return true } else { return false } }
 
     /// The sections shown: a title and rows (an empty site section says it has nothing).
     private var sections: [(title: String?, rows: [Row])] {
-        if making { return [] }
+        if form { return [] }
         if codeAsk {
             let coded = all.filter(\.otp)
             let site = shown(coded.filter { Self.matches(host, $0.hosts) })
@@ -432,17 +460,17 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         return out
     }
 
-    func numberOfSections(in tableView: UITableView) -> Int { making ? (existing == nil ? 2 : 3) : sections.count }
+    func numberOfSections(in tableView: UITableView) -> Int { form ? (existing == nil ? 2 : 3) : sections.count }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection s: Int) -> Int {
-        if making { return makeRows(s) }
+        if form { return makeRows(s) }
         let rows = sections[s].rows
         // The first section always shows, to say when it has nothing.
         return rows.isEmpty && s == 0 && query.isEmpty ? 1 : rows.count
     }
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection s: Int) -> String? {
-        if making { return existing != nil && s == 1 ? text("Where it goes") : nil }
+        if form { return existing != nil && s == 1 ? text("Where it goes") : nil }
         return sections[s].title
     }
 
@@ -452,7 +480,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
-        if making { return makeCell(path) }
+        if form { return makeCell(path) }
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
         let rows = sections[path.section].rows
         if rows.isEmpty {
@@ -486,7 +514,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     func tableView(_ tableView: UITableView, didSelectRowAt path: IndexPath) {
         tableView.deselectRow(at: path, animated: true)
-        if making { return makeTap(path) }
+        if form { return makeTap(path) }
         let rows = sections[path.section].rows
         guard path.row < rows.count else { return }
         switch rows[path.row] {
@@ -508,22 +536,29 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         let last = existing == nil ? 1 : 2
         switch path.section {
         case 0:
-            guard case .make(let rp, let user, _, _) = ask else { break }
-            cell.textLabel?.text = user.isEmpty ? rp : user
+            let site: String, user: String
+            switch ask {
+            case .make(let rp, let u, _, _): (site, user) = (rp, u)
+            case .save(let u, _): (site, user) = (host, u)
+            default: (site, user) = (host, "")
+            }
+            cell.textLabel?.text = user.isEmpty ? site : user
             cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
-            cell.detailTextLabel?.text = rp
+            cell.detailTextLabel?.text = site
             cell.detailTextLabel?.textColor = .secondaryLabel
-            cell.imageView?.image = UIImage(systemName: "person.badge.key.fill")
+            cell.imageView?.image = UIImage(systemName: making ? "person.badge.key.fill" : "key.fill")
             cell.imageView?.tintColor = .systemBlue
             cell.selectionStyle = .none
         case last:
-            cell.textLabel?.text = text("Save passkey")
+            cell.textLabel?.text = making ? text("Save passkey") : text("Save")
             cell.textLabel?.textColor = .systemBlue
             cell.textLabel?.textAlignment = .center
             cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
         default:
             let first = path.row == 0
-            cell.textLabel?.text = first ? text("With the password you already have") : text("As a login of its own")
+            cell.textLabel?.text = saving
+                ? (first ? text("Update password") : text("Keep both"))
+                : (first ? text("With the password you already have") : text("As a login of its own"))
             if first, let existing {
                 cell.detailTextLabel?.text = existing.name + " · " + existing.account
                 cell.detailTextLabel?.textColor = .secondaryLabel
@@ -535,7 +570,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     private func makeTap(_ path: IndexPath) {
         let last = existing == nil ? 1 : 2
-        if path.section == last { return make() }
+        if path.section == last { return making ? make() : savePassword() }
         if existing != nil && path.section == 1 {
             attach = path.row == 0
             table.reloadSections(IndexSet(integer: 1), with: .none)
@@ -568,6 +603,31 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         ASCredentialIdentityStore.shared.saveCredentialIdentities([identity]) { _, _ in }
         extensionContext.completeRegistrationRequest(using: ASPasskeyRegistrationCredential(
             relyingParty: rp, clientDataHash: hash, credentialID: cred, attestationObject: att))
+    }
+
+    /// Saves the form's password in the vault (Rust writes it), tells iOS it can offer that
+    /// login from now on, and closes the vault.
+    private func savePassword() {
+        guard #available(iOS 26.2, *), case .save(let user, let password) = ask else { return }
+        let login = attach ? existing?.id : nil
+        let name = host.isEmpty ? user : Self.niceName(host)
+        let site = host
+        let saved = Self.withOptional(login) { lid in
+            name.withCString { n in user.withCString { u in password.withCString { p in
+                site.withCString { h in Self.json(cs_ext_save_password(lid, n, u, p, h)) }
+            } } }
+        } as? [String: Any]
+        close()
+        guard let item = saved?["itemId"] as? String else {
+            return show(text("Couldn't save the vault. Check free space and try again."), retry: false)
+        }
+        if !site.isEmpty {
+            let identity = ASPasswordCredentialIdentity(
+                serviceIdentifier: ASCredentialServiceIdentifier(identifier: site, type: .domain),
+                user: user, recordIdentifier: item)
+            ASCredentialIdentityStore.shared.saveCredentialIdentities([identity]) { _, _ in }
+        }
+        extensionContext.completeSavePasswordRequest(completionHandler: nil)
     }
 
     /// Signs the site's challenge with one passkey and closes the vault.

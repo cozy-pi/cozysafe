@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "לא ניתן היה לשמור את מפתח הגישה. פתחו את Cozy Safe ונסו שוב.";
 "Verification codes" = "קודי אימות";
 "No verification code for this site" = "אין קוד אימות לאתר הזה";
+"Save to Cozy Safe" = "שמירה ב-Cozy Safe";
+"Update password" = "עדכון סיסמה";
+"Keep both" = "שמירת שניהם";
+"Save" = "שמירה";
+"Couldn't save the vault. Check free space and try again." = "לא ניתן היה לשמור את הכספת. בדקו שיש מספיק מקום פנוי ונסו שוב.";

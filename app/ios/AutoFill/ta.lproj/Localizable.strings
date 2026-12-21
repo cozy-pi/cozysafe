@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "பாஸ்கீயைச் சேமிக்க முடியவில்லை. Cozy Safe-ஐத் திறந்து மீண்டும் முயலுங்கள்.";
 "Verification codes" = "சரிபார்ப்புக் குறியீடுகள்";
 "No verification code for this site" = "இந்தத் தளத்துக்குச் சரிபார்ப்புக் குறியீடு எதுவும் இல்லை";
+"Save to Cozy Safe" = "Cozy Safe-இல் சேமி";
+"Update password" = "கடவுச்சொல்லைப் புதுப்பி";
+"Keep both" = "இரண்டையும் வை";
+"Save" = "சேமி";
+"Couldn't save the vault. Check free space and try again." = "பெட்டகத்தைச் சேமிக்க முடியவில்லை. காலி இடத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.";

@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Ključa za dostop ni bilo mogoče shraniti. Odprite Cozy Safe in poskusite znova.";
 "Verification codes" = "Kode za preverjanje";
 "No verification code for this site" = "Za to spletno mesto ni kode za preverjanje";
+"Save to Cozy Safe" = "Shrani v Cozy Safe";
+"Update password" = "Posodobi geslo";
+"Keep both" = "Obdrži obe";
+"Save" = "Shrani";
+"Couldn't save the vault. Check free space and try again." = "Trezorja ni bilo mogoče shraniti. Preverite prosti prostor in poskusite znova.";

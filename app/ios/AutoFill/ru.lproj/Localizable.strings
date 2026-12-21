@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Не удалось сохранить ключ доступа. Откройте Cozy Safe и попробуйте снова.";
 "Verification codes" = "Коды проверки";
 "No verification code for this site" = "Для этого сайта нет кода проверки";
+"Save to Cozy Safe" = "Сохранить в Cozy Safe";
+"Update password" = "Обновить пароль";
+"Keep both" = "Сохранить оба";
+"Save" = "Сохранить";
+"Couldn't save the vault. Check free space and try again." = "Не удалось сохранить сейф. Проверьте свободное место и попробуйте снова.";

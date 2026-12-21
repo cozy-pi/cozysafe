@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Pääsyavaimen tallentaminen epäonnistui. Avaa Cozy Safe ja yritä uudelleen.";
 "Verification codes" = "Vahvistuskoodit";
 "No verification code for this site" = "Tälle sivustolle ei ole vahvistuskoodia";
+"Save to Cozy Safe" = "Tallenna Cozy Safeen";
+"Update password" = "Päivitä salasana";
+"Keep both" = "Säilytä molemmat";
+"Save" = "Tallenna";
+"Couldn't save the vault. Check free space and try again." = "Holvia ei voitu tallentaa. Tarkista vapaa tila ja yritä uudelleen.";

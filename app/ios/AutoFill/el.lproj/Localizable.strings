@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Δεν ήταν δυνατή η αποθήκευση του κλειδιού πρόσβασης. Ανοίξτε το Cozy Safe και δοκιμάστε ξανά.";
 "Verification codes" = "Κωδικοί επαλήθευσης";
 "No verification code for this site" = "Δεν υπάρχει κωδικός επαλήθευσης για αυτόν τον ιστότοπο";
+"Save to Cozy Safe" = "Αποθήκευση στο Cozy Safe";
+"Update password" = "Ενημέρωση κωδικού";
+"Keep both" = "Διατήρηση και των δύο";
+"Save" = "Αποθήκευση";
+"Couldn't save the vault. Check free space and try again." = "Η κρύπτη δεν αποθηκεύτηκε. Ελέγξτε τον ελεύθερο χώρο και δοκιμάστε ξανά.";

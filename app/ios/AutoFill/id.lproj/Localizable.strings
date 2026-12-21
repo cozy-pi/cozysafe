@@ -23,3 +23,8 @@
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Kunci sandi tidak dapat disimpan. Buka Cozy Safe, lalu coba lagi.";
 "Verification codes" = "Kode verifikasi";
 "No verification code for this site" = "Belum ada kode verifikasi untuk situs ini";
+"Save to Cozy Safe" = "Simpan ke Cozy Safe";
+"Update password" = "Perbarui kata sandi";
+"Keep both" = "Simpan keduanya";
+"Save" = "Simpan";
+"Couldn't save the vault. Check free space and try again." = "Brankas tidak dapat disimpan. Periksa ruang kosong lalu coba lagi.";
