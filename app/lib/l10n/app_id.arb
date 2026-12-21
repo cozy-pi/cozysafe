@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Setiap pengisian meminta Face ID terlebih dahulu.",
   "autofillUnlockFinger": "Setiap pengisian meminta sidik jari Anda terlebih dahulu.",
   "autofillSafePick": "Hanya login yang Anda pilih yang diisi, tidak pernah di latar belakang.",
-  "autofillSafeTopSecret": "Brankas dalam Mode Sangat Rahasia tidak pernah mengisi.",
   "autofillPickTitle": "Buka kunci untuk mengisi {host}",
   "autofillPickBody": "Tidak ada yang ditampilkan atau diisi sebelum brankas dibuka.",
   "autofillUnlockWithFace": "Buka kunci dengan Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Login lainnya",
   "autofillNeedsBiometric": "Aktifkan dulu buka kunci dengan Face ID atau sidik jari di Cozy Safe, lalu isi dari sini.",
   "autofillVaultOff": "Login dari brankas ini tidak ditawarkan. Aktifkan di Cozy Safe, Pengaturan, Isi kata sandi.",
-  "autofillChromeNote": "Di Chrome, buka juga Setelan > Layanan isi otomatis, pilih \"Isi otomatis menggunakan layanan lain\", lalu mulai ulang Chrome."
+  "autofillChromeNote": "Di Chrome, buka juga Setelan > Layanan isi otomatis, pilih \"Isi otomatis menggunakan layanan lain\", lalu mulai ulang Chrome.",
+  "autofillSaveTitle": "Simpan ke Cozy Safe",
+  "autofillSaveLockedTitle": "Buka kunci untuk menyimpan login {host}",
+  "autofillSaveLockedBody": "Tidak ada yang disimpan sebelum brankas dibuka.",
+  "autofillSaveIn": "Disimpan di brankas ini",
+  "autofillSaveExists": "{account} di {host} sudah tersimpan. Perbarui kata sandinya?",
+  "autofillSaveSaved": "Login tersimpan",
+  "autofillSaveNewPassword": "Kata sandi baru",
+  "autofillSaveUpdate": "Perbarui kata sandi",
+  "autofillSaveAsNew": "Simpan keduanya",
+  "autofillSaveOffer": "Tawarkan untuk menyimpan login baru",
+  "autofillSaveOfferNote": "Setelah Anda masuk di suatu tempat, Android bertanya apakah login disimpan ke Cozy Safe. Login baru disimpan setelah sidik jari Anda.",
+  "autofillSafeVault": "Pengisian bisa dimatikan untuk setiap brankas, termasuk yang Sangat Rahasia."
 }

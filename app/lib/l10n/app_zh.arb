@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "每次填充前都会先要求 Face ID。",
   "autofillUnlockFinger": "每次填充前都会先要求验证指纹。",
   "autofillSafePick": "只填充你选择的登录信息，绝不在后台填充。",
-  "autofillSafeTopSecret": "处于绝密模式的保险箱绝不会填充。",
   "autofillPickTitle": "解锁以填充 {host}",
   "autofillPickBody": "保险箱打开前，不会显示或填充任何内容。",
   "autofillUnlockWithFace": "使用 Face ID 解锁",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "其他登录信息",
   "autofillNeedsBiometric": "请先在 Cozy Safe 中开启 Face ID 或指纹解锁，然后再从这里填充。",
   "autofillVaultOff": "此保险箱中的登录信息未提供。请在 Cozy Safe 的“设置”>“自动填充密码”中开启。",
-  "autofillChromeNote": "在 Chrome 中也要打开“设置”>“自动填充服务”，选择“使用其他自动填充服务”，然后重启 Chrome。"
+  "autofillChromeNote": "在 Chrome 中也要打开“设置”>“自动填充服务”，选择“使用其他自动填充服务”，然后重启 Chrome。",
+  "autofillSaveTitle": "保存到 Cozy Safe",
+  "autofillSaveLockedTitle": "解锁以保存 {host} 的登录信息",
+  "autofillSaveLockedBody": "保险箱打开之前不会保存任何内容。",
+  "autofillSaveIn": "保存在此保险箱",
+  "autofillSaveExists": "{host} 上的 {account} 已保存。要更新其密码吗？",
+  "autofillSaveSaved": "已保存的登录信息",
+  "autofillSaveNewPassword": "新密码",
+  "autofillSaveUpdate": "更新密码",
+  "autofillSaveAsNew": "两者都保留",
+  "autofillSaveOffer": "提议保存新的登录信息",
+  "autofillSaveOfferNote": "你在某处登录后，Android 会询问是否将登录信息保存到 Cozy Safe。只有在验证指纹后才会保存。",
+  "autofillSafeVault": "可以为每个保险箱单独关闭填充，包括绝密保险箱。"
 }

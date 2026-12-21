@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Cada emplenament demana primer Face ID.",
   "autofillUnlockFinger": "Cada emplenament demana primer l'empremta.",
   "autofillSafePick": "Només s'emplena l'inici de sessió que triïs, mai en segon pla.",
-  "autofillSafeTopSecret": "Una caixa forta en Mode Alt secret no emplena mai.",
   "autofillPickTitle": "Desbloqueja per emplenar {host}",
   "autofillPickBody": "No es mostra ni s'emplena res abans d'obrir la caixa forta.",
   "autofillUnlockWithFace": "Desbloqueja amb Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Altres inicis de sessió",
   "autofillNeedsBiometric": "Primer activa el desbloqueig amb Face ID o l'empremta a Cozy Safe i després emplena des d'aquí.",
   "autofillVaultOff": "No s'ofereixen els inicis de sessió d'aquesta caixa forta. Activa'ls a Cozy Safe, Configuració, Emplena contrasenyes.",
-  "autofillChromeNote": "A Chrome, obre també Configuració > Serveis d'emplenament automàtic i tria «Emplenament automàtic amb un altre servei»; després reinicia Chrome."
+  "autofillChromeNote": "A Chrome, obre també Configuració > Serveis d'emplenament automàtic i tria «Emplenament automàtic amb un altre servei»; després reinicia Chrome.",
+  "autofillSaveTitle": "Desa a Cozy Safe",
+  "autofillSaveLockedTitle": "Desbloqueja per desar l'inici de sessió de {host}",
+  "autofillSaveLockedBody": "No es desa res abans d'obrir la caixa forta.",
+  "autofillSaveIn": "Es desa en aquesta caixa forta",
+  "autofillSaveExists": "{account} a {host} ja està desat. Vols actualitzar-ne la contrasenya?",
+  "autofillSaveSaved": "Inici de sessió desat",
+  "autofillSaveNewPassword": "Contrasenya nova",
+  "autofillSaveUpdate": "Actualitza la contrasenya",
+  "autofillSaveAsNew": "Conserva'ls tots dos",
+  "autofillSaveOffer": "Ofereix desar els inicis de sessió nous",
+  "autofillSaveOfferNote": "Després d'iniciar sessió en algun lloc, Android pregunta si vols desar l'inici de sessió a Cozy Safe. Només es desa després de l'empremta.",
+  "autofillSafeVault": "L'emplenament es pot desactivar per a cada caixa forta, també les d'Alt secret."
 }

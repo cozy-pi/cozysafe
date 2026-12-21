@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "ทุกครั้งที่ป้อนจะขอ Face ID ก่อน",
   "autofillUnlockFinger": "ทุกครั้งที่ป้อนจะขอลายนิ้วมือก่อน",
   "autofillSafePick": "ป้อนเฉพาะรายการที่คุณเลือก ไม่ป้อนเบื้องหลังเลย",
-  "autofillSafeTopSecret": "ตู้นิรภัยในโหมดลับสุดยอดจะไม่ป้อนเลย",
   "autofillPickTitle": "ปลดล็อกเพื่อป้อนใน {host}",
   "autofillPickBody": "ไม่มีสิ่งใดแสดงหรือถูกป้อนก่อนเปิดตู้นิรภัย",
   "autofillUnlockWithFace": "ปลดล็อกด้วย Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "ข้อมูลเข้าสู่ระบบอื่นๆ",
   "autofillNeedsBiometric": "เปิดการปลดล็อกด้วย Face ID หรือลายนิ้วมือใน Cozy Safe ก่อน แล้วค่อยป้อนจากตรงนี้",
   "autofillVaultOff": "ไม่ได้เสนอข้อมูลเข้าสู่ระบบจากตู้นิรภัยนี้ เปิดได้ที่ Cozy Safe > การตั้งค่า > ป้อนรหัสผ่าน",
-  "autofillChromeNote": "ใน Chrome ให้เปิด การตั้งค่า > บริการป้อนข้อความอัตโนมัติ ด้วย แล้วเลือก \"ป้อนข้อความอัตโนมัติโดยใช้บริการอื่น\" จากนั้นรีสตาร์ท Chrome"
+  "autofillChromeNote": "ใน Chrome ให้เปิด การตั้งค่า > บริการป้อนข้อความอัตโนมัติ ด้วย แล้วเลือก \"ป้อนข้อความอัตโนมัติโดยใช้บริการอื่น\" จากนั้นรีสตาร์ท Chrome",
+  "autofillSaveTitle": "บันทึกลงใน Cozy Safe",
+  "autofillSaveLockedTitle": "ปลดล็อกเพื่อบันทึกข้อมูลเข้าสู่ระบบของ {host}",
+  "autofillSaveLockedBody": "จะไม่มีการบันทึกใดๆ ก่อนเปิดตู้นิรภัย",
+  "autofillSaveIn": "บันทึกในตู้นิรภัยนี้",
+  "autofillSaveExists": "{account} บน {host} บันทึกไว้แล้ว อัปเดตรหัสผ่านไหม",
+  "autofillSaveSaved": "ข้อมูลเข้าสู่ระบบที่บันทึกไว้",
+  "autofillSaveNewPassword": "รหัสผ่านใหม่",
+  "autofillSaveUpdate": "อัปเดตรหัสผ่าน",
+  "autofillSaveAsNew": "เก็บไว้ทั้งคู่",
+  "autofillSaveOffer": "เสนอให้บันทึกข้อมูลเข้าสู่ระบบใหม่",
+  "autofillSaveOfferNote": "หลังจากคุณลงชื่อเข้าใช้ที่ใดก็ตาม Android จะถามว่าจะบันทึกข้อมูลเข้าสู่ระบบลงใน Cozy Safe หรือไม่ ระบบจะบันทึกหลังจากสแกนลายนิ้วมือแล้วเท่านั้น",
+  "autofillSafeVault": "ปิดการป้อนได้แยกตามตู้นิรภัย รวมถึงตู้นิรภัยลับสุดยอด"
 }

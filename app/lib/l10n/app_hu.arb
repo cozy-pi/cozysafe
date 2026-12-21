@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Minden kitöltés előtt Face ID-t kér.",
   "autofillUnlockFinger": "Minden kitöltés előtt ujjlenyomatot kér.",
   "autofillSafePick": "Csak a kiválasztott belépés töltődik ki, soha nem a háttérben.",
-  "autofillSafeTopSecret": "Szigorúan titkos módban lévő széf soha nem tölt ki semmit.",
   "autofillPickTitle": "Oldja fel a kitöltéshez: {host}",
   "autofillPickBody": "A széf megnyitása előtt semmi nem jelenik meg, és semmi nem töltődik ki.",
   "autofillUnlockWithFace": "Feloldás Face ID-val",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Egyéb belépések",
   "autofillNeedsBiometric": "Előbb kapcsolja be a Cozy Safe-ben a Face ID-s vagy ujjlenyomatos feloldást, aztán töltse ki innen.",
   "autofillVaultOff": "E széf belépési adatai nincsenek felajánlva. Kapcsolja be őket itt: Cozy Safe, Beállítások, Jelszavak kitöltése.",
-  "autofillChromeNote": "A Chrome-ban is nyissa meg a Beállítások > Automatikus kitöltési szolgáltatások menüt, válassza az „Automatikus kitöltés másik szolgáltatással” lehetőséget, majd indítsa újra a Chrome-ot."
+  "autofillChromeNote": "A Chrome-ban is nyissa meg a Beállítások > Automatikus kitöltési szolgáltatások menüt, válassza az „Automatikus kitöltés másik szolgáltatással” lehetőséget, majd indítsa újra a Chrome-ot.",
+  "autofillSaveTitle": "Mentés a Cozy Safe-be",
+  "autofillSaveLockedTitle": "Oldja fel a(z) {host} belépési adatainak mentéséhez",
+  "autofillSaveLockedBody": "A széf megnyitása előtt semmi nem mentődik.",
+  "autofillSaveIn": "Mentés ebbe a széfbe",
+  "autofillSaveExists": "{account} ({host}) már mentve van. Frissíti a jelszavát?",
+  "autofillSaveSaved": "Mentett belépés",
+  "autofillSaveNewPassword": "Új jelszó",
+  "autofillSaveUpdate": "Jelszó frissítése",
+  "autofillSaveAsNew": "Mindkettő megtartása",
+  "autofillSaveOffer": "Új belépések mentésének felajánlása",
+  "autofillSaveOfferNote": "Miután valahol bejelentkezik, az Android megkérdezi, mentse-e a belépést a Cozy Safe-be. Csak az ujjlenyomata után mentődik.",
+  "autofillSafeVault": "A kitöltés minden széfnél külön kikapcsolható, a Szigorúan titkos széfeknél is."
 }

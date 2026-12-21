@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "入力のたびに、まず Face ID を求めます。",
   "autofillUnlockFinger": "入力のたびに、まず指紋を求めます。",
   "autofillSafePick": "選んだログイン情報だけを入力します。バックグラウンドで入力することはありません。",
-  "autofillSafeTopSecret": "極秘モードの金庫は自動入力しません。",
   "autofillPickTitle": "ロックを解除して {host} に入力",
   "autofillPickBody": "金庫を開くまで、何も表示・入力されません。",
   "autofillUnlockWithFace": "Face ID でロック解除",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "その他のログイン情報",
   "autofillNeedsBiometric": "先に Cozy Safe で Face ID または指紋によるロック解除をオンにしてから、ここで入力してください。",
   "autofillVaultOff": "この金庫のログイン情報は候補に出ません。Cozy Safe の「設定」>「パスワードを自動入力」でオンにしてください。",
-  "autofillChromeNote": "Chrome でも [設定] > [自動入力サービス] を開いて [別のサービスを使用して自動入力] を選び、Chrome を再起動します。"
+  "autofillChromeNote": "Chrome でも [設定] > [自動入力サービス] を開いて [別のサービスを使用して自動入力] を選び、Chrome を再起動します。",
+  "autofillSaveTitle": "Cozy Safe に保存",
+  "autofillSaveLockedTitle": "ロックを解除して {host} のログイン情報を保存",
+  "autofillSaveLockedBody": "金庫を開くまで、何も保存されません。",
+  "autofillSaveIn": "この金庫に保存",
+  "autofillSaveExists": "{host} の {account} はすでに保存されています。パスワードを更新しますか？",
+  "autofillSaveSaved": "保存済みのログイン情報",
+  "autofillSaveNewPassword": "新しいパスワード",
+  "autofillSaveUpdate": "パスワードを更新",
+  "autofillSaveAsNew": "両方を残す",
+  "autofillSaveOffer": "新しいログイン情報の保存を提案",
+  "autofillSaveOfferNote": "どこかでログインすると、Android がログイン情報を Cozy Safe に保存するか確認します。保存は指紋認証のあとにだけ行われます。",
+  "autofillSafeVault": "自動入力は金庫ごとにオフにできます。極秘の金庫も同様です。"
 }

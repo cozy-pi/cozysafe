@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Svaka ispuna najprije traži Face ID.",
   "autofillUnlockFinger": "Svaka ispuna najprije traži otisak prsta.",
   "autofillSafePick": "Ispunjava se samo prijava koju odaberete, nikad u pozadini.",
-  "autofillSafeTopSecret": "Trezor u načinu Strogo povjerljivo nikad ne ispunjava.",
   "autofillPickTitle": "Otključajte za ispunu: {host}",
   "autofillPickBody": "Ništa se ne prikazuje ni ispunjava prije otvaranja trezora.",
   "autofillUnlockWithFace": "Otključaj pomoću Face ID-ja",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Ostale prijave",
   "autofillNeedsBiometric": "Najprije u Cozy Safeu uključite otključavanje pomoću Face ID-ja ili otiska prsta, a zatim ispunite odavde.",
   "autofillVaultOff": "Prijave iz ovog trezora ne nude se. Uključite ih u Cozy Safe, Postavke, Ispuna lozinki.",
-  "autofillChromeNote": "U Chromeu otvorite i Postavke > Usluge automatskog popunjavanja, odaberite „Automatsko popunjavanje pomoću druge usluge”, zatim ponovno pokrenite Chrome."
+  "autofillChromeNote": "U Chromeu otvorite i Postavke > Usluge automatskog popunjavanja, odaberite „Automatsko popunjavanje pomoću druge usluge”, zatim ponovno pokrenite Chrome.",
+  "autofillSaveTitle": "Spremi u Cozy Safe",
+  "autofillSaveLockedTitle": "Otključajte za spremanje prijave za {host}",
+  "autofillSaveLockedBody": "Ništa se ne sprema prije otvaranja trezora.",
+  "autofillSaveIn": "Sprema se u ovaj trezor",
+  "autofillSaveExists": "{account} na {host} već je spremljen. Ažurirati lozinku?",
+  "autofillSaveSaved": "Spremljena prijava",
+  "autofillSaveNewPassword": "Nova lozinka",
+  "autofillSaveUpdate": "Ažuriraj lozinku",
+  "autofillSaveAsNew": "Zadrži obje",
+  "autofillSaveOffer": "Nudi spremanje novih prijava",
+  "autofillSaveOfferNote": "Nakon što se negdje prijavite, Android pita želite li spremiti prijavu u Cozy Safe. Sprema se tek nakon otiska prsta.",
+  "autofillSafeVault": "Ispuna se može isključiti za svaki trezor, uključujući one Strogo povjerljivo."
 }

@@ -16,7 +16,8 @@ import io.flutter.plugin.common.MethodChannel
 
 /// The page another app's login field opens (CozyAutofillService): lib/autofill_main.dart
 /// unlocks a vault with the fingerprint, lists its logins for the site and hands back the
-/// one picked. It runs in its own process (AndroidManifest.xml), so it never touches a
+/// one picked; after Android's "Save to Cozy Safe?" it unlocks and saves the login that
+/// was just sent (MODE_SAVE). It runs in its own process (AndroidManifest.xml), so it never touches a
 /// vault open in the app itself, and it closes as soon as it answers.
 @RequiresApi(26)
 class AutofillActivity : FlutterFragmentActivity() {
@@ -33,7 +34,21 @@ class AutofillActivity : FlutterFragmentActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         MethodChannel(messenger, "cozysafe/autofill").setMethodCallHandler { call, result ->
             when (call.method) {
-                "request" -> result.success(mapOf("host" to (intent.getStringExtra(HOST) ?: "")))
+                "request" -> result.success(
+                    mapOf(
+                        "host" to (intent.getStringExtra(HOST) ?: ""),
+                        "mode" to (intent.getStringExtra(MODE) ?: "fill"),
+                        "web" to intent.getBooleanExtra(WEB, false),
+                        "account" to (intent.getStringExtra(ACCOUNT) ?: ""),
+                        "password" to (intent.getStringExtra(PASSWORD) ?: ""),
+                        "name" to intent.getStringExtra(NAME),
+                    ),
+                )
+                "saved" -> {
+                    setResult(RESULT_OK)
+                    finish()
+                    result.success(null)
+                }
                 "fill" -> {
                     fill(call.argument<String>("username") ?: "", call.argument<String>("password") ?: "")
                     result.success(null)
@@ -73,5 +88,11 @@ class AutofillActivity : FlutterFragmentActivity() {
         const val HOST = "host"
         const val USER_ID = "userId"
         const val PASSWORD_ID = "passwordId"
+        const val MODE = "mode"
+        const val MODE_SAVE = "save"
+        const val WEB = "web"
+        const val ACCOUNT = "account"
+        const val PASSWORD = "password"
+        const val NAME = "name"
     }
 }

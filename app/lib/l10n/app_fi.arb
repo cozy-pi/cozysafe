@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Jokainen täyttö kysyy ensin Face ID:tä.",
   "autofillUnlockFinger": "Jokainen täyttö kysyy ensin sormenjälkeä.",
   "autofillSafePick": "Vain valitsemasi kirjautumistiedot täytetään, ei koskaan taustalla.",
-  "autofillSafeTopSecret": "Huippusalaisessa tilassa oleva holvi ei koskaan täytä.",
   "autofillPickTitle": "Avaa lukitus täyttääksesi: {host}",
   "autofillPickBody": "Mitään ei näytetä eikä täytetä ennen kuin holvi on auki.",
   "autofillUnlockWithFace": "Avaa Face ID:llä",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Muut kirjautumistiedot",
   "autofillNeedsBiometric": "Ota ensin käyttöön avaus Face ID:llä tai sormenjäljellä Cozy Safessa ja täytä sitten täältä.",
   "autofillVaultOff": "Tämän holvin kirjautumistietoja ei tarjota. Ota ne käyttöön: Cozy Safe, Asetukset, Täytä salasanat.",
-  "autofillChromeNote": "Avaa myös Chromessa Asetukset > Automaattisen täytön palvelut, valitse \"Automaattinen täyttö toisen palvelun avulla\" ja käynnistä Chrome uudelleen."
+  "autofillChromeNote": "Avaa myös Chromessa Asetukset > Automaattisen täytön palvelut, valitse \"Automaattinen täyttö toisen palvelun avulla\" ja käynnistä Chrome uudelleen.",
+  "autofillSaveTitle": "Tallenna Cozy Safeen",
+  "autofillSaveLockedTitle": "Avaa lukitus tallentaaksesi kirjautumistiedot: {host}",
+  "autofillSaveLockedBody": "Mitään ei tallenneta ennen kuin holvi on auki.",
+  "autofillSaveIn": "Tallennetaan tähän holviin",
+  "autofillSaveExists": "{account} sivustolla {host} on jo tallennettu. Päivitetäänkö salasana?",
+  "autofillSaveSaved": "Tallennetut kirjautumistiedot",
+  "autofillSaveNewPassword": "Uusi salasana",
+  "autofillSaveUpdate": "Päivitä salasana",
+  "autofillSaveAsNew": "Säilytä molemmat",
+  "autofillSaveOffer": "Tarjoa uusien kirjautumistietojen tallennusta",
+  "autofillSaveOfferNote": "Kun kirjaudut jonnekin, Android kysyy, tallennetaanko kirjautumistiedot Cozy Safeen. Ne tallennetaan vasta sormenjälkesi jälkeen.",
+  "autofillSafeVault": "Täytön voi poistaa käytöstä holvikohtaisesti, myös huippusalaisista holveista."
 }

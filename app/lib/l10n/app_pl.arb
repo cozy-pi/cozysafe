@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Każde wypełnienie najpierw prosi o Face ID.",
   "autofillUnlockFinger": "Każde wypełnienie najpierw prosi o odcisk palca.",
   "autofillSafePick": "Wypełniany jest tylko wybrany login, nigdy w tle.",
-  "autofillSafeTopSecret": "Sejf w Trybie ściśle tajnym nigdy nie wypełnia.",
   "autofillPickTitle": "Odblokuj, aby wypełnić {host}",
   "autofillPickBody": "Przed otwarciem sejfu nic nie jest pokazywane ani wypełniane.",
   "autofillUnlockWithFace": "Odblokuj przez Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Inne loginy",
   "autofillNeedsBiometric": "Najpierw włącz w Cozy Safe odblokowywanie przez Face ID lub odcisk palca, a potem wypełniaj stąd.",
   "autofillVaultOff": "Dane logowania z tego sejfu nie są proponowane. Włącz je w Cozy Safe, Ustawienia, Wypełnianie haseł.",
-  "autofillChromeNote": "W Chrome otwórz też Ustawienia > Usługi autouzupełniania, wybierz „Autouzupełnianie przy użyciu innej usługi”, a potem uruchom Chrome ponownie."
+  "autofillChromeNote": "W Chrome otwórz też Ustawienia > Usługi autouzupełniania, wybierz „Autouzupełnianie przy użyciu innej usługi”, a potem uruchom Chrome ponownie.",
+  "autofillSaveTitle": "Zapisz w Cozy Safe",
+  "autofillSaveLockedTitle": "Odblokuj, aby zapisać dane logowania do {host}",
+  "autofillSaveLockedBody": "Nic nie zostanie zapisane, dopóki sejf nie jest otwarty.",
+  "autofillSaveIn": "Zapisane w tym sejfie",
+  "autofillSaveExists": "{account} w {host} jest już zapisane. Zaktualizować hasło?",
+  "autofillSaveSaved": "Zapisane dane logowania",
+  "autofillSaveNewPassword": "Nowe hasło",
+  "autofillSaveUpdate": "Zaktualizuj hasło",
+  "autofillSaveAsNew": "Zachowaj oba",
+  "autofillSaveOffer": "Proponuj zapisanie nowych danych logowania",
+  "autofillSaveOfferNote": "Gdy gdzieś się zalogujesz, Android zapyta, czy zapisać dane logowania w Cozy Safe. Zostaną zapisane dopiero po odcisku palca.",
+  "autofillSafeVault": "Wypełnianie można wyłączyć dla każdego sejfu, także ściśle tajnych."
 }

@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "每次填寫前都會先要求 Face ID。",
   "autofillUnlockFinger": "每次填寫前都會先要求驗證指紋。",
   "autofillSafePick": "只會填寫你選擇的登入資訊，絕不在背景填寫。",
-  "autofillSafeTopSecret": "處於絕密模式的保險箱絕不會填寫。",
   "autofillPickTitle": "解鎖以填寫 {host}",
   "autofillPickBody": "保險箱打開前，不會顯示或填寫任何內容。",
   "autofillUnlockWithFace": "使用 Face ID 解鎖",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "其他登入資訊",
   "autofillNeedsBiometric": "請先在 Cozy Safe 中開啟 Face ID 或指紋解鎖，再從這裡填寫。",
   "autofillVaultOff": "這個保險箱的登入資訊未提供。請在 Cozy Safe 的「設定」>「自動填寫密碼」中開啟。",
-  "autofillChromeNote": "在 Chrome 中也要開啟「設定」>「自動填入服務」，選擇「使用其他自動填入服務」，然後重新啟動 Chrome。"
+  "autofillChromeNote": "在 Chrome 中也要開啟「設定」>「自動填入服務」，選擇「使用其他自動填入服務」，然後重新啟動 Chrome。",
+  "autofillSaveTitle": "儲存到 Cozy Safe",
+  "autofillSaveLockedTitle": "解鎖以儲存 {host} 的登入資訊",
+  "autofillSaveLockedBody": "保險箱開啟之前不會儲存任何內容。",
+  "autofillSaveIn": "儲存在這個保險箱",
+  "autofillSaveExists": "{host} 上的 {account} 已儲存。要更新密碼嗎？",
+  "autofillSaveSaved": "已儲存的登入資訊",
+  "autofillSaveNewPassword": "新密碼",
+  "autofillSaveUpdate": "更新密碼",
+  "autofillSaveAsNew": "兩者都保留",
+  "autofillSaveOffer": "提議儲存新的登入資訊",
+  "autofillSaveOfferNote": "你在某處登入後，Android 會詢問是否將登入資訊儲存到 Cozy Safe。只有在驗證指紋後才會儲存。",
+  "autofillSafeVault": "可以為每個保險箱個別關閉填入，包括絕密保險箱。"
 }

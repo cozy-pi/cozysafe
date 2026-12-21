@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "ਹਰ ਵਾਰ ਭਰਨ ਤੋਂ ਪਹਿਲਾਂ Face ID ਮੰਗਦਾ ਹੈ।",
   "autofillUnlockFinger": "ਹਰ ਵਾਰ ਭਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਡੀ ਉਂਗਲ ਦਾ ਨਿਸ਼ਾਨ ਮੰਗਦਾ ਹੈ।",
   "autofillSafePick": "ਸਿਰਫ਼ ਤੁਹਾਡਾ ਚੁਣਿਆ ਲੌਗਇਨ ਭਰਿਆ ਜਾਂਦਾ ਹੈ, ਕਦੇ ਵੀ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਨਹੀਂ।",
-  "autofillSafeTopSecret": "ਅਤਿ ਗੁਪਤ ਮੋਡ ਵਾਲੀ ਤਿਜੋਰੀ ਕਦੇ ਨਹੀਂ ਭਰਦੀ।",
   "autofillPickTitle": "{host} ਭਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
   "autofillPickBody": "ਤਿਜੋਰੀ ਖੁੱਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਵੀ ਦਿਖਾਇਆ ਜਾਂ ਭਰਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
   "autofillUnlockWithFace": "Face ID ਨਾਲ ਅਨਲਾਕ ਕਰੋ",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "ਹੋਰ ਲੌਗਇਨ",
   "autofillNeedsBiometric": "ਪਹਿਲਾਂ Cozy Safe ਵਿੱਚ Face ID ਜਾਂ ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਨਾਲ ਖੋਲ੍ਹਣਾ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਇੱਥੋਂ ਭਰੋ।",
   "autofillVaultOff": "ਇਸ ਤਿਜੋਰੀ ਦੇ ਲੌਗਇਨ ਨਹੀਂ ਸੁਝਾਏ ਜਾਂਦੇ। ਇਹਨਾਂ ਨੂੰ Cozy Safe, ਸੈਟਿੰਗਾਂ, ਪਾਸਵਰਡ ਭਰੋ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।",
-  "autofillChromeNote": "Chrome ਵਿੱਚ ਸੈਟਿੰਗਾਂ > ਆਟੋਫਿਲ ਸੇਵਾਵਾਂ ਵੀ ਖੋਲ੍ਹੋ ਅਤੇ \"ਕਿਸੇ ਹੋਰ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਆਟੋਫਿਲ ਕਰਨਾ\" ਚੁਣੋ, ਫਿਰ Chrome ਮੁੜ-ਚਾਲੂ ਕਰੋ।"
+  "autofillChromeNote": "Chrome ਵਿੱਚ ਸੈਟਿੰਗਾਂ > ਆਟੋਫਿਲ ਸੇਵਾਵਾਂ ਵੀ ਖੋਲ੍ਹੋ ਅਤੇ \"ਕਿਸੇ ਹੋਰ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਆਟੋਫਿਲ ਕਰਨਾ\" ਚੁਣੋ, ਫਿਰ Chrome ਮੁੜ-ਚਾਲੂ ਕਰੋ।",
+  "autofillSaveTitle": "Cozy Safe ਵਿੱਚ ਸੇਵ ਕਰੋ",
+  "autofillSaveLockedTitle": "{host} ਦਾ ਲੌਗਇਨ ਸੇਵ ਕਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
+  "autofillSaveLockedBody": "ਤਿਜੋਰੀ ਖੁੱਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।",
+  "autofillSaveIn": "ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ ਸੇਵ ਹੋਵੇਗਾ",
+  "autofillSaveExists": "{host} 'ਤੇ {account} ਪਹਿਲਾਂ ਹੀ ਸੇਵ ਹੈ। ਕੀ ਇਸਦਾ ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਕਰਨਾ ਹੈ?",
+  "autofillSaveSaved": "ਸੇਵ ਕੀਤਾ ਲੌਗਇਨ",
+  "autofillSaveNewPassword": "ਨਵਾਂ ਪਾਸਵਰਡ",
+  "autofillSaveUpdate": "ਪਾਸਵਰਡ ਅੱਪਡੇਟ ਕਰੋ",
+  "autofillSaveAsNew": "ਦੋਵੇਂ ਰੱਖੋ",
+  "autofillSaveOffer": "ਨਵੇਂ ਲੌਗਇਨ ਸੇਵ ਕਰਨ ਲਈ ਪੁੱਛੋ",
+  "autofillSaveOfferNote": "ਕਿਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਤੋਂ ਬਾਅਦ, Android ਪੁੱਛਦਾ ਹੈ ਕਿ ਕੀ ਲੌਗਇਨ Cozy Safe ਵਿੱਚ ਸੇਵ ਕਰਨਾ ਹੈ। ਇਹ ਤੁਹਾਡੀ ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਤੋਂ ਬਾਅਦ ਹੀ ਸੇਵ ਹੁੰਦਾ ਹੈ।",
+  "autofillSafeVault": "ਭਰਨਾ ਹਰ ਤਿਜੋਰੀ ਲਈ ਬੰਦ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਅਤਿ ਗੁਪਤ ਤਿਜੋਰੀਆਂ ਸਮੇਤ।"
 }

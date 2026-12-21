@@ -1428,7 +1428,6 @@
   "autofillUnlockFace": "Every fill asks for Face ID first.",
   "autofillUnlockFinger": "Every fill asks for your fingerprint first.",
   "autofillSafePick": "Only the login you pick is filled, never in the background.",
-  "autofillSafeTopSecret": "A vault in Top Secret Mode never fills.",
   "autofillPickTitle": "Unlock to fill {host}",
   "@autofillPickTitle": {"placeholders": {"host": {"type": "String"}}},
   "autofillPickBody": "Nothing is shown or filled before the vault is open.",
@@ -1441,5 +1440,19 @@
   "autofillOthers": "Other logins",
   "autofillNeedsBiometric": "Turn on Face ID or fingerprint unlock in Cozy Safe first, then fill from here.",
   "autofillVaultOff": "This vault's logins are not offered. Turn them on in Cozy Safe, Settings, Fill passwords.",
-  "autofillChromeNote": "In Chrome, also open Settings, Autofill services and choose \"Autofill using another service\", then restart Chrome."
+  "autofillChromeNote": "In Chrome, also open Settings, Autofill services and choose \"Autofill using another service\", then restart Chrome.",
+  "autofillSaveTitle": "Save to Cozy Safe",
+  "autofillSaveLockedTitle": "Unlock to save the login for {host}",
+  "@autofillSaveLockedTitle": {"placeholders": {"host": {"type": "String"}}},
+  "autofillSaveLockedBody": "Nothing is saved before the vault is open.",
+  "autofillSaveIn": "Saved in this vault",
+  "autofillSaveExists": "{account} on {host} is already saved. Update its password?",
+  "@autofillSaveExists": {"placeholders": {"account": {"type": "String"}, "host": {"type": "String"}}},
+  "autofillSaveSaved": "Saved login",
+  "autofillSaveNewPassword": "New password",
+  "autofillSaveUpdate": "Update password",
+  "autofillSaveAsNew": "Keep both",
+  "autofillSaveOffer": "Offer to save new logins",
+  "autofillSaveOfferNote": "After you sign in somewhere, Android asks whether to save the login to Cozy Safe. It is saved only after your fingerprint.",
+  "autofillSafeVault": "Filling can be turned off for each vault, Top Secret ones included."
 }

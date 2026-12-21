@@ -9,7 +9,8 @@ import 'prefs.dart';
 /// can only say whether it is on and open that page (channel "cozysafe/autofill").
 ///
 /// Every fill unlocks with Face ID or the fingerprint first, and fills only the login the
-/// person picks. A Top Secret vault never fills (ADR 0009: nothing secure leaves the app).
+/// person picks. Top Secret vaults fill and save too (owner 2026-12-21). On Android, a
+/// sign-in elsewhere also offers "Save to Cozy Safe?" ([offerSave]).
 abstract final class Autofill {
   /// Also AutofillActivity's: `request`, `fill`, `cancel` (lib/autofill_main.dart).
   static const channel = MethodChannel('cozysafe/autofill');
@@ -41,7 +42,7 @@ abstract final class Autofill {
     }
   }
 
-  /// This vault's logins may be offered (on by default; never for a Top Secret vault).
+  /// This vault's logins may be offered (on by default, Top Secret vaults too).
   static bool vaultOn(String vaultId) => Prefs.read('autofill-$vaultId') != '0';
   static void setVaultOn(String vaultId, bool on) => Prefs.write('autofill-$vaultId', on ? '1' : '0');
 
@@ -49,6 +50,11 @@ abstract final class Autofill {
   /// that the keyboard can suggest a login before the vault is opened.
   static bool get keyboardHints => Prefs.read('autofill-hints') != '0';
   static set keyboardHints(bool on) => Prefs.write('autofill-hints', on ? '1' : '0');
+
+  /// Android: after a sign-in elsewhere, ask to save the login (on by default). The
+  /// Autofill service reads this flag only; the vault is opened by AutofillActivity.
+  static bool get offerSave => Prefs.read('autofill-save') != '0';
+  static set offerSave(bool on) => Prefs.write('autofill-save', on ? '1' : '0');
 
   /// Android's words and steps (its Autofill service), else Apple's.
   static bool get android => debugAndroid ?? Device.android;

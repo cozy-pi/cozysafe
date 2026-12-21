@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Каждое заполнение сначала запрашивает Face ID.",
   "autofillUnlockFinger": "Каждое заполнение сначала запрашивает отпечаток пальца.",
   "autofillSafePick": "Заполняется только выбранный логин, никогда в фоне.",
-  "autofillSafeTopSecret": "Сейф в сверхсекретном режиме ничего не заполняет.",
   "autofillPickTitle": "Откройте сейф, чтобы заполнить {host}",
   "autofillPickBody": "До открытия сейфа ничего не показывается и не заполняется.",
   "autofillUnlockWithFace": "Открыть с Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Другие логины",
   "autofillNeedsBiometric": "Сначала включите разблокировку по Face ID или отпечатку в Cozy Safe, затем заполняйте отсюда.",
   "autofillVaultOff": "Логины из этого сейфа не предлагаются. Включите их в Cozy Safe: Настройки, Автозаполнение паролей.",
-  "autofillChromeNote": "В Chrome также откройте Настройки > Сервисы автозаполнения, выберите «Автозаполнение с помощью другого сервиса» и перезапустите Chrome."
+  "autofillChromeNote": "В Chrome также откройте Настройки > Сервисы автозаполнения, выберите «Автозаполнение с помощью другого сервиса» и перезапустите Chrome.",
+  "autofillSaveTitle": "Сохранить в Cozy Safe",
+  "autofillSaveLockedTitle": "Разблокируйте, чтобы сохранить логин для {host}",
+  "autofillSaveLockedBody": "Ничего не сохраняется, пока сейф не открыт.",
+  "autofillSaveIn": "Сохраняется в этом сейфе",
+  "autofillSaveExists": "{account} на {host} уже сохранён. Обновить пароль?",
+  "autofillSaveSaved": "Сохранённый логин",
+  "autofillSaveNewPassword": "Новый пароль",
+  "autofillSaveUpdate": "Обновить пароль",
+  "autofillSaveAsNew": "Сохранить оба",
+  "autofillSaveOffer": "Предлагать сохранять новые логины",
+  "autofillSaveOfferNote": "После входа где-либо Android спросит, сохранить ли логин в Cozy Safe. Он сохраняется только после отпечатка пальца.",
+  "autofillSafeVault": "Автозаполнение можно выключить для каждого сейфа, включая сверхсекретные."
 }

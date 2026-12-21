@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Vsako izpolnjevanje najprej zahteva Face ID.",
   "autofillUnlockFinger": "Vsako izpolnjevanje najprej zahteva prstni odtis.",
   "autofillSafePick": "Izpolni se samo prijava, ki jo izberete, nikoli v ozadju.",
-  "autofillSafeTopSecret": "Trezor v načinu Strogo zaupno nikoli ne izpolnjuje.",
   "autofillPickTitle": "Odklenite za izpolnitev {host}",
   "autofillPickBody": "Preden je trezor odprt, se nič ne prikaže in nič ne izpolni.",
   "autofillUnlockWithFace": "Odkleni s Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Druge prijave",
   "autofillNeedsBiometric": "Najprej v Cozy Safe vklopite odklepanje s Face ID ali prstnim odtisom, nato izpolnite od tukaj.",
   "autofillVaultOff": "Prijave iz tega trezorja niso ponujene. Vklopite jih v Cozy Safe, Nastavitve, Izpolnjevanje gesel.",
-  "autofillChromeNote": "V Chromu odprite tudi Nastavitve > Storitve samodejnega izpolnjevanja, izberite »Samodejno izpolnjevanje z drugo storitvijo«, nato znova zaženite Chrome."
+  "autofillChromeNote": "V Chromu odprite tudi Nastavitve > Storitve samodejnega izpolnjevanja, izberite »Samodejno izpolnjevanje z drugo storitvijo«, nato znova zaženite Chrome.",
+  "autofillSaveTitle": "Shrani v Cozy Safe",
+  "autofillSaveLockedTitle": "Odklenite za shranjevanje prijave za {host}",
+  "autofillSaveLockedBody": "Preden je trezor odprt, se nič ne shrani.",
+  "autofillSaveIn": "Shranjeno v ta trezor",
+  "autofillSaveExists": "{account} na {host} je že shranjen. Želite posodobiti geslo?",
+  "autofillSaveSaved": "Shranjena prijava",
+  "autofillSaveNewPassword": "Novo geslo",
+  "autofillSaveUpdate": "Posodobi geslo",
+  "autofillSaveAsNew": "Obdrži obe",
+  "autofillSaveOffer": "Ponudi shranjevanje novih prijav",
+  "autofillSaveOfferNote": "Ko se nekje prijavite, Android vpraša, ali želite prijavo shraniti v Cozy Safe. Shrani se šele po vašem prstnem odtisu.",
+  "autofillSafeVault": "Izpolnjevanje lahko izklopite za vsak trezor posebej, tudi za tiste v načinu Strogo zaupno."
 }

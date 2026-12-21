@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "채울 때마다 먼저 Face ID를 확인합니다.",
   "autofillUnlockFinger": "채울 때마다 먼저 지문을 확인합니다.",
   "autofillSafePick": "선택한 로그인 정보만 채우며, 백그라운드에서는 절대 채우지 않습니다.",
-  "autofillSafeTopSecret": "극비 모드인 금고는 절대 채우지 않습니다.",
   "autofillPickTitle": "잠금 해제하고 {host}에 채우기",
   "autofillPickBody": "금고를 열기 전에는 아무것도 표시하거나 채우지 않습니다.",
   "autofillUnlockWithFace": "Face ID로 잠금 해제",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "다른 로그인 정보",
   "autofillNeedsBiometric": "먼저 Cozy Safe에서 Face ID 또는 지문 잠금 해제를 켠 다음 여기서 입력하세요.",
   "autofillVaultOff": "이 금고의 로그인 정보는 제안되지 않습니다. Cozy Safe > 설정 > 비밀번호 자동 완성에서 켜세요.",
-  "autofillChromeNote": "Chrome에서도 설정 > 자동 완성 서비스를 열고 '다른 서비스를 사용하여 자동 완성'을 선택한 다음 Chrome을 다시 시작합니다."
+  "autofillChromeNote": "Chrome에서도 설정 > 자동 완성 서비스를 열고 '다른 서비스를 사용하여 자동 완성'을 선택한 다음 Chrome을 다시 시작합니다.",
+  "autofillSaveTitle": "Cozy Safe에 저장",
+  "autofillSaveLockedTitle": "잠금 해제하고 {host}의 로그인 정보 저장",
+  "autofillSaveLockedBody": "금고를 열기 전에는 아무것도 저장하지 않습니다.",
+  "autofillSaveIn": "이 금고에 저장",
+  "autofillSaveExists": "{host}의 {account}은(는) 이미 저장되어 있습니다. 비밀번호를 업데이트할까요?",
+  "autofillSaveSaved": "저장된 로그인 정보",
+  "autofillSaveNewPassword": "새 비밀번호",
+  "autofillSaveUpdate": "비밀번호 업데이트",
+  "autofillSaveAsNew": "둘 다 유지",
+  "autofillSaveOffer": "새 로그인 정보 저장 제안",
+  "autofillSaveOfferNote": "어딘가에 로그인하면 Android가 로그인 정보를 Cozy Safe에 저장할지 묻습니다. 지문을 확인한 후에만 저장됩니다.",
+  "autofillSafeVault": "자동 완성은 금고마다 끌 수 있으며, 극비 금고도 마찬가지입니다."
 }

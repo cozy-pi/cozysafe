@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Varje ifyllning kräver Face ID först.",
   "autofillUnlockFinger": "Varje ifyllning kräver ditt fingeravtryck först.",
   "autofillSafePick": "Bara inloggningen du väljer fylls i, aldrig i bakgrunden.",
-  "autofillSafeTopSecret": "Ett valv i Topphemligt läge fyller aldrig i.",
   "autofillPickTitle": "Lås upp för att fylla i {host}",
   "autofillPickBody": "Inget visas eller fylls i innan valvet är öppet.",
   "autofillUnlockWithFace": "Lås upp med Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Andra inloggningar",
   "autofillNeedsBiometric": "Slå först på upplåsning med Face ID eller fingeravtryck i Cozy Safe och fyll sedan i härifrån.",
   "autofillVaultOff": "Inloggningar från det här valvet erbjuds inte. Slå på dem i Cozy Safe, Inställningar, Fyll i lösenord.",
-  "autofillChromeNote": "Öppna även Inställningar > Autofylltjänster i Chrome, välj ”Autofyll med en annan tjänst” och starta sedan om Chrome."
+  "autofillChromeNote": "Öppna även Inställningar > Autofylltjänster i Chrome, välj ”Autofyll med en annan tjänst” och starta sedan om Chrome.",
+  "autofillSaveTitle": "Spara i Cozy Safe",
+  "autofillSaveLockedTitle": "Lås upp för att spara inloggningen för {host}",
+  "autofillSaveLockedBody": "Inget sparas innan valvet är öppet.",
+  "autofillSaveIn": "Sparas i det här valvet",
+  "autofillSaveExists": "{account} på {host} är redan sparad. Uppdatera lösenordet?",
+  "autofillSaveSaved": "Sparad inloggning",
+  "autofillSaveNewPassword": "Nytt lösenord",
+  "autofillSaveUpdate": "Uppdatera lösenord",
+  "autofillSaveAsNew": "Behåll båda",
+  "autofillSaveOffer": "Erbjud att spara nya inloggningar",
+  "autofillSaveOfferNote": "När du loggar in någonstans frågar Android om inloggningen ska sparas i Cozy Safe. Den sparas först efter ditt fingeravtryck.",
+  "autofillSafeVault": "Ifyllning kan stängas av för varje valv, även topphemliga."
 }

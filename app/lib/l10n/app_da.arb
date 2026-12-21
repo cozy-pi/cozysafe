@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Hver udfyldning beder først om Face ID.",
   "autofillUnlockFinger": "Hver udfyldning beder først om dit fingeraftryk.",
   "autofillSafePick": "Kun det login, du vælger, udfyldes – aldrig i baggrunden.",
-  "autofillSafeTopSecret": "En boks i Tophemmelig tilstand udfylder aldrig.",
   "autofillPickTitle": "Lås op for at udfylde {host}",
   "autofillPickBody": "Intet vises eller udfyldes, før boksen er åben.",
   "autofillUnlockWithFace": "Lås op med Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Andre logins",
   "autofillNeedsBiometric": "Slå først oplåsning med Face ID eller fingeraftryk til i Cozy Safe, og udfyld så herfra.",
   "autofillVaultOff": "Logins fra denne boks tilbydes ikke. Slå dem til i Cozy Safe, Indstillinger, Udfyld adgangskoder.",
-  "autofillChromeNote": "Åbn også Indstillinger > Tjenester til autofyld i Chrome, vælg \"Autofyld ved hjælp af en anden tjeneste\", og genstart Chrome."
+  "autofillChromeNote": "Åbn også Indstillinger > Tjenester til autofyld i Chrome, vælg \"Autofyld ved hjælp af en anden tjeneste\", og genstart Chrome.",
+  "autofillSaveTitle": "Gem i Cozy Safe",
+  "autofillSaveLockedTitle": "Lås op for at gemme login til {host}",
+  "autofillSaveLockedBody": "Intet gemmes, før boksen er åben.",
+  "autofillSaveIn": "Gemmes i denne boks",
+  "autofillSaveExists": "{account} på {host} er allerede gemt. Vil du opdatere adgangskoden?",
+  "autofillSaveSaved": "Gemt login",
+  "autofillSaveNewPassword": "Ny adgangskode",
+  "autofillSaveUpdate": "Opdater adgangskode",
+  "autofillSaveAsNew": "Behold begge",
+  "autofillSaveOffer": "Tilbyd at gemme nye logins",
+  "autofillSaveOfferNote": "Når du logger ind et sted, spørger Android, om login skal gemmes i Cozy Safe. Det gemmes først efter dit fingeraftryk.",
+  "autofillSafeVault": "Udfyldning kan slås fra for hver boks, også tophemmelige."
 }

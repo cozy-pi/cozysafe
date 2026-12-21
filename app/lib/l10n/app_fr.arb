@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Chaque remplissage demande d'abord Face ID.",
   "autofillUnlockFinger": "Chaque remplissage demande d'abord votre empreinte.",
   "autofillSafePick": "Seul l'identifiant choisi est rempli, jamais en arrière-plan.",
-  "autofillSafeTopSecret": "Un coffre en mode Top secret ne remplit jamais.",
   "autofillPickTitle": "Déverrouiller pour remplir {host}",
   "autofillPickBody": "Rien n'est affiché ni rempli avant l'ouverture du coffre.",
   "autofillUnlockWithFace": "Déverrouiller avec Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Autres identifiants",
   "autofillNeedsBiometric": "Activez d'abord le déverrouillage par Face ID ou empreinte dans Cozy Safe, puis remplissez depuis ici.",
   "autofillVaultOff": "Les identifiants de ce coffre ne sont pas proposés. Activez-les dans Cozy Safe, Réglages, Remplir les mots de passe.",
-  "autofillChromeNote": "Dans Chrome, ouvrez aussi Paramètres > Services de saisie automatique, choisissez « Saisie automatique avec un autre service », puis redémarrez Chrome."
+  "autofillChromeNote": "Dans Chrome, ouvrez aussi Paramètres > Services de saisie automatique, choisissez « Saisie automatique avec un autre service », puis redémarrez Chrome.",
+  "autofillSaveTitle": "Enregistrer dans Cozy Safe",
+  "autofillSaveLockedTitle": "Déverrouiller pour enregistrer l'identifiant de {host}",
+  "autofillSaveLockedBody": "Rien n'est enregistré avant l'ouverture du coffre.",
+  "autofillSaveIn": "Enregistré dans ce coffre",
+  "autofillSaveExists": "{account} sur {host} est déjà enregistré. Mettre à jour son mot de passe ?",
+  "autofillSaveSaved": "Identifiant enregistré",
+  "autofillSaveNewPassword": "Nouveau mot de passe",
+  "autofillSaveUpdate": "Mettre à jour le mot de passe",
+  "autofillSaveAsNew": "Garder les deux",
+  "autofillSaveOffer": "Proposer d'enregistrer les nouveaux identifiants",
+  "autofillSaveOfferNote": "Après une connexion quelque part, Android demande s'il faut enregistrer l'identifiant dans Cozy Safe. Il n'est enregistré qu'après votre empreinte.",
+  "autofillSafeVault": "Le remplissage peut être désactivé pour chaque coffre, y compris les coffres Top secret."
 }

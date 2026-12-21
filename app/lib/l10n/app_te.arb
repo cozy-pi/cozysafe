@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "ప్రతిసారి నింపే ముందు Face ID అడుగుతుంది.",
   "autofillUnlockFinger": "ప్రతిసారి నింపే ముందు మీ వేలిముద్ర అడుగుతుంది.",
   "autofillSafePick": "మీరు ఎంచుకున్న లాగిన్ మాత్రమే నిండుతుంది, బ్యాక్‌గ్రౌండ్‌లో ఎప్పుడూ కాదు.",
-  "autofillSafeTopSecret": "అతి రహస్య మోడ్‌లో ఉన్న ఖజానా ఎప్పుడూ నింపదు.",
   "autofillPickTitle": "{host}లో నింపడానికి అన్‌లాక్ చేయండి",
   "autofillPickBody": "ఖజానా తెరవక ముందు ఏదీ చూపబడదు, నింపబడదు.",
   "autofillUnlockWithFace": "Face IDతో అన్‌లాక్ చేయండి",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "ఇతర లాగిన్‌లు",
   "autofillNeedsBiometric": "ముందుగా Cozy Safe లో Face ID లేదా వేలిముద్రతో తెరవడాన్ని ఆన్ చేయండి, ఆ తర్వాత ఇక్కడి నుంచి నింపండి.",
   "autofillVaultOff": "ఈ ఖజానాలోని లాగిన్‌లు అందించబడవు. వాటిని Cozy Safe, సెట్టింగ్‌లు, పాస్‌వర్డ్‌లు నింపండి లో ఆన్ చేయండి.",
-  "autofillChromeNote": "Chromeలో కూడా సెట్టింగ్‌లు > ఆటోఫిల్ సర్వీసులు తెరిచి \"వేరొక సర్వీసును ఉపయోగించి ఆటోఫిల్\" ఎంచుకుని, Chromeను రీస్టార్ట్ చేయండి."
+  "autofillChromeNote": "Chromeలో కూడా సెట్టింగ్‌లు > ఆటోఫిల్ సర్వీసులు తెరిచి \"వేరొక సర్వీసును ఉపయోగించి ఆటోఫిల్\" ఎంచుకుని, Chromeను రీస్టార్ట్ చేయండి.",
+  "autofillSaveTitle": "Cozy Safeలో సేవ్ చేయండి",
+  "autofillSaveLockedTitle": "{host} లాగిన్‌ను సేవ్ చేయడానికి అన్‌లాక్ చేయండి",
+  "autofillSaveLockedBody": "ఖజానా తెరవకముందు ఏదీ సేవ్ కాదు.",
+  "autofillSaveIn": "ఈ ఖజానాలో సేవ్ అవుతుంది",
+  "autofillSaveExists": "{host}లో {account} ఇప్పటికే సేవ్ అయి ఉంది. దాని పాస్‌వర్డ్‌ను అప్‌డేట్ చేయాలా?",
+  "autofillSaveSaved": "సేవ్ చేసిన లాగిన్",
+  "autofillSaveNewPassword": "కొత్త పాస్‌వర్డ్",
+  "autofillSaveUpdate": "పాస్‌వర్డ్ అప్‌డేట్ చేయి",
+  "autofillSaveAsNew": "రెండూ ఉంచు",
+  "autofillSaveOffer": "కొత్త లాగిన్‌లను సేవ్ చేయమని సూచించు",
+  "autofillSaveOfferNote": "మీరు ఎక్కడైనా సైన్ ఇన్ చేసిన తర్వాత, లాగిన్‌ను Cozy Safeలో సేవ్ చేయాలా అని Android అడుగుతుంది. మీ వేలిముద్ర తర్వాతే అది సేవ్ అవుతుంది.",
+  "autofillSafeVault": "అతి రహస్య ఖజానాలతో సహా, ప్రతి ఖజానాకూ నింపడాన్ని ఆఫ్ చేయవచ్చు."
 }

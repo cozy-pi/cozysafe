@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "ପ୍ରତି ଥର ପୂରଣ ପୂର୍ବରୁ Face ID ମାଗେ।",
   "autofillUnlockFinger": "ପ୍ରତି ଥର ପୂରଣ ପୂର୍ବରୁ ଆପଣଙ୍କ ଆଙ୍ଗୁଠି ଛାପ ମାଗେ।",
   "autofillSafePick": "କେବଳ ଆପଣ ବାଛିଥିବା ଲଗଇନ୍ ପୂରଣ ହୁଏ, କେବେ ବି ପୃଷ୍ଠଭୂମିରେ ନୁହେଁ।",
-  "autofillSafeTopSecret": "ଅତି ଗୋପନୀୟ ମୋଡ୍‌ରେ ଥିବା ସିନ୍ଦୁକ କେବେ ବି ପୂରଣ କରେ ନାହିଁ।",
   "autofillPickTitle": "{host} ପୂରଣ କରିବାକୁ ଅନଲକ୍ କରନ୍ତୁ",
   "autofillPickBody": "ସିନ୍ଦୁକ ଖୋଲିବା ପୂର୍ବରୁ କିଛି ଦେଖାଯାଏ ନାହିଁ କି ପୂରଣ ହୁଏ ନାହିଁ।",
   "autofillUnlockWithFace": "Face ID ରେ ଅନଲକ୍ କରନ୍ତୁ",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "ଅନ୍ୟ ଲଗଇନ୍",
   "autofillNeedsBiometric": "ପ୍ରଥମେ Cozy Safe ରେ Face ID କିମ୍ବା ଆଙ୍ଗୁଠି ଛାପରେ ଖୋଲିବା ଚାଲୁ କରନ୍ତୁ, ତା'ପରେ ଏଠାରୁ ପୂରଣ କରନ୍ତୁ।",
   "autofillVaultOff": "ଏହି ସିନ୍ଦୁକର ଲଗଇନ୍ ପରାମର୍ଶ ଦିଆଯାଉନାହିଁ। ସେଗୁଡ଼ିକୁ Cozy Safe, ସେଟିଂସ, ପାସୱାର୍ଡ ପୂରଣ କରନ୍ତୁ ରେ ଚାଲୁ କରନ୍ତୁ।",
-  "autofillChromeNote": "Chromeରେ ସେଟିଂସ୍ > ଅଟୋଫିଲ ସେବା ମଧ୍ୟ ଖୋଲନ୍ତୁ ଏବଂ \"ଅନ୍ୟ ଏକ ସେବା ବ୍ୟବହାର କରି ଅଟୋଫିଲ\" ବାଛନ୍ତୁ, ତା'ପରେ Chrome ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।"
+  "autofillChromeNote": "Chromeରେ ସେଟିଂସ୍ > ଅଟୋଫିଲ ସେବା ମଧ୍ୟ ଖୋଲନ୍ତୁ ଏବଂ \"ଅନ୍ୟ ଏକ ସେବା ବ୍ୟବହାର କରି ଅଟୋଫିଲ\" ବାଛନ୍ତୁ, ତା'ପରେ Chrome ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।",
+  "autofillSaveTitle": "Cozy Safe ରେ ସେଭ୍ କରନ୍ତୁ",
+  "autofillSaveLockedTitle": "{host} ର ଲଗଇନ୍ ସେଭ୍ କରିବାକୁ ଅନଲକ୍ କରନ୍ତୁ",
+  "autofillSaveLockedBody": "ସିନ୍ଦୁକ ଖୋଲିବା ପୂର୍ବରୁ କିଛି ବି ସେଭ୍ ହୁଏ ନାହିଁ।",
+  "autofillSaveIn": "ଏହି ସିନ୍ଦୁକରେ ସେଭ୍ ହେବ",
+  "autofillSaveExists": "{host} ରେ {account} ପୂର୍ବରୁ ସେଭ୍ ଅଛି। ଏହାର ପାସୱାର୍ଡ ଅପଡେଟ୍ କରିବେ କି?",
+  "autofillSaveSaved": "ସେଭ୍ ଥିବା ଲଗଇନ୍",
+  "autofillSaveNewPassword": "ନୂଆ ପାସୱାର୍ଡ",
+  "autofillSaveUpdate": "ପାସୱାର୍ଡ ଅପଡେଟ୍ କରନ୍ତୁ",
+  "autofillSaveAsNew": "ଦୁଇଟିଯାକ ରଖନ୍ତୁ",
+  "autofillSaveOffer": "ନୂଆ ଲଗଇନ୍ ସେଭ୍ କରିବାକୁ ପଚାରନ୍ତୁ",
+  "autofillSaveOfferNote": "ଆପଣ କେଉଁଠି ସାଇନ୍ ଇନ୍ କଲା ପରେ, Android ପଚାରେ ଲଗଇନ୍ଟି Cozy Safe ରେ ସେଭ୍ କରିବେ କି ନାହିଁ। ଆପଣଙ୍କ ଆଙ୍ଗୁଠି ଛାପ ପରେ ହିଁ ଏହା ସେଭ୍ ହୁଏ।",
+  "autofillSafeVault": "ପ୍ରତ୍ୟେକ ସିନ୍ଦୁକ ପାଇଁ ପୂରଣ ବନ୍ଦ କରାଯାଇପାରିବ, ଅତି ଗୋପନୀୟ ସିନ୍ଦୁକ ସମେତ।"
 }

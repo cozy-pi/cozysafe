@@ -440,7 +440,14 @@ encrypted store, not a file.
 - A web site is trusted only from a known browser; for any other app the login list is
   headed by the app's package name, so a look-alike app cannot have a bank's login offered
   as "for this site".
-- Top Secret vaults never fill. Nothing is saved from other apps.
+- Top Secret vaults fill too: the fingerprint is asked every time and only the picked login
+  is read, so Top Secret Mode (which limits what the app decodes) changes nothing here. Each
+  vault can be left out.
+- Saving: the service only reads the form; the login sent goes to AutofillActivity in the
+  extras of an immutable PendingIntent to our own unexported activity (held by Android until
+  Save is tapped, gone if it is not). Nothing is written before the fingerprint opens a
+  vault, and the vault locks as soon as the login is written or the page is left. A form of
+  Cozy Safe itself is never offered for saving.
 
 ## Things from outside, and temporary files (2026-10-30)
 

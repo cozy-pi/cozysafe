@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Každé vyplnenie si najprv vyžiada Face ID.",
   "autofillUnlockFinger": "Každé vyplnenie si najprv vyžiada odtlačok prsta.",
   "autofillSafePick": "Vyplní sa len prihlásenie, ktoré vyberiete, nikdy na pozadí.",
-  "autofillSafeTopSecret": "Trezor v režime Prísne tajné nikdy nevypĺňa.",
   "autofillPickTitle": "Odomknite a vyplňte {host}",
   "autofillPickBody": "Pred otvorením trezora sa nič nezobrazí ani nevyplní.",
   "autofillUnlockWithFace": "Odomknúť pomocou Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Ďalšie prihlásenia",
   "autofillNeedsBiometric": "Najprv v Cozy Safe zapnite odomykanie pomocou Face ID alebo odtlačku prsta, potom vypĺňajte odtiaľto.",
   "autofillVaultOff": "Prihlasovacie údaje z tohto trezora sa neponúkajú. Zapnite ich v Cozy Safe, Nastavenia, Vypĺňanie hesiel.",
-  "autofillChromeNote": "V Chrome tiež otvorte Nastavenia > Služby automatického dopĺňania, zvoľte „Automatické dopĺňanie pomocou inej služby“ a potom Chrome reštartujte."
+  "autofillChromeNote": "V Chrome tiež otvorte Nastavenia > Služby automatického dopĺňania, zvoľte „Automatické dopĺňanie pomocou inej služby“ a potom Chrome reštartujte.",
+  "autofillSaveTitle": "Uložiť do Cozy Safe",
+  "autofillSaveLockedTitle": "Odomknite a uložte prihlasovacie údaje pre {host}",
+  "autofillSaveLockedBody": "Nič sa neuloží, kým sa trezor neotvorí.",
+  "autofillSaveIn": "Uloží sa do tohto trezora",
+  "autofillSaveExists": "{account} na {host} je už uložený. Aktualizovať heslo?",
+  "autofillSaveSaved": "Uložené prihlasovacie údaje",
+  "autofillSaveNewPassword": "Nové heslo",
+  "autofillSaveUpdate": "Aktualizovať heslo",
+  "autofillSaveAsNew": "Ponechať oboje",
+  "autofillSaveOffer": "Ponúkať uloženie nových prihlasovacích údajov",
+  "autofillSaveOfferNote": "Keď sa niekde prihlásite, Android sa spýta, či uložiť prihlasovacie údaje do Cozy Safe. Uložia sa až po overení odtlačkom prsta.",
+  "autofillSafeVault": "Vypĺňanie sa dá vypnúť pre každý trezor vrátane trezorov Prísne tajné."
 }

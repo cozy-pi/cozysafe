@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Elke keer invullen vraagt eerst om Face ID.",
   "autofillUnlockFinger": "Elke keer invullen vraagt eerst om je vingerafdruk.",
   "autofillSafePick": "Alleen de login die je kiest wordt ingevuld, nooit op de achtergrond.",
-  "autofillSafeTopSecret": "Een kluis in Topgeheim-modus vult nooit in.",
   "autofillPickTitle": "Ontgrendel om {host} in te vullen",
   "autofillPickBody": "Er wordt niets getoond of ingevuld voordat de kluis open is.",
   "autofillUnlockWithFace": "Ontgrendel met Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Andere logins",
   "autofillNeedsBiometric": "Zet eerst ontgrendelen met Face ID of vingerafdruk aan in Cozy Safe en vul daarna hier in.",
   "autofillVaultOff": "Inloggegevens van deze kluis worden niet aangeboden. Zet ze aan in Cozy Safe, Instellingen, Wachtwoorden invullen.",
-  "autofillChromeNote": "Open in Chrome ook Instellingen > Services voor automatisch invullen, kies 'Automatisch invullen met een andere service' en start Chrome daarna opnieuw."
+  "autofillChromeNote": "Open in Chrome ook Instellingen > Services voor automatisch invullen, kies 'Automatisch invullen met een andere service' en start Chrome daarna opnieuw.",
+  "autofillSaveTitle": "Opslaan in Cozy Safe",
+  "autofillSaveLockedTitle": "Ontgrendel om de inloggegevens voor {host} op te slaan",
+  "autofillSaveLockedBody": "Er wordt niets opgeslagen voordat de kluis open is.",
+  "autofillSaveIn": "Opgeslagen in deze kluis",
+  "autofillSaveExists": "{account} op {host} is al opgeslagen. Het wachtwoord bijwerken?",
+  "autofillSaveSaved": "Opgeslagen inloggegevens",
+  "autofillSaveNewPassword": "Nieuw wachtwoord",
+  "autofillSaveUpdate": "Wachtwoord bijwerken",
+  "autofillSaveAsNew": "Beide houden",
+  "autofillSaveOffer": "Aanbieden om nieuwe inloggegevens op te slaan",
+  "autofillSaveOfferNote": "Nadat je ergens inlogt, vraagt Android of je de inloggegevens in Cozy Safe wilt opslaan. Ze worden pas opgeslagen na je vingerafdruk.",
+  "autofillSafeVault": "Invullen kan per kluis worden uitgezet, ook bij Topgeheim-kluizen."
 }

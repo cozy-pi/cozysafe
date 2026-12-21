@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Fiecare completare cere mai întâi Face ID.",
   "autofillUnlockFinger": "Fiecare completare cere mai întâi amprenta.",
   "autofillSafePick": "Se completează doar autentificarea aleasă, niciodată în fundal.",
-  "autofillSafeTopSecret": "Un seif în Modul Strict secret nu completează niciodată.",
   "autofillPickTitle": "Deblocați pentru a completa {host}",
   "autofillPickBody": "Nimic nu este afișat sau completat înainte de deschiderea seifului.",
   "autofillUnlockWithFace": "Deblocați cu Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Alte autentificări",
   "autofillNeedsBiometric": "Activați mai întâi deblocarea cu Face ID sau cu amprenta în Cozy Safe, apoi completați de aici.",
   "autofillVaultOff": "Datele de autentificare din acest seif nu sunt oferite. Activați-le în Cozy Safe, Setări, Completare parole.",
-  "autofillChromeNote": "În Chrome, deschideți și Setări > Servicii de completare automată, alegeți „Completează automat folosind alt serviciu”, apoi reporniți Chrome."
+  "autofillChromeNote": "În Chrome, deschideți și Setări > Servicii de completare automată, alegeți „Completează automat folosind alt serviciu”, apoi reporniți Chrome.",
+  "autofillSaveTitle": "Salvați în Cozy Safe",
+  "autofillSaveLockedTitle": "Deblocați pentru a salva datele de autentificare pentru {host}",
+  "autofillSaveLockedBody": "Nimic nu se salvează înainte ca seiful să fie deschis.",
+  "autofillSaveIn": "Salvat în acest seif",
+  "autofillSaveExists": "{account} pe {host} este deja salvat. Actualizați parola?",
+  "autofillSaveSaved": "Date de autentificare salvate",
+  "autofillSaveNewPassword": "Parolă nouă",
+  "autofillSaveUpdate": "Actualizați parola",
+  "autofillSaveAsNew": "Păstrați-le pe amândouă",
+  "autofillSaveOffer": "Oferiți salvarea datelor de autentificare noi",
+  "autofillSaveOfferNote": "După ce vă conectați undeva, Android întreabă dacă salvați datele de autentificare în Cozy Safe. Se salvează doar după amprenta dvs.",
+  "autofillSafeVault": "Completarea poate fi dezactivată pentru fiecare seif, inclusiv cele Strict secret."
 }

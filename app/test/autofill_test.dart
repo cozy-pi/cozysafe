@@ -1,5 +1,23 @@
 import 'package:cozysafe/autofill.dart';
+import 'package:cozysafe/autofill_main.dart';
+import 'package:cozysafe/item_kind.dart';
+import 'package:cozysafe/src/rust/api/vault.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+ItemInfo _login(String id, String account, List<String> hosts, {int? deleted, String kind = ItemKind.login}) => ItemInfo(
+      id: id,
+      kind: kind,
+      name: id,
+      mime: 'text/plain',
+      createdMs: 0,
+      sizeBytes: BigInt.zero,
+      deletedMs: deleted,
+      tagIds: const [],
+      isFavorite: false,
+      modifiedMs: 0,
+      account: account,
+      hosts: hosts,
+    );
 
 void main() {
   test('a login belongs to its site, its subdomains and its parent', () {
@@ -15,5 +33,32 @@ void main() {
     expect(hostMatches('github.co', ['github.com']), isFalse);
     expect(hostMatches('com', ['github.com']), isFalse);
     expect(hostMatches('github.com', ['']), isFalse);
+  });
+
+  group('saving a login from elsewhere', () {
+    final logins = [
+      _login('gone', 'kien@example.com', ['github.com'], deleted: 1),
+      _login('gh', 'Kien@Example.com ', ['github.com']),
+      _login('app', 'kien', ['com.example.bank']),
+      _login('code', 'kien@example.com', ['github.com'], kind: ItemKind.otp),
+    ];
+
+    test('finds the same account on the same site, case and spaces aside', () {
+      expect(existingLogin(logins, 'github.com', 'kien@example.com')?.id, 'gh');
+      expect(existingLogin(logins, 'gist.github.com', ' KIEN@example.com')?.id, 'gh');
+      expect(existingLogin(logins, 'com.example.bank', 'kien')?.id, 'app');
+    });
+
+    test('another account, another site, a deleted login or no account: a new login', () {
+      expect(existingLogin(logins, 'github.com', 'other@example.com'), isNull);
+      expect(existingLogin(logins, 'github.com.evil.io', 'kien@example.com'), isNull);
+      expect(existingLogin(logins.sublist(0, 1), 'github.com', 'kien@example.com'), isNull);
+      expect(existingLogin(logins, 'github.com', '  '), isNull);
+    });
+
+    test('keeps the site as a web address, an app as Android names it', () {
+      expect(savedUrl('github.com', web: true), 'https://github.com');
+      expect(savedUrl('com.example.bank', web: false), 'androidapp://com.example.bank');
+    });
   });
 }

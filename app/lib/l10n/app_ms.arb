@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Setiap pengisian meminta Face ID dahulu.",
   "autofillUnlockFinger": "Setiap pengisian meminta cap jari anda dahulu.",
   "autofillSafePick": "Hanya log masuk yang anda pilih diisi, tidak sekali-kali di latar belakang.",
-  "autofillSafeTopSecret": "Peti besi dalam Mod Sangat Rahsia tidak akan mengisi.",
   "autofillPickTitle": "Buka kunci untuk mengisi {host}",
   "autofillPickBody": "Tiada apa-apa ditunjukkan atau diisi sebelum peti besi dibuka.",
   "autofillUnlockWithFace": "Buka kunci dengan Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Log masuk lain",
   "autofillNeedsBiometric": "Hidupkan dahulu buka kunci dengan Face ID atau cap jari dalam Cozy Safe, kemudian isi dari sini.",
   "autofillVaultOff": "Log masuk peti besi ini tidak ditawarkan. Hidupkannya dalam Cozy Safe, Tetapan, Isi kata laluan.",
-  "autofillChromeNote": "Dalam Chrome, buka juga Tetapan > Perkhidmatan autolengkap, pilih \"Autolengkap menggunakan perkhidmatan lain\", kemudian mulakan semula Chrome."
+  "autofillChromeNote": "Dalam Chrome, buka juga Tetapan > Perkhidmatan autolengkap, pilih \"Autolengkap menggunakan perkhidmatan lain\", kemudian mulakan semula Chrome.",
+  "autofillSaveTitle": "Simpan ke Cozy Safe",
+  "autofillSaveLockedTitle": "Buka kunci untuk menyimpan log masuk bagi {host}",
+  "autofillSaveLockedBody": "Tiada apa-apa disimpan sebelum peti besi dibuka.",
+  "autofillSaveIn": "Disimpan dalam peti besi ini",
+  "autofillSaveExists": "{account} di {host} sudah disimpan. Kemas kini kata laluannya?",
+  "autofillSaveSaved": "Log masuk tersimpan",
+  "autofillSaveNewPassword": "Kata laluan baharu",
+  "autofillSaveUpdate": "Kemas kini kata laluan",
+  "autofillSaveAsNew": "Simpan kedua-duanya",
+  "autofillSaveOffer": "Tawar untuk menyimpan log masuk baharu",
+  "autofillSaveOfferNote": "Selepas anda log masuk di mana-mana, Android bertanya sama ada mahu menyimpan log masuk itu ke Cozy Safe. Ia hanya disimpan selepas cap jari anda.",
+  "autofillSafeVault": "Pengisian boleh dimatikan bagi setiap peti besi, termasuk yang Sangat Rahsia."
 }

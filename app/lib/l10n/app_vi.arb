@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Lần điền nào cũng hỏi Face ID trước.",
   "autofillUnlockFinger": "Lần điền nào cũng hỏi vân tay trước.",
   "autofillSafePick": "Chỉ điền đúng mục bạn chọn, không bao giờ tự điền ngầm.",
-  "autofillSafeTopSecret": "Két ở Chế độ tuyệt mật không bao giờ tự điền.",
   "autofillPickTitle": "Mở khoá để điền vào {host}",
   "autofillPickBody": "Chưa mở két thì không hiện và không điền gì.",
   "autofillUnlockWithFace": "Mở bằng Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Mật khẩu khác",
   "autofillNeedsBiometric": "Hãy bật mở khoá bằng Face ID hoặc vân tay trong Cozy Safe trước, rồi điền từ đây.",
   "autofillVaultOff": "Két này đang không đưa mật khẩu ra. Bật lại trong Cozy Safe, Cài đặt, Tự điền mật khẩu.",
-  "autofillChromeNote": "Với Chrome, mở thêm Cài đặt, Dịch vụ tự động điền, chọn \"Tự động điền bằng dịch vụ khác\" rồi mở lại Chrome."
+  "autofillChromeNote": "Với Chrome, mở thêm Cài đặt, Dịch vụ tự động điền, chọn \"Tự động điền bằng dịch vụ khác\" rồi mở lại Chrome.",
+  "autofillSaveTitle": "Lưu vào Cozy Safe",
+  "autofillSaveLockedTitle": "Mở khoá để lưu mật khẩu của {host}",
+  "autofillSaveLockedBody": "Chưa mở két thì chưa lưu gì.",
+  "autofillSaveIn": "Lưu vào két này",
+  "autofillSaveExists": "{account} ở {host} đã có trong két. Cập nhật mật khẩu mới?",
+  "autofillSaveSaved": "Mật khẩu đã lưu",
+  "autofillSaveNewPassword": "Mật khẩu mới",
+  "autofillSaveUpdate": "Cập nhật mật khẩu",
+  "autofillSaveAsNew": "Giữ cả hai",
+  "autofillSaveOffer": "Hỏi lưu mật khẩu mới",
+  "autofillSaveOfferNote": "Đăng nhập ở nơi khác xong, Android hỏi có lưu vào Cozy Safe không. Chỉ lưu sau khi bạn quét vân tay.",
+  "autofillSafeVault": "Có thể tắt tự điền riêng cho từng két, kể cả két Tuyệt mật."
 }

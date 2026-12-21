@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Hver utfylling ber om Face ID først.",
   "autofillUnlockFinger": "Hver utfylling ber om fingeravtrykket ditt først.",
   "autofillSafePick": "Bare påloggingen du velger, fylles ut – aldri i bakgrunnen.",
-  "autofillSafeTopSecret": "Et hvelv i Topphemmelig modus fyller aldri ut.",
   "autofillPickTitle": "Lås opp for å fylle ut {host}",
   "autofillPickBody": "Ingenting vises eller fylles ut før hvelvet er åpnet.",
   "autofillUnlockWithFace": "Lås opp med Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Andre pålogginger",
   "autofillNeedsBiometric": "Slå først på opplåsing med Face ID eller fingeravtrykk i Cozy Safe, og fyll så ut herfra.",
   "autofillVaultOff": "Pålogginger fra dette hvelvet foreslås ikke. Slå dem på i Cozy Safe, Innstillinger, Fyll ut passord.",
-  "autofillChromeNote": "I Chrome åpner du også Innstillinger > Autofylltjenester og velger «Autofyll med en annen tjeneste», og deretter starter du Chrome på nytt."
+  "autofillChromeNote": "I Chrome åpner du også Innstillinger > Autofylltjenester og velger «Autofyll med en annen tjeneste», og deretter starter du Chrome på nytt.",
+  "autofillSaveTitle": "Lagre i Cozy Safe",
+  "autofillSaveLockedTitle": "Lås opp for å lagre påloggingen for {host}",
+  "autofillSaveLockedBody": "Ingenting lagres før hvelvet er åpnet.",
+  "autofillSaveIn": "Lagres i dette hvelvet",
+  "autofillSaveExists": "{account} på {host} er allerede lagret. Vil du oppdatere passordet?",
+  "autofillSaveSaved": "Lagret pålogging",
+  "autofillSaveNewPassword": "Nytt passord",
+  "autofillSaveUpdate": "Oppdater passord",
+  "autofillSaveAsNew": "Behold begge",
+  "autofillSaveOffer": "Tilby å lagre nye pålogginger",
+  "autofillSaveOfferNote": "Når du har logget på et sted, spør Android om påloggingen skal lagres i Cozy Safe. Den lagres først etter fingeravtrykket ditt.",
+  "autofillSafeVault": "Utfylling kan slås av for hvert hvelv, også de topphemmelige."
 }

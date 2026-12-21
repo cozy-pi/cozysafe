@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Jedes Ausfüllen fragt zuerst nach Face ID.",
   "autofillUnlockFinger": "Jedes Ausfüllen fragt zuerst nach Ihrem Fingerabdruck.",
   "autofillSafePick": "Nur der gewählte Login wird ausgefüllt, nie im Hintergrund.",
-  "autofillSafeTopSecret": "Ein Tresor im Streng-geheim-Modus füllt nie aus.",
   "autofillPickTitle": "Entsperren, um {host} auszufüllen",
   "autofillPickBody": "Vor dem Öffnen des Tresors wird nichts angezeigt oder ausgefüllt.",
   "autofillUnlockWithFace": "Mit Face ID entsperren",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Weitere Logins",
   "autofillNeedsBiometric": "Aktivieren Sie zuerst das Entsperren mit Face ID oder Fingerabdruck in Cozy Safe und füllen Sie dann hier aus.",
   "autofillVaultOff": "Die Logins dieses Tresors werden nicht angeboten. Aktivieren Sie sie in Cozy Safe, Einstellungen, Passwörter ausfüllen.",
-  "autofillChromeNote": "Öffnen Sie in Chrome außerdem Einstellungen > Autofill-Services, wählen Sie „Autofill mit einem anderen Dienst“ und starten Sie Chrome neu."
+  "autofillChromeNote": "Öffnen Sie in Chrome außerdem Einstellungen > Autofill-Services, wählen Sie „Autofill mit einem anderen Dienst“ und starten Sie Chrome neu.",
+  "autofillSaveTitle": "In Cozy Safe speichern",
+  "autofillSaveLockedTitle": "Entsperren, um den Login für {host} zu speichern",
+  "autofillSaveLockedBody": "Vor dem Öffnen des Tresors wird nichts gespeichert.",
+  "autofillSaveIn": "Wird in diesem Tresor gespeichert",
+  "autofillSaveExists": "{account} auf {host} ist bereits gespeichert. Passwort aktualisieren?",
+  "autofillSaveSaved": "Gespeicherter Login",
+  "autofillSaveNewPassword": "Neues Passwort",
+  "autofillSaveUpdate": "Passwort aktualisieren",
+  "autofillSaveAsNew": "Beide behalten",
+  "autofillSaveOffer": "Speichern neuer Logins anbieten",
+  "autofillSaveOfferNote": "Nachdem Sie sich irgendwo angemeldet haben, fragt Android, ob der Login in Cozy Safe gespeichert werden soll. Gespeichert wird erst nach Ihrem Fingerabdruck.",
+  "autofillSafeVault": "Ausfüllen lässt sich für jeden Tresor abschalten, auch für streng geheime."
 }

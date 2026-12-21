@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Her doldurmada önce Face ID istenir.",
   "autofillUnlockFinger": "Her doldurmada önce parmak iziniz istenir.",
   "autofillSafePick": "Yalnızca seçtiğiniz giriş doldurulur, asla arka planda değil.",
-  "autofillSafeTopSecret": "Çok Gizli Mod'daki bir kasa asla doldurmaz.",
   "autofillPickTitle": "{host} için doldurmak üzere kilidi açın",
   "autofillPickBody": "Kasa açılmadan hiçbir şey gösterilmez veya doldurulmaz.",
   "autofillUnlockWithFace": "Face ID ile kilidi aç",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Diğer girişler",
   "autofillNeedsBiometric": "Önce Cozy Safe'te Face ID veya parmak iziyle kilit açmayı etkinleştirin, ardından buradan doldurun.",
   "autofillVaultOff": "Bu kasanın girişleri önerilmiyor. Bunları Cozy Safe, Ayarlar, Parolaları doldur bölümünden açın.",
-  "autofillChromeNote": "Chrome'da da Ayarlar > Otomatik doldurma hizmetleri'ni açıp \"Başka bir hizmet kullanarak otomatik doldur\"u seçin, ardından Chrome'u yeniden başlatın."
+  "autofillChromeNote": "Chrome'da da Ayarlar > Otomatik doldurma hizmetleri'ni açıp \"Başka bir hizmet kullanarak otomatik doldur\"u seçin, ardından Chrome'u yeniden başlatın.",
+  "autofillSaveTitle": "Cozy Safe'e kaydet",
+  "autofillSaveLockedTitle": "{host} girişini kaydetmek için kilidi açın",
+  "autofillSaveLockedBody": "Kasa açılmadan hiçbir şey kaydedilmez.",
+  "autofillSaveIn": "Bu kasaya kaydedilir",
+  "autofillSaveExists": "{host} üzerindeki {account} zaten kayıtlı. Parolası güncellensin mi?",
+  "autofillSaveSaved": "Kayıtlı giriş",
+  "autofillSaveNewPassword": "Yeni parola",
+  "autofillSaveUpdate": "Parolayı güncelle",
+  "autofillSaveAsNew": "İkisini de tut",
+  "autofillSaveOffer": "Yeni girişleri kaydetmeyi öner",
+  "autofillSaveOfferNote": "Bir yerde oturum açtıktan sonra Android, girişin Cozy Safe'e kaydedilip kaydedilmeyeceğini sorar. Yalnızca parmak izinizden sonra kaydedilir.",
+  "autofillSafeVault": "Doldurma, Çok Gizli olanlar dahil her kasa için ayrı ayrı kapatılabilir."
 }

@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Ogni inserimento chiede prima Face ID.",
   "autofillUnlockFinger": "Ogni inserimento chiede prima l'impronta digitale.",
   "autofillSafePick": "Viene inserito solo il login che scegli, mai in background.",
-  "autofillSafeTopSecret": "Una cassaforte in Modalità Top secret non inserisce mai nulla.",
   "autofillPickTitle": "Sblocca per inserire in {host}",
   "autofillPickBody": "Nulla viene mostrato o inserito prima che la cassaforte sia aperta.",
   "autofillUnlockWithFace": "Sblocca con Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Altri login",
   "autofillNeedsBiometric": "Attiva prima lo sblocco con Face ID o impronta digitale in Cozy Safe, poi inserisci da qui.",
   "autofillVaultOff": "I login di questa cassaforte non vengono proposti. Attivali in Cozy Safe, Impostazioni, Inserisci password.",
-  "autofillChromeNote": "In Chrome apri anche Impostazioni > Servizi di compilazione automatica, scegli \"Usa un altro servizio di compilazione automatica\", poi riavvia Chrome."
+  "autofillChromeNote": "In Chrome apri anche Impostazioni > Servizi di compilazione automatica, scegli \"Usa un altro servizio di compilazione automatica\", poi riavvia Chrome.",
+  "autofillSaveTitle": "Salva in Cozy Safe",
+  "autofillSaveLockedTitle": "Sblocca per salvare il login di {host}",
+  "autofillSaveLockedBody": "Nulla viene salvato prima che la cassaforte sia aperta.",
+  "autofillSaveIn": "Salvato in questa cassaforte",
+  "autofillSaveExists": "{account} su {host} è già salvato. Aggiornare la password?",
+  "autofillSaveSaved": "Login salvato",
+  "autofillSaveNewPassword": "Nuova password",
+  "autofillSaveUpdate": "Aggiorna password",
+  "autofillSaveAsNew": "Tieni entrambi",
+  "autofillSaveOffer": "Proponi di salvare i nuovi login",
+  "autofillSaveOfferNote": "Dopo che accedi da qualche parte, Android chiede se salvare il login in Cozy Safe. Viene salvato solo dopo la tua impronta digitale.",
+  "autofillSafeVault": "L'inserimento si può disattivare per ogni cassaforte, anche quelle Top secret."
 }

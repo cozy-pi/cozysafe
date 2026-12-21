@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "हर बार भरने से पहले Face ID माँगा जाता है।",
   "autofillUnlockFinger": "हर बार भरने से पहले आपका फ़िंगरप्रिंट माँगा जाता है।",
   "autofillSafePick": "सिर्फ़ वही लॉगिन भरा जाता है जो आप चुनते हैं, कभी बैकग्राउंड में नहीं।",
-  "autofillSafeTopSecret": "अति गोपनीय मोड वाली तिजोरी कभी नहीं भरती।",
   "autofillPickTitle": "{host} में भरने के लिए अनलॉक करें",
   "autofillPickBody": "तिजोरी खुलने से पहले कुछ भी दिखाया या भरा नहीं जाता।",
   "autofillUnlockWithFace": "Face ID से अनलॉक करें",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "दूसरे लॉगिन",
   "autofillNeedsBiometric": "पहले Cozy Safe में Face ID या फ़िंगरप्रिंट से खोलना चालू करें, फिर यहाँ से भरें।",
   "autofillVaultOff": "इस तिजोरी के लॉगिन नहीं सुझाए जा रहे। इन्हें Cozy Safe, सेटिंग्स, पासवर्ड भरें में चालू करें।",
-  "autofillChromeNote": "Chrome में सेटिंग > जानकारी अपने-आप भरने वाली सेवाएं भी खोलें, \"जानकारी ऑटोमैटिक भरने की कोई दूसरी सेवा\" चुनें, फिर Chrome को रीस्टार्ट करें।"
+  "autofillChromeNote": "Chrome में सेटिंग > जानकारी अपने-आप भरने वाली सेवाएं भी खोलें, \"जानकारी ऑटोमैटिक भरने की कोई दूसरी सेवा\" चुनें, फिर Chrome को रीस्टार्ट करें।",
+  "autofillSaveTitle": "Cozy Safe में सहेजें",
+  "autofillSaveLockedTitle": "{host} का लॉगिन सहेजने के लिए अनलॉक करें",
+  "autofillSaveLockedBody": "तिजोरी खुलने से पहले कुछ भी सहेजा नहीं जाता।",
+  "autofillSaveIn": "इस तिजोरी में सहेजा जाएगा",
+  "autofillSaveExists": "{host} पर {account} पहले से सहेजा हुआ है। इसका पासवर्ड अपडेट करें?",
+  "autofillSaveSaved": "सहेजा गया लॉगिन",
+  "autofillSaveNewPassword": "नया पासवर्ड",
+  "autofillSaveUpdate": "पासवर्ड अपडेट करें",
+  "autofillSaveAsNew": "दोनों रखें",
+  "autofillSaveOffer": "नए लॉगिन सहेजने का सुझाव दें",
+  "autofillSaveOfferNote": "कहीं साइन इन करने के बाद Android पूछता है कि लॉगिन Cozy Safe में सहेजना है या नहीं। यह आपके फ़िंगरप्रिंट के बाद ही सहेजा जाता है।",
+  "autofillSafeVault": "भरना हर तिजोरी के लिए बंद किया जा सकता है, अति गोपनीय तिजोरियाँ भी।"
 }

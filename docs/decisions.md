@@ -1235,8 +1235,23 @@ settings (owner 2026-12-20).
   is read.
 - Sites are matched only for browsers (a fixed list of packages): any other app could claim
   a bank's domain on its own fields, so an app is named by its package and the person picks.
-- A Top Secret vault never fills; each vault can be left out (Settings, Fill passwords).
-- Nothing is saved from other apps yet (no SaveInfo). Saving and passkeys are their own round.
+- Each vault can be left out (Settings, Fill passwords). A Top Secret vault fills like any
+  other (owner 2026-12-21: "passwords belong in Top Secret"); Top Secret Mode is about what
+  the app decodes, not how the vault opens, and the fingerprint is asked every time anyway.
+- Saving (owner 2026-12-21, "Save to Cozy Safe"): every fill response carries a SaveInfo
+  (password, plus the account when found; a sign-up form's new password too) unless the
+  switch "Offer to save new logins" is off. The service reads that switch as the pref file
+  `autofill-save` in the app's files folder; it never opens a vault. Save opens
+  AutofillActivity in save mode (Android 9+, `SaveCallback.onSuccess(IntentSender)`): the
+  fingerprint first, then name, account and the masked password to check. The same account
+  on the same site already in the vault: "Update password" (main) or "Keep both"; never a
+  silent duplicate. A login from an app keeps `androidapp://<package>` as its site, so
+  filling finds it again. Top Secret vaults save too.
+- Filling answers with the picked login as a Dataset, so the locked line is a Dataset with
+  its own authentication (a whole-response authentication must answer with a FillResponse;
+  Android drops a Dataset there, which Beta 1.1.10 did). The login is read with `entryJson`:
+  raw content of a secure item is always refused (ADR 0009), which Beta 1.1.10 also tripped.
+- Passkeys are their own round.
 - iOS and macOS wait for an App Group made by hand in the Apple developer portal; the row in
   Settings shows only on Android until then.
 

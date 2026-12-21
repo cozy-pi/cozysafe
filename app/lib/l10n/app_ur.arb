@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "ہر بار بھرنے سے پہلے Face ID مانگا جاتا ہے۔",
   "autofillUnlockFinger": "ہر بار بھرنے سے پہلے آپ کا فنگر پرنٹ مانگا جاتا ہے۔",
   "autofillSafePick": "صرف آپ کا چنا ہوا لاگ اِن بھرا جاتا ہے، پس منظر میں کبھی نہیں۔",
-  "autofillSafeTopSecret": "انتہائی خفیہ موڈ والی تجوری کبھی نہیں بھرتی۔",
   "autofillPickTitle": "{host} میں بھرنے کے لیے کھولیں",
   "autofillPickBody": "تجوری کھلنے سے پہلے نہ کچھ دکھایا جاتا ہے نہ بھرا جاتا ہے۔",
   "autofillUnlockWithFace": "Face ID سے کھولیں",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "دیگر لاگ اِن",
   "autofillNeedsBiometric": "پہلے Cozy Safe میں Face ID یا فنگر پرنٹ سے کھولنا آن کریں، پھر یہاں سے بھریں۔",
   "autofillVaultOff": "اس تجوری کے لاگ اِن پیش نہیں کیے جاتے۔ انہیں Cozy Safe، ترتیبات، پاس ورڈ بھریں میں آن کریں۔",
-  "autofillChromeNote": "Chrome میں ترتیبات > آٹو فِل سروسز بھی کھولیں اور \"دیگر سروس کا استعمال کرتے ہوئے آٹو فِل کریں\" چنیں، پھر Chrome ری اسٹارٹ کریں۔"
+  "autofillChromeNote": "Chrome میں ترتیبات > آٹو فِل سروسز بھی کھولیں اور \"دیگر سروس کا استعمال کرتے ہوئے آٹو فِل کریں\" چنیں، پھر Chrome ری اسٹارٹ کریں۔",
+  "autofillSaveTitle": "Cozy Safe میں محفوظ کریں",
+  "autofillSaveLockedTitle": "{host} کا لاگ اِن محفوظ کرنے کے لیے کھولیں",
+  "autofillSaveLockedBody": "تجوری کھلنے سے پہلے کچھ بھی محفوظ نہیں ہوتا۔",
+  "autofillSaveIn": "اس تجوری میں محفوظ ہوگا",
+  "autofillSaveExists": "{host} پر {account} پہلے سے محفوظ ہے۔ اس کا پاس ورڈ اپ ڈیٹ کریں؟",
+  "autofillSaveSaved": "محفوظ لاگ اِن",
+  "autofillSaveNewPassword": "نیا پاس ورڈ",
+  "autofillSaveUpdate": "پاس ورڈ اپ ڈیٹ کریں",
+  "autofillSaveAsNew": "دونوں رکھیں",
+  "autofillSaveOffer": "نئے لاگ اِن محفوظ کرنے کی پیشکش کریں",
+  "autofillSaveOfferNote": "کہیں سائن ان کرنے کے بعد Android پوچھتا ہے کہ لاگ اِن Cozy Safe میں محفوظ کریں یا نہیں۔ یہ صرف آپ کے فنگر پرنٹ کے بعد محفوظ ہوتا ہے۔",
+  "autofillSafeVault": "بھرنا ہر تجوری کے لیے الگ سے بند کیا جا سکتا ہے، انتہائی خفیہ تجوریوں سمیت۔"
 }

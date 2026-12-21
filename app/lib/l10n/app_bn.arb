@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "প্রতিবার পূরণের আগে Face ID চাওয়া হয়।",
   "autofillUnlockFinger": "প্রতিবার পূরণের আগে আপনার আঙুলের ছাপ চাওয়া হয়।",
   "autofillSafePick": "শুধু আপনার বেছে নেওয়া লগইনই পূরণ হয়, কখনো ব্যাকগ্রাউন্ডে নয়।",
-  "autofillSafeTopSecret": "অতি গোপন মোডে থাকা ভল্ট কখনো পূরণ করে না।",
   "autofillPickTitle": "{host}-এ পূরণ করতে আনলক করুন",
   "autofillPickBody": "ভল্ট খোলার আগে কিছুই দেখানো বা পূরণ করা হয় না।",
   "autofillUnlockWithFace": "Face ID দিয়ে আনলক করুন",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "অন্যান্য লগইন",
   "autofillNeedsBiometric": "আগে Cozy Safe-এ Face ID বা আঙুলের ছাপ দিয়ে খোলা চালু করুন, তারপর এখান থেকে পূরণ করুন।",
   "autofillVaultOff": "এই ভল্টের লগইন দেখানো হচ্ছে না। Cozy Safe, সেটিংস, পাসওয়ার্ড পূরণ-এ গিয়ে চালু করুন।",
-  "autofillChromeNote": "Chrome-এ সেটিংস > অটোফিল পরিষেবা খুলে \"অটোফিল করার অন্য পরিষেবা\" বেছে নিন, তারপর Chrome আবার চালু করুন।"
+  "autofillChromeNote": "Chrome-এ সেটিংস > অটোফিল পরিষেবা খুলে \"অটোফিল করার অন্য পরিষেবা\" বেছে নিন, তারপর Chrome আবার চালু করুন।",
+  "autofillSaveTitle": "Cozy Safe-এ সেভ করুন",
+  "autofillSaveLockedTitle": "{host}-এর লগইন সেভ করতে আনলক করুন",
+  "autofillSaveLockedBody": "ভল্ট খোলার আগে কিছুই সেভ করা হয় না।",
+  "autofillSaveIn": "এই ভল্টে সেভ হবে",
+  "autofillSaveExists": "{host}-এ {account} আগেই সেভ করা আছে। এর পাসওয়ার্ড আপডেট করবেন?",
+  "autofillSaveSaved": "সেভ করা লগইন",
+  "autofillSaveNewPassword": "নতুন পাসওয়ার্ড",
+  "autofillSaveUpdate": "পাসওয়ার্ড আপডেট করুন",
+  "autofillSaveAsNew": "দুটোই রাখুন",
+  "autofillSaveOffer": "নতুন লগইন সেভ করার প্রস্তাব দিন",
+  "autofillSaveOfferNote": "কোথাও সাইন ইন করার পর Android জিজ্ঞেস করে লগইনটি Cozy Safe-এ সেভ করবেন কিনা। আপনার আঙুলের ছাপের পরেই কেবল এটি সেভ হয়।",
+  "autofillSafeVault": "প্রতিটি ভল্টের জন্য পূরণ বন্ধ করা যায়, অতি গোপন ভল্টসহ।"
 }

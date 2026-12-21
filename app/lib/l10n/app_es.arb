@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Cada vez que rellena, pide Face ID primero.",
   "autofillUnlockFinger": "Cada vez que rellena, pide tu huella primero.",
   "autofillSafePick": "Solo se rellena el inicio de sesión que eliges, nunca en segundo plano.",
-  "autofillSafeTopSecret": "Una caja fuerte en Modo Alto secreto nunca rellena.",
   "autofillPickTitle": "Desbloquea para rellenar {host}",
   "autofillPickBody": "No se muestra ni se rellena nada antes de abrir la caja fuerte.",
   "autofillUnlockWithFace": "Desbloquear con Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Otros inicios de sesión",
   "autofillNeedsBiometric": "Primero activa el desbloqueo con Face ID o huella dactilar en Cozy Safe y luego rellena desde aquí.",
   "autofillVaultOff": "No se ofrecen los inicios de sesión de esta caja fuerte. Actívalos en Cozy Safe, Ajustes, Rellenar contraseñas.",
-  "autofillChromeNote": "En Chrome, abre también Configuración > Servicios de autocompletado, elige «Autocompletar con otro servicio» y reinicia Chrome."
+  "autofillChromeNote": "En Chrome, abre también Configuración > Servicios de autocompletado, elige «Autocompletar con otro servicio» y reinicia Chrome.",
+  "autofillSaveTitle": "Guardar en Cozy Safe",
+  "autofillSaveLockedTitle": "Desbloquea para guardar el inicio de sesión de {host}",
+  "autofillSaveLockedBody": "No se guarda nada antes de abrir la caja fuerte.",
+  "autofillSaveIn": "Se guarda en esta caja fuerte",
+  "autofillSaveExists": "{account} en {host} ya está guardado. ¿Actualizar su contraseña?",
+  "autofillSaveSaved": "Inicio de sesión guardado",
+  "autofillSaveNewPassword": "Nueva contraseña",
+  "autofillSaveUpdate": "Actualizar contraseña",
+  "autofillSaveAsNew": "Conservar ambos",
+  "autofillSaveOffer": "Ofrecer guardar nuevos inicios de sesión",
+  "autofillSaveOfferNote": "Cuando inicias sesión en algún sitio, Android pregunta si quieres guardar el inicio de sesión en Cozy Safe. Solo se guarda tras tu huella.",
+  "autofillSafeVault": "El relleno se puede desactivar en cada caja fuerte, incluidas las de Alto secreto."
 }

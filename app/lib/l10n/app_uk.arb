@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Кожне заповнення спершу запитує Face ID.",
   "autofillUnlockFinger": "Кожне заповнення спершу запитує відбиток пальця.",
   "autofillSafePick": "Заповнюється лише вибраний вхід, ніколи у фоні.",
-  "autofillSafeTopSecret": "Сейф у режимі «Цілком таємно» ніколи не заповнює.",
   "autofillPickTitle": "Розблокуйте, щоб заповнити {host}",
   "autofillPickBody": "До відкриття сейфа нічого не показується й не заповнюється.",
   "autofillUnlockWithFace": "Розблокувати з Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Інші дані входу",
   "autofillNeedsBiometric": "Спершу ввімкніть розблокування за Face ID або відбитком пальця в Cozy Safe, а потім заповнюйте звідси.",
   "autofillVaultOff": "Дані входу з цього сейфа не пропонуються. Увімкніть їх у Cozy Safe: Налаштування, Автозаповнення паролів.",
-  "autofillChromeNote": "У Chrome також відкрийте Налаштування > Сервіси автозаповнення, виберіть «Автозаповнення за допомогою іншого сервісу» і перезапустіть Chrome."
+  "autofillChromeNote": "У Chrome також відкрийте Налаштування > Сервіси автозаповнення, виберіть «Автозаповнення за допомогою іншого сервісу» і перезапустіть Chrome.",
+  "autofillSaveTitle": "Зберегти в Cozy Safe",
+  "autofillSaveLockedTitle": "Розблокуйте, щоб зберегти дані входу для {host}",
+  "autofillSaveLockedBody": "До відкриття сейфа нічого не зберігається.",
+  "autofillSaveIn": "Зберігається в цьому сейфі",
+  "autofillSaveExists": "{account} на {host} уже збережено. Оновити пароль?",
+  "autofillSaveSaved": "Збережені дані входу",
+  "autofillSaveNewPassword": "Новий пароль",
+  "autofillSaveUpdate": "Оновити пароль",
+  "autofillSaveAsNew": "Залишити обидва",
+  "autofillSaveOffer": "Пропонувати зберегти нові дані входу",
+  "autofillSaveOfferNote": "Після входу деінде Android запитає, чи зберегти дані входу в Cozy Safe. Вони зберігаються лише після вашого відбитка пальця.",
+  "autofillSafeVault": "Автозаповнення можна вимкнути для кожного сейфа окремо, зокрема й у режимі «Цілком таємно»."
 }

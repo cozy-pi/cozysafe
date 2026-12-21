@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Cada preenchimento pede o Face ID antes.",
   "autofillUnlockFinger": "Cada preenchimento pede sua digital antes.",
   "autofillSafePick": "Só o login escolhido é preenchido, nunca em segundo plano.",
-  "autofillSafeTopSecret": "Um cofre no Modo Ultrassecreto nunca preenche.",
   "autofillPickTitle": "Desbloqueie para preencher {host}",
   "autofillPickBody": "Nada é mostrado nem preenchido antes de o cofre ser aberto.",
   "autofillUnlockWithFace": "Desbloquear com Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Outros logins",
   "autofillNeedsBiometric": "Primeiro ative o desbloqueio com Face ID ou digital no Cozy Safe e depois preencha daqui.",
   "autofillVaultOff": "Os logins deste cofre não são oferecidos. Ative-os no Cozy Safe, Ajustes, Preencher senhas.",
-  "autofillChromeNote": "No Chrome, abra também Configurações > Preenchimento automático, escolha \"Preenchimento automático usando outro serviço\" e reinicie o Chrome."
+  "autofillChromeNote": "No Chrome, abra também Configurações > Preenchimento automático, escolha \"Preenchimento automático usando outro serviço\" e reinicie o Chrome.",
+  "autofillSaveTitle": "Salvar no Cozy Safe",
+  "autofillSaveLockedTitle": "Desbloqueie para salvar o login de {host}",
+  "autofillSaveLockedBody": "Nada é salvo antes de o cofre ser aberto.",
+  "autofillSaveIn": "Salvo neste cofre",
+  "autofillSaveExists": "{account} em {host} já está salvo. Atualizar a senha?",
+  "autofillSaveSaved": "Login salvo",
+  "autofillSaveNewPassword": "Nova senha",
+  "autofillSaveUpdate": "Atualizar senha",
+  "autofillSaveAsNew": "Manter os dois",
+  "autofillSaveOffer": "Oferecer para salvar novos logins",
+  "autofillSaveOfferNote": "Depois que você entra em algum lugar, o Android pergunta se quer salvar o login no Cozy Safe. Ele só é salvo depois da sua digital.",
+  "autofillSafeVault": "O preenchimento pode ser desativado em cada cofre, inclusive nos Ultrassecretos."
 }

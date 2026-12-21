@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Každé vyplnění nejdřív vyžaduje Face ID.",
   "autofillUnlockFinger": "Každé vyplnění nejdřív vyžaduje otisk prstu.",
   "autofillSafePick": "Vyplní se jen vybrané přihlášení, nikdy na pozadí.",
-  "autofillSafeTopSecret": "Trezor v režimu Přísně tajné nikdy nevyplňuje.",
   "autofillPickTitle": "Odemkněte pro vyplnění {host}",
   "autofillPickBody": "Před otevřením trezoru se nic nezobrazí ani nevyplní.",
   "autofillUnlockWithFace": "Odemknout pomocí Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Další přihlášení",
   "autofillNeedsBiometric": "Nejdřív v Cozy Safe zapněte odemykání pomocí Face ID nebo otisku prstu, pak vyplňujte odsud.",
   "autofillVaultOff": "Přihlašovací údaje z tohoto trezoru se nenabízejí. Zapněte je v Cozy Safe, Nastavení, Vyplňování hesel.",
-  "autofillChromeNote": "V Chromu také otevřete Nastavení > Služby automatického vyplňování, zvolte „Automatické vyplňování pomocí jiné služby“ a pak Chrome restartujte."
+  "autofillChromeNote": "V Chromu také otevřete Nastavení > Služby automatického vyplňování, zvolte „Automatické vyplňování pomocí jiné služby“ a pak Chrome restartujte.",
+  "autofillSaveTitle": "Uložit do Cozy Safe",
+  "autofillSaveLockedTitle": "Odemkněte pro uložení přihlášení pro {host}",
+  "autofillSaveLockedBody": "Před otevřením trezoru se nic neuloží.",
+  "autofillSaveIn": "Uloží se do tohoto trezoru",
+  "autofillSaveExists": "{account} na {host} je už uloženo. Aktualizovat heslo?",
+  "autofillSaveSaved": "Uložené přihlášení",
+  "autofillSaveNewPassword": "Nové heslo",
+  "autofillSaveUpdate": "Aktualizovat heslo",
+  "autofillSaveAsNew": "Ponechat obojí",
+  "autofillSaveOffer": "Nabízet uložení nových přihlášení",
+  "autofillSaveOfferNote": "Když se někde přihlásíte, Android se zeptá, zda přihlášení uložit do Cozy Safe. Uloží se až po ověření otiskem prstu.",
+  "autofillSafeVault": "Vyplňování lze vypnout pro každý trezor zvlášť, včetně trezorů Přísně tajné."
 }

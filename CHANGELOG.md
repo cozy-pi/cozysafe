@@ -15,8 +15,12 @@ on both.
   vault once they are saved. Asked for in an App Store review.
 - Android: fill passwords into other apps and browsers. Choose Cozy Safe as the Autofill
   service (Settings, Fill passwords); a login field then offers "Cozy Safe", which opens
-  with your fingerprint and fills only the login you pick. A vault in Top Secret Mode never
-  fills, and each vault can be left out. iPhone, iPad and Mac come later.
+  with your fingerprint and fills only the login you pick. Top Secret vaults fill too, and
+  each vault can be left out. iPhone, iPad and Mac come later.
+- Android: save logins from other apps and browsers. After you sign in somewhere, Android
+  asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
+  check the name and account before saving. If the vault already has that account for the
+  site, you update its password or keep both. Turn it off in Settings, Fill passwords.
 - Adding a device: the old device now shows 4 digits to type on the new one, after the
   8-digit code. Before, another device on the same Wi-Fi could stand in for the old one and
   be sent the vault password. The password alone opens nothing, but if you added a device on

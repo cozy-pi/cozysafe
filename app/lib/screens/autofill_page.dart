@@ -25,6 +25,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
   bool? _on;
   late bool _vaultOn = Autofill.vaultOn(widget.vault.id);
   bool _hints = Autofill.keyboardHints;
+  bool _offerSave = Autofill.offerSave;
 
   @override
   void initState() {
@@ -122,6 +123,20 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
                 },
               ),
             ),
+            if (android)
+              SettingsRow(
+                key: const ValueKey('autofill-save-offer'),
+                icon: Icons.save_alt_rounded,
+                color: SettingsHue.blue,
+                title: l.autofillSaveOffer,
+                trailing: CsSwitch(
+                  value: _offerSave,
+                  onChanged: (v) {
+                    setState(() => _offerSave = v);
+                    Autofill.offerSave = v;
+                  },
+                ),
+              ),
             if (!android)
               SettingsRow(
                 key: const ValueKey('autofill-hints'),
@@ -138,6 +153,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
               ),
           ]),
           if (!android) note(l.autofillHintsNote, key: const ValueKey('autofill-hints-note')),
+          if (android) note(l.autofillSaveOfferNote, key: const ValueKey('autofill-save-offer-note')),
           // Chrome 135+ fills from another service only once this is on in Chrome itself.
           if (android) note(l.autofillChromeNote, key: const ValueKey('autofill-chrome-note')),
         ],
@@ -146,7 +162,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
           padding: const EdgeInsetsDirectional.fromSTEB(4, 28, 4, 8),
           child: Text(l.autofillSafeTitle, style: const TextStyle(fontSize: CsType.headline, fontWeight: FontWeight.w600)),
         ),
-        for (final (i, line) in [unlock, l.autofillSafePick, l.autofillSafeTopSecret].indexed)
+        for (final (i, line) in [unlock, l.autofillSafePick, l.autofillSafeVault].indexed)
           Padding(
             key: ValueKey('autofill-safe-$i'),
             padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 6),

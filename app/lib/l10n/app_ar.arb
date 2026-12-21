@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "كل ملء يطلب Face ID أولًا.",
   "autofillUnlockFinger": "كل ملء يطلب بصمة إصبعك أولًا.",
   "autofillSafePick": "تُملأ بيانات الدخول التي تختارها فقط، ولا يحدث ذلك في الخلفية أبدًا.",
-  "autofillSafeTopSecret": "الخزنة في وضع سري للغاية لا تملأ أبدًا.",
   "autofillPickTitle": "افتح القفل لملء {host}",
   "autofillPickBody": "لا يُعرض أو يُملأ أي شيء قبل فتح الخزنة.",
   "autofillUnlockWithFace": "الفتح باستخدام Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "بيانات دخول أخرى",
   "autofillNeedsBiometric": "فعّل الفتح باستخدام Face ID أو بصمة الإصبع في Cozy Safe أولًا، ثم املأ من هنا.",
   "autofillVaultOff": "لا تُقترح بيانات دخول هذه الخزنة. فعّلها في Cozy Safe، الإعدادات، ملء كلمات السر.",
-  "autofillChromeNote": "في Chrome، افتح أيضًا الإعدادات ثم خدمات الملء التلقائي واختر \"الملء التلقائي باستخدام خدمة أخرى\"، ثم أعد تشغيل Chrome."
+  "autofillChromeNote": "في Chrome، افتح أيضًا الإعدادات ثم خدمات الملء التلقائي واختر \"الملء التلقائي باستخدام خدمة أخرى\"، ثم أعد تشغيل Chrome.",
+  "autofillSaveTitle": "الحفظ في Cozy Safe",
+  "autofillSaveLockedTitle": "افتح القفل لحفظ بيانات الدخول لـ {host}",
+  "autofillSaveLockedBody": "لا يُحفظ أي شيء قبل فتح الخزنة.",
+  "autofillSaveIn": "تُحفظ في هذه الخزنة",
+  "autofillSaveExists": "{account} على {host} محفوظ بالفعل. هل تريد تحديث كلمة السر؟",
+  "autofillSaveSaved": "بيانات الدخول المحفوظة",
+  "autofillSaveNewPassword": "كلمة السر الجديدة",
+  "autofillSaveUpdate": "تحديث كلمة السر",
+  "autofillSaveAsNew": "الاحتفاظ بالاثنين",
+  "autofillSaveOffer": "عرض حفظ بيانات الدخول الجديدة",
+  "autofillSaveOfferNote": "بعد تسجيل دخولك في أي مكان، يسألك Android هل تريد حفظ بيانات الدخول في Cozy Safe. لا تُحفظ إلا بعد بصمة إصبعك.",
+  "autofillSafeVault": "يمكن إيقاف الملء لكل خزنة، بما فيها خزائن سري للغاية."
 }

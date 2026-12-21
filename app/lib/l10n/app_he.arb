@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "כל מילוי מבקש קודם Face ID.",
   "autofillUnlockFinger": "כל מילוי מבקש קודם טביעת אצבע.",
   "autofillSafePick": "רק פרטי הכניסה שבחרתם ממולאים, אף פעם לא ברקע.",
-  "autofillSafeTopSecret": "כספת במצב סודי ביותר אף פעם לא ממלאת.",
   "autofillPickTitle": "פתחו כדי למלא את {host}",
   "autofillPickBody": "שום דבר לא מוצג או ממולא לפני שהכספת נפתחת.",
   "autofillUnlockWithFace": "פתיחה עם Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "פרטי כניסה אחרים",
   "autofillNeedsBiometric": "קודם הפעילו ב-Cozy Safe פתיחה עם Face ID או טביעת אצבע, ואז מלאו מכאן.",
   "autofillVaultOff": "פרטי הכניסה מהכספת הזו לא מוצעים. הפעילו אותם ב-Cozy Safe, הגדרות, מילוי סיסמאות.",
-  "autofillChromeNote": "ב-Chrome, פתחו גם את הגדרות > שירותי מילוי אוטומטי, בחרו ב\"מילוי אוטומטי באמצעות שירות אחר\" ואז הפעילו מחדש את Chrome."
+  "autofillChromeNote": "ב-Chrome, פתחו גם את הגדרות > שירותי מילוי אוטומטי, בחרו ב\"מילוי אוטומטי באמצעות שירות אחר\" ואז הפעילו מחדש את Chrome.",
+  "autofillSaveTitle": "שמירה ב-Cozy Safe",
+  "autofillSaveLockedTitle": "פתחו כדי לשמור את פרטי הכניסה של {host}",
+  "autofillSaveLockedBody": "שום דבר לא נשמר לפני שהכספת נפתחת.",
+  "autofillSaveIn": "נשמר בכספת הזו",
+  "autofillSaveExists": "{account} ב-{host} כבר שמור. לעדכן את הסיסמה שלו?",
+  "autofillSaveSaved": "פרטי כניסה שמורים",
+  "autofillSaveNewPassword": "סיסמה חדשה",
+  "autofillSaveUpdate": "עדכון סיסמה",
+  "autofillSaveAsNew": "שמירת שניהם",
+  "autofillSaveOffer": "הצעה לשמור פרטי כניסה חדשים",
+  "autofillSaveOfferNote": "אחרי שנכנסתם למקום כלשהו, Android שואלת אם לשמור את פרטי הכניסה ב-Cozy Safe. הם נשמרים רק אחרי טביעת האצבע שלכם.",
+  "autofillSafeVault": "אפשר לכבות את המילוי לכל כספת בנפרד, כולל כספות במצב סודי ביותר."
 }

@@ -1041,7 +1041,6 @@
   "autofillUnlockFace": "Bawat pag-fill ay humihingi muna ng Face ID.",
   "autofillUnlockFinger": "Bawat pag-fill ay humihingi muna ng fingerprint mo.",
   "autofillSafePick": "Ang login lang na pinili mo ang ifi-fill, hindi kailanman sa background.",
-  "autofillSafeTopSecret": "Hindi kailanman nagfi-fill ang vault na naka-Top Secret Mode.",
   "autofillPickTitle": "I-unlock para i-fill ang {host}",
   "autofillPickBody": "Walang ipinapakita o ifini-fill bago mabuksan ang vault.",
   "autofillUnlockWithFace": "Buksan gamit ang Face ID",
@@ -1052,5 +1051,17 @@
   "autofillOthers": "Iba pang login",
   "autofillNeedsBiometric": "I-on muna ang pag-unlock gamit ang Face ID o fingerprint sa Cozy Safe, saka mag-fill mula rito.",
   "autofillVaultOff": "Hindi iminumungkahi ang mga login ng vault na ito. I-on ang mga ito sa Cozy Safe, Settings, Pag-fill ng password.",
-  "autofillChromeNote": "Sa Chrome, buksan din ang Mga Setting > Mga serbisyo ng autofill, piliin ang \"Autofill gamit ang ibang serbisyo,\" saka i-restart ang Chrome."
+  "autofillChromeNote": "Sa Chrome, buksan din ang Mga Setting > Mga serbisyo ng autofill, piliin ang \"Autofill gamit ang ibang serbisyo,\" saka i-restart ang Chrome.",
+  "autofillSaveTitle": "I-save sa Cozy Safe",
+  "autofillSaveLockedTitle": "I-unlock para i-save ang login para sa {host}",
+  "autofillSaveLockedBody": "Walang sine-save bago mabuksan ang vault.",
+  "autofillSaveIn": "Mase-save sa vault na ito",
+  "autofillSaveExists": "Naka-save na ang {account} sa {host}. I-update ang password nito?",
+  "autofillSaveSaved": "Naka-save na login",
+  "autofillSaveNewPassword": "Bagong password",
+  "autofillSaveUpdate": "I-update ang password",
+  "autofillSaveAsNew": "Itago ang dalawa",
+  "autofillSaveOffer": "Mag-alok na i-save ang mga bagong login",
+  "autofillSaveOfferNote": "Pagkatapos mong mag-sign in kahit saan, tatanungin ka ng Android kung ise-save ang login sa Cozy Safe. Mase-save lang ito pagkatapos ng fingerprint mo.",
+  "autofillSafeVault": "Puwedeng i-off ang pag-fill sa bawat vault, kasama ang mga Top Secret."
 }
