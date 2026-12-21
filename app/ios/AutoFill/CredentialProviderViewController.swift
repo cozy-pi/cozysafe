@@ -74,11 +74,29 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     private var shown = false
     private var pending = false
 
+    /// The open vault's name, shown at the top of the save page.
+    private var vaultName = ""
+    /// Save page: whether the password shows in clear.
+    private var revealed = false
+
+    // The list: a bar with Cancel and the app's name.
+    private let nav = UINavigationBar()
     private let table = UITableView(frame: .zero, style: .insetGrouped)
-    private var navItem: UINavigationItem?
     private let search = UISearchController(searchResultsController: nil)
+    // Locked, and the save page: a round close button and, once open, the vault's name.
+    private let topBar = UIView()
+    private let chip = UIStackView()
+    private let chipLabel = UILabel()
+    private let lockStack = UIStackView()
+    private let lockIcon = UIImageView()
+    private let lockTitle = UILabel()
     private let message = UILabel()
     private let retry = UIButton(type: .system)
+    // The save page: what is saved, where it goes, and a button pinned at the bottom.
+    private let sheet = UIView()
+    private let sheetStack = UIStackView()
+    private let saveButton = UIButton(type: .system)
+    private var choices: [Choice] = []
 
     // MARK: - Where the app keeps things
 
@@ -100,12 +118,11 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         super.viewDidLoad()
         view.backgroundColor = .systemGroupedBackground
 
-        let nav = UINavigationBar()
         nav.translatesAutoresizingMaskIntoConstraints = false
-        let item = UINavigationItem(title: "Cozy Safe")
-        navItem = item
+        let item = UINavigationItem(title: Self.appId.hasSuffix(".beta") ? "Cozy Safe Beta" : "Cozy Safe")
         item.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .cancel, target: self, action: #selector(cancel))
         nav.items = [item]
+        nav.isHidden = true
         view.addSubview(nav)
 
         definesPresentationContext = true
@@ -120,40 +137,151 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         table.isHidden = true
         view.addSubview(table)
 
+        // Top: close, and the vault's name once it is open.
+        let closeButton = UIButton(type: .system)
+        var round = UIButton.Configuration.filled()
+        round.image = UIImage(systemName: "xmark", withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .bold))
+        round.baseBackgroundColor = .tertiarySystemFill
+        round.baseForegroundColor = .label
+        round.cornerStyle = .capsule
+        closeButton.configuration = round
+        closeButton.accessibilityLabel = text("Close")
+        closeButton.addTarget(self, action: #selector(cancel), for: .touchUpInside)
+        closeButton.translatesAutoresizingMaskIntoConstraints = false
+        let tile = UIImageView(image: UIImage(systemName: "lock.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 8, weight: .bold)))
+        tile.tintColor = .white
+        tile.contentMode = .center
+        tile.backgroundColor = Self.brand
+        tile.layer.cornerRadius = 5
+        tile.layer.cornerCurve = .continuous
+        chipLabel.font = Self.font(12, .medium, .caption1)
+        chipLabel.adjustsFontForContentSizeCategory = true
+        chipLabel.textColor = .secondaryLabel
+        chip.addArrangedSubview(tile)
+        chip.addArrangedSubview(chipLabel)
+        chip.spacing = 5
+        chip.alignment = .center
+        chip.isLayoutMarginsRelativeArrangement = true
+        chip.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 6, leading: 8, bottom: 6, trailing: 10)
+        chip.backgroundColor = .secondarySystemGroupedBackground
+        chip.layer.cornerRadius = 14
+        chip.isHidden = true
+        chip.translatesAutoresizingMaskIntoConstraints = false
+        topBar.translatesAutoresizingMaskIntoConstraints = false
+        topBar.addSubview(closeButton)
+        topBar.addSubview(chip)
+        view.addSubview(topBar)
+
+        // Locked: what Face ID opens the vault for, and a button to try again.
+        let face = UIView()
+        face.backgroundColor = .secondarySystemGroupedBackground
+        face.layer.cornerRadius = 26
+        face.layer.cornerCurve = .continuous
+        lockIcon.tintColor = .label
+        lockIcon.contentMode = .center
+        lockIcon.translatesAutoresizingMaskIntoConstraints = false
+        face.addSubview(lockIcon)
+        lockTitle.font = Self.font(20, .semibold, .title3)
+        lockTitle.numberOfLines = 0
+        lockTitle.textAlignment = .center
+        lockTitle.adjustsFontForContentSizeCategory = true
         message.numberOfLines = 0
         message.textAlignment = .center
-        message.font = .preferredFont(forTextStyle: .body)
+        message.font = Self.font(15, .regular, .subheadline)
         message.textColor = .secondaryLabel
         message.adjustsFontForContentSizeCategory = true
-        retry.setTitle(text("Unlock with Face ID"), for: .normal)
-        retry.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        var pill = UIButton.Configuration.filled()
+        pill.title = text("Unlock with Face ID")
+        pill.image = UIImage(systemName: "faceid", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold))
+        pill.imagePadding = 8
+        pill.baseBackgroundColor = .label
+        pill.baseForegroundColor = .systemBackground
+        pill.cornerStyle = .capsule
+        pill.contentInsets = NSDirectionalEdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20)
+        pill.titleTextAttributesTransformer = Self.titleFont(16)
+        retry.configuration = pill
         retry.addTarget(self, action: #selector(unlock), for: .touchUpInside)
-        let lock = UIImageView(image: UIImage(systemName: "lock.fill"))
-        lock.tintColor = .secondaryLabel
-        lock.contentMode = .scaleAspectFit
-        let stack = UIStackView(arrangedSubviews: [lock, message, retry])
-        stack.axis = .vertical
-        stack.alignment = .center
-        stack.spacing = 16
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.tag = 1
-        view.addSubview(stack)
+        for v in [face, lockTitle, message, retry] { lockStack.addArrangedSubview(v) }
+        lockStack.axis = .vertical
+        lockStack.alignment = .center
+        lockStack.setCustomSpacing(18, after: face)
+        lockStack.setCustomSpacing(7, after: lockTitle)
+        lockStack.setCustomSpacing(22, after: message)
+        lockStack.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(lockStack)
 
+        // The save page: scrolls when the text is large, the button stays at the bottom.
+        let scroll = UIScrollView()
+        scroll.alwaysBounceVertical = false
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        sheetStack.axis = .vertical
+        sheetStack.translatesAutoresizingMaskIntoConstraints = false
+        scroll.addSubview(sheetStack)
+        var go = UIButton.Configuration.filled()
+        go.baseBackgroundColor = .label
+        go.baseForegroundColor = .systemBackground
+        go.cornerStyle = .capsule
+        go.titleTextAttributesTransformer = Self.titleFont(16)
+        saveButton.configuration = go
+        saveButton.addTarget(self, action: #selector(saveTapped), for: .touchUpInside)
+        saveButton.translatesAutoresizingMaskIntoConstraints = false
+        sheet.addSubview(scroll)
+        sheet.addSubview(saveButton)
+        sheet.isHidden = true
+        sheet.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(sheet)
+
+        let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            nav.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            nav.topAnchor.constraint(equalTo: safe.topAnchor),
             nav.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             nav.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             table.topAnchor.constraint(equalTo: nav.bottomAnchor),
             table.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             table.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             table.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            lock.heightAnchor.constraint(equalToConstant: 48),
-            lock.widthAnchor.constraint(equalToConstant: 48),
-            stack.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor, constant: 8),
-            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor, constant: -8),
+
+            topBar.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
+            topBar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 14),
+            topBar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -14),
+            topBar.heightAnchor.constraint(equalToConstant: 40),
+            closeButton.leadingAnchor.constraint(equalTo: topBar.leadingAnchor),
+            closeButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            closeButton.widthAnchor.constraint(equalToConstant: 36),
+            closeButton.heightAnchor.constraint(equalToConstant: 36),
+            chip.trailingAnchor.constraint(equalTo: topBar.trailingAnchor),
+            chip.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
+            chip.leadingAnchor.constraint(greaterThanOrEqualTo: closeButton.trailingAnchor, constant: 12),
+            tile.widthAnchor.constraint(equalToConstant: 16),
+            tile.heightAnchor.constraint(equalToConstant: 16),
+
+            face.widthAnchor.constraint(equalToConstant: 86),
+            face.heightAnchor.constraint(equalToConstant: 86),
+            lockIcon.centerXAnchor.constraint(equalTo: face.centerXAnchor),
+            lockIcon.centerYAnchor.constraint(equalTo: face.centerYAnchor),
+            lockStack.centerYAnchor.constraint(equalTo: view.centerYAnchor, constant: -20),
+            lockStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 26),
+            lockStack.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -26),
+
+            sheet.topAnchor.constraint(equalTo: topBar.bottomAnchor),
+            sheet.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+            sheet.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
+            sheet.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
+            scroll.topAnchor.constraint(equalTo: sheet.topAnchor),
+            scroll.leadingAnchor.constraint(equalTo: sheet.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: sheet.trailingAnchor),
+            scroll.bottomAnchor.constraint(equalTo: saveButton.topAnchor, constant: -10),
+            sheetStack.topAnchor.constraint(equalTo: scroll.contentLayoutGuide.topAnchor, constant: 6),
+            sheetStack.bottomAnchor.constraint(equalTo: scroll.contentLayoutGuide.bottomAnchor, constant: -12),
+            sheetStack.leadingAnchor.constraint(equalTo: scroll.contentLayoutGuide.leadingAnchor, constant: 16),
+            sheetStack.trailingAnchor.constraint(equalTo: scroll.contentLayoutGuide.trailingAnchor, constant: -16),
+            sheetStack.widthAnchor.constraint(equalTo: scroll.frameLayoutGuide.widthAnchor, constant: -32),
+            saveButton.leadingAnchor.constraint(equalTo: sheet.leadingAnchor, constant: 16),
+            saveButton.trailingAnchor.constraint(equalTo: sheet.trailingAnchor, constant: -16),
+            saveButton.bottomAnchor.constraint(equalTo: sheet.bottomAnchor, constant: -10),
+            saveButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 50),
         ])
-        show(text("Your passwords stay locked until Face ID."))
+        show(lockMessage)
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -170,11 +298,33 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         close()
     }
 
+    /// The locked page: waiting for Face ID (with a button to try again), or what went wrong.
     private func show(_ text: String, retry: Bool = true) {
+        lockTitle.text = lockHeading
+        lockTitle.isHidden = !retry
+        lockIcon.image = UIImage(systemName: retry ? "faceid" : "lock.fill",
+                                 withConfiguration: UIImage.SymbolConfiguration(pointSize: retry ? 40 : 32, weight: .regular))
         message.text = text
         self.retry.isHidden = !retry
         table.isHidden = true
-        view.viewWithTag(1)?.isHidden = false
+        nav.isHidden = true
+        sheet.isHidden = true
+        topBar.isHidden = false
+        lockStack.isHidden = false
+    }
+
+    /// What Face ID opens the vault for.
+    private var lockHeading: String {
+        switch ask {
+        case .make: return text("Open your vault to save a passkey")
+        case .save: return text("Open your vault to save a password")
+        default: return text("Open your vault")
+        }
+    }
+
+    private var lockMessage: String {
+        form ? text("Nothing is saved until the vault opens. Face ID opens it, no password needed.")
+            : text("Your passwords stay locked until Face ID.")
     }
 
     private func text(_ key: String) -> String { NSLocalizedString(key, comment: "") }
@@ -313,8 +463,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         guard let support = Self.support else {
             return show(text("Open Cozy Safe once, then try again."), retry: false)
         }
+        // iOS may say what it wants after the page loaded: the words follow it.
+        show(lockMessage)
         let library = support.appendingPathComponent("library").path
-        let reason = text("Open your vault to fill a password.")
+        let reason = form ? lockHeading : text("Open your vault to fill a password.")
         let group = Self.group
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             let result = Self.readKey(group: group, reason: reason)
@@ -370,7 +522,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         var key: Data
         switch result {
         case .cancelled:
-            return show(text("Your passwords stay locked until Face ID."))
+            return show(lockMessage)
         case .none(let status):
             // The Keychain's code helps tell a key that was never shared from one that can't be read.
             return show(text("Turn on Face ID in Cozy Safe and open your vault there once.") + " (\(status))", retry: false)
@@ -386,6 +538,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             return show(text("Couldn't open your vault. Open Cozy Safe and try again."), retry: false)
         }
         open = true
+        vaultName = vault["name"] as? String ?? ""
+        chipLabel.text = vaultName
+        chip.isHidden = vaultName.isEmpty
         // Settings, Fill passwords, "Use passwords in this vault" (lib/autofill.dart).
         let off = (try? String(contentsOf: support.appendingPathComponent("autofill-\(id)"), encoding: .utf8)) == "0"
         if off {
@@ -428,11 +583,14 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         }
         mine = all.filter { Self.matches(host, $0.hosts) || $0.passkeys.contains { $0.rp == host } }
         others = all.filter { l in !mine.contains { $0.id == l.id } }
+        lockStack.isHidden = true
         if form {
-            table.tableHeaderView = nil
-            navItem?.title = making ? text("Save a passkey") : text("Save to Cozy Safe")
+            buildSheet()
+            sheet.isHidden = false
+            return
         }
-        view.viewWithTag(1)?.isHidden = true
+        topBar.isHidden = true
+        nav.isHidden = false
         table.isHidden = false
         table.reloadData()
     }
@@ -472,7 +630,6 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     /// The sections shown: a title and rows (an empty site section says it has nothing).
     private var sections: [(title: String?, rows: [Row])] {
-        if form { return [] }
         if codeAsk {
             let coded = all.filter(\.otp)
             let site = shown(coded.filter { Self.matches(host, $0.hosts) })
@@ -497,27 +654,19 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         return out
     }
 
-    func numberOfSections(in tableView: UITableView) -> Int { form ? (existing == nil ? 2 : 3) : sections.count }
+    func numberOfSections(in tableView: UITableView) -> Int { sections.count }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection s: Int) -> Int {
-        if form { return makeRows(s) }
         let rows = sections[s].rows
         // The first section always shows, to say when it has nothing.
         return rows.isEmpty && s == 0 && query.isEmpty ? 1 : rows.count
     }
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection s: Int) -> String? {
-        if form { return existing != nil && s == 1 ? text("Where it goes") : nil }
         return sections[s].title
     }
 
-    func tableView(_ tableView: UITableView, titleForFooterInSection s: Int) -> String? {
-        guard making, s == 0, case .make(let rp, _, _, _) = ask else { return nil }
-        return String(format: text("Next time you sign in to %@, Face ID is all it takes. The key stays in your vault."), rp)
-    }
-
     func tableView(_ tableView: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
-        if form { return makeCell(path) }
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
         let rows = sections[path.section].rows
         if rows.isEmpty {
@@ -551,7 +700,6 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     func tableView(_ tableView: UITableView, didSelectRowAt path: IndexPath) {
         tableView.deselectRow(at: path, animated: true)
-        if form { return makeTap(path) }
         let rows = sections[path.section].rows
         guard path.row < rows.count else { return }
         switch rows[path.row] {
@@ -561,56 +709,295 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         }
     }
 
-    // MARK: - Making a passkey
+    // MARK: - Saving
 
-    private func makeRows(_ s: Int) -> Int {
-        if existing != nil && s == 1 { return 2 }
-        return 1
-    }
-
-    private func makeCell(_ path: IndexPath) -> UITableViewCell {
-        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
-        let last = existing == nil ? 1 : 2
-        switch path.section {
-        case 0:
-            let site: String, user: String
-            switch ask {
-            case .make(let rp, let u, _, _): (site, user) = (rp, u)
-            case .save(let u, _): (site, user) = (host, u)
-            default: (site, user) = (host, "")
-            }
-            cell.textLabel?.text = user.isEmpty ? site : user
-            cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
-            cell.detailTextLabel?.text = site
-            cell.detailTextLabel?.textColor = .secondaryLabel
-            cell.imageView?.image = UIImage(systemName: making ? "person.badge.key.fill" : "key.fill")
-            cell.imageView?.tintColor = .systemBlue
-            cell.selectionStyle = .none
-        case last:
-            cell.textLabel?.text = making ? text("Save passkey") : text("Save")
-            cell.textLabel?.textColor = .systemBlue
-            cell.textLabel?.textAlignment = .center
-            cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
-        default:
-            let first = path.row == 0
-            cell.textLabel?.text = saving
-                ? (first ? text("Update password") : text("Keep both"))
-                : (first ? text("With the password you already have") : text("As a login of its own"))
-            if first, let existing {
-                cell.detailTextLabel?.text = existing.name + " · " + existing.account
-                cell.detailTextLabel?.textColor = .secondaryLabel
-            }
-            cell.accessoryType = (first == attach) ? .checkmark : .none
+    /// The save page: the site's tile, what is saved, where it goes when the vault has the
+    /// login already, and the button's words for that choice.
+    private func buildSheet() {
+        sheetStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        choices = []
+        revealed = false
+        let site: String, user: String, password: String?
+        switch ask {
+        case .make(let rp, let u, _, _): (site, user, password) = (rp, u, nil)
+        case .save(let u, let p): (site, user, password) = (host, u, p)
+        default: return
         }
-        return cell
+        let updating = saving && existing != nil
+        let title = making ? text("Save a passkey") : (updating ? text("Update password?") : text("Save password"))
+        let sub = updating ? String(format: text("%@ is already in your vault"), user)
+            : (site.isEmpty ? user : String(format: text("for %@"), site))
+        let top = hero(site: site, title: title, sub: sub)
+        sheetStack.addArrangedSubview(top)
+
+        var rows: [UIView] = []
+        if !updating && !user.isEmpty { rows.append(row("person.fill", text("Account"), user).0) }
+        if let password { rows.append(passwordRow(password, key: updating ? text("New password") : text("Password"))) }
+        if existing == nil && !site.isEmpty { rows.append(row("globe", text("Website"), site).0) }
+        let details = card(rows)
+        sheetStack.addArrangedSubview(details)
+
+        if let existing {
+            sheetStack.setCustomSpacing(18, after: details)
+            let label = UILabel()
+            label.text = text("Where it goes")
+            label.font = Self.font(13, .semibold, .footnote)
+            label.textColor = .secondaryLabel
+            label.adjustsFontForContentSizeCategory = true
+            let heading = UIStackView(arrangedSubviews: [label])
+            heading.isLayoutMarginsRelativeArrangement = true
+            heading.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4)
+            sheetStack.addArrangedSubview(heading)
+            sheetStack.setCustomSpacing(8, after: heading)
+            let first = Choice(
+                title: saving ? text("Update password") : String(format: text("In the %@ login you already have"), existing.name),
+                detail: saving ? text("Replace the old password with the new one") : text("One login keeps both the password and the passkey"))
+            let second = Choice(
+                title: saving ? text("Keep both") : text("As a login of its own"),
+                detail: saving ? text("Add a new login, the old one stays as it is")
+                    : String(format: text("The %@ login stays as it is"), existing.name))
+            choices = [first, second]
+            for c in choices {
+                c.addTarget(self, action: #selector(choose(_:)), for: .touchUpInside)
+                sheetStack.addArrangedSubview(c)
+            }
+            sheetStack.setCustomSpacing(8, after: first)
+        } else {
+            sheetStack.setCustomSpacing(14, after: details)
+            sheetStack.addArrangedSubview(note(making
+                ? String(format: text("Next time you sign in to %@, Face ID is all it takes. The key stays in your vault."), site)
+                : text("The password is encrypted in your vault. Next time, tap the sign-in field for a suggestion.")))
+        }
+        saveButton.isEnabled = true
+        refreshChoice()
     }
 
-    private func makeTap(_ path: IndexPath) {
-        let last = existing == nil ? 1 : 2
-        if path.section == last { return making ? make() : savePassword() }
-        if existing != nil && path.section == 1 {
-            attach = path.row == 0
-            table.reloadSections(IndexSet(integer: 1), with: .none)
+    private func refreshChoice() {
+        for (i, c) in choices.enumerated() { c.isSelected = (i == 0) == attach }
+        saveButton.configuration?.title = making ? text("Save passkey")
+            : (existing != nil && attach ? text("Update password") : text("Save password"))
+    }
+
+    @objc private func choose(_ sender: Choice) {
+        attach = sender === choices.first
+        refreshChoice()
+    }
+
+    @objc private func saveTapped() {
+        saveButton.isEnabled = false
+        making ? make() : savePassword()
+    }
+
+    /// The site's first letter on a colour of its own, with a badge for a passkey or a password.
+    private func hero(site: String, title: String, sub: String) -> UIView {
+        let tile = UIView()
+        tile.backgroundColor = Self.tint(site)
+        tile.layer.cornerRadius = 17
+        tile.layer.cornerCurve = .continuous
+        tile.translatesAutoresizingMaskIntoConstraints = false
+        let letter = UILabel()
+        letter.text = Self.niceName(site).first.map { String($0).uppercased() } ?? ""
+        letter.font = .systemFont(ofSize: 26, weight: .bold)
+        letter.textColor = .white
+        letter.translatesAutoresizingMaskIntoConstraints = false
+        tile.addSubview(letter)
+        // The badge sits in a ring of the page's colour, over the tile's corner.
+        let ring = UIView()
+        ring.backgroundColor = .systemGroupedBackground
+        ring.layer.cornerRadius = 16
+        ring.translatesAutoresizingMaskIntoConstraints = false
+        let badge = UIImageView(image: UIImage(systemName: making ? "person.badge.key.fill" : "key.fill",
+                                               withConfiguration: UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold)))
+        badge.contentMode = .center
+        badge.tintColor = .label
+        badge.backgroundColor = .secondarySystemGroupedBackground
+        badge.layer.cornerRadius = 13
+        badge.translatesAutoresizingMaskIntoConstraints = false
+        ring.addSubview(badge)
+        let holder = UIView()
+        holder.addSubview(tile)
+        holder.addSubview(ring)
+        holder.isAccessibilityElement = false
+        NSLayoutConstraint.activate([
+            holder.widthAnchor.constraint(equalToConstant: 60),
+            holder.heightAnchor.constraint(equalToConstant: 60),
+            tile.topAnchor.constraint(equalTo: holder.topAnchor),
+            tile.leadingAnchor.constraint(equalTo: holder.leadingAnchor),
+            tile.trailingAnchor.constraint(equalTo: holder.trailingAnchor),
+            tile.bottomAnchor.constraint(equalTo: holder.bottomAnchor),
+            letter.centerXAnchor.constraint(equalTo: tile.centerXAnchor),
+            letter.centerYAnchor.constraint(equalTo: tile.centerYAnchor),
+            ring.widthAnchor.constraint(equalToConstant: 32),
+            ring.heightAnchor.constraint(equalToConstant: 32),
+            ring.trailingAnchor.constraint(equalTo: tile.trailingAnchor, constant: 9),
+            ring.bottomAnchor.constraint(equalTo: tile.bottomAnchor, constant: 9),
+            badge.widthAnchor.constraint(equalToConstant: 26),
+            badge.heightAnchor.constraint(equalToConstant: 26),
+            badge.centerXAnchor.constraint(equalTo: ring.centerXAnchor),
+            badge.centerYAnchor.constraint(equalTo: ring.centerYAnchor),
+        ])
+        let head = UILabel()
+        head.text = title
+        head.font = Self.font(21, .bold, .title2)
+        head.numberOfLines = 0
+        head.textAlignment = .center
+        head.adjustsFontForContentSizeCategory = true
+        head.accessibilityTraits = .header
+        let line = UILabel()
+        line.text = sub
+        line.font = Self.font(14, .regular, .subheadline)
+        line.textColor = .secondaryLabel
+        line.numberOfLines = 0
+        line.textAlignment = .center
+        line.adjustsFontForContentSizeCategory = true
+        let stack = UIStackView(arrangedSubviews: [holder, head, line])
+        stack.axis = .vertical
+        stack.alignment = .center
+        stack.setCustomSpacing(14, after: holder)
+        stack.setCustomSpacing(5, after: head)
+        stack.isLayoutMarginsRelativeArrangement = true
+        stack.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 14, leading: 4, bottom: 18, trailing: 4)
+        return stack
+    }
+
+    /// One line of the card: a small icon, what it is, and its value.
+    private func row(_ symbol: String, _ key: String, _ value: String, trailing: UIView? = nil) -> (UIView, UILabel) {
+        let icon = UIImageView(image: UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)))
+        icon.contentMode = .center
+        icon.tintColor = .label
+        icon.backgroundColor = .tertiarySystemFill
+        icon.layer.cornerRadius = 9
+        icon.layer.cornerCurve = .continuous
+        icon.translatesAutoresizingMaskIntoConstraints = false
+        let k = UILabel()
+        k.text = key
+        k.font = Self.font(12, .regular, .caption1)
+        k.textColor = .secondaryLabel
+        k.adjustsFontForContentSizeCategory = true
+        let v = UILabel()
+        v.text = value
+        v.font = Self.font(16, .medium)
+        v.lineBreakMode = .byTruncatingMiddle
+        v.adjustsFontForContentSizeCategory = true
+        let words = UIStackView(arrangedSubviews: [k, v])
+        words.axis = .vertical
+        words.spacing = 1
+        let line = UIStackView(arrangedSubviews: [icon] + [words] + (trailing.map { [$0] } ?? []))
+        line.spacing = 11
+        line.alignment = .center
+        line.isLayoutMarginsRelativeArrangement = true
+        line.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 11, leading: 13, bottom: 11, trailing: 13)
+        NSLayoutConstraint.activate([
+            icon.widthAnchor.constraint(equalToConstant: 30),
+            icon.heightAnchor.constraint(equalToConstant: 30),
+        ])
+        words.isAccessibilityElement = true
+        words.accessibilityLabel = key
+        words.accessibilityValue = value
+        return (line, v)
+    }
+
+    private static let hidden = String(repeating: "•", count: 12)
+
+    /// The password, hidden until the eye is tapped.
+    private func passwordRow(_ password: String, key: String) -> UIView {
+        let eye = UIButton(type: .system)
+        eye.tintColor = .secondaryLabel
+        eye.translatesAutoresizingMaskIntoConstraints = false
+        eye.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        eye.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        let (line, value) = row("key.fill", key, Self.hidden, trailing: eye)
+        let words = value.superview
+        let refresh = { [weak self, weak eye, weak value, weak words] in
+            guard let self, let eye, let value else { return }
+            value.text = self.revealed ? password : Self.hidden
+            value.font = self.revealed ? UIFontMetrics.default.scaledFont(for: .monospacedSystemFont(ofSize: 15, weight: .medium))
+                : Self.font(16, .medium)
+            eye.setImage(UIImage(systemName: self.revealed ? "eye.slash" : "eye"), for: .normal)
+            eye.accessibilityLabel = self.revealed ? self.text("Hide password") : self.text("Show password")
+            // VoiceOver reads it only once it shows.
+            words?.accessibilityValue = self.revealed ? password : nil
+        }
+        refresh()
+        eye.addAction(UIAction { [weak self] _ in
+            self?.revealed.toggle()
+            refresh()
+        }, for: .touchUpInside)
+        return line
+    }
+
+    /// Lines on a rounded card, with hairlines between them.
+    private func card(_ rows: [UIView]) -> UIView {
+        let stack = UIStackView()
+        stack.axis = .vertical
+        for (i, r) in rows.enumerated() {
+            if i > 0 {
+                let hair = UIView()
+                hair.backgroundColor = .separator
+                hair.translatesAutoresizingMaskIntoConstraints = false
+                let pad = UIView()
+                pad.addSubview(hair)
+                NSLayoutConstraint.activate([
+                    pad.heightAnchor.constraint(equalToConstant: 1 / max(UIScreen.main.scale, 1)),
+                    hair.topAnchor.constraint(equalTo: pad.topAnchor),
+                    hair.bottomAnchor.constraint(equalTo: pad.bottomAnchor),
+                    hair.leadingAnchor.constraint(equalTo: pad.leadingAnchor, constant: 54),
+                    hair.trailingAnchor.constraint(equalTo: pad.trailingAnchor),
+                ])
+                stack.addArrangedSubview(pad)
+            }
+            stack.addArrangedSubview(r)
+        }
+        stack.backgroundColor = .secondarySystemGroupedBackground
+        stack.layer.cornerRadius = 14
+        stack.layer.cornerCurve = .continuous
+        stack.clipsToBounds = true
+        return stack
+    }
+
+    /// A short line under the card, with a green shield.
+    private func note(_ s: String) -> UIView {
+        let shield = UIImageView(image: UIImage(systemName: "checkmark.shield.fill",
+                                                withConfiguration: UIImage.SymbolConfiguration(pointSize: 13, weight: .semibold)))
+        shield.tintColor = UIColor { $0.userInterfaceStyle == .dark
+            ? UIColor(red: 0x5f / 255, green: 0xd1 / 255, blue: 0xa4 / 255, alpha: 1)
+            : UIColor(red: 0x1f / 255, green: 0x7a / 255, blue: 0x5c / 255, alpha: 1) }
+        shield.setContentHuggingPriority(.required, for: .horizontal)
+        let label = UILabel()
+        label.text = s
+        label.font = Self.font(13, .regular, .footnote)
+        label.textColor = .secondaryLabel
+        label.numberOfLines = 0
+        label.adjustsFontForContentSizeCategory = true
+        let stack = UIStackView(arrangedSubviews: [shield, label])
+        stack.spacing = 8
+        stack.alignment = .firstBaseline
+        stack.isLayoutMarginsRelativeArrangement = true
+        stack.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 6, bottom: 0, trailing: 6)
+        return stack
+    }
+
+    /// The app icon's green.
+    private static let brand = UIColor(red: 0x2d / 255, green: 0x6b / 255, blue: 0x5a / 255, alpha: 1)
+
+    /// A colour for a site, always the same one (white letters read on all of them).
+    private static func tint(_ site: String) -> UIColor {
+        let palette: [UInt32] = [0x2D6B5A, 0x24292F, 0x3B5BDB, 0xC2410C, 0x7C3AED, 0x0E7490, 0xBE123C, 0x4D7C0F]
+        let n = site.unicodeScalars.reduce(UInt32(0)) { ($0 &* 31 &+ $1.value) & 0xFFFF }
+        let c = palette[Int(n % UInt32(palette.count))]
+        return UIColor(red: CGFloat(c >> 16 & 0xFF) / 255, green: CGFloat(c >> 8 & 0xFF) / 255,
+                       blue: CGFloat(c & 0xFF) / 255, alpha: 1)
+    }
+
+    private static func font(_ size: CGFloat, _ weight: UIFont.Weight, _ style: UIFont.TextStyle = .body) -> UIFont {
+        UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight))
+    }
+
+    private static func titleFont(_ size: CGFloat) -> UIConfigurationTextAttributesTransformer {
+        UIConfigurationTextAttributesTransformer { attrs in
+            var out = attrs
+            out.font = font(size, .semibold, .headline)
+            return out
         }
     }
 
@@ -741,5 +1128,89 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         close()
         extensionContext.cancelRequest(withError: NSError(
             domain: ASExtensionErrorDomain, code: ASExtensionError.userCanceled.rawValue))
+    }
+}
+
+/// One of two choices on the save page: a card with a round mark, outlined when picked.
+/// The outline and the mark are views in front of views (not layer borders), so their
+/// colours follow light and dark mode by themselves.
+private final class Choice: UIControl {
+    private let inner = UIView()
+    private let radio = UIView()
+    private let hole = UIView()
+    private let dot = UIView()
+
+    init(title: String, detail: String) {
+        super.init(frame: .zero)
+        layer.cornerRadius = 14
+        layer.cornerCurve = .continuous
+        inner.backgroundColor = .secondarySystemGroupedBackground
+        inner.layer.cornerRadius = 12.5
+        inner.layer.cornerCurve = .continuous
+        radio.layer.cornerRadius = 10
+        hole.layer.cornerRadius = 8.2
+        dot.layer.cornerRadius = 4
+        dot.backgroundColor = .secondarySystemGroupedBackground
+        let head = UILabel()
+        head.text = title
+        head.font = UIFontMetrics(forTextStyle: .body).scaledFont(for: .systemFont(ofSize: 15, weight: .semibold))
+        head.numberOfLines = 0
+        head.adjustsFontForContentSizeCategory = true
+        let sub = UILabel()
+        sub.text = detail
+        sub.font = UIFontMetrics(forTextStyle: .footnote).scaledFont(for: .systemFont(ofSize: 13))
+        sub.textColor = .secondaryLabel
+        sub.numberOfLines = 0
+        sub.adjustsFontForContentSizeCategory = true
+        let words = UIStackView(arrangedSubviews: [head, sub])
+        words.axis = .vertical
+        words.spacing = 2
+        for v in [inner, radio, hole, dot, words] as [UIView] {
+            v.translatesAutoresizingMaskIntoConstraints = false
+            v.isUserInteractionEnabled = false
+        }
+        addSubview(inner)
+        inner.addSubview(radio)
+        radio.addSubview(hole)
+        hole.addSubview(dot)
+        inner.addSubview(words)
+        NSLayoutConstraint.activate([
+            inner.topAnchor.constraint(equalTo: topAnchor, constant: 1.5),
+            inner.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 1.5),
+            inner.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -1.5),
+            inner.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -1.5),
+            radio.widthAnchor.constraint(equalToConstant: 20),
+            radio.heightAnchor.constraint(equalToConstant: 20),
+            radio.leadingAnchor.constraint(equalTo: inner.leadingAnchor, constant: 12),
+            radio.topAnchor.constraint(equalTo: inner.topAnchor, constant: 12),
+            hole.widthAnchor.constraint(equalToConstant: 16.4),
+            hole.heightAnchor.constraint(equalToConstant: 16.4),
+            hole.centerXAnchor.constraint(equalTo: radio.centerXAnchor),
+            hole.centerYAnchor.constraint(equalTo: radio.centerYAnchor),
+            dot.widthAnchor.constraint(equalToConstant: 8),
+            dot.heightAnchor.constraint(equalToConstant: 8),
+            dot.centerXAnchor.constraint(equalTo: hole.centerXAnchor),
+            dot.centerYAnchor.constraint(equalTo: hole.centerYAnchor),
+            words.leadingAnchor.constraint(equalTo: radio.trailingAnchor, constant: 11),
+            words.trailingAnchor.constraint(equalTo: inner.trailingAnchor, constant: -12),
+            words.topAnchor.constraint(equalTo: inner.topAnchor, constant: 11),
+            words.bottomAnchor.constraint(equalTo: inner.bottomAnchor, constant: -11),
+        ])
+        isAccessibilityElement = true
+        accessibilityLabel = title + ", " + detail
+        refresh()
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    override var isSelected: Bool { didSet { refresh() } }
+    override var isHighlighted: Bool { didSet { alpha = isHighlighted ? 0.7 : 1 } }
+
+    private func refresh() {
+        backgroundColor = isSelected ? .label : .clear
+        radio.backgroundColor = isSelected ? .label : .secondaryLabel
+        hole.backgroundColor = isSelected ? .label : .secondarySystemGroupedBackground
+        dot.isHidden = !isSelected
+        accessibilityTraits = isSelected ? [.button, .selected] : .button
     }
 }

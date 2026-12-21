@@ -28,7 +28,9 @@ on both.
   and the site's two-factor code fills in after Face ID.
 - iPhone and iPad with iOS 26.2: save passwords too. When Safari or an app offers to save
   a new password, pick Cozy Safe; Face ID opens the vault, and if the site's account is
-  already there you update its password or keep both.
+  already there you update its password or keep both. The save page shows the site, the
+  account, the password (hidden until you tap the eye) and the vault it goes to, with the
+  Save button at the bottom.
 - Android: save logins from other apps and browsers. After you sign in somewhere, Android
   asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
   check the name and account before saving. If the vault already has that account for the
