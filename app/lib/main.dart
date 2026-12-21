@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
+import 'app_paths.dart';
 
 import 'appearance.dart';
 import 'autofill_main.dart';
@@ -35,7 +35,7 @@ Future<void> main() async {
   // memory kept tight). Thumbnails are ~0.5 MB decoded, a full photo ~20 MB.
   PaintingBinding.instance.imageCache.maximumSizeBytes = 64 << 20;
   await RustLib.init();
-  final support = await getApplicationSupportDirectory();
+  final support = (path: await AppPaths.support());
   // Each vault has its own mode (ADR 0007); the run is Top secret until one opens.
   final libraryDir = TopSecretMode.start(support.path);
   Prefs.dir = support.path;

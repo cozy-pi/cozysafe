@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Buscar";
+"Unlock with Face ID" = "Desbloquear com Face ID";
+"Your passwords stay locked until Face ID." = "Suas senhas ficam bloqueadas até o Face ID.";
+"Open Cozy Safe once, then try again." = "Abra o Cozy Safe uma vez e tente novamente.";
+"Open your vault to fill a password." = "Abra seu cofre para preencher uma senha.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Ative o Face ID no Cozy Safe e abra seu cofre lá uma vez.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Não foi possível abrir seu cofre. Abra o Cozy Safe e tente novamente.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "O preenchimento está desativado para este cofre (Cozy Safe, Ajustes, Preencher senhas).";
+"For %@" = "Para %@";
+"Other passwords" = "Outras senhas";
+"No passwords yet" = "Ainda não há senhas";
+"No password saved for this site" = "Nenhuma senha salva para este site";

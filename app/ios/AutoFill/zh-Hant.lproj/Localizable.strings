@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "搜尋";
+"Unlock with Face ID" = "使用 Face ID 解鎖";
+"Your passwords stay locked until Face ID." = "在使用 Face ID 之前，你的密碼會保持鎖定。";
+"Open Cozy Safe once, then try again." = "請先打開一次 Cozy Safe，然後再試一次。";
+"Open your vault to fill a password." = "打開保險箱以填寫密碼。";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "請在 Cozy Safe 中開啟 Face ID，並在那裡打開一次保險箱。";
+"Couldn't open your vault. Open Cozy Safe and try again." = "無法打開保險箱。請打開 Cozy Safe 後再試一次。";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "這個保險箱已關閉自動填寫（Cozy Safe 的「設定」>「自動填寫密碼」）。";
+"For %@" = "適用於 %@";
+"Other passwords" = "其他密碼";
+"No passwords yet" = "還沒有密碼";
+"No password saved for this site" = "這個網站沒有儲存的密碼";

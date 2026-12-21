@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Tìm";
+"Unlock with Face ID" = "Mở bằng Face ID";
+"Your passwords stay locked until Face ID." = "Mật khẩu vẫn khoá cho tới khi bạn dùng Face ID.";
+"Open Cozy Safe once, then try again." = "Mở Cozy Safe một lần rồi thử lại.";
+"Open your vault to fill a password." = "Mở két để điền mật khẩu.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Bật Face ID trong Cozy Safe và mở két ở đó một lần.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Không mở được két. Mở Cozy Safe rồi thử lại.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Két này đang tắt tự điền (Cozy Safe, Cài đặt, Tự điền mật khẩu).";
+"For %@" = "Cho %@";
+"Other passwords" = "Mật khẩu khác";
+"No passwords yet" = "Chưa có mật khẩu nào";
+"No password saved for this site" = "Chưa lưu mật khẩu cho trang này";

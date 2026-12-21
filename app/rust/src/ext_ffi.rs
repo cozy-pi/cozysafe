@@ -1,0 +1,146 @@
+//! C functions for the iOS AutoFill extension (app/ios/AutoFill). An extension gets about
+//! 120 MB: no Flutter, and no password key derivation (128 MiB), so it opens a vault only
+//! with the Face ID key the app shares through the App Group, and reads logins one at a
+//! time, as the Android page does (lib/autofill_main.dart). Built for iOS only, into the
+//! extension's own copy of this library (the app's copy is linked into the app).
+//!
+//! Strings go in as UTF-8 C strings and come out as JSON the caller frees with
+//! [`cs_ext_free`], which wipes them first: a login's document holds its password.
+
+use std::ffi::{c_char, CStr, CString};
+
+use zeroize::Zeroize;
+
+use crate::api::{run, vault};
+
+fn out(s: String) -> *mut c_char {
+    CString::new(s)
+        .map(CString::into_raw)
+        .unwrap_or(std::ptr::null_mut())
+}
+
+/// # Safety
+/// `p` is null or a NUL-terminated string that outlives the call.
+unsafe fn arg(p: *const c_char) -> Option<String> {
+    if p.is_null() {
+        return None;
+    }
+    CStr::from_ptr(p).to_str().ok().map(str::to_owned)
+}
+
+/// A JSON string literal.
+fn esc(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() + 2);
+    o.push('"');
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            '\r' => o.push_str("\\r"),
+            '\t' => o.push_str("\\t"),
+            c if (c as u32) < 0x20 => o.push_str(&format!("\\u{:04x}", c as u32)),
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+    o
+}
+
+/// Open the vault that `key` (the Face ID key, `len` bytes) unlocks among the libraries in
+/// `library_dir`'s folder: `{"id","name","topSecret"}`, or null when none opens.
+///
+/// # Safety
+/// `library_dir` as in [`arg`]; `key` points to `len` readable bytes.
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_open(
+    library_dir: *const c_char,
+    key: *const u8,
+    len: usize,
+) -> *mut c_char {
+    let Some(dir) = arg(library_dir) else {
+        return std::ptr::null_mut();
+    };
+    if key.is_null() {
+        return std::ptr::null_mut();
+    }
+    let key = std::slice::from_raw_parts(key, len).to_vec();
+    run::start_run(run::RunMode::TopSecret, dir.clone());
+    match vault::unlock_with_biometric(dir, key) {
+        Ok(Some(v)) => out(format!(
+            r#"{{"id":{},"name":{},"topSecret":{}}}"#,
+            esc(&v.id),
+            esc(&v.name),
+            v.top_secret
+        )),
+        _ => std::ptr::null_mut(),
+    }
+}
+
+/// The open vault's logins from their summary (no password):
+/// `[{"id","name","account","hosts":[…]}]`, or null when no vault is open.
+#[no_mangle]
+pub extern "C" fn cs_ext_logins() -> *mut c_char {
+    let Ok(items) = vault::list_items() else {
+        return std::ptr::null_mut();
+    };
+    let rows: Vec<String> = items
+        .iter()
+        .filter(|i| i.kind == "login" && i.deleted_ms.is_none())
+        .map(|i| {
+            let hosts: Vec<String> = i.hosts.iter().map(|h| esc(h)).collect();
+            format!(
+                r#"{{"id":{},"name":{},"account":{},"hosts":[{}]}}"#,
+                esc(&i.id),
+                esc(&i.name),
+                esc(&i.account),
+                hosts.join(",")
+            )
+        })
+        .collect();
+    out(format!("[{}]", rows.join(",")))
+}
+
+/// One login's document (`{"v":1,"username","password",…}`), or null.
+///
+/// # Safety
+/// `id` as in [`arg`].
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_login(id: *const c_char) -> *mut c_char {
+    let Some(id) = arg(id) else {
+        return std::ptr::null_mut();
+    };
+    match vault::entry_json(id) {
+        Ok(doc) => out(doc.json),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+/// Close the open vault and wipe its keys.
+#[no_mangle]
+pub extern "C" fn cs_ext_lock() {
+    vault::lock();
+}
+
+/// Free a string this library returned, wiping it first.
+///
+/// # Safety
+/// `s` is null or a pointer returned by this library, not freed yet.
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_free(s: *mut c_char) {
+    if !s.is_null() {
+        CString::from_raw(s).into_bytes().zeroize();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::esc;
+
+    #[test]
+    fn strings_are_json() {
+        assert_eq!(esc(r#"a"b\c"#), r#""a\"b\\c""#);
+        assert_eq!(esc("x\ny\u{1}"), "\"x\\ny\\u0001\"");
+        assert_eq!(esc("Kiên"), "\"Kiên\"");
+    }
+}

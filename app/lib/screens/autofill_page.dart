@@ -120,6 +120,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
                 onChanged: (v) {
                   setState(() => _vaultOn = v);
                   Autofill.setVaultOn(widget.vault.id, v);
+                  Autofill.syncHints(widget.vault.id);
                 },
               ),
             ),
@@ -148,6 +149,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
                   onChanged: (v) {
                     setState(() => _hints = v);
                     Autofill.keyboardHints = v;
+                    Autofill.syncHints(widget.vault.id);
                   },
                 ),
               ),

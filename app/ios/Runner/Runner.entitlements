@@ -9,6 +9,9 @@
 	<array>
 		<string>webcredentials:cozypi.com</string>
 	</array>
+	<!-- App Store Connect refuses an AutoFill extension whose app lacks this too (90729). -->
+	<key>com.apple.developer.authentication-services.autofill-credential-provider</key>
+	<true/>
 	<!-- Shared with the AutoFill extension (AutoFill/): the vault's files and the Face ID
 	     key. Cozy Safe Beta's own group is set by testflight.yml. -->
 	<key>com.apple.security.application-groups</key>

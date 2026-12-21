@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "തിരയുക";
+"Unlock with Face ID" = "Face ID ഉപയോഗിച്ച് തുറക്കുക";
+"Your passwords stay locked until Face ID." = "Face ID വരെ നിങ്ങളുടെ പാസ്‌വേഡുകൾ ലോക്ക് ചെയ്തിരിക്കും.";
+"Open Cozy Safe once, then try again." = "ഒരിക്കൽ Cozy Safe തുറക്കുക, പിന്നെ വീണ്ടും ശ്രമിക്കുക.";
+"Open your vault to fill a password." = "പാസ്‌വേഡ് പൂരിപ്പിക്കാൻ നിങ്ങളുടെ ലോക്കർ തുറക്കുക.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Cozy Safe-ൽ Face ID ഓണാക്കി അവിടെ ഒരിക്കൽ നിങ്ങളുടെ ലോക്കർ തുറക്കുക.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "ലോക്കർ തുറക്കാനായില്ല. Cozy Safe തുറന്ന് വീണ്ടും ശ്രമിക്കുക.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "ഈ ലോക്കറിന് പൂരിപ്പിക്കൽ ഓഫാണ് (Cozy Safe, ക്രമീകരണങ്ങൾ, പാസ്‌വേഡുകൾ പൂരിപ്പിക്കുക).";
+"For %@" = "%@-നായി";
+"Other passwords" = "മറ്റ് പാസ്‌വേഡുകൾ";
+"No passwords yet" = "ഇതുവരെ പാസ്‌വേഡുകളൊന്നുമില്ല";
+"No password saved for this site" = "ഈ സൈറ്റിനായി പാസ്‌വേഡ് സേവ് ചെയ്തിട്ടില്ല";

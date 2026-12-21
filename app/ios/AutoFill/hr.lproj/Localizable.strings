@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Pretraži";
+"Unlock with Face ID" = "Otključaj pomoću Face ID-ja";
+"Your passwords stay locked until Face ID." = "Vaše lozinke ostaju zaključane do Face ID-ja.";
+"Open Cozy Safe once, then try again." = "Jednom otvorite Cozy Safe, a zatim pokušajte ponovno.";
+"Open your vault to fill a password." = "Otvorite svoj trezor da biste ispunili lozinku.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Uključite Face ID u Cozy Safeu i ondje jednom otvorite svoj trezor.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Trezor se nije mogao otvoriti. Otvorite Cozy Safe i pokušajte ponovno.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Ispuna je isključena za ovaj trezor (Cozy Safe, Postavke, Ispuna lozinki).";
+"For %@" = "Za %@";
+"Other passwords" = "Ostale lozinke";
+"No passwords yet" = "Još nema lozinki";
+"No password saved for this site" = "Za ovu stranicu nije spremljena lozinka";

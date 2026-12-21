@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Zoeken";
+"Unlock with Face ID" = "Ontgrendel met Face ID";
+"Your passwords stay locked until Face ID." = "Je wachtwoorden blijven vergrendeld tot Face ID.";
+"Open Cozy Safe once, then try again." = "Open Cozy Safe één keer en probeer het opnieuw.";
+"Open your vault to fill a password." = "Open je kluis om een wachtwoord in te vullen.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Zet Face ID aan in Cozy Safe en open daar één keer je kluis.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Kan je kluis niet openen. Open Cozy Safe en probeer het opnieuw.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Invullen staat uit voor deze kluis (Cozy Safe, Instellingen, Wachtwoorden invullen).";
+"For %@" = "Voor %@";
+"Other passwords" = "Andere wachtwoorden";
+"No passwords yet" = "Nog geen wachtwoorden";
+"No password saved for this site" = "Geen wachtwoord bewaard voor deze site";

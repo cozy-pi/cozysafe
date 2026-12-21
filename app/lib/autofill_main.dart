@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
+import 'app_paths.dart';
 
 import 'appearance.dart';
 import 'autofill.dart';
@@ -28,7 +28,7 @@ import 'top_secret_mode.dart';
 Future<void> runAutofill() async {
   WidgetsFlutterBinding.ensureInitialized();
   await RustLib.init();
-  final support = await getApplicationSupportDirectory();
+  final support = (path: await AppPaths.support());
   final libraryDir = TopSecretMode.start(support.path);
   Prefs.dir = support.path;
   await loadSecretKey(libraryDir);

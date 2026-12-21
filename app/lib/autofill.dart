@@ -1,7 +1,10 @@
 import 'package:flutter/services.dart';
 
+import 'app_paths.dart';
+import 'item_kind.dart';
 import 'platform.dart';
 import 'prefs.dart';
+import 'src/rust/api/vault.dart' as rust;
 
 /// Filling logins into other apps and web sites (owner 2026-12-20, asked by many testers):
 /// an AutoFill credential provider on iOS and macOS, an Autofill service on Android. The
@@ -15,9 +18,9 @@ abstract final class Autofill {
   /// Also AutofillActivity's: `request`, `fill`, `cancel` (lib/autofill_main.dart).
   static const channel = MethodChannel('cozysafe/autofill');
 
-  /// The systems that let an app fill other apps' logins. Android for now; the iOS and
-  /// macOS credential provider extension needs an App Group shared with the app first.
-  static bool get supported => debugSupported ?? Device.android;
+  /// The systems that let an app fill other apps' logins: Android, and iOS once the vault
+  /// sits in the App Group shared with the AutoFill extension (app_paths.dart). Not macOS yet.
+  static bool get supported => debugSupported ?? (Device.android || (Device.iOS && AppPaths.groupId != null));
 
   /// Whether the device's settings have Cozy Safe as a password provider.
   static Future<bool> enabled() async {
@@ -51,6 +54,34 @@ abstract final class Autofill {
   static bool get keyboardHints => Prefs.read('autofill-hints') != '0';
   static set keyboardHints(bool on) => Prefs.write('autofill-hints', on ? '1' : '0');
 
+  /// iOS: hands the open vault's [keyboardHints] to the system, or clears them when they
+  /// or this vault's filling are off. Called whenever the vault's list is read
+  /// (vault_home.dart) and when either switch changes; sends only when something changed.
+  static Future<void> syncHints(String vaultId, [List<rust.ItemInfo>? items]) async {
+    if (android || !supported) return;
+    var rows = const <Map<String, String>>[];
+    if (keyboardHints && vaultOn(vaultId)) {
+      try {
+        items ??= await rust.listItems();
+      } on rust.VaultError {
+        return;
+      }
+      rows = hintRows(items);
+    }
+    final sig = Object.hashAll(rows.map((r) => Object.hash(r['id'], r['host'], r['user'])));
+    if (sig == _hintsSent) return;
+    try {
+      await channel.invokeMethod<void>('hints', rows);
+      _hintsSent = sig;
+    } on PlatformException {
+      // Not the password provider, or iOS refused: the next read tries again.
+    } on MissingPluginException {
+      // An older build.
+    }
+  }
+
+  static int? _hintsSent;
+
   /// Android: after a sign-in elsewhere, ask to save the login (on by default). The
   /// Autofill service reads this flag only; the vault is opened by AutofillActivity.
   static bool get offerSave => Prefs.read('autofill-save') != '0';
@@ -64,6 +95,15 @@ abstract final class Autofill {
   static bool? debugSupported;
   static bool? debugEnabled;
 }
+
+/// One keyboard suggestion per site of each login in the vault: its id, the site and the
+/// account name, never the password (the extension asks for Face ID before filling).
+List<Map<String, String>> hintRows(Iterable<rust.ItemInfo> items) => [
+  for (final i in items)
+    if (i.kind == ItemKind.login && i.deletedMs == null)
+      for (final h in i.hosts)
+        if (h.isNotEmpty) {'id': i.id, 'host': h, 'user': i.account},
+];
 
 /// The logins that belong to [host]: the same site, or one of its subdomains or parents
 /// (`accounts.google.com` and `google.com`), as a browser offers them.

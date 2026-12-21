@@ -430,7 +430,7 @@ Not covered by that switch: the copy of the words in iCloud Keychain / Google Bl
 Store (above, on by default for an everyday vault since 2026-11-05); it is the system's
 encrypted store, not a file.
 
-## Filling passwords into other apps (Android, 2026-12-20)
+## Filling passwords into other apps (Android 2026-12-20, iOS 2026-12-21)
 
 - The Autofill service never opens a vault: it finds the username and password fields and
   offers one line. The vault opens only in AutofillActivity, with the fingerprint, in its
@@ -448,6 +448,12 @@ encrypted store, not a file.
   Save is tapped, gone if it is not). Nothing is written before the fingerprint opens a
   vault, and the vault locks as soon as the login is written or the page is left. A form of
   Cozy Safe itself is never offered for saving.
+- iOS: the AutoFill extension opens the vault only with the Face ID key (read from the
+  keychain with Face ID asked by iOS) and decrypts only the picked login. For that, the vault
+  files live in the App Group container shared by the app and its extension, and the Face ID
+  key in the group's keychain access group; no other app can reach either. Keyboard
+  suggestions hand iOS each login's site and account name (never the password); they can be
+  turned off, and are cleared when a vault is left out of filling.
 
 ## Things from outside, and temporary files (2026-10-30)
 

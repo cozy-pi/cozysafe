@@ -7,7 +7,8 @@
  * Writes <out dir>/app.mobileprovision and <out dir>/autofill.mobileprovision.
  *
  * Registers each bundle id with the capabilities its entitlements use (the app: Associated
- * Domains and App Groups; the extension: App Groups and AutoFill Credential Provider),
+ * Domains, App Groups and AutoFill Credential Provider, which App Store Connect wants on
+ * the app as well; the extension: App Groups and AutoFill Credential Provider),
  * then finds or makes an App Store profile with the team's distribution certificates.
  *
  * One step the API cannot do: putting the App Group on a bundle id. That is done once by
@@ -117,7 +118,7 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/app.mobileprovision`, await profileFor({
   identifier: v.app,
   name: v.name,
-  capabilities: ['ASSOCIATED_DOMAINS', 'APP_GROUPS'],
+  capabilities: ['ASSOCIATED_DOMAINS', 'APP_GROUPS', 'AUTOFILL_CREDENTIAL_PROVIDER'],
   profileName: `${v.name} App Store (CI API)`,
 }));
 writeFileSync(`${outDir}/autofill.mobileprovision`, await profileFor({

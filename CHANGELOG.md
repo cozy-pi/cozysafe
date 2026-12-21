@@ -16,7 +16,10 @@ on both.
 - Android: fill passwords into other apps and browsers. Choose Cozy Safe as the Autofill
   service (Settings, Fill passwords); a login field then offers "Cozy Safe", which opens
   with your fingerprint and fills only the login you pick. Top Secret vaults fill too, and
-  each vault can be left out. iPhone, iPad and Mac come later.
+  each vault can be left out.
+- iPhone and iPad: fill passwords too. Choose Cozy Safe in Settings, General, AutoFill &
+  Passwords; a login field then offers your passwords behind Face ID, the site's first.
+  The keyboard can suggest the site's login (no password leaves the vault until Face ID).
 - Android: save logins from other apps and browsers. After you sign in somewhere, Android
   asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
   check the name and account before saving. If the vault already has that account for the

@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Keresés";
+"Unlock with Face ID" = "Feloldás Face ID-val";
+"Your passwords stay locked until Face ID." = "A jelszavai zárolva maradnak a Face ID-ig.";
+"Open Cozy Safe once, then try again." = "Nyissa meg egyszer a Cozy Safe-et, majd próbálja újra.";
+"Open your vault to fill a password." = "Nyissa fel a széfet egy jelszó kitöltéséhez.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Kapcsolja be a Face ID-t a Cozy Safe-ben, és ott nyissa fel egyszer a széfet.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Nem sikerült felnyitni a széfet. Nyissa meg a Cozy Safe-et, és próbálja újra.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "A kitöltés ki van kapcsolva ennél a széfnél (Cozy Safe, Beállítások, Jelszavak kitöltése).";
+"For %@" = "Ehhez: %@";
+"Other passwords" = "Egyéb jelszavak";
+"No passwords yet" = "Még nincsenek jelszavak";
+"No password saved for this site" = "Ehhez a webhelyhez nincs mentett jelszó";

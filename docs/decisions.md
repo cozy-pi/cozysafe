@@ -63,7 +63,7 @@ Not done, for the owner:
   that expires. Left as it is unless the owner reverses that.
 - **Changing the Recovery Key**: what happens to the copy on Google Drive and on other
   devices is not said on the page; to check in code before writing it.
-- **Bigger work**: AutoFill on iOS and macOS (Android done 2026-12-20), passkeys, a browser
+- **Bigger work**: AutoFill on macOS (Android done 2026-12-20, iOS 2026-12-21), passkeys, a browser
   extension on computers, version history in sync, document scanning (two sides as one
   item), emergency access for a relative (against "no recovery", needs a design).
 - Seen in the review but already there: the system's text size is followed (no
@@ -1252,8 +1252,25 @@ settings (owner 2026-12-20).
   Android drops a Dataset there, which Beta 1.1.10 did). The login is read with `entryJson`:
   raw content of a secure item is always refused (ADR 0009), which Beta 1.1.10 also tripped.
 - Passkeys are their own round.
-- iOS and macOS wait for an App Group made by hand in the Apple developer portal; the row in
-  Settings shows only on Android until then.
+- iOS (2026-12-21): a credential provider extension (`app/ios/AutoFill`, bundle id
+  `<app>.autofill`). An extension gets about 120 MB, too little for Flutter, so it is native
+  Swift over a second copy of the Rust library built for it alone (`build-rust.sh`, C
+  functions in `app/rust/src/ext_ffi.rs`). It opens the vault with the Face ID key only, as
+  the Android page does with the fingerprint, lists the site's logins first, and locks once
+  one is picked or the sheet goes away.
+- To be reachable from the extension, the vault moves into the App Group
+  `group.<bundle id>`: at start the app moves its support folder into `<group>/support`
+  once (`lib/app_paths.dart`, a marker file, each entry renamed, rolled back on failure),
+  and the Face ID key moves into the group's keychain access group. The old keychain item
+  is left where it was: a delete without an access group would delete in every group.
+- Keyboard suggestions (iOS, on by default, a switch): the site and account name of each
+  login go to `ASCredentialIdentityStore`; never a password. Picking one still asks Face ID
+  and fills that login. Turning the switch or the vault off clears them.
+- The App Group cannot be put on a bundle id through the App Store Connect API: it is done
+  once by hand in the developer portal; `tools/asc-ios-profiles.mjs` refuses a profile
+  without it and says what to do. App Store Connect wants the AutoFill capability on the
+  app as well as on the extension (error 90729).
+- macOS waits.
 
 ## Save to Photos (2026-12-20)
 

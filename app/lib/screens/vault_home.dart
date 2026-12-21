@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../autofill.dart';
 import '../biometric.dart';
 import '../lock_resume.dart';
 import '../l10n/app_localizations.dart';
@@ -583,6 +584,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         }
       });
       AutoSync.seen(items); // a change here: a sync follows shortly
+      Autofill.syncHints(_vault.id, items); // iOS keyboard suggestions
       _blurTip();
       _wordsTip();
     } on rust.VaultError catch (e) {

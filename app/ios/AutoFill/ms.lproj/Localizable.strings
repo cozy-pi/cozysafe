@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Cari";
+"Unlock with Face ID" = "Buka kunci dengan Face ID";
+"Your passwords stay locked until Face ID." = "Kata laluan anda kekal berkunci sehingga Face ID.";
+"Open Cozy Safe once, then try again." = "Buka Cozy Safe sekali, kemudian cuba lagi.";
+"Open your vault to fill a password." = "Buka peti besi anda untuk mengisi kata laluan.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Hidupkan Face ID dalam Cozy Safe dan buka peti besi anda di sana sekali.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Tidak dapat membuka peti besi anda. Buka Cozy Safe dan cuba lagi.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Pengisian dimatikan untuk peti besi ini (Cozy Safe, Tetapan, Isi kata laluan).";
+"For %@" = "Untuk %@";
+"Other passwords" = "Kata laluan lain";
+"No passwords yet" = "Belum ada kata laluan";
+"No password saved for this site" = "Tiada kata laluan disimpan untuk laman ini";

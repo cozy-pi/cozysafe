@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Haku";
+"Unlock with Face ID" = "Avaa Face ID:llä";
+"Your passwords stay locked until Face ID." = "Salasanasi pysyvät lukittuina Face ID:hen asti.";
+"Open Cozy Safe once, then try again." = "Avaa Cozy Safe kerran ja yritä sitten uudelleen.";
+"Open your vault to fill a password." = "Avaa holvisi täyttääksesi salasanan.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Ota Face ID käyttöön Cozy Safessa ja avaa holvisi siellä kerran.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Holvia ei voitu avata. Avaa Cozy Safe ja yritä uudelleen.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Täyttö on pois päältä tässä holvissa (Cozy Safe, Asetukset, Täytä salasanat).";
+"For %@" = "Sivustolle %@";
+"Other passwords" = "Muut salasanat";
+"No passwords yet" = "Ei vielä salasanoja";
+"No password saved for this site" = "Tälle sivustolle ei ole tallennettu salasanaa";

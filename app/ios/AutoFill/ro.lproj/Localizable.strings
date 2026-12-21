@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Căutare";
+"Unlock with Face ID" = "Deblocați cu Face ID";
+"Your passwords stay locked until Face ID." = "Parolele rămân blocate până la Face ID.";
+"Open Cozy Safe once, then try again." = "Deschideți Cozy Safe o dată, apoi încercați din nou.";
+"Open your vault to fill a password." = "Deblocați seiful pentru a completa o parolă.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Activați Face ID în Cozy Safe și deschideți seiful acolo o dată.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Seiful nu a putut fi deschis. Deschideți Cozy Safe și încercați din nou.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Completarea este dezactivată pentru acest seif (Cozy Safe, Setări, Completare parole).";
+"For %@" = "Pentru %@";
+"Other passwords" = "Alte parole";
+"No passwords yet" = "Încă nu există parole";
+"No password saved for this site" = "Nicio parolă salvată pentru acest site";

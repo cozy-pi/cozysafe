@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Αναζήτηση";
+"Unlock with Face ID" = "Ξεκλείδωμα με Face ID";
+"Your passwords stay locked until Face ID." = "Οι κωδικοί σας μένουν κλειδωμένοι μέχρι το Face ID.";
+"Open Cozy Safe once, then try again." = "Ανοίξτε μία φορά το Cozy Safe και δοκιμάστε ξανά.";
+"Open your vault to fill a password." = "Ξεκλειδώστε την κρύπτη σας για να συμπληρώσετε έναν κωδικό.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Ενεργοποιήστε το Face ID στο Cozy Safe και ανοίξτε την κρύπτη σας εκεί μία φορά.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Δεν ήταν δυνατό το άνοιγμα της κρύπτης. Ανοίξτε το Cozy Safe και δοκιμάστε ξανά.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Η συμπλήρωση είναι απενεργοποιημένη για αυτή την κρύπτη (Cozy Safe, Ρυθμίσεις, Συμπλήρωση κωδικών).";
+"For %@" = "Για %@";
+"Other passwords" = "Άλλοι κωδικοί";
+"No passwords yet" = "Δεν υπάρχουν ακόμα κωδικοί";
+"No password saved for this site" = "Δεν υπάρχει αποθηκευμένος κωδικός για αυτόν τον ιστότοπο";

@@ -35,6 +35,20 @@ void main() {
     expect(hostMatches('github.com', ['']), isFalse);
   });
 
+  test('keyboard suggestions: one per site of each live login, never a password', () {
+    final rows = hintRows([
+      _login('a', 'me@x.com', ['github.com', 'gist.github.com']),
+      _login('b', 'old', ['old.com'], deleted: 1),
+      _login('c', 'note', ['n.com'], kind: ItemKind.note),
+      _login('d', '', ['', 'site.com']),
+    ]);
+    expect(rows, [
+      {'id': 'a', 'host': 'github.com', 'user': 'me@x.com'},
+      {'id': 'a', 'host': 'gist.github.com', 'user': 'me@x.com'},
+      {'id': 'd', 'host': 'site.com', 'user': ''},
+    ]);
+  });
+
   group('saving a login from elsewhere', () {
     final logins = [
       _login('gone', 'kien@example.com', ['github.com'], deleted: 1),

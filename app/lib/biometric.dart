@@ -7,6 +7,7 @@ import 'widgets/ask.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
 
+import 'app_paths.dart';
 import 'error_log.dart';
 import 'l10n/app_localizations.dart';
 import 'lock_guard.dart';
@@ -40,12 +41,15 @@ class BiometricUnlock {
   /// For the mockup renders: act as a phone with this biometric (an iPhone: face).
   static BiometricKind? debugKind;
 
-  FlutterSecureStorage get _storage => FlutterSecureStorage(
-        iOptions: const IOSOptions(
+  /// [group]: the Keychain group shared with the AutoFill extension (iOS, the App
+  /// Group's id); null for the app's own group, where the key lived before 2026-12-21.
+  FlutterSecureStorage _store([String? group]) => FlutterSecureStorage(
+        iOptions: IOSOptions(
           accountName: 'cozysafe.biometric',
           accessibility: KeychainAccessibility.passcode,
-          accessControlFlags: [AccessControlFlag.biometryCurrentSet],
+          accessControlFlags: const [AccessControlFlag.biometryCurrentSet],
           synchronizable: false,
+          groupId: group,
         ),
         aOptions: AndroidOptions.biometric(
           storageNamespace: 'cozysafe_biometric',
@@ -78,6 +82,8 @@ class BiometricUnlock {
     }
   }
 
+  FlutterSecureStorage get _storage => _store(Device.iOS ? AppPaths.groupId : null);
+
   Future<void> save(Uint8List key) async {
     if (MacBioKey.supported) return MacBioKey.save(key);
     await _storage.write(key: _key, value: base64Encode(key));
@@ -87,7 +93,22 @@ class BiometricUnlock {
   /// Throws when the user cancels or the check fails.
   Future<Uint8List?> read() async {
     if (MacBioKey.supported) return MacBioKey.read(promptTitle);
-    final v = await PrivacyCover.whileAsking(() => _storage.read(key: _key));
+    var v = await PrivacyCover.whileAsking(() => _storage.read(key: _key));
+    // iOS: a key saved before the App Group is copied to the shared Keychain group on
+    // its next use (one Face ID, as before), so the AutoFill extension can read it too.
+    // The old item stays: a delete without a group would take the shared copy as well
+    // (Keychain searches every group), and [clear] removes both.
+    final group = Device.iOS ? AppPaths.groupId : null;
+    if (v == null && group != null) {
+      v = await PrivacyCover.whileAsking(() => _store().read(key: _key));
+      if (v != null) {
+        try {
+          await _storage.write(key: _key, value: v);
+        } catch (_) {
+          // Kept where it was: the app still opens with it, filling waits.
+        }
+      }
+    }
     return v == null ? null : base64Decode(v);
   }
 
@@ -111,10 +132,14 @@ class BiometricUnlock {
 
   Future<void> clear() async {
     if (MacBioKey.supported) return MacBioKey.clear();
-    try {
-      await _storage.delete(key: _key);
-    } catch (_) {
-      // Already gone or unreadable: either way nothing usable is left.
+    // On iOS a delete without a group takes the item from every group (the app's own
+    // and the shared one).
+    for (final s in {_storage, if (Device.iOS) _store()}) {
+      try {
+        await s.delete(key: _key);
+      } catch (_) {
+        // Already gone or unreadable: either way nothing usable is left.
+      }
     }
   }
 }

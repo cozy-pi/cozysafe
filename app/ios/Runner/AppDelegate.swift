@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Flutter
 import ImageIO
 import Photos
@@ -114,6 +115,15 @@ import Vision
       // and often holds the owner's name.
       let device = FlutterMethodChannel(name: "cozysafe/device", binaryMessenger: registrar.messenger())
       device.setMethodCallHandler { call, result in
+        // The App Group folder shared with the AutoFill extension (lib/app_paths.dart):
+        // "group." and this app's bundle id, so Cozy Safe Beta gets its own.
+        if call.method == "group" {
+          let group = "group." + (Bundle.main.bundleIdentifier ?? "")
+          guard let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
+            return result(nil)
+          }
+          return result(["id": group, "dir": dir.path])
+        }
         guard call.method == "model" else { return result(FlutterMethodNotImplemented) }
         if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
           return result(simulated)
@@ -195,6 +205,46 @@ import Vision
         case "delete": self.deleteOriginals(args?["ids"] as? [String] ?? [], photos: args?["photos"] as? Bool ?? true, result)
         case "release": self.releaseFiles(); result(nil)
         case "saveToPhotos": self.saveToPhotos(call.arguments as? [[String: Any]] ?? [], result)
+        default: result(FlutterMethodNotImplemented)
+        }
+      }
+      // Filling passwords into other apps (lib/autofill.dart): whether Cozy Safe is the
+      // password provider in iOS Settings, and that page. The extension (AutoFill/) does
+      // the filling; the app only reports and opens.
+      let autofill = FlutterMethodChannel(name: "cozysafe/autofill", binaryMessenger: registrar.messenger())
+      autofill.setMethodCallHandler { call, result in
+        switch call.method {
+        case "enabled":
+          ASCredentialIdentityStore.shared.getState { state in
+            DispatchQueue.main.async { result(state.isEnabled) }
+          }
+        case "openSettings":
+          if #available(iOS 17.0, *) {
+            ASSettingsHelper.openCredentialProviderAppSettings { _ in DispatchQueue.main.async { result(nil) } }
+          } else {
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            result(nil)
+          }
+        case "hints":
+          // The keyboard's suggestions: site and account name only, never a password. An
+          // empty list (or hints turned off) clears them.
+          let rows = (call.arguments as? [[String: String]]) ?? []
+          let ids = rows.compactMap { row -> ASPasswordCredentialIdentity? in
+            guard let host = row["host"], let id = row["id"], !host.isEmpty else { return nil }
+            return ASPasswordCredentialIdentity(
+              serviceIdentifier: ASCredentialServiceIdentifier(identifier: host, type: .domain),
+              user: row["user"] ?? "", recordIdentifier: id)
+          }
+          let store = ASCredentialIdentityStore.shared
+          store.getState { state in
+            guard state.isEnabled else { return DispatchQueue.main.async { result(nil) } }
+            let done: (Bool, Error?) -> Void = { _, _ in DispatchQueue.main.async { result(nil) } }
+            if ids.isEmpty {
+              store.removeAllCredentialIdentities(done)
+            } else {
+              store.replaceCredentialIdentities(with: ids, completion: done)
+            }
+          }
         default: result(FlutterMethodNotImplemented)
         }
       }

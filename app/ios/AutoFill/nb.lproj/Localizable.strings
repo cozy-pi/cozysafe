@@ -1,0 +1,13 @@
+/* The AutoFill extension's words (CredentialProviderViewController.swift). */
+"Search" = "Søk";
+"Unlock with Face ID" = "Lås opp med Face ID";
+"Your passwords stay locked until Face ID." = "Passordene dine forblir låst til Face ID.";
+"Open Cozy Safe once, then try again." = "Åpne Cozy Safe én gang, og prøv igjen.";
+"Open your vault to fill a password." = "Lås opp hvelvet ditt for å fylle ut et passord.";
+"Turn on Face ID in Cozy Safe and open your vault there once." = "Slå på Face ID i Cozy Safe, og åpne hvelvet ditt der én gang.";
+"Couldn't open your vault. Open Cozy Safe and try again." = "Kunne ikke åpne hvelvet ditt. Åpne Cozy Safe og prøv igjen.";
+"Filling is off for this vault (Cozy Safe, Settings, Fill passwords)." = "Utfylling er slått av for dette hvelvet (Cozy Safe, Innstillinger, Fyll ut passord).";
+"For %@" = "For %@";
+"Other passwords" = "Andre passord";
+"No passwords yet" = "Ingen passord ennå";
+"No password saved for this site" = "Ingen passord lagret for dette nettstedet";
