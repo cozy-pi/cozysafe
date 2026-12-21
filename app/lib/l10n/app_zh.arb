@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "两者都保留",
   "autofillSaveOffer": "提议保存新的登录信息",
   "autofillSaveOfferNote": "你在某处登录后，Android 会询问是否将登录信息保存到 Cozy Safe。只有在验证指纹后才会保存。",
-  "autofillSafeVault": "可以为每个保险箱单独关闭填充，包括绝密保险箱。"
+  "autofillSafeVault": "可以为每个保险箱单独关闭填充，包括绝密保险箱。",
+  "passkey": "通行密钥",
+  "passkeyMade": "创建于 {date}",
+  "passkeySaveTitle": "保存通行密钥",
+  "passkeySaveLockedTitle": "解锁以保存 {host} 的通行密钥",
+  "passkeySaveLockedBody": "保险箱打开之前不会创建任何密钥。",
+  "passkeySaveWhat": "下次登录 {host} 时，只需 Face ID 或指纹。密钥保存在你的保险箱中。",
+  "passkeySaveWhere": "保存位置",
+  "passkeySaveAttach": "与已有的密码放在一起",
+  "passkeySaveSeparate": "作为单独的登录信息",
+  "passkeySaveGo": "保存通行密钥",
+  "autofillPasskeyNote": "也支持通行密钥：网站提出创建时，选择 Cozy Safe，密钥就会保存在此保险箱中。需要 {system}。",
+  "passkeySignTitle": "解锁以使用通行密钥登录 {host}",
+  "passkeyNoneForSite": "此保险箱中没有 {host} 的通行密钥。"
 }

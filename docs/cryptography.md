@@ -68,6 +68,7 @@ flowchart TD
 | X-Wing (ML-KEM-768 + X25519, draft-connolly-cfrg-xwing-kem-11) | `ml-kem` 0.3.4, `x25519-dalek` 3.0.0, `sha3`, `shake` | 32-byte seed, SHA3-256 combiner | Sealing a message to a vault identity. |
 | X-Wing, ephemeral | `cs_identity::xwing` | Fresh key pair per session, the new device commits to a nonce first | Adding a new device over the Wi-Fi ([ADR 0010](adr/0010-post-quantum-device-add.md)). |
 | TLS 1.3 | `rustls` 0.23 with `ring` | Mozilla roots bundled | HTTPS to Google (content is already sealed). |
+| ECDSA P-256 with SHA-256 (ES256, COSE -7) | `ring` 0.17 | PKCS#8 key, ASN.1 DER signature | Passkeys kept in a login (section 8). |
 | OS CSPRNG | `OsRng` (via `getrandom`) | | Every key, salt, nonce and id. |
 
 ### Argon2id limits
@@ -403,6 +404,28 @@ same ones. Nothing new is stored.
 Source: `core/cs-identity/src/lib.rs` (`ED25519_LEN`, `ML_DSA_LEN`, `ML_DSA_SIG_LEN`,
 `PUBLIC_LEN`, `SIGNATURE_LEN`), `core/cs-identity/src/xwing.rs` (`PUBLIC_LEN`,
 `CIPHERTEXT_LEN`), `app/rust/src/api/vault.rs` (`prepare_vault`).
+
+## 8. Passkeys
+
+Cozy Safe is the authenticator for passkeys kept in a login (iOS 17+ through the AutoFill
+extension, Android 14+ through Credential Manager). `app/rust/src/api/passkey.rs`:
+
+- **Key:** a fresh P-256 pair per passkey (`ring`, the OS random source). The private key
+  goes into the login's document as PKCS#8 DER (base64url) and is encrypted with it like
+  the password; it is never sent to Dart or Swift, which ask Rust to make or sign.
+- **Credential id:** 16 random bytes. **AAGUID:** zero. **Attestation:** `none`.
+- **Flags:** user present, user verified (Face ID or the fingerprint opened the vault),
+  backup eligible and backed up (the vault syncs); attested data on registration only.
+- **Counter:** always 0, as for every synced passkey.
+- **Signature:** over authenticator data ‖ the client data hash the system (or the
+  browser) gives; on Android the client data of an app that is not a browser is made with
+  that app's own origin (`android:apk-key-hash:`), so another app's sign-in to a site is
+  refused by the site.
+- **Seen before the vault opens:** each passkey's site, account name, credential id and
+  user handle, in the item's sealed `summary` and in the system's list of suggestions
+  (iOS `ASCredentialIdentityStore`). Never the key.
+
+Not post-quantum: a site chooses the algorithm, and today's sites accept ES256.
 
 ## Post-quantum status
 

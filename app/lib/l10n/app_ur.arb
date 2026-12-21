@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "دونوں رکھیں",
   "autofillSaveOffer": "نئے لاگ اِن محفوظ کرنے کی پیشکش کریں",
   "autofillSaveOfferNote": "کہیں سائن ان کرنے کے بعد Android پوچھتا ہے کہ لاگ اِن Cozy Safe میں محفوظ کریں یا نہیں۔ یہ صرف آپ کے فنگر پرنٹ کے بعد محفوظ ہوتا ہے۔",
-  "autofillSafeVault": "بھرنا ہر تجوری کے لیے الگ سے بند کیا جا سکتا ہے، انتہائی خفیہ تجوریوں سمیت۔"
+  "autofillSafeVault": "بھرنا ہر تجوری کے لیے الگ سے بند کیا جا سکتا ہے، انتہائی خفیہ تجوریوں سمیت۔",
+  "passkey": "پاس کی",
+  "passkeyMade": "{date} کو بنائی گئی",
+  "passkeySaveTitle": "پاس کی محفوظ کریں",
+  "passkeySaveLockedTitle": "{host} کے لیے پاس کی محفوظ کرنے کے لیے کھولیں",
+  "passkeySaveLockedBody": "تجوری کھلنے سے پہلے کوئی کی نہیں بنتی۔",
+  "passkeySaveWhat": "اگلی بار {host} پر سائن ان کرنے کے لیے صرف Face ID یا آپ کا فنگر پرنٹ کافی ہے۔ کی آپ کی تجوری میں ہی رہتی ہے۔",
+  "passkeySaveWhere": "کہاں محفوظ ہو",
+  "passkeySaveAttach": "پہلے سے موجود پاس ورڈ کے ساتھ",
+  "passkeySaveSeparate": "الگ لاگ اِن کے طور پر",
+  "passkeySaveGo": "پاس کی محفوظ کریں",
+  "autofillPasskeyNote": "پاس کیز بھی: جب کوئی سائٹ پاس کی بنانے کی پیشکش کرے تو Cozy Safe چنیں، یہ اس تجوری میں رکھی جائے گی۔ {system} درکار ہے۔",
+  "passkeySignTitle": "پاس کی سے {host} پر سائن ان کرنے کے لیے کھولیں",
+  "passkeyNoneForSite": "اس تجوری میں {host} کے لیے کوئی پاس کی نہیں۔"
 }

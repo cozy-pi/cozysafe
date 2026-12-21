@@ -454,6 +454,12 @@ encrypted store, not a file.
   key in the group's keychain access group; no other app can reach either. Keyboard
   suggestions hand iOS each login's site and account name (never the password); they can be
   turned off, and are cleared when a vault is left out of filling.
+- Passkeys: made only after Face ID or the fingerprint opens the vault; the private key is
+  made and kept by the Rust core in the login's encrypted document and never handed to the
+  app's other code. Signing in also needs the unlock every time. On Android, a request from
+  an app that is not a browser carries that app's own origin, so a look-alike app cannot
+  sign in to the real site with your passkey. The site, account name and passkey ids are
+  shown by the system before the vault opens (as for passwords' suggestions).
 
 ## Things from outside, and temporary files (2026-10-30)
 

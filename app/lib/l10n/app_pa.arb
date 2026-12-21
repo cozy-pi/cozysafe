@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "ਦੋਵੇਂ ਰੱਖੋ",
   "autofillSaveOffer": "ਨਵੇਂ ਲੌਗਇਨ ਸੇਵ ਕਰਨ ਲਈ ਪੁੱਛੋ",
   "autofillSaveOfferNote": "ਕਿਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਤੋਂ ਬਾਅਦ, Android ਪੁੱਛਦਾ ਹੈ ਕਿ ਕੀ ਲੌਗਇਨ Cozy Safe ਵਿੱਚ ਸੇਵ ਕਰਨਾ ਹੈ। ਇਹ ਤੁਹਾਡੀ ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਤੋਂ ਬਾਅਦ ਹੀ ਸੇਵ ਹੁੰਦਾ ਹੈ।",
-  "autofillSafeVault": "ਭਰਨਾ ਹਰ ਤਿਜੋਰੀ ਲਈ ਬੰਦ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਅਤਿ ਗੁਪਤ ਤਿਜੋਰੀਆਂ ਸਮੇਤ।"
+  "autofillSafeVault": "ਭਰਨਾ ਹਰ ਤਿਜੋਰੀ ਲਈ ਬੰਦ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ, ਅਤਿ ਗੁਪਤ ਤਿਜੋਰੀਆਂ ਸਮੇਤ।",
+  "passkey": "ਪਾਸਕੀ",
+  "passkeyMade": "{date} ਨੂੰ ਬਣਾਈ",
+  "passkeySaveTitle": "ਪਾਸਕੀ ਸੇਵ ਕਰੋ",
+  "passkeySaveLockedTitle": "{host} ਲਈ ਪਾਸਕੀ ਸੇਵ ਕਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
+  "passkeySaveLockedBody": "ਤਿਜੋਰੀ ਖੁੱਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਕੋਈ ਕੁੰਜੀ ਨਹੀਂ ਬਣਦੀ।",
+  "passkeySaveWhat": "ਅਗਲੀ ਵਾਰ {host} 'ਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਸਿਰਫ਼ Face ID ਜਾਂ ਤੁਹਾਡੀ ਉਂਗਲ ਦਾ ਨਿਸ਼ਾਨ ਕਾਫ਼ੀ ਹੈ। ਕੁੰਜੀ ਤੁਹਾਡੀ ਤਿਜੋਰੀ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀ ਹੈ।",
+  "passkeySaveWhere": "ਕਿੱਥੇ ਸੇਵ ਹੋਵੇ",
+  "passkeySaveAttach": "ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਪਾਸਵਰਡ ਨਾਲ",
+  "passkeySaveSeparate": "ਵੱਖਰੇ ਲੌਗਇਨ ਵਜੋਂ",
+  "passkeySaveGo": "ਪਾਸਕੀ ਸੇਵ ਕਰੋ",
+  "autofillPasskeyNote": "ਪਾਸਕੀਆਂ ਵੀ: ਜਦੋਂ ਕੋਈ ਸਾਈਟ ਪਾਸਕੀ ਬਣਾਉਣ ਲਈ ਕਹੇ, ਤਾਂ Cozy Safe ਚੁਣੋ, ਇਹ ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ ਰੱਖੀ ਜਾਵੇਗੀ। {system} ਲੋੜੀਂਦਾ ਹੈ।",
+  "passkeySignTitle": "ਪਾਸਕੀ ਨਾਲ {host} 'ਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
+  "passkeyNoneForSite": "ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ {host} ਲਈ ਕੋਈ ਪਾਸਕੀ ਨਹੀਂ ਹੈ।"
 }

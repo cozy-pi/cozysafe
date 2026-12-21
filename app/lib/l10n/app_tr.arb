@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "İkisini de tut",
   "autofillSaveOffer": "Yeni girişleri kaydetmeyi öner",
   "autofillSaveOfferNote": "Bir yerde oturum açtıktan sonra Android, girişin Cozy Safe'e kaydedilip kaydedilmeyeceğini sorar. Yalnızca parmak izinizden sonra kaydedilir.",
-  "autofillSafeVault": "Doldurma, Çok Gizli olanlar dahil her kasa için ayrı ayrı kapatılabilir."
+  "autofillSafeVault": "Doldurma, Çok Gizli olanlar dahil her kasa için ayrı ayrı kapatılabilir.",
+  "passkey": "Geçiş anahtarı",
+  "passkeyMade": "Oluşturulma: {date}",
+  "passkeySaveTitle": "Geçiş anahtarı kaydet",
+  "passkeySaveLockedTitle": "{host} için geçiş anahtarı kaydetmek üzere kilidi aç",
+  "passkeySaveLockedBody": "Kasa açılmadan hiçbir anahtar oluşturulmaz.",
+  "passkeySaveWhat": "{host} sitesine bir sonraki girişinizde Face ID veya parmak iziniz yeterli. Anahtar kasanızda kalır.",
+  "passkeySaveWhere": "Nereye kaydedilecek",
+  "passkeySaveAttach": "Mevcut parolanın yanına",
+  "passkeySaveSeparate": "Ayrı bir giriş olarak",
+  "passkeySaveGo": "Geçiş anahtarını kaydet",
+  "autofillPasskeyNote": "Geçiş anahtarları da: bir site oluşturmayı önerdiğinde Cozy Safe'i seçin, anahtar bu kasada saklanır. {system} gerekir.",
+  "passkeySignTitle": "{host} sitesine geçiş anahtarıyla girmek için kilidi aç",
+  "passkeyNoneForSite": "Bu kasada {host} için geçiş anahtarı yok."
 }

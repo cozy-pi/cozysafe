@@ -228,9 +228,11 @@ import Vision
         case "hints":
           // The keyboard's suggestions: site and account name only, never a password. An
           // empty list (or hints turned off) clears them.
+          // Passkeys too on iOS 17 and later (site, account name, credential id, user
+          // handle; never the key).
           let rows = (call.arguments as? [[String: String]]) ?? []
-          let ids = rows.compactMap { row -> ASPasswordCredentialIdentity? in
-            guard let host = row["host"], let id = row["id"], !host.isEmpty else { return nil }
+          let passwords = rows.compactMap { row -> ASPasswordCredentialIdentity? in
+            guard row["kind"] == nil, let host = row["host"], let id = row["id"], !host.isEmpty else { return nil }
             return ASPasswordCredentialIdentity(
               serviceIdentifier: ASCredentialServiceIdentifier(identifier: host, type: .domain),
               user: row["user"] ?? "", recordIdentifier: id)
@@ -239,10 +241,26 @@ import Vision
           store.getState { state in
             guard state.isEnabled else { return DispatchQueue.main.async { result(nil) } }
             let done: (Bool, Error?) -> Void = { _, _ in DispatchQueue.main.async { result(nil) } }
-            if ids.isEmpty {
+            if #available(iOS 17.0, *) {
+              let passkeys = rows.compactMap { row -> ASPasskeyCredentialIdentity? in
+                guard row["kind"] == "passkey", let rp = row["host"], let id = row["id"],
+                      let cred = AppDelegate.unBase64url(row["cred"] ?? ""),
+                      let handle = AppDelegate.unBase64url(row["handle"] ?? "")
+                else { return nil }
+                return ASPasskeyCredentialIdentity(
+                  relyingPartyIdentifier: rp, userName: row["user"] ?? "", credentialID: cred,
+                  userHandle: handle, recordIdentifier: id)
+              }
+              let all: [ASCredentialIdentity] = passwords + passkeys
+              if all.isEmpty {
+                store.removeAllCredentialIdentities(done)
+              } else {
+                store.replaceCredentialIdentities(all, completion: done)
+              }
+            } else if passwords.isEmpty {
               store.removeAllCredentialIdentities(done)
             } else {
-              store.replaceCredentialIdentities(with: ids, completion: done)
+              store.replaceCredentialIdentities(with: passwords, completion: done)
             }
           }
         default: result(FlutterMethodNotImplemented)
@@ -444,6 +462,13 @@ import Vision
   // anything in Photos is deleted; files are removed from where they were picked.
 
   private var pickResult: FlutterResult?
+  /// Base64url (no padding) to bytes: passkey ids from the vault (lib/autofill.dart).
+  static func unBase64url(_ s: String) -> Data? {
+    var b = s.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+    while b.count % 4 != 0 { b += "=" }
+    return Data(base64Encoded: b)
+  }
+
   private var originalsChannel: FlutterMethodChannel?
   /// Dart's number for the current pick: each copied file is sent back with it.
   private var pickSession = 0

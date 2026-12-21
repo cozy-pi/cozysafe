@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Сохранить оба",
   "autofillSaveOffer": "Предлагать сохранять новые логины",
   "autofillSaveOfferNote": "После входа где-либо Android спросит, сохранить ли логин в Cozy Safe. Он сохраняется только после отпечатка пальца.",
-  "autofillSafeVault": "Автозаполнение можно выключить для каждого сейфа, включая сверхсекретные."
+  "autofillSafeVault": "Автозаполнение можно выключить для каждого сейфа, включая сверхсекретные.",
+  "passkey": "Ключ доступа",
+  "passkeyMade": "Создан {date}",
+  "passkeySaveTitle": "Сохранить ключ доступа",
+  "passkeySaveLockedTitle": "Откройте, чтобы сохранить ключ доступа для {host}",
+  "passkeySaveLockedBody": "Пока сейф не открыт, ключ не создаётся.",
+  "passkeySaveWhat": "В следующий раз для входа на {host} хватит Face ID или отпечатка пальца. Ключ остаётся в вашем сейфе.",
+  "passkeySaveWhere": "Куда сохранить",
+  "passkeySaveAttach": "К уже имеющемуся паролю",
+  "passkeySaveSeparate": "Отдельным логином",
+  "passkeySaveGo": "Сохранить ключ доступа",
+  "autofillPasskeyNote": "И ключи доступа: когда сайт предложит создать ключ, выберите Cozy Safe, и он будет храниться в этом сейфе. Требуется {system}.",
+  "passkeySignTitle": "Откройте, чтобы войти на {host} с ключом доступа",
+  "passkeyNoneForSite": "В этом сейфе нет ключа доступа для {host}."
 }

@@ -8,6 +8,7 @@ import 'entries/entry.dart';
 import 'item_kind.dart';
 import 'l10n/app_localizations.dart';
 import 'language.dart';
+import 'passkey_flow.dart';
 import 'main.dart' show loadSecretKey;
 import 'platform.dart';
 import 'prefs.dart';
@@ -39,7 +40,18 @@ Future<void> runAutofill() async {
     r = await Autofill.channel.invokeMapMethod<String, Object?>('request') ?? const {};
   } catch (_) {}
   final host = (r['host'] as String?) ?? '';
-  final Widget home = r['mode'] == 'save'
+  // A request this device cannot answer (a passkey Android left out, an older Android).
+  if (r['mode'] == 'cancel') return Autofill.channel.invokeMethod<void>('cancel').catchError((_) {});
+  final Widget home = r['mode'] == 'passkey-create'
+      ? PasskeyMakeFlow(libraryDir: libraryDir, rp: host, user: (r['account'] as String?) ?? '', handle: (r['handle'] as String?) ?? '')
+      : r['mode'] == 'passkey-get'
+      ? PasskeySignFlow(
+          libraryDir: libraryDir,
+          rp: host,
+          hash: [...?(r['hash'] as List<Object?>?)?.whereType<int>()],
+          allowed: [...?(r['allowed'] as List<Object?>?)?.whereType<String>()],
+        )
+      : r['mode'] == 'save'
       ? AutofillSaveFlow(
           libraryDir: libraryDir,
           host: host,

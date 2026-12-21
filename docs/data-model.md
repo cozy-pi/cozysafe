@@ -202,7 +202,7 @@ renames, favours or deletes an item never drops what a newer one added (since 0.
 | `data_rev` | 32 hex | no | The revision whose content this record points to. Same content keeps the same `data_rev` (a rename does not copy the content). |
 | `data_hash` | 64 hex | no | SHA-256 of the encrypted `.data` file. Checked on every full read; absent in records from before sync until their first sync. |
 | `thumb_hash` | 64 hex | no | SHA-256 of the encrypted `.thumb` file. Checked like `data_hash`. |
-| `summary` | object `{account, hosts, of}` | no | Secure items only: the account (user name or email) and the web sites' host names, so lists and search need not open the content. Never a password. `of` is the `data_hash` of the content it was read from; rebuilt from the content when missing, unreadable or naming other content (after sync or a restored version), without a new revision. |
+| `summary` | object `{account, hosts, passkeys, of}` | no | Secure items only: the account (user name or email) and the web sites' host names, so lists and search need not open the content. Never a password. `passkeys` (logins only, always written, even empty): each passkey's `{rp, id, user, handle}` without its key, so the system can offer it before the vault opens; a login's summary without it was rewritten by an older app and is read again. `of` is the `data_hash` of the content it was read from; rebuilt from the content when missing, unreadable or naming other content (after sync or a restored version), without a new revision. |
 
 Format 1 also had `folder` (the folder an item was in). It is read into the tag list and
 never written. A format-1 item of kind `folder` becomes a `tag`.
@@ -225,13 +225,19 @@ never written. A format-1 item of kind `folder` becomes a `tag`.
 Secure item content is a JSON object with a version `v` (`entries::VERSION = 1`):
 
 ```text
-login  {"v":1, "username", "password", "urls":[…], "otp":{…}, "notes", "fields":[…]}
+login  {"v":1, "username", "password", "urls":[…], "otp":{…}, "notes", "fields":[…],
+        "passkeys":[{"id", "rp", "user", "handle", "key", "created"}]}
 otp    {"v":1, "issuer", "account", "secret", "algo", "digits", "period", "notes"}
 codes  {"v":1, "account", "codes":[{"code", "used"}], "notes"}
 ```
 
 The core only checks that it is an object with `v >= 1` and reads the `summary` from it.
 Unknown fields are kept.
+
+A login's `passkeys` (WebAuthn, from 1.1.12): `id` the credential id and `handle` the
+site's user handle (base64url, no padding), `rp` the site (`github.com`), `user` the account
+name the site gave, `created` milliseconds, and `key` the private key: P-256 (ES256) as
+PKCS#8 DER, base64url. Like the password, the key lives only in the encrypted content.
 
 Source: `core/cs-core/src/format.rs` (`ItemRecord`, `Summary`),
 `core/cs-core/src/items.rs` (`RECORD_FORMAT`, `mod kind`, `RecordExt::upgraded`,

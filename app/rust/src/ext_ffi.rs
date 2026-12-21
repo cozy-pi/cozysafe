@@ -11,7 +11,7 @@ use std::ffi::{c_char, CStr, CString};
 
 use zeroize::Zeroize;
 
-use crate::api::{run, vault};
+use crate::api::{passkey, run, vault};
 
 fn out(s: String) -> *mut c_char {
     CString::new(s)
@@ -77,8 +77,9 @@ pub unsafe extern "C" fn cs_ext_open(
     }
 }
 
-/// The open vault's logins from their summary (no password):
-/// `[{"id","name","account","hosts":[…]}]`, or null when no vault is open.
+/// The open vault's logins from their summary (no password, no key):
+/// `[{"id","name","account","hosts":[…],"passkeys":[{"rp","id","user","handle"}]}]`, or
+/// null when no vault is open.
 #[no_mangle]
 pub extern "C" fn cs_ext_logins() -> *mut c_char {
     let Ok(items) = vault::list_items() else {
@@ -89,12 +90,26 @@ pub extern "C" fn cs_ext_logins() -> *mut c_char {
         .filter(|i| i.kind == "login" && i.deleted_ms.is_none())
         .map(|i| {
             let hosts: Vec<String> = i.hosts.iter().map(|h| esc(h)).collect();
+            let keys: Vec<String> = i
+                .passkeys
+                .iter()
+                .map(|p| {
+                    format!(
+                        r#"{{"rp":{},"id":{},"user":{},"handle":{}}}"#,
+                        esc(&p.rp),
+                        esc(&p.id),
+                        esc(&p.user),
+                        esc(&p.handle)
+                    )
+                })
+                .collect();
             format!(
-                r#"{{"id":{},"name":{},"account":{},"hosts":[{}]}}"#,
+                r#"{{"id":{},"name":{},"account":{},"hosts":[{}],"passkeys":[{}]}}"#,
                 esc(&i.id),
                 esc(&i.name),
                 esc(&i.account),
-                hosts.join(",")
+                hosts.join(","),
+                keys.join(",")
             )
         })
         .collect();
@@ -112,6 +127,72 @@ pub unsafe extern "C" fn cs_ext_login(id: *const c_char) -> *mut c_char {
     };
     match vault::entry_json(id) {
         Ok(doc) => out(doc.json),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+/// Make a passkey for `rp` and keep it in the login `login_id` (null: a new login named
+/// `name`): `{"itemId","credentialId","attestationObject"}` (base64url), or null. The
+/// private key stays in the vault (api/passkey.rs).
+///
+/// # Safety
+/// Every pointer as in [`arg`]; `login_id` may be null.
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_passkey_create(
+    login_id: *const c_char,
+    name: *const c_char,
+    rp: *const c_char,
+    user: *const c_char,
+    handle: *const c_char,
+) -> *mut c_char {
+    let (Some(name), Some(rp), Some(user), Some(handle)) =
+        (arg(name), arg(rp), arg(user), arg(handle))
+    else {
+        return std::ptr::null_mut();
+    };
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_millis() as i64)
+        .unwrap_or(0);
+    match passkey::passkey_create(arg(login_id), name, rp, user, handle, now) {
+        Ok(c) => out(format!(
+            r#"{{"itemId":{},"credentialId":{},"attestationObject":{}}}"#,
+            esc(&c.item_id),
+            esc(&c.credential_id),
+            esc(&c.attestation_object)
+        )),
+        Err(_) => std::ptr::null_mut(),
+    }
+}
+
+/// Sign in to `rp` with passkey `credential_id` of login `item_id`, over the system's
+/// client data hash (`len` bytes): `{"authenticatorData","signature","userHandle"}`
+/// (base64url), or null.
+///
+/// # Safety
+/// Strings as in [`arg`]; `hash` points to `len` readable bytes.
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_passkey_assert(
+    item_id: *const c_char,
+    credential_id: *const c_char,
+    rp: *const c_char,
+    hash: *const u8,
+    len: usize,
+) -> *mut c_char {
+    let (Some(item), Some(cred), Some(rp)) = (arg(item_id), arg(credential_id), arg(rp)) else {
+        return std::ptr::null_mut();
+    };
+    if hash.is_null() {
+        return std::ptr::null_mut();
+    }
+    let hash = std::slice::from_raw_parts(hash, len).to_vec();
+    match passkey::passkey_assert(item, cred, rp, hash) {
+        Ok(a) => out(format!(
+            r#"{{"authenticatorData":{},"signature":{},"userHandle":{}}}"#,
+            esc(&a.authenticator_data),
+            esc(&a.signature),
+            esc(&a.user_handle)
+        )),
         Err(_) => std::ptr::null_mut(),
     }
 }

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Simpan kedua-duanya",
   "autofillSaveOffer": "Tawar untuk menyimpan log masuk baharu",
   "autofillSaveOfferNote": "Selepas anda log masuk di mana-mana, Android bertanya sama ada mahu menyimpan log masuk itu ke Cozy Safe. Ia hanya disimpan selepas cap jari anda.",
-  "autofillSafeVault": "Pengisian boleh dimatikan bagi setiap peti besi, termasuk yang Sangat Rahsia."
+  "autofillSafeVault": "Pengisian boleh dimatikan bagi setiap peti besi, termasuk yang Sangat Rahsia.",
+  "passkey": "Kunci laluan",
+  "passkeyMade": "Dibuat {date}",
+  "passkeySaveTitle": "Simpan kunci laluan",
+  "passkeySaveLockedTitle": "Buka kunci untuk menyimpan kunci laluan bagi {host}",
+  "passkeySaveLockedBody": "Tiada kunci dibuat sebelum peti besi dibuka.",
+  "passkeySaveWhat": "Lain kali anda log masuk ke {host}, Face ID atau cap jari anda sudah memadai. Kunci itu kekal dalam peti besi anda.",
+  "passkeySaveWhere": "Di mana disimpan",
+  "passkeySaveAttach": "Bersama kata laluan yang sedia ada",
+  "passkeySaveSeparate": "Sebagai log masuk tersendiri",
+  "passkeySaveGo": "Simpan kunci laluan",
+  "autofillPasskeyNote": "Kunci laluan juga: apabila laman menawarkan untuk membuatnya, pilih Cozy Safe dan ia disimpan dalam peti besi ini. Memerlukan {system}.",
+  "passkeySignTitle": "Buka kunci untuk log masuk ke {host} dengan kunci laluan",
+  "passkeyNoneForSite": "Tiada kunci laluan untuk {host} dalam peti besi ini."
 }

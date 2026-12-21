@@ -53,7 +53,7 @@ ItemInfo _info(String id, String kind, String name, Map<String, Object?> doc) {
     modifiedMs: PlatformInt64Util.from(1),
     account: account,
     // As the core's summary: each web site's host.
-    hosts: [for (final u in urls) Uri.parse(u.contains('://') ? u : 'https://$u').host],
+    hosts: [for (final u in urls) Uri.parse(u.contains('://') ? u : 'https://$u').host], passkeys: const [],
   );
 }
 

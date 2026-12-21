@@ -11,3 +11,13 @@
 "Other passwords" = "Další hesla";
 "No passwords yet" = "Zatím žádná hesla";
 "No password saved for this site" = "Pro tento web není uložené žádné heslo";
+"Passkeys" = "Přístupové klíče";
+"Passkey" = "Přístupový klíč";
+"No passkey saved for this site" = "Pro tento web není uložený žádný přístupový klíč";
+"Save a passkey" = "Uložit přístupový klíč";
+"Where it goes" = "Kam uložit";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Při příštím přihlášení k %@ stačí Face ID. Klíč zůstává ve vašem trezoru.";
+"Save passkey" = "Uložit přístupový klíč";
+"With the password you already have" = "K heslu, které už máte";
+"As a login of its own" = "Jako samostatné přihlášení";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Přístupový klíč se nepodařilo uložit. Otevřete Cozy Safe a zkuste to znovu.";

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Beide houden",
   "autofillSaveOffer": "Aanbieden om nieuwe inloggegevens op te slaan",
   "autofillSaveOfferNote": "Nadat je ergens inlogt, vraagt Android of je de inloggegevens in Cozy Safe wilt opslaan. Ze worden pas opgeslagen na je vingerafdruk.",
-  "autofillSafeVault": "Invullen kan per kluis worden uitgezet, ook bij Topgeheim-kluizen."
+  "autofillSafeVault": "Invullen kan per kluis worden uitgezet, ook bij Topgeheim-kluizen.",
+  "passkey": "Toegangssleutel",
+  "passkeyMade": "Gemaakt op {date}",
+  "passkeySaveTitle": "Toegangssleutel opslaan",
+  "passkeySaveLockedTitle": "Ontgrendel om een toegangssleutel voor {host} op te slaan",
+  "passkeySaveLockedBody": "Er wordt geen sleutel gemaakt voordat de kluis open is.",
+  "passkeySaveWhat": "De volgende keer dat je inlogt bij {host}, is Face ID of je vingerafdruk genoeg. De sleutel blijft in je kluis.",
+  "passkeySaveWhere": "Waar hij komt",
+  "passkeySaveAttach": "Bij het wachtwoord dat je al hebt",
+  "passkeySaveSeparate": "Als aparte inloggegevens",
+  "passkeySaveGo": "Toegangssleutel opslaan",
+  "autofillPasskeyNote": "Ook toegangssleutels: als een site aanbiedt er een te maken, kies dan Cozy Safe en hij wordt in deze kluis bewaard. Vereist {system}.",
+  "passkeySignTitle": "Ontgrendel om met een toegangssleutel in te loggen bij {host}",
+  "passkeyNoneForSite": "Geen toegangssleutel voor {host} in deze kluis."
 }

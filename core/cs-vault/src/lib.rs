@@ -22,7 +22,7 @@ pub use cs_core::vault::{
     bucket_of, KeyChange, Library, OpenVault, VaultDraft, VaultSlot, CONNECTION_LOG_LEN,
     TEST_VAULT_PASSWORD,
 };
-pub use cs_core::{db, history, items, pin, Error, Result};
+pub use cs_core::{db, history, items, json, pin, Error, Result};
 pub use items::ItemMeta;
 pub use join::LibraryJoin;
 pub use sync::VaultSync;

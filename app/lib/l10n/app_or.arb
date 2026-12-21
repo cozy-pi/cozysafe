@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "ଦୁଇଟିଯାକ ରଖନ୍ତୁ",
   "autofillSaveOffer": "ନୂଆ ଲଗଇନ୍ ସେଭ୍ କରିବାକୁ ପଚାରନ୍ତୁ",
   "autofillSaveOfferNote": "ଆପଣ କେଉଁଠି ସାଇନ୍ ଇନ୍ କଲା ପରେ, Android ପଚାରେ ଲଗଇନ୍ଟି Cozy Safe ରେ ସେଭ୍ କରିବେ କି ନାହିଁ। ଆପଣଙ୍କ ଆଙ୍ଗୁଠି ଛାପ ପରେ ହିଁ ଏହା ସେଭ୍ ହୁଏ।",
-  "autofillSafeVault": "ପ୍ରତ୍ୟେକ ସିନ୍ଦୁକ ପାଇଁ ପୂରଣ ବନ୍ଦ କରାଯାଇପାରିବ, ଅତି ଗୋପନୀୟ ସିନ୍ଦୁକ ସମେତ।"
+  "autofillSafeVault": "ପ୍ରତ୍ୟେକ ସିନ୍ଦୁକ ପାଇଁ ପୂରଣ ବନ୍ଦ କରାଯାଇପାରିବ, ଅତି ଗୋପନୀୟ ସିନ୍ଦୁକ ସମେତ।",
+  "passkey": "ପାସକି",
+  "passkeyMade": "{date} ରେ ତିଆରି",
+  "passkeySaveTitle": "ପାସକି ସେଭ୍ କରନ୍ତୁ",
+  "passkeySaveLockedTitle": "{host} ପାଇଁ ପାସକି ସେଭ୍ କରିବାକୁ ଅନଲକ୍ କରନ୍ତୁ",
+  "passkeySaveLockedBody": "ସିନ୍ଦୁକ ଖୋଲିବା ପୂର୍ବରୁ କୌଣସି କି ତିଆରି ହୁଏ ନାହିଁ।",
+  "passkeySaveWhat": "ପରବର୍ତ୍ତୀ ଥର {host} ରେ ସାଇନ୍ ଇନ୍ କରିବାକୁ କେବଳ Face ID ବା ଆପଣଙ୍କ ଆଙ୍ଗୁଠି ଛାପ ଯଥେଷ୍ଟ। କି ଆପଣଙ୍କ ସିନ୍ଦୁକରେ ହିଁ ରହେ।",
+  "passkeySaveWhere": "କେଉଁଠି ସେଭ୍ ହେବ",
+  "passkeySaveAttach": "ଆପଣଙ୍କ ପାଖରେ ଥିବା ପାସୱାର୍ଡ ସହିତ",
+  "passkeySaveSeparate": "ଅଲଗା ଲଗଇନ୍ ଭାବେ",
+  "passkeySaveGo": "ପାସକି ସେଭ୍ କରନ୍ତୁ",
+  "autofillPasskeyNote": "ପାସକି ମଧ୍ୟ: କୌଣସି ସାଇଟ୍ ପାସକି ତିଆରି କରିବାକୁ କହିଲେ Cozy Safe ବାଛନ୍ତୁ, ଏହା ଏହି ସିନ୍ଦୁକରେ ରହିବ। {system} ଆବଶ୍ୟକ।",
+  "passkeySignTitle": "ପାସକି ଦ୍ୱାରା {host} ରେ ସାଇନ୍ ଇନ୍ କରିବାକୁ ଅନଲକ୍ କରନ୍ତୁ",
+  "passkeyNoneForSite": "ଏହି ସିନ୍ଦୁକରେ {host} ପାଇଁ କୌଣସି ପାସକି ନାହିଁ।"
 }

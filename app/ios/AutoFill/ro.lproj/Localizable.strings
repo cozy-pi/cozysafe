@@ -11,3 +11,13 @@
 "Other passwords" = "Alte parole";
 "No passwords yet" = "Încă nu există parole";
 "No password saved for this site" = "Nicio parolă salvată pentru acest site";
+"Passkeys" = "Chei de acces";
+"Passkey" = "Cheie de acces";
+"No passkey saved for this site" = "Nicio cheie de acces salvată pentru acest site";
+"Save a passkey" = "Salvați o cheie de acces";
+"Where it goes" = "Unde se salvează";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Data viitoare când vă conectați la %@, ajunge Face ID. Cheia rămâne în seiful dvs.";
+"Save passkey" = "Salvați cheia de acces";
+"With the password you already have" = "Împreună cu parola pe care o aveți deja";
+"As a login of its own" = "Ca date de autentificare separate";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Cheia de acces nu a putut fi salvată. Deschideți Cozy Safe și încercați din nou.";

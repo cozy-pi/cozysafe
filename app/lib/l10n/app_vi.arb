@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Giữ cả hai",
   "autofillSaveOffer": "Hỏi lưu mật khẩu mới",
   "autofillSaveOfferNote": "Đăng nhập ở nơi khác xong, Android hỏi có lưu vào Cozy Safe không. Chỉ lưu sau khi bạn quét vân tay.",
-  "autofillSafeVault": "Có thể tắt tự điền riêng cho từng két, kể cả két Tuyệt mật."
+  "autofillSafeVault": "Có thể tắt tự điền riêng cho từng két, kể cả két Tuyệt mật.",
+  "passkey": "Passkey",
+  "passkeyMade": "Tạo {date}",
+  "passkeySaveTitle": "Lưu passkey",
+  "passkeySaveLockedTitle": "Mở khoá để lưu passkey cho {host}",
+  "passkeySaveLockedBody": "Chưa mở két thì chưa tạo khoá nào.",
+  "passkeySaveWhat": "Lần sau đăng nhập {host} chỉ cần Face ID hoặc vân tay. Khoá nằm trong két của bạn.",
+  "passkeySaveWhere": "Lưu ở đâu",
+  "passkeySaveAttach": "Cùng mật khẩu đã có",
+  "passkeySaveSeparate": "Thành một mục riêng",
+  "passkeySaveGo": "Lưu passkey",
+  "autofillPasskeyNote": "Cả passkey: khi trang web mời tạo passkey, chọn Cozy Safe là khoá được giữ trong két này. Cần {system}.",
+  "passkeySignTitle": "Mở khoá để đăng nhập {host} bằng passkey",
+  "passkeyNoneForSite": "Két này chưa có passkey nào cho {host}."
 }

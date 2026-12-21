@@ -11,3 +11,13 @@
 "Other passwords" = "Druga gesla";
 "No passwords yet" = "Še ni gesel";
 "No password saved for this site" = "Za to spletno mesto ni shranjenega gesla";
+"Passkeys" = "Ključi za dostop";
+"Passkey" = "Ključ za dostop";
+"No passkey saved for this site" = "Za to spletno mesto ni shranjenega ključa za dostop";
+"Save a passkey" = "Shrani ključ za dostop";
+"Where it goes" = "Kam ga shraniti";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Ko se naslednjič prijavite v %@, zadostuje Face ID. Ključ ostane v vašem trezorju.";
+"Save passkey" = "Shrani ključ za dostop";
+"With the password you already have" = "Skupaj z geslom, ki ga že imate";
+"As a login of its own" = "Kot samostojna prijava";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Ključa za dostop ni bilo mogoče shraniti. Odprite Cozy Safe in poskusite znova.";

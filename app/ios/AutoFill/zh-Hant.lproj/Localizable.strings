@@ -11,3 +11,13 @@
 "Other passwords" = "其他密碼";
 "No passwords yet" = "還沒有密碼";
 "No password saved for this site" = "這個網站沒有儲存的密碼";
+"Passkeys" = "通行密鑰";
+"Passkey" = "通行密鑰";
+"No passkey saved for this site" = "這個網站沒有儲存的通行密鑰";
+"Save a passkey" = "儲存通行密鑰";
+"Where it goes" = "儲存位置";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "下次登入 %@ 時，只需 Face ID。密鑰會保存在你的保險箱中。";
+"Save passkey" = "儲存通行密鑰";
+"With the password you already have" = "與現有的密碼放在一起";
+"As a login of its own" = "作為獨立的登入資訊";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "無法儲存通行密鑰。請打開 Cozy Safe 後再試一次。";

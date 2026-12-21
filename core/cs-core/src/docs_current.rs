@@ -137,6 +137,7 @@ fn every_item_record_field_is_in_the_data_model() {
         summary: Some(Summary {
             account: "a".into(),
             hosts: vec!["h".into()],
+            passkeys: Some(Vec::new()),
             of: "o".into(),
         }),
         legacy_folder_id: None,

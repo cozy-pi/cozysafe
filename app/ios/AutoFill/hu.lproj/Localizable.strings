@@ -11,3 +11,13 @@
 "Other passwords" = "Egyéb jelszavak";
 "No passwords yet" = "Még nincsenek jelszavak";
 "No password saved for this site" = "Ehhez a webhelyhez nincs mentett jelszó";
+"Passkeys" = "Jelkulcsok";
+"Passkey" = "Jelkulcs";
+"No passkey saved for this site" = "Ehhez a webhelyhez nincs mentett jelkulcs";
+"Save a passkey" = "Jelkulcs mentése";
+"Where it goes" = "Hová kerüljön";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Amikor legközelebb belép ide: %@, elég a Face ID. A kulcs a széfjében marad.";
+"Save passkey" = "Jelkulcs mentése";
+"With the password you already have" = "A meglévő jelszó mellé";
+"As a login of its own" = "Külön belépésként";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Nem sikerült menteni a jelkulcsot. Nyissa meg a Cozy Safe-et, és próbálja újra.";

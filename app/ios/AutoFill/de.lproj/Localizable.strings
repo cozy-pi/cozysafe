@@ -11,3 +11,13 @@
 "Other passwords" = "Weitere Passwörter";
 "No passwords yet" = "Noch keine Passwörter";
 "No password saved for this site" = "Kein Passwort für diese Website gespeichert";
+"Passkeys" = "Passkeys";
+"Passkey" = "Passkey";
+"No passkey saved for this site" = "Kein Passkey für diese Website gespeichert";
+"Save a passkey" = "Passkey speichern";
+"Where it goes" = "Speicherort";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Wenn Sie sich das nächste Mal bei %@ anmelden, genügt Face ID. Der Schlüssel bleibt in Ihrem Tresor.";
+"Save passkey" = "Passkey speichern";
+"With the password you already have" = "Beim vorhandenen Passwort";
+"As a login of its own" = "Als eigener Login";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Der Passkey konnte nicht gespeichert werden. Öffnen Sie Cozy Safe und versuchen Sie es erneut.";

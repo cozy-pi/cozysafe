@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "兩者都保留",
   "autofillSaveOffer": "提議儲存新的登入資訊",
   "autofillSaveOfferNote": "你在某處登入後，Android 會詢問是否將登入資訊儲存到 Cozy Safe。只有在驗證指紋後才會儲存。",
-  "autofillSafeVault": "可以為每個保險箱個別關閉填入，包括絕密保險箱。"
+  "autofillSafeVault": "可以為每個保險箱個別關閉填入，包括絕密保險箱。",
+  "passkey": "通行密鑰",
+  "passkeyMade": "建立於 {date}",
+  "passkeySaveTitle": "儲存通行密鑰",
+  "passkeySaveLockedTitle": "解鎖以儲存 {host} 的通行密鑰",
+  "passkeySaveLockedBody": "保險箱開啟之前不會建立任何密鑰。",
+  "passkeySaveWhat": "下次登入 {host} 時，只需 Face ID 或指紋。密鑰會保存在你的保險箱中。",
+  "passkeySaveWhere": "儲存位置",
+  "passkeySaveAttach": "與現有的密碼放在一起",
+  "passkeySaveSeparate": "作為獨立的登入資訊",
+  "passkeySaveGo": "儲存通行密鑰",
+  "autofillPasskeyNote": "也支援通行密鑰：網站提出建立時，選擇 Cozy Safe，密鑰就會保存在這個保險箱中。需要 {system}。",
+  "passkeySignTitle": "解鎖以使用通行密鑰登入 {host}",
+  "passkeyNoneForSite": "這個保險箱沒有 {host} 的通行密鑰。"
 }

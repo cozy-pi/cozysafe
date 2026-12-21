@@ -65,6 +65,8 @@ pub struct ItemMeta {
     /// empty for every other kind.
     pub account: String,
     pub hosts: Vec<String>,
+    /// A login's passkeys, without their keys; empty for every other kind.
+    pub passkeys: Vec<crate::format::PasskeyRef>,
 }
 
 /// The item kinds. Use these, never the string literals.
@@ -297,10 +299,10 @@ impl OpenVault {
             let Ok(mut record) = self.open_record(&id, &row.sealed_record) else {
                 continue;
             };
-            let current = record
-                .summary
-                .as_ref()
-                .is_some_and(|s| s.of == record.data_hash);
+            // A login's summary without `passkeys` was rewritten by an older app.
+            let current = record.summary.as_ref().is_some_and(|s| {
+                s.of == record.data_hash && (record.kind != kind::LOGIN || s.passkeys.is_some())
+            });
             if !kind::is_entry(&record.kind) || current {
                 continue;
             }
@@ -978,6 +980,7 @@ pub fn meta(id: String, r: ItemRecord) -> ItemMeta {
     ItemMeta {
         account: summary.account,
         hosts: summary.hosts,
+        passkeys: summary.passkeys.unwrap_or_default(),
         modified_ms: r.modified_ms.unwrap_or(r.created_ms),
         id,
         kind: r.kind,
@@ -1350,6 +1353,42 @@ mod tests {
             (back.name.as_str(), back.account.as_str()),
             ("GitHub 2FA", "kien@example.com")
         );
+        assert_eq!(v.restore_summaries().unwrap(), 0);
+    }
+
+    #[test]
+    fn a_logins_passkeys_are_in_its_summary_without_their_keys() {
+        let tmp = tempfile::tempdir().unwrap();
+        let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
+            .unwrap()
+            .create_vault("A", pw())
+            .unwrap();
+        let doc = br#"{"v":1,"username":"kien","passkeys":[{"id":"Y3JlZA","rp":"github.com","user":"kien","handle":"dXNlcg","key":"secret-key-bytes","created":1},{"id":"","rp":"x.com"}]}"#;
+        let it = v.add_entry(kind::LOGIN, "GitHub", doc, 1).unwrap();
+        let want = vec![crate::format::PasskeyRef {
+            rp: "github.com".into(),
+            id: "Y3JlZA".into(),
+            user: "kien".into(),
+            handle: "dXNlcg".into(),
+        }];
+        assert_eq!(it.passkeys, want);
+        let record = v.record(&it.id).unwrap().to_json();
+        assert!(!record.windows(16).any(|w| w == b"secret-key-bytes"));
+        // Always written for a login, empty or not.
+        let plain = v
+            .add_entry(kind::LOGIN, "Mail", br#"{"v":1,"username":"a"}"#, 1)
+            .unwrap();
+        let r = v.record(&plain.id).unwrap();
+        assert_eq!(r.summary.unwrap().passkeys, Some(Vec::new()));
+
+        // An older app rewrote the summary without `passkeys`: read again on unlock.
+        let mut r = v.record(&it.id).unwrap();
+        r.summary.as_mut().unwrap().passkeys = None;
+        v.write_record(&it.id, &r).unwrap();
+        assert_eq!(v.restore_summaries().unwrap(), 1);
+        let back = v.items().unwrap();
+        let back = back.iter().find(|i| i.id == it.id).unwrap();
+        assert_eq!(back.passkeys, want);
         assert_eq!(v.restore_summaries().unwrap(), 0);
     }
 

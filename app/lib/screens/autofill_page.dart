@@ -83,6 +83,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
             chevron: false,
           ),
         ]),
+        note(l.autofillPasskeyNote(android ? 'Android 14' : 'iOS 17'), key: const ValueKey('autofill-passkey-note')),
         if (!on) ...[
           const SizedBox(height: 16),
           FilledButton(

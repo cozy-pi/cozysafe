@@ -11,3 +11,13 @@
 "Other passwords" = "ಇತರ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು";
 "No passwords yet" = "ಇನ್ನೂ ಯಾವುದೇ ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ";
 "No password saved for this site" = "ಈ ಸೈಟ್‌ಗೆ ಯಾವುದೇ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿಸಿಲ್ಲ";
+"Passkeys" = "ಪಾಸ್‌ಕೀಗಳು";
+"Passkey" = "ಪಾಸ್‌ಕೀ";
+"No passkey saved for this site" = "ಈ ಸೈಟ್‌ಗೆ ಯಾವುದೇ ಪಾಸ್‌ಕೀ ಉಳಿಸಿಲ್ಲ";
+"Save a passkey" = "ಪಾಸ್‌ಕೀ ಉಳಿಸಿ";
+"Where it goes" = "ಎಲ್ಲಿ ಉಳಿಸಬೇಕು";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "ಮುಂದಿನ ಬಾರಿ %@ ಗೆ ಸೈನ್ ಇನ್ ಮಾಡುವಾಗ Face ID ಸಾಕು. ಕೀ ನಿಮ್ಮ ತಿಜೋರಿಯಲ್ಲೇ ಇರುತ್ತದೆ.";
+"Save passkey" = "ಪಾಸ್‌ಕೀ ಉಳಿಸಿ";
+"With the password you already have" = "ಈಗಾಗಲೇ ಇರುವ ಪಾಸ್‌ವರ್ಡ್ ಜೊತೆಗೆ";
+"As a login of its own" = "ಪ್ರತ್ಯೇಕ ಲಾಗಿನ್ ಆಗಿ";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "ಪಾಸ್‌ಕೀ ಉಳಿಸಲಾಗಲಿಲ್ಲ. Cozy Safe ತೆರೆದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.";

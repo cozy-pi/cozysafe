@@ -11,3 +11,13 @@
 "Other passwords" = "മറ്റ് പാസ്‌വേഡുകൾ";
 "No passwords yet" = "ഇതുവരെ പാസ്‌വേഡുകളൊന്നുമില്ല";
 "No password saved for this site" = "ഈ സൈറ്റിനായി പാസ്‌വേഡ് സേവ് ചെയ്തിട്ടില്ല";
+"Passkeys" = "പാസ്‌കീകൾ";
+"Passkey" = "പാസ്‌കീ";
+"No passkey saved for this site" = "ഈ സൈറ്റിനായി പാസ്‌കീ സേവ് ചെയ്തിട്ടില്ല";
+"Save a passkey" = "പാസ്‌കീ സേവ് ചെയ്യുക";
+"Where it goes" = "എവിടെ സേവ് ചെയ്യണം";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "അടുത്ത തവണ %@-ൽ സൈൻ ഇൻ ചെയ്യാൻ Face ID മതി. കീ നിങ്ങളുടെ ലോക്കറിൽ തന്നെ ഇരിക്കും.";
+"Save passkey" = "പാസ്‌കീ സേവ് ചെയ്യുക";
+"With the password you already have" = "ഇപ്പോഴുള്ള പാസ്‌വേഡിനൊപ്പം";
+"As a login of its own" = "പ്രത്യേക ലോഗിനായി";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "പാസ്‌കീ സേവ് ചെയ്യാനായില്ല. Cozy Safe തുറന്ന് വീണ്ടും ശ്രമിക്കുക.";

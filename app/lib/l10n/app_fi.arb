@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Säilytä molemmat",
   "autofillSaveOffer": "Tarjoa uusien kirjautumistietojen tallennusta",
   "autofillSaveOfferNote": "Kun kirjaudut jonnekin, Android kysyy, tallennetaanko kirjautumistiedot Cozy Safeen. Ne tallennetaan vasta sormenjälkesi jälkeen.",
-  "autofillSafeVault": "Täytön voi poistaa käytöstä holvikohtaisesti, myös huippusalaisista holveista."
+  "autofillSafeVault": "Täytön voi poistaa käytöstä holvikohtaisesti, myös huippusalaisista holveista.",
+  "passkey": "Pääsyavain",
+  "passkeyMade": "Luotu {date}",
+  "passkeySaveTitle": "Tallenna pääsyavain",
+  "passkeySaveLockedTitle": "Avaa tallentaaksesi pääsyavaimen sivustolle {host}",
+  "passkeySaveLockedBody": "Avainta ei luoda ennen kuin holvi on auki.",
+  "passkeySaveWhat": "Kun seuraavan kerran kirjaudut sivustolle {host}, Face ID tai sormenjälki riittää. Avain pysyy holvissasi.",
+  "passkeySaveWhere": "Minne se tallennetaan",
+  "passkeySaveAttach": "Olemassa olevan salasanan yhteyteen",
+  "passkeySaveSeparate": "Omana kirjautumisenaan",
+  "passkeySaveGo": "Tallenna pääsyavain",
+  "autofillPasskeyNote": "Myös pääsyavaimet: kun sivusto tarjoaa luomaan sellaisen, valitse Cozy Safe, niin se säilytetään tässä holvissa. Vaatii {system}.",
+  "passkeySignTitle": "Avaa kirjautuaksesi sivustolle {host} pääsyavaimella",
+  "passkeyNoneForSite": "Tässä holvissa ei ole pääsyavainta sivustolle {host}."
 }

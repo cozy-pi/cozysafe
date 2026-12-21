@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Păstrați-le pe amândouă",
   "autofillSaveOffer": "Oferiți salvarea datelor de autentificare noi",
   "autofillSaveOfferNote": "După ce vă conectați undeva, Android întreabă dacă salvați datele de autentificare în Cozy Safe. Se salvează doar după amprenta dvs.",
-  "autofillSafeVault": "Completarea poate fi dezactivată pentru fiecare seif, inclusiv cele Strict secret."
+  "autofillSafeVault": "Completarea poate fi dezactivată pentru fiecare seif, inclusiv cele Strict secret.",
+  "passkey": "Cheie de acces",
+  "passkeyMade": "Creată la {date}",
+  "passkeySaveTitle": "Salvați o cheie de acces",
+  "passkeySaveLockedTitle": "Deblocați pentru a salva o cheie de acces pentru {host}",
+  "passkeySaveLockedBody": "Nicio cheie nu este creată înainte ca seiful să fie deschis.",
+  "passkeySaveWhat": "Data viitoare când vă conectați la {host}, ajung Face ID sau amprenta. Cheia rămâne în seiful dvs.",
+  "passkeySaveWhere": "Unde se salvează",
+  "passkeySaveAttach": "Împreună cu parola pe care o aveți deja",
+  "passkeySaveSeparate": "Ca date de autentificare separate",
+  "passkeySaveGo": "Salvați cheia de acces",
+  "autofillPasskeyNote": "Și chei de acces: când un site se oferă să creeze una, alegeți Cozy Safe și va fi păstrată în acest seif. Necesită {system}.",
+  "passkeySignTitle": "Deblocați pentru a vă conecta la {host} cu o cheie de acces",
+  "passkeyNoneForSite": "Nicio cheie de acces pentru {host} în acest seif."
 }

@@ -11,3 +11,13 @@
 "Other passwords" = "รหัสผ่านอื่นๆ";
 "No passwords yet" = "ยังไม่มีรหัสผ่าน";
 "No password saved for this site" = "ไม่มีรหัสผ่านที่บันทึกไว้สำหรับเว็บไซต์นี้";
+"Passkeys" = "พาสคีย์";
+"Passkey" = "พาสคีย์";
+"No passkey saved for this site" = "ไม่มีพาสคีย์ที่บันทึกไว้สำหรับเว็บไซต์นี้";
+"Save a passkey" = "บันทึกพาสคีย์";
+"Where it goes" = "บันทึกไว้ที่ไหน";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "ครั้งต่อไปที่คุณลงชื่อเข้าใช้ %@ แค่ใช้ Face ID ก็พอ คีย์จะอยู่ในตู้นิรภัยของคุณ";
+"Save passkey" = "บันทึกพาสคีย์";
+"With the password you already have" = "รวมกับรหัสผ่านที่มีอยู่แล้ว";
+"As a login of its own" = "เป็นข้อมูลเข้าสู่ระบบแยกต่างหาก";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "บันทึกพาสคีย์ไม่ได้ เปิด Cozy Safe แล้วลองอีกครั้ง";

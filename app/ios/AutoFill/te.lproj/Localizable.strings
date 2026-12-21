@@ -11,3 +11,13 @@
 "Other passwords" = "ఇతర పాస్‌వర్డ్‌లు";
 "No passwords yet" = "ఇంకా పాస్‌వర్డ్‌లు లేవు";
 "No password saved for this site" = "ఈ సైట్‌కు ఏ పాస్‌వర్డ్ సేవ్ కాలేదు";
+"Passkeys" = "పాస్‌కీలు";
+"Passkey" = "పాస్‌కీ";
+"No passkey saved for this site" = "ఈ సైట్‌కు ఏ పాస్‌కీ సేవ్ కాలేదు";
+"Save a passkey" = "పాస్‌కీని సేవ్ చేయండి";
+"Where it goes" = "ఎక్కడ సేవ్ చేయాలి";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "తదుపరిసారి %@లో సైన్ ఇన్ చేయడానికి Face ID చాలు. కీ మీ ఖజానాలోనే ఉంటుంది.";
+"Save passkey" = "పాస్‌కీని సేవ్ చేయండి";
+"With the password you already have" = "ఇప్పటికే ఉన్న పాస్‌వర్డ్‌తో పాటు";
+"As a login of its own" = "ప్రత్యేక లాగిన్‌గా";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "పాస్‌కీని సేవ్ చేయలేకపోయాం. Cozy Safe తెరిచి మళ్లీ ప్రయత్నించండి.";

@@ -68,7 +68,7 @@ abstract final class Autofill {
       }
       rows = hintRows(items);
     }
-    final sig = Object.hashAll(rows.map((r) => Object.hash(r['id'], r['host'], r['user'])));
+    final sig = Object.hashAll(rows.map((r) => Object.hash(r['id'], r['host'], r['user'], r['cred'])));
     if (sig == _hintsSent) return;
     try {
       await channel.invokeMethod<void>('hints', rows);
@@ -98,11 +98,16 @@ abstract final class Autofill {
 
 /// One keyboard suggestion per site of each login in the vault: its id, the site and the
 /// account name, never the password (the extension asks for Face ID before filling).
+/// iOS 17 and later also get each passkey (`kind: passkey`): its site, account name,
+/// credential id and user handle (base64url), never its key.
 List<Map<String, String>> hintRows(Iterable<rust.ItemInfo> items) => [
   for (final i in items)
-    if (i.kind == ItemKind.login && i.deletedMs == null)
+    if (i.kind == ItemKind.login && i.deletedMs == null) ...[
       for (final h in i.hosts)
         if (h.isNotEmpty) {'id': i.id, 'host': h, 'user': i.account},
+      for (final p in i.passkeys)
+        {'kind': 'passkey', 'id': i.id, 'host': p.rp, 'user': p.user, 'cred': p.id, 'handle': p.handle},
+    ],
 ];
 
 /// The logins that belong to [host]: the same site, or one of its subdomains or parents

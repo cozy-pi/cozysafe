@@ -13,6 +13,7 @@ void main() {
       // Android's Autofill page: Back answers "cancel" and locks, rather than leaving the
       // vault open in that process.
       'lib/autofill_main.dart': 2, // its fill page and its save page
+      'lib/passkey_flow.dart': 1, // making and signing in with a passkey (Android)
       // The countdown before deleting a vault: only Cancel stops it, on purpose.
       'lib/widgets/countdown.dart': 1,
       // The card while a slow call runs (deleting from Google Drive): it goes when done.

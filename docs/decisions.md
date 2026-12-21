@@ -1251,7 +1251,19 @@ settings (owner 2026-12-20).
   its own authentication (a whole-response authentication must answer with a FillResponse;
   Android drops a Dataset there, which Beta 1.1.10 did). The login is read with `entryJson`:
   raw content of a secure item is always refused (ADR 0009), which Beta 1.1.10 also tripped.
-- Passkeys are their own round.
+- Passkeys (owner 2026-12-21, "giữ chữ passkey"; the word stays English in Vietnamese):
+  kept in a login, beside its password, so one site is one item. A site asking to make one
+  opens the vault first, then offers the login with the same site and account (the
+  default) or a login of its own. The key is made, kept and used by Rust only
+  (cryptography.md, section 8); lists see the site, account name and ids through the
+  item's summary, which a login always carries even empty, so a summary an older app
+  rewrote is read again. iOS 17+: the AutoFill extension (native) makes and signs; the app
+  hands every passkey's identity to iOS with the passwords' (keyboard suggestions switch).
+  Android 14+: CozyCredentialService answers "Cozy Safe" without opening anything; making
+  goes through AutofillActivity; signing in is an authentication action: the fingerprint,
+  then every passkey for the site is signed at once and Android lists them, each line
+  handing back its own finished sign-in (PasskeyDoneActivity), so there is no second
+  unlock. No attestation, no counter, as other synced passkey providers.
 - iOS (2026-12-21): a credential provider extension (`app/ios/AutoFill`, bundle id
   `<app>.autofill`). An extension gets about 120 MB, too little for Flutter, so it is native
   Swift over a second copy of the Rust library built for it alone (`build-rust.sh`, C

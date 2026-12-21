@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Manter os dois",
   "autofillSaveOffer": "Oferecer para salvar novos logins",
   "autofillSaveOfferNote": "Depois que você entra em algum lugar, o Android pergunta se quer salvar o login no Cozy Safe. Ele só é salvo depois da sua digital.",
-  "autofillSafeVault": "O preenchimento pode ser desativado em cada cofre, inclusive nos Ultrassecretos."
+  "autofillSafeVault": "O preenchimento pode ser desativado em cada cofre, inclusive nos Ultrassecretos.",
+  "passkey": "Chave-senha",
+  "passkeyMade": "Criada em {date}",
+  "passkeySaveTitle": "Salvar uma chave-senha",
+  "passkeySaveLockedTitle": "Desbloqueie para salvar uma chave-senha para {host}",
+  "passkeySaveLockedBody": "Nenhuma chave é criada antes de o cofre ser aberto.",
+  "passkeySaveWhat": "Na próxima vez que você entrar em {host}, basta o Face ID ou sua digital. A chave fica no seu cofre.",
+  "passkeySaveWhere": "Onde salvar",
+  "passkeySaveAttach": "Junto com a senha que você já tem",
+  "passkeySaveSeparate": "Como um login separado",
+  "passkeySaveGo": "Salvar chave-senha",
+  "autofillPasskeyNote": "Chaves-senha também: quando um site oferecer criar uma, escolha o Cozy Safe e ela fica guardada neste cofre. Requer {system}.",
+  "passkeySignTitle": "Desbloqueie para entrar em {host} com uma chave-senha",
+  "passkeyNoneForSite": "Nenhuma chave-senha para {host} neste cofre."
 }

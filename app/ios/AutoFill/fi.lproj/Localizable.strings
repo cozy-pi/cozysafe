@@ -11,3 +11,13 @@
 "Other passwords" = "Muut salasanat";
 "No passwords yet" = "Ei vielä salasanoja";
 "No password saved for this site" = "Tälle sivustolle ei ole tallennettu salasanaa";
+"Passkeys" = "Pääsyavaimet";
+"Passkey" = "Pääsyavain";
+"No passkey saved for this site" = "Tälle sivustolle ei ole tallennettu pääsyavainta";
+"Save a passkey" = "Tallenna pääsyavain";
+"Where it goes" = "Minne se tallennetaan";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Kun seuraavan kerran kirjaudut sivustolle %@, Face ID riittää. Avain pysyy holvissasi.";
+"Save passkey" = "Tallenna pääsyavain";
+"With the password you already have" = "Olemassa olevan salasanan yhteyteen";
+"As a login of its own" = "Omana kirjautumisenaan";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Pääsyavaimen tallentaminen epäonnistui. Avaa Cozy Safe ja yritä uudelleen.";

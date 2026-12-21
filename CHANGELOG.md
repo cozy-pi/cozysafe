@@ -20,6 +20,10 @@ on both.
 - iPhone and iPad: fill passwords too. Choose Cozy Safe in Settings, General, AutoFill &
   Passwords; a login field then offers your passwords behind Face ID, the site's first.
   The keyboard can suggest the site's login (no password leaves the vault until Face ID).
+- Passkeys (iPhone and iPad with iOS 17, Android 14): when a site offers to make a
+  passkey, pick Cozy Safe and it is kept in your vault, with the password you already have
+  for that site or as a login of its own. Signing in then takes only Face ID or your
+  fingerprint. A login shows its passkeys; the key itself never leaves the vault.
 - Android: save logins from other apps and browsers. After you sign in somewhere, Android
   asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
   check the name and account before saving. If the vault already has that account for the

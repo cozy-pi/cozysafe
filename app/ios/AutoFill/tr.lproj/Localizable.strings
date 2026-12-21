@@ -11,3 +11,13 @@
 "Other passwords" = "Diğer parolalar";
 "No passwords yet" = "Henüz parola yok";
 "No password saved for this site" = "Bu site için kayıtlı parola yok";
+"Passkeys" = "Geçiş anahtarları";
+"Passkey" = "Geçiş anahtarı";
+"No passkey saved for this site" = "Bu site için kayıtlı geçiş anahtarı yok";
+"Save a passkey" = "Geçiş anahtarı kaydet";
+"Where it goes" = "Nereye kaydedilecek";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "%@ sitesine bir sonraki girişinizde Face ID yeterli. Anahtar kasanızda kalır.";
+"Save passkey" = "Geçiş anahtarını kaydet";
+"With the password you already have" = "Mevcut parolanın yanına";
+"As a login of its own" = "Ayrı bir giriş olarak";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Geçiş anahtarı kaydedilemedi. Cozy Safe'i açıp tekrar deneyin.";

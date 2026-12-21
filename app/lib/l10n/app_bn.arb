@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "দুটোই রাখুন",
   "autofillSaveOffer": "নতুন লগইন সেভ করার প্রস্তাব দিন",
   "autofillSaveOfferNote": "কোথাও সাইন ইন করার পর Android জিজ্ঞেস করে লগইনটি Cozy Safe-এ সেভ করবেন কিনা। আপনার আঙুলের ছাপের পরেই কেবল এটি সেভ হয়।",
-  "autofillSafeVault": "প্রতিটি ভল্টের জন্য পূরণ বন্ধ করা যায়, অতি গোপন ভল্টসহ।"
+  "autofillSafeVault": "প্রতিটি ভল্টের জন্য পূরণ বন্ধ করা যায়, অতি গোপন ভল্টসহ।",
+  "passkey": "পাসকি",
+  "passkeyMade": "তৈরি {date}",
+  "passkeySaveTitle": "পাসকি সেভ করুন",
+  "passkeySaveLockedTitle": "{host}-এর জন্য পাসকি সেভ করতে আনলক করুন",
+  "passkeySaveLockedBody": "ভল্ট খোলার আগে কোনো কী তৈরি হয় না।",
+  "passkeySaveWhat": "পরের বার {host}-এ সাইন ইন করতে শুধু Face ID বা আঙুলের ছাপই যথেষ্ট। কী আপনার ভল্টেই থাকে।",
+  "passkeySaveWhere": "কোথায় রাখা হবে",
+  "passkeySaveAttach": "আগের পাসওয়ার্ডের সঙ্গে",
+  "passkeySaveSeparate": "আলাদা লগইন হিসেবে",
+  "passkeySaveGo": "পাসকি সেভ করুন",
+  "autofillPasskeyNote": "পাসকিও: কোনো সাইট পাসকি তৈরি করতে বললে Cozy Safe বেছে নিন, এটি এই ভল্টে রাখা হবে। {system} প্রয়োজন।",
+  "passkeySignTitle": "পাসকি দিয়ে {host}-এ সাইন ইন করতে আনলক করুন",
+  "passkeyNoneForSite": "এই ভল্টে {host}-এর জন্য কোনো পাসকি নেই।"
 }

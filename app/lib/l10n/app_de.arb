@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Beide behalten",
   "autofillSaveOffer": "Speichern neuer Logins anbieten",
   "autofillSaveOfferNote": "Nachdem Sie sich irgendwo angemeldet haben, fragt Android, ob der Login in Cozy Safe gespeichert werden soll. Gespeichert wird erst nach Ihrem Fingerabdruck.",
-  "autofillSafeVault": "Ausfüllen lässt sich für jeden Tresor abschalten, auch für streng geheime."
+  "autofillSafeVault": "Ausfüllen lässt sich für jeden Tresor abschalten, auch für streng geheime.",
+  "passkey": "Passkey",
+  "passkeyMade": "Erstellt am {date}",
+  "passkeySaveTitle": "Passkey speichern",
+  "passkeySaveLockedTitle": "Entsperren, um einen Passkey für {host} zu speichern",
+  "passkeySaveLockedBody": "Vor dem Öffnen des Tresors wird kein Schlüssel erstellt.",
+  "passkeySaveWhat": "Wenn Sie sich das nächste Mal bei {host} anmelden, genügt Face ID oder Ihr Fingerabdruck. Der Schlüssel bleibt in Ihrem Tresor.",
+  "passkeySaveWhere": "Speicherort",
+  "passkeySaveAttach": "Beim vorhandenen Passwort",
+  "passkeySaveSeparate": "Als eigener Login",
+  "passkeySaveGo": "Passkey speichern",
+  "autofillPasskeyNote": "Auch Passkeys: Wenn eine Website anbietet, einen zu erstellen, wählen Sie Cozy Safe – er wird in diesem Tresor aufbewahrt. Erfordert {system}.",
+  "passkeySignTitle": "Entsperren, um sich mit einem Passkey bei {host} anzumelden",
+  "passkeyNoneForSite": "In diesem Tresor gibt es keinen Passkey für {host}."
 }

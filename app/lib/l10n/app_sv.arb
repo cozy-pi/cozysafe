@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Behåll båda",
   "autofillSaveOffer": "Erbjud att spara nya inloggningar",
   "autofillSaveOfferNote": "När du loggar in någonstans frågar Android om inloggningen ska sparas i Cozy Safe. Den sparas först efter ditt fingeravtryck.",
-  "autofillSafeVault": "Ifyllning kan stängas av för varje valv, även topphemliga."
+  "autofillSafeVault": "Ifyllning kan stängas av för varje valv, även topphemliga.",
+  "passkey": "Lösennyckel",
+  "passkeyMade": "Skapad {date}",
+  "passkeySaveTitle": "Spara en lösennyckel",
+  "passkeySaveLockedTitle": "Lås upp för att spara en lösennyckel för {host}",
+  "passkeySaveLockedBody": "Ingen nyckel skapas förrän valvet är öppet.",
+  "passkeySaveWhat": "Nästa gång du loggar in på {host} räcker Face ID eller ditt fingeravtryck. Nyckeln stannar i ditt valv.",
+  "passkeySaveWhere": "Var den sparas",
+  "passkeySaveAttach": "Med lösenordet du redan har",
+  "passkeySaveSeparate": "Som en egen inloggning",
+  "passkeySaveGo": "Spara lösennyckel",
+  "autofillPasskeyNote": "Även lösennycklar: när en webbplats erbjuder att skapa en väljer du Cozy Safe, så sparas den i det här valvet. Kräver {system}.",
+  "passkeySignTitle": "Lås upp för att logga in på {host} med en lösennyckel",
+  "passkeyNoneForSite": "Ingen lösennyckel för {host} i det här valvet."
 }

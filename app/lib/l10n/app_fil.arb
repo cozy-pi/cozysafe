@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Itago ang dalawa",
   "autofillSaveOffer": "Mag-alok na i-save ang mga bagong login",
   "autofillSaveOfferNote": "Pagkatapos mong mag-sign in kahit saan, tatanungin ka ng Android kung ise-save ang login sa Cozy Safe. Mase-save lang ito pagkatapos ng fingerprint mo.",
-  "autofillSafeVault": "Puwedeng i-off ang pag-fill sa bawat vault, kasama ang mga Top Secret."
+  "autofillSafeVault": "Puwedeng i-off ang pag-fill sa bawat vault, kasama ang mga Top Secret.",
+  "passkey": "Passkey",
+  "passkeyMade": "Ginawa noong {date}",
+  "passkeySaveTitle": "Mag-save ng passkey",
+  "passkeySaveLockedTitle": "I-unlock para i-save ang passkey para sa {host}",
+  "passkeySaveLockedBody": "Walang key na gagawin hangga't hindi bukas ang vault.",
+  "passkeySaveWhat": "Sa susunod na mag-sign in ka sa {host}, Face ID o fingerprint mo lang ang kailangan. Mananatili ang key sa vault mo.",
+  "passkeySaveWhere": "Saan ito ise-save",
+  "passkeySaveAttach": "Kasama ng password na mayroon ka na",
+  "passkeySaveSeparate": "Bilang hiwalay na login",
+  "passkeySaveGo": "I-save ang passkey",
+  "autofillPasskeyNote": "Pati mga passkey: kapag nag-alok ang isang site na gumawa nito, piliin ang Cozy Safe at itatago ito sa vault na ito. Kailangan ang {system}.",
+  "passkeySignTitle": "I-unlock para mag-sign in sa {host} gamit ang passkey",
+  "passkeyNoneForSite": "Walang passkey para sa {host} sa vault na ito."
 }

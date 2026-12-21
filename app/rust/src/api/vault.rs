@@ -1064,6 +1064,17 @@ pub struct ItemInfo {
     /// never a secret; empty for other kinds.
     pub account: String,
     pub hosts: Vec<String>,
+    /// A login's passkeys, without their keys (docs/data-model.md).
+    pub passkeys: Vec<PasskeyInfo>,
+}
+
+/// One passkey of a login as lists see it: the site, the credential id and user handle
+/// (base64url) and the account name. Never the key.
+pub struct PasskeyInfo {
+    pub rp: String,
+    pub id: String,
+    pub user: String,
+    pub handle: String,
 }
 
 impl From<ItemMeta> for ItemInfo {
@@ -1082,6 +1093,16 @@ impl From<ItemMeta> for ItemInfo {
             modified_ms: m.modified_ms,
             account: m.account,
             hosts: m.hosts,
+            passkeys: m
+                .passkeys
+                .into_iter()
+                .map(|p| PasskeyInfo {
+                    rp: p.rp,
+                    id: p.id,
+                    user: p.user,
+                    handle: p.handle,
+                })
+                .collect(),
         }
     }
 }

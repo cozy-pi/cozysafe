@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "दोन्ही ठेवा",
   "autofillSaveOffer": "नवीन लॉगिन सेव्ह करण्याचे सुचवा",
   "autofillSaveOfferNote": "तुम्ही कुठेतरी साइन इन केल्यावर Android विचारते की लॉगिन Cozy Safe मध्ये सेव्ह करायचे का. तुमच्या फिंगरप्रिंटनंतरच ते सेव्ह होते.",
-  "autofillSafeVault": "पासवर्ड भरणे प्रत्येक तिजोरीसाठी बंद करता येते, अतिगोपनीय तिजोऱ्यांसह."
+  "autofillSafeVault": "पासवर्ड भरणे प्रत्येक तिजोरीसाठी बंद करता येते, अतिगोपनीय तिजोऱ्यांसह.",
+  "passkey": "पासकी",
+  "passkeyMade": "{date} रोजी तयार केली",
+  "passkeySaveTitle": "पासकी सेव्ह करा",
+  "passkeySaveLockedTitle": "{host} साठी पासकी सेव्ह करण्यासाठी अनलॉक करा",
+  "passkeySaveLockedBody": "तिजोरी उघडेपर्यंत कोणतीही की तयार होत नाही.",
+  "passkeySaveWhat": "पुढच्या वेळी {host} वर साइन इन करताना फक्त Face ID किंवा तुमचा फिंगरप्रिंट पुरेसा आहे. की तुमच्या तिजोरीतच राहते.",
+  "passkeySaveWhere": "कुठे सेव्ह करायची",
+  "passkeySaveAttach": "आधीच असलेल्या पासवर्डसोबत",
+  "passkeySaveSeparate": "वेगळे लॉगिन म्हणून",
+  "passkeySaveGo": "पासकी सेव्ह करा",
+  "autofillPasskeyNote": "पासकीसुद्धा: एखादी साइट पासकी तयार करायला सांगेल तेव्हा Cozy Safe निवडा, ती या तिजोरीत ठेवली जाईल. {system} आवश्यक आहे.",
+  "passkeySignTitle": "पासकीने {host} वर साइन इन करण्यासाठी अनलॉक करा",
+  "passkeyNoneForSite": "या तिजोरीत {host} साठी कोणतीही पासकी नाही."
 }

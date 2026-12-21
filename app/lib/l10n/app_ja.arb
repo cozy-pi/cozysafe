@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "両方を残す",
   "autofillSaveOffer": "新しいログイン情報の保存を提案",
   "autofillSaveOfferNote": "どこかでログインすると、Android がログイン情報を Cozy Safe に保存するか確認します。保存は指紋認証のあとにだけ行われます。",
-  "autofillSafeVault": "自動入力は金庫ごとにオフにできます。極秘の金庫も同様です。"
+  "autofillSafeVault": "自動入力は金庫ごとにオフにできます。極秘の金庫も同様です。",
+  "passkey": "パスキー",
+  "passkeyMade": "{date} に作成",
+  "passkeySaveTitle": "パスキーを保存",
+  "passkeySaveLockedTitle": "ロックを解除して {host} のパスキーを保存",
+  "passkeySaveLockedBody": "金庫を開くまで、キーは作成されません。",
+  "passkeySaveWhat": "次回 {host} にサインインするときは、Face ID か指紋だけで済みます。キーはあなたの金庫に保管されます。",
+  "passkeySaveWhere": "保存先",
+  "passkeySaveAttach": "既存のパスワードと一緒に",
+  "passkeySaveSeparate": "別のログイン情報として",
+  "passkeySaveGo": "パスキーを保存",
+  "autofillPasskeyNote": "パスキーにも対応：サイトでパスキーの作成を求められたら Cozy Safe を選ぶと、この金庫に保管されます。{system} が必要です。",
+  "passkeySignTitle": "ロックを解除してパスキーで {host} にサインイン",
+  "passkeyNoneForSite": "この金庫には {host} のパスキーがありません。"
 }

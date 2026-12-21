@@ -17,7 +17,8 @@ import io.flutter.plugin.common.MethodChannel
 /// The page another app's login field opens (CozyAutofillService): lib/autofill_main.dart
 /// unlocks a vault with the fingerprint, lists its logins for the site and hands back the
 /// one picked; after Android's "Save to Cozy Safe?" it unlocks and saves the login that
-/// was just sent (MODE_SAVE). It runs in its own process (AndroidManifest.xml), so it never touches a
+/// was just sent (MODE_SAVE); from CozyCredentialService it makes a passkey or signs in
+/// with one (Passkeys.kt). It runs in its own process (AndroidManifest.xml), so it never touches a
 /// vault open in the app itself, and it closes as soon as it answers.
 @RequiresApi(26)
 class AutofillActivity : FlutterFragmentActivity() {
@@ -35,15 +36,27 @@ class AutofillActivity : FlutterFragmentActivity() {
         MethodChannel(messenger, "cozysafe/autofill").setMethodCallHandler { call, result ->
             when (call.method) {
                 "request" -> result.success(
-                    mapOf(
-                        "host" to (intent.getStringExtra(HOST) ?: ""),
-                        "mode" to (intent.getStringExtra(MODE) ?: "fill"),
-                        "web" to intent.getBooleanExtra(WEB, false),
-                        "account" to (intent.getStringExtra(ACCOUNT) ?: ""),
-                        "password" to (intent.getStringExtra(PASSWORD) ?: ""),
-                        "name" to intent.getStringExtra(NAME),
-                    ),
+                    when (intent.getStringExtra(MODE)) {
+                        MODE_PASSKEY_CREATE, MODE_PASSKEY_GET ->
+                            if (Build.VERSION.SDK_INT >= 34) Passkeys.request(this) else mapOf("mode" to "cancel")
+                        else -> mapOf(
+                            "host" to (intent.getStringExtra(HOST) ?: ""),
+                            "mode" to (intent.getStringExtra(MODE) ?: "fill"),
+                            "web" to intent.getBooleanExtra(WEB, false),
+                            "account" to (intent.getStringExtra(ACCOUNT) ?: ""),
+                            "password" to (intent.getStringExtra(PASSWORD) ?: ""),
+                            "name" to intent.getStringExtra(NAME),
+                        )
+                    },
                 )
+                "passkeyMade" -> {
+                    if (Build.VERSION.SDK_INT >= 34) Passkeys.made(this, call.arguments as? Map<*, *>) else finish()
+                    result.success(null)
+                }
+                "passkeysSigned" -> {
+                    if (Build.VERSION.SDK_INT >= 34) Passkeys.signed(this, call.arguments as? List<*>) else finish()
+                    result.success(null)
+                }
                 "saved" -> {
                     setResult(RESULT_OK)
                     finish()
@@ -90,6 +103,9 @@ class AutofillActivity : FlutterFragmentActivity() {
         const val PASSWORD_ID = "passwordId"
         const val MODE = "mode"
         const val MODE_SAVE = "save"
+        /// From CozyCredentialService (Android 14+): make a passkey, or sign in with one.
+        const val MODE_PASSKEY_CREATE = "passkey-create"
+        const val MODE_PASSKEY_GET = "passkey-get"
         const val WEB = "web"
         const val ACCOUNT = "account"
         const val PASSWORD = "password"

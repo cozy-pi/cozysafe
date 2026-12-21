@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Mindkettő megtartása",
   "autofillSaveOffer": "Új belépések mentésének felajánlása",
   "autofillSaveOfferNote": "Miután valahol bejelentkezik, az Android megkérdezi, mentse-e a belépést a Cozy Safe-be. Csak az ujjlenyomata után mentődik.",
-  "autofillSafeVault": "A kitöltés minden széfnél külön kikapcsolható, a Szigorúan titkos széfeknél is."
+  "autofillSafeVault": "A kitöltés minden széfnél külön kikapcsolható, a Szigorúan titkos széfeknél is.",
+  "passkey": "Jelkulcs",
+  "passkeyMade": "Létrehozva: {date}",
+  "passkeySaveTitle": "Jelkulcs mentése",
+  "passkeySaveLockedTitle": "Oldja fel a jelkulcs mentéséhez: {host}",
+  "passkeySaveLockedBody": "A széf megnyitása előtt nem jön létre kulcs.",
+  "passkeySaveWhat": "Amikor legközelebb belép ide: {host}, elég a Face ID vagy az ujjlenyomata. A kulcs a széfjében marad.",
+  "passkeySaveWhere": "Hová kerüljön",
+  "passkeySaveAttach": "A meglévő jelszó mellé",
+  "passkeySaveSeparate": "Külön belépésként",
+  "passkeySaveGo": "Jelkulcs mentése",
+  "autofillPasskeyNote": "Jelkulcsok is: ha egy webhely felajánlja egy létrehozását, válassza a Cozy Safe-et, és ebben a széfben marad. Szükséges: {system}.",
+  "passkeySignTitle": "Oldja fel a jelkulcsos belépéshez: {host}",
+  "passkeyNoneForSite": "Ebben a széfben nincs jelkulcs ehhez: {host}."
 }

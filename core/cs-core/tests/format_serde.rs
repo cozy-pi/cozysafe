@@ -3,7 +3,7 @@
 //! on every older form. The serde types are copied from cs-vault as they were.
 
 use cs_core::format::{
-    ItemRecord, KdfJson, LibraryHeader, PinFile, Summary, VaultHeader, VaultMeta,
+    ItemRecord, KdfJson, LibraryHeader, PasskeyRef, PinFile, Summary, VaultHeader, VaultMeta,
 };
 use serde::{Deserialize, Serialize};
 
@@ -84,8 +84,18 @@ struct SSummary {
     account: String,
     #[serde(default)]
     hosts: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    passkeys: Option<Vec<SPasskey>>,
     #[serde(default)]
     of: String,
+}
+
+#[derive(Clone, Serialize, Deserialize, PartialEq, Debug)]
+struct SPasskey {
+    rp: String,
+    id: String,
+    user: String,
+    handle: String,
 }
 
 #[derive(Clone, Serialize, Deserialize, PartialEq, Debug)]
@@ -209,6 +219,16 @@ fn record(s: &SItemRecord) -> ItemRecord {
         summary: s.summary.as_ref().map(|m| Summary {
             account: m.account.clone(),
             hosts: m.hosts.clone(),
+            passkeys: m.passkeys.as_ref().map(|l| {
+                l.iter()
+                    .map(|p| PasskeyRef {
+                        rp: p.rp.clone(),
+                        id: p.id.clone(),
+                        user: p.user.clone(),
+                        handle: p.handle.clone(),
+                    })
+                    .collect()
+            }),
             of: m.of.clone(),
         }),
         legacy_folder_id: s.legacy_folder_id.clone(),
@@ -447,6 +467,17 @@ fn item_record() {
             summary: r.coin().then(|| SSummary {
                 account: r.string(),
                 hosts: (0..r.next() % 3).map(|_| r.string()).collect(),
+                // Read back only with a site and an id: never empty here.
+                passkeys: r.coin().then(|| {
+                    (0..r.next() % 3)
+                        .map(|_| SPasskey {
+                            rp: format!("r{}", r.string()),
+                            id: format!("i{}", r.string()),
+                            user: r.string(),
+                            handle: r.string(),
+                        })
+                        .collect()
+                }),
                 of: r.string(),
             }),
             legacy_folder_id: None,

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "రెండూ ఉంచు",
   "autofillSaveOffer": "కొత్త లాగిన్‌లను సేవ్ చేయమని సూచించు",
   "autofillSaveOfferNote": "మీరు ఎక్కడైనా సైన్ ఇన్ చేసిన తర్వాత, లాగిన్‌ను Cozy Safeలో సేవ్ చేయాలా అని Android అడుగుతుంది. మీ వేలిముద్ర తర్వాతే అది సేవ్ అవుతుంది.",
-  "autofillSafeVault": "అతి రహస్య ఖజానాలతో సహా, ప్రతి ఖజానాకూ నింపడాన్ని ఆఫ్ చేయవచ్చు."
+  "autofillSafeVault": "అతి రహస్య ఖజానాలతో సహా, ప్రతి ఖజానాకూ నింపడాన్ని ఆఫ్ చేయవచ్చు.",
+  "passkey": "పాస్‌కీ",
+  "passkeyMade": "{date}న సృష్టించబడింది",
+  "passkeySaveTitle": "పాస్‌కీని సేవ్ చేయండి",
+  "passkeySaveLockedTitle": "{host} కోసం పాస్‌కీని సేవ్ చేయడానికి అన్‌లాక్ చేయండి",
+  "passkeySaveLockedBody": "ఖజానా తెరిచే వరకు ఏ కీ సృష్టించబడదు.",
+  "passkeySaveWhat": "తదుపరిసారి {host}లో సైన్ ఇన్ చేయడానికి Face ID లేదా మీ వేలిముద్ర చాలు. కీ మీ ఖజానాలోనే ఉంటుంది.",
+  "passkeySaveWhere": "ఎక్కడ సేవ్ చేయాలి",
+  "passkeySaveAttach": "ఇప్పటికే ఉన్న పాస్‌వర్డ్‌తో పాటు",
+  "passkeySaveSeparate": "ప్రత్యేక లాగిన్‌గా",
+  "passkeySaveGo": "పాస్‌కీని సేవ్ చేయండి",
+  "autofillPasskeyNote": "పాస్‌కీలు కూడా: ఏదైనా సైట్ పాస్‌కీ సృష్టిస్తానన్నప్పుడు Cozy Safeను ఎంచుకోండి, అది ఈ ఖజానాలో ఉంటుంది. {system} అవసరం.",
+  "passkeySignTitle": "పాస్‌కీతో {host}లో సైన్ ఇన్ చేయడానికి అన్‌లాక్ చేయండి",
+  "passkeyNoneForSite": "ఈ ఖజానాలో {host} కోసం ఏ పాస్‌కీ లేదు."
 }

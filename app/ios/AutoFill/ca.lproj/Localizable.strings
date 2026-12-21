@@ -11,3 +11,13 @@
 "Other passwords" = "Altres contrasenyes";
 "No passwords yet" = "Encara no hi ha contrasenyes";
 "No password saved for this site" = "No hi ha cap contrasenya desada per a aquest lloc";
+"Passkeys" = "Claus d'accés";
+"Passkey" = "Clau d'accés";
+"No passkey saved for this site" = "No hi ha cap clau d'accés desada per a aquest lloc";
+"Save a passkey" = "Desa una clau d'accés";
+"Where it goes" = "On es desa";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "La propera vegada que iniciïs sessió a %@, n'hi haurà prou amb Face ID. La clau es queda a la teva caixa forta.";
+"Save passkey" = "Desa la clau d'accés";
+"With the password you already have" = "Amb la contrasenya que ja tens";
+"As a login of its own" = "Com a inici de sessió a part";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "No s'ha pogut desar la clau d'accés. Obre Cozy Safe i torna-ho a provar.";

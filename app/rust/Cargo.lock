@@ -1112,6 +1112,7 @@ dependencies = [
  "cs-vault",
  "flutter_rust_bridge",
  "qrcode",
+ "ring",
  "rqrr",
  "zeroize",
 ]

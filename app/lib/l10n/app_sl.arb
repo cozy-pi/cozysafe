@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Obdrži obe",
   "autofillSaveOffer": "Ponudi shranjevanje novih prijav",
   "autofillSaveOfferNote": "Ko se nekje prijavite, Android vpraša, ali želite prijavo shraniti v Cozy Safe. Shrani se šele po vašem prstnem odtisu.",
-  "autofillSafeVault": "Izpolnjevanje lahko izklopite za vsak trezor posebej, tudi za tiste v načinu Strogo zaupno."
+  "autofillSafeVault": "Izpolnjevanje lahko izklopite za vsak trezor posebej, tudi za tiste v načinu Strogo zaupno.",
+  "passkey": "Ključ za dostop",
+  "passkeyMade": "Ustvarjeno {date}",
+  "passkeySaveTitle": "Shrani ključ za dostop",
+  "passkeySaveLockedTitle": "Odklenite, da shranite ključ za dostop za {host}",
+  "passkeySaveLockedBody": "Dokler trezor ni odprt, se ne ustvari noben ključ.",
+  "passkeySaveWhat": "Ko se naslednjič prijavite v {host}, zadostuje Face ID ali prstni odtis. Ključ ostane v vašem trezorju.",
+  "passkeySaveWhere": "Kam ga shraniti",
+  "passkeySaveAttach": "Skupaj z geslom, ki ga že imate",
+  "passkeySaveSeparate": "Kot samostojna prijava",
+  "passkeySaveGo": "Shrani ključ za dostop",
+  "autofillPasskeyNote": "Tudi ključi za dostop: ko spletno mesto ponudi ustvarjanje ključa, izberite Cozy Safe in shranjen bo v tem trezorju. Zahteva {system}.",
+  "passkeySignTitle": "Odklenite, da se s ključem za dostop prijavite v {host}",
+  "passkeyNoneForSite": "V tem trezorju ni ključa za dostop za {host}."
 }

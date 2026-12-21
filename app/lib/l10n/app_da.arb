@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Behold begge",
   "autofillSaveOffer": "Tilbyd at gemme nye logins",
   "autofillSaveOfferNote": "Når du logger ind et sted, spørger Android, om login skal gemmes i Cozy Safe. Det gemmes først efter dit fingeraftryk.",
-  "autofillSafeVault": "Udfyldning kan slås fra for hver boks, også tophemmelige."
+  "autofillSafeVault": "Udfyldning kan slås fra for hver boks, også tophemmelige.",
+  "passkey": "Adgangsnøgle",
+  "passkeyMade": "Oprettet {date}",
+  "passkeySaveTitle": "Gem en adgangsnøgle",
+  "passkeySaveLockedTitle": "Lås op for at gemme en adgangsnøgle til {host}",
+  "passkeySaveLockedBody": "Der oprettes ingen nøgle, før boksen er åben.",
+  "passkeySaveWhat": "Næste gang du logger ind på {host}, skal der kun Face ID eller dit fingeraftryk til. Nøglen bliver i din boks.",
+  "passkeySaveWhere": "Hvor den gemmes",
+  "passkeySaveAttach": "Sammen med den adgangskode, du allerede har",
+  "passkeySaveSeparate": "Som sit eget login",
+  "passkeySaveGo": "Gem adgangsnøgle",
+  "autofillPasskeyNote": "Også adgangsnøgler: Når et websted tilbyder at oprette en, så vælg Cozy Safe, og den gemmes i denne boks. Kræver {system}.",
+  "passkeySignTitle": "Lås op for at logge ind på {host} med en adgangsnøgle",
+  "passkeyNoneForSite": "Ingen adgangsnøgle til {host} i denne boks."
 }

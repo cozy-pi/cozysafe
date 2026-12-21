@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "둘 다 유지",
   "autofillSaveOffer": "새 로그인 정보 저장 제안",
   "autofillSaveOfferNote": "어딘가에 로그인하면 Android가 로그인 정보를 Cozy Safe에 저장할지 묻습니다. 지문을 확인한 후에만 저장됩니다.",
-  "autofillSafeVault": "자동 완성은 금고마다 끌 수 있으며, 극비 금고도 마찬가지입니다."
+  "autofillSafeVault": "자동 완성은 금고마다 끌 수 있으며, 극비 금고도 마찬가지입니다.",
+  "passkey": "패스키",
+  "passkeyMade": "{date}에 생성",
+  "passkeySaveTitle": "패스키 저장",
+  "passkeySaveLockedTitle": "{host}의 패스키를 저장하려면 잠금 해제",
+  "passkeySaveLockedBody": "금고를 열기 전에는 키를 만들지 않습니다.",
+  "passkeySaveWhat": "다음에 {host}에 로그인할 때는 Face ID나 지문만 있으면 됩니다. 키는 금고에 보관됩니다.",
+  "passkeySaveWhere": "저장 위치",
+  "passkeySaveAttach": "기존 비밀번호와 함께",
+  "passkeySaveSeparate": "별도의 로그인 정보로",
+  "passkeySaveGo": "패스키 저장",
+  "autofillPasskeyNote": "패스키도 지원: 사이트에서 패스키를 만들라고 하면 Cozy Safe를 선택하세요. 이 금고에 보관됩니다. {system} 필요.",
+  "passkeySignTitle": "패스키로 {host}에 로그인하려면 잠금 해제",
+  "passkeyNoneForSite": "이 금고에 {host}의 패스키가 없습니다."
 }

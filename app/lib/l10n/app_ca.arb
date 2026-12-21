@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Conserva'ls tots dos",
   "autofillSaveOffer": "Ofereix desar els inicis de sessió nous",
   "autofillSaveOfferNote": "Després d'iniciar sessió en algun lloc, Android pregunta si vols desar l'inici de sessió a Cozy Safe. Només es desa després de l'empremta.",
-  "autofillSafeVault": "L'emplenament es pot desactivar per a cada caixa forta, també les d'Alt secret."
+  "autofillSafeVault": "L'emplenament es pot desactivar per a cada caixa forta, també les d'Alt secret.",
+  "passkey": "Clau d'accés",
+  "passkeyMade": "Creada el {date}",
+  "passkeySaveTitle": "Desa una clau d'accés",
+  "passkeySaveLockedTitle": "Desbloqueja per desar una clau d'accés per a {host}",
+  "passkeySaveLockedBody": "No es crea cap clau fins que la caixa forta no és oberta.",
+  "passkeySaveWhat": "La propera vegada que iniciïs sessió a {host}, n'hi haurà prou amb Face ID o l'empremta. La clau es queda a la teva caixa forta.",
+  "passkeySaveWhere": "On es desa",
+  "passkeySaveAttach": "Amb la contrasenya que ja tens",
+  "passkeySaveSeparate": "Com a inici de sessió a part",
+  "passkeySaveGo": "Desa la clau d'accés",
+  "autofillPasskeyNote": "També claus d'accés: quan un lloc t'ofereixi crear-ne una, tria Cozy Safe i es guardarà en aquesta caixa forta. Cal {system}.",
+  "passkeySignTitle": "Desbloqueja per iniciar sessió a {host} amb una clau d'accés",
+  "passkeyNoneForSite": "Aquesta caixa forta no té cap clau d'accés per a {host}."
 }

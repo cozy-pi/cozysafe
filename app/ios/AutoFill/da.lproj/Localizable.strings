@@ -11,3 +11,13 @@
 "Other passwords" = "Andre adgangskoder";
 "No passwords yet" = "Ingen adgangskoder endnu";
 "No password saved for this site" = "Ingen adgangskode gemt for dette websted";
+"Passkeys" = "Adgangsnøgler";
+"Passkey" = "Adgangsnøgle";
+"No passkey saved for this site" = "Ingen adgangsnøgle gemt for dette websted";
+"Save a passkey" = "Gem en adgangsnøgle";
+"Where it goes" = "Hvor den gemmes";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Næste gang du logger ind på %@, skal der kun Face ID til. Nøglen bliver i din boks.";
+"Save passkey" = "Gem adgangsnøgle";
+"With the password you already have" = "Sammen med den adgangskode, du allerede har";
+"As a login of its own" = "Som sit eget login";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Adgangsnøglen kunne ikke gemmes. Åbn Cozy Safe, og prøv igen.";

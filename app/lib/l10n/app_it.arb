@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Tieni entrambi",
   "autofillSaveOffer": "Proponi di salvare i nuovi login",
   "autofillSaveOfferNote": "Dopo che accedi da qualche parte, Android chiede se salvare il login in Cozy Safe. Viene salvato solo dopo la tua impronta digitale.",
-  "autofillSafeVault": "L'inserimento si può disattivare per ogni cassaforte, anche quelle Top secret."
+  "autofillSafeVault": "L'inserimento si può disattivare per ogni cassaforte, anche quelle Top secret.",
+  "passkey": "Passkey",
+  "passkeyMade": "Creata il {date}",
+  "passkeySaveTitle": "Salva una passkey",
+  "passkeySaveLockedTitle": "Sblocca per salvare una passkey per {host}",
+  "passkeySaveLockedBody": "Nessuna chiave viene creata finché la cassaforte non è aperta.",
+  "passkeySaveWhat": "La prossima volta che accedi a {host}, basta Face ID o la tua impronta. La chiave resta nella tua cassaforte.",
+  "passkeySaveWhere": "Dove salvarla",
+  "passkeySaveAttach": "Insieme alla password che hai già",
+  "passkeySaveSeparate": "Come login a sé",
+  "passkeySaveGo": "Salva passkey",
+  "autofillPasskeyNote": "Anche le passkey: quando un sito propone di crearne una, scegli Cozy Safe e verrà conservata in questa cassaforte. Richiede {system}.",
+  "passkeySignTitle": "Sblocca per accedere a {host} con una passkey",
+  "passkeyNoneForSite": "Nessuna passkey per {host} in questa cassaforte."
 }

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Garder les deux",
   "autofillSaveOffer": "Proposer d'enregistrer les nouveaux identifiants",
   "autofillSaveOfferNote": "Après une connexion quelque part, Android demande s'il faut enregistrer l'identifiant dans Cozy Safe. Il n'est enregistré qu'après votre empreinte.",
-  "autofillSafeVault": "Le remplissage peut être désactivé pour chaque coffre, y compris les coffres Top secret."
+  "autofillSafeVault": "Le remplissage peut être désactivé pour chaque coffre, y compris les coffres Top secret.",
+  "passkey": "Clé d'accès",
+  "passkeyMade": "Créée le {date}",
+  "passkeySaveTitle": "Enregistrer une clé d'accès",
+  "passkeySaveLockedTitle": "Déverrouillez pour enregistrer une clé d'accès pour {host}",
+  "passkeySaveLockedBody": "Aucune clé n'est créée avant l'ouverture du coffre.",
+  "passkeySaveWhat": "La prochaine fois que vous vous connecterez à {host}, Face ID ou votre empreinte suffira. La clé reste dans votre coffre.",
+  "passkeySaveWhere": "Où l'enregistrer",
+  "passkeySaveAttach": "Avec le mot de passe existant",
+  "passkeySaveSeparate": "Comme identifiant distinct",
+  "passkeySaveGo": "Enregistrer la clé d'accès",
+  "autofillPasskeyNote": "Les clés d'accès aussi : quand un site propose d'en créer une, choisissez Cozy Safe et elle sera conservée dans ce coffre. Nécessite {system}.",
+  "passkeySignTitle": "Déverrouillez pour vous connecter à {host} avec une clé d'accès",
+  "passkeyNoneForSite": "Aucune clé d'accès pour {host} dans ce coffre."
 }

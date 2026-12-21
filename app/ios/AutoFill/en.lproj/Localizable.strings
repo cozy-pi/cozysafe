@@ -11,3 +11,13 @@
 "Other passwords" = "Other passwords";
 "No passwords yet" = "No passwords yet";
 "No password saved for this site" = "No password saved for this site";
+"Passkeys" = "Passkeys";
+"Passkey" = "Passkey";
+"No passkey saved for this site" = "No passkey saved for this site";
+"Save a passkey" = "Save a passkey";
+"Where it goes" = "Where it goes";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Next time you sign in to %@, Face ID is all it takes. The key stays in your vault.";
+"Save passkey" = "Save passkey";
+"With the password you already have" = "With the password you already have";
+"As a login of its own" = "As a login of its own";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Couldn't save the passkey. Open Cozy Safe and try again.";

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Behold begge",
   "autofillSaveOffer": "Tilby å lagre nye pålogginger",
   "autofillSaveOfferNote": "Når du har logget på et sted, spør Android om påloggingen skal lagres i Cozy Safe. Den lagres først etter fingeravtrykket ditt.",
-  "autofillSafeVault": "Utfylling kan slås av for hvert hvelv, også de topphemmelige."
+  "autofillSafeVault": "Utfylling kan slås av for hvert hvelv, også de topphemmelige.",
+  "passkey": "Passnøkkel",
+  "passkeyMade": "Opprettet {date}",
+  "passkeySaveTitle": "Lagre en passnøkkel",
+  "passkeySaveLockedTitle": "Lås opp for å lagre en passnøkkel for {host}",
+  "passkeySaveLockedBody": "Ingen nøkkel lages før hvelvet er åpnet.",
+  "passkeySaveWhat": "Neste gang du logger på {host}, er Face ID eller fingeravtrykket ditt alt som trengs. Nøkkelen blir i hvelvet ditt.",
+  "passkeySaveWhere": "Hvor den lagres",
+  "passkeySaveAttach": "Sammen med passordet du allerede har",
+  "passkeySaveSeparate": "Som egen pålogging",
+  "passkeySaveGo": "Lagre passnøkkel",
+  "autofillPasskeyNote": "Også passnøkler: Når et nettsted tilbyr å lage en, velger du Cozy Safe, så oppbevares den i dette hvelvet. Krever {system}.",
+  "passkeySignTitle": "Lås opp for å logge på {host} med en passnøkkel",
+  "passkeyNoneForSite": "Ingen passnøkkel for {host} i dette hvelvet."
 }

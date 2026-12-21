@@ -11,3 +11,13 @@
 "Other passwords" = "Άλλοι κωδικοί";
 "No passwords yet" = "Δεν υπάρχουν ακόμα κωδικοί";
 "No password saved for this site" = "Δεν υπάρχει αποθηκευμένος κωδικός για αυτόν τον ιστότοπο";
+"Passkeys" = "Κλειδιά πρόσβασης";
+"Passkey" = "Κλειδί πρόσβασης";
+"No passkey saved for this site" = "Δεν υπάρχει αποθηκευμένο κλειδί πρόσβασης για αυτόν τον ιστότοπο";
+"Save a passkey" = "Αποθήκευση κλειδιού πρόσβασης";
+"Where it goes" = "Πού αποθηκεύεται";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Την επόμενη φορά που θα συνδεθείτε στο %@, αρκεί το Face ID. Το κλειδί μένει στην κρύπτη σας.";
+"Save passkey" = "Αποθήκευση κλειδιού πρόσβασης";
+"With the password you already have" = "Μαζί με τον κωδικό που ήδη έχετε";
+"As a login of its own" = "Ως ξεχωριστή σύνδεση";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Δεν ήταν δυνατή η αποθήκευση του κλειδιού πρόσβασης. Ανοίξτε το Cozy Safe και δοκιμάστε ξανά.";

@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "שמירת שניהם",
   "autofillSaveOffer": "הצעה לשמור פרטי כניסה חדשים",
   "autofillSaveOfferNote": "אחרי שנכנסתם למקום כלשהו, Android שואלת אם לשמור את פרטי הכניסה ב-Cozy Safe. הם נשמרים רק אחרי טביעת האצבע שלכם.",
-  "autofillSafeVault": "אפשר לכבות את המילוי לכל כספת בנפרד, כולל כספות במצב סודי ביותר."
+  "autofillSafeVault": "אפשר לכבות את המילוי לכל כספת בנפרד, כולל כספות במצב סודי ביותר.",
+  "passkey": "מפתח גישה",
+  "passkeyMade": "נוצר ב-{date}",
+  "passkeySaveTitle": "שמירת מפתח גישה",
+  "passkeySaveLockedTitle": "פתחו כדי לשמור מפתח גישה ל-{host}",
+  "passkeySaveLockedBody": "שום מפתח לא נוצר לפני שהכספת נפתחת.",
+  "passkeySaveWhat": "בפעם הבאה שתיכנסו ל-{host}, מספיק Face ID או טביעת אצבע. המפתח נשאר בכספת שלכם.",
+  "passkeySaveWhere": "איפה לשמור",
+  "passkeySaveAttach": "יחד עם הסיסמה שכבר קיימת",
+  "passkeySaveSeparate": "כפרטי כניסה נפרדים",
+  "passkeySaveGo": "שמירת מפתח הגישה",
+  "autofillPasskeyNote": "גם מפתחות גישה: כשאתר מציע ליצור מפתח, בחרו ב-Cozy Safe והוא יישמר בכספת הזו. נדרש {system}.",
+  "passkeySignTitle": "פתחו כדי להיכנס ל-{host} עם מפתח גישה",
+  "passkeyNoneForSite": "אין בכספת הזו מפתח גישה ל-{host}."
 }

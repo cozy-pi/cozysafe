@@ -11,3 +11,13 @@
 "Other passwords" = "סיסמאות אחרות";
 "No passwords yet" = "עדיין אין סיסמאות";
 "No password saved for this site" = "לא נשמרה סיסמה לאתר הזה";
+"Passkeys" = "מפתחות גישה";
+"Passkey" = "מפתח גישה";
+"No passkey saved for this site" = "לא נשמר מפתח גישה לאתר הזה";
+"Save a passkey" = "שמירת מפתח גישה";
+"Where it goes" = "איפה לשמור";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "בפעם הבאה שתיכנסו ל-%@, מספיק Face ID. המפתח נשאר בכספת שלכם.";
+"Save passkey" = "שמירת מפתח הגישה";
+"With the password you already have" = "יחד עם הסיסמה שכבר קיימת";
+"As a login of its own" = "כפרטי כניסה נפרדים";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "לא ניתן היה לשמור את מפתח הגישה. פתחו את Cozy Safe ונסו שוב.";

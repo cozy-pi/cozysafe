@@ -56,6 +56,7 @@ import 'package:cozysafe/originals.dart';
 import 'package:cozysafe/screens/autofill_page.dart';
 import 'package:cozysafe/screens/autofill_picker.dart';
 import 'package:cozysafe/screens/autofill_save.dart';
+import 'package:cozysafe/screens/passkey_save.dart';
 import 'package:cozysafe/screens/settings.dart';
 import 'package:cozysafe/screens/tour.dart';
 import 'package:cozysafe/screens/trash.dart';
@@ -131,7 +132,7 @@ ItemInfo _item(String id, String kind, String name, int sizeBytes,
       isFavorite: fav,
       modifiedMs: _now - ago,
       account: account,
-      hosts: hosts,
+      hosts: hosts, passkeys: const [],
     );
 
 /// Secure items (ADR 0009): a few logins, one with its one-time code, a one-time code
@@ -174,7 +175,8 @@ const _totpKey = {'secret': 'JBSWY3DPEHPK3PXP', 'algo': 'SHA1', 'digits': 6, 'pe
 const _entryDocs = <String, Map<String, Object?>>{
   'pw1': {'v': 1, 'username': 'nguyenvana@gmail.com', 'password': 'k7Rq-2mXv!pL9wZe_4Hs', 'urls': ['https://accounts.google.com'], 'otp': _totpKey,
     'notes': 'Số điện thoại khôi phục: 0912 345 678'},
-  'pw2': {'v': 1, 'username': 'nguyenvana', 'password': 'Gh!8qPz2-vNw4Ls', 'urls': ['https://github.com/login']},
+  'pw2': {'v': 1, 'username': 'nguyenvana', 'password': 'Gh!8qPz2-vNw4Ls', 'urls': ['https://github.com/login'],
+      'passkeys': [{'id': 'pk1', 'rp': 'github.com', 'user': 'nguyenvana', 'created': 1797811200000}]},
   'pw3': {'v': 1, 'username': '0912 345 678', 'password': 'Vcb#2026-an', 'urls': ['https://vcbdigibank.vietcombank.com.vn']},
   'pw4': {'v': 1, 'password': 'hoaMai2024@', 'notes': 'Mạng 5G: TP-Link_5G_BaNgoai'},
   'pw5': {'v': 1, ..._totpKey, 'issuer': 'Facebook', 'account': 'nguyenvana@gmail.com'},
@@ -1649,7 +1651,7 @@ void main() {
       for (var i = 0; i < 12; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }
-    }, marks: [_toast]);
+    });
   }
   _screen('photo-menu', 'Thư viện · bấm giữ một ảnh', home, section: 'library', setup: () => Originals.debugSave = (n) async => n, act: (t) async {
     await t.longPress(find.byType(PrivateThumb).at(2));
@@ -2220,13 +2222,15 @@ void main() {
     await t.pumpAndSettle();
   });
   _screen('autofill-off', 'Cài đặt → Tự điền mật khẩu · iPhone, chưa bật', autofillPage, setup: autofill);
-  _screen('autofill-on', 'Cài đặt → Tự điền mật khẩu · iPhone, đã bật', autofillPage, setup: () => autofill(on: true));
+  _screen('autofill-on', 'Cài đặt → Tự điền mật khẩu · iPhone, đã bật', autofillPage, setup: () => autofill(on: true),
+      change: 'MỚI: một dòng nói Cozy Safe giữ được cả passkey (cần iOS 17)',
+      marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
   _screen('autofill-android-off', 'Cài đặt → Tự điền mật khẩu · Android, chưa bật', () => autofillPage(finger: true),
       setup: () => autofill(android: true));
   _screen('autofill-android-on', 'Cài đặt → Tự điền mật khẩu · Android, đã bật', () => autofillPage(finger: true),
       setup: () => autofill(on: true, android: true),
-      change: 'MỚI: công tắc Hỏi lưu mật khẩu mới (mặc định bật) + một dòng giải thích; két Tuyệt mật nay cũng tự điền và lưu được (dòng cuối "Điều giữ an toàn")',
-      marks: [() => find.byKey(const ValueKey('autofill-save-offer')), () => find.byKey(const ValueKey('autofill-safe-2'))]);
+      change: 'MỚI: dòng passkey (cần Android 14)',
+      marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
   Widget picker(String host, {bool locked = false, bool finger = false}) => AutofillPicker(
         host: host,
         vault: vault,
@@ -2260,19 +2264,39 @@ void main() {
       );
   _screen('autofill-save-ask', 'Chrome (Android) · đăng nhập xong: Android hỏi lưu vào Cozy Safe',
       () => const _FakeSite(host: 'github.com', android: true, save: true),
-      setup: () => autofill(on: true, android: true),
-      change: 'MỚI (minh hoạ, bảng này do Android vẽ): sau khi đăng nhập, Android hỏi Lưu vào Cozy Safe? · Lưu / Không');
+      setup: () => autofill(on: true, android: true));
   _screen('autofill-save-locked', 'Bấm Lưu: Cozy Safe mở ra, quét vân tay trước', () => saver(locked: true),
-      setup: () => autofill(on: true, android: true),
-      change: 'MỚI: chưa mở két thì không ghi gì; vân tay tự hỏi ngay, nút để hỏi lại');
+      setup: () => autofill(on: true, android: true));
   _screen('autofill-save', 'Đã mở khoá: xem lại rồi Lưu', () => saver(),
-      setup: () => autofill(on: true, android: true),
-      change: 'MỚI: lưu vào két nào; Tên (tự đặt theo trang) và Tài khoản sửa được; mật khẩu che, có nút xem; Lưu là xong, quay lại trang web',
-      marks: [() => find.byKey(const ValueKey('autofill-save-go'))]);
+      setup: () => autofill(on: true, android: true));
   _screen('autofill-save-update', 'Tài khoản này ở github.com đã có: cập nhật mật khẩu', () => saver(existing: _entries.firstWhere((e) => e.id.startsWith('pw2'))),
-      setup: () => autofill(on: true, android: true),
-      change: 'MỚI: không tạo trùng; mặc định Cập nhật mật khẩu (bản cũ vẫn ở Lịch sử), hoặc Giữ cả hai',
-      marks: [() => find.byKey(const ValueKey('autofill-save-exists'))]);
+      setup: () => autofill(on: true, android: true));
+  // Passkeys (owner 2026-12-21: "làm passkey luôn").
+  Widget passkeySaver({bool locked = false, String host = 'github.com', ItemInfo? existing}) => PasskeySave(
+        host: host,
+        account: 'nguyenvana',
+        vault: locked ? null : vault,
+        locked: locked,
+        bioKind: BiometricKind.face,
+        existing: existing,
+        onUnlock: () {},
+        onSave: ({required attach}) {},
+        onCancel: () {},
+      );
+  _screen('passkey-ask', 'Trang web mời tạo passkey (minh hoạ, bảng do iOS/Android vẽ) · chọn Cozy Safe',
+      () => const _FakeSite(host: 'github.com', android: false, save: true, passkey: true));
+  _screen('passkey-save-locked', 'Chọn Cozy Safe: mở khoá trước', () => passkeySaver(locked: true),
+      change: 'MỚI: chưa mở két thì chưa tạo khoá; Face ID tự hỏi ngay, nút để hỏi lại',
+      marks: [() => find.byKey(const ValueKey('passkey-save-unlock'))]);
+  _screen('passkey-save-attach', 'Đã có mật khẩu GitHub cùng tài khoản: gắn passkey vào đó', () => passkeySaver(existing: _entries.firstWhere((e) => e.id.startsWith('pw2'))),
+      change: 'MỚI: mặc định gắn passkey vào mục mật khẩu đã có (cùng trang, cùng tài khoản), hoặc lưu thành mục riêng',
+      marks: [() => find.byKey(const ValueKey('passkey-save-attach')), () => find.byKey(const ValueKey('passkey-save-go'))]);
+  _screen('passkey-save-new', 'Trang chưa có gì trong két (shopee.vn): tạo mục mới', () => passkeySaver(host: 'shopee.vn'),
+      change: 'MỚI: chưa có gì thì tạo một mục đăng nhập mới chỉ có passkey',
+      marks: [() => find.byKey(const ValueKey('passkey-save-what'))]);
+  _screen('password-passkey', 'Mật khẩu · mở GitHub: có passkey', () => EntryScreen(item: entry('pw2')),
+      change: 'MỚI: nhóm Passkey (trang + ngày tạo); khoá không bao giờ hiện hay chép được',
+      marks: [() => find.byKey(const ValueKey('entry-passkey-0'))]);
   _screen('settings-security', 'Cài đặt · Bảo mật (iPhone)', () => settings(vault),
       act: (t) async {
     await t.scrollUntilVisible(find.text('Tự khoá'), 200, scrollable: find.byType(Scrollable).first);
@@ -3210,9 +3234,11 @@ class _FakePdfPage extends StatelessWidget {
 /// A web page's login in another app (Safari or Chrome), to show where Cozy Safe appears:
 /// the system draws that part, so this is a sketch, not the app.
 class _FakeSite extends StatelessWidget {
-  const _FakeSite({required this.host, required this.android, this.save = false});
+  const _FakeSite({required this.host, required this.android, this.save = false, this.passkey = false});
   final String host;
   final bool android;
+  /// With [save]: the system's "make a passkey" sheet (iOS 17+, Android 14+).
+  final bool passkey;
   /// Signed in: Android's own "Save to Cozy Safe?" sheet instead of the keyboard.
   final bool save;
 
@@ -3292,17 +3318,22 @@ class _FakeSite extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: Text(vi ? 'Lưu mật khẩu vào Cozy Safe?' : 'Save password to Cozy Safe?',
+              child: Text(
+                  passkey
+                      ? (vi ? 'Tạo passkey cho $host?' : 'Create a passkey for $host?')
+                      : (vi ? 'Lưu mật khẩu vào Cozy Safe?' : 'Save password to Cozy Safe?'),
                   style: TextStyle(color: ink, fontSize: 20, fontWeight: FontWeight.w500)),
             ),
           ]),
           const SizedBox(height: 12),
-          Text('nguyenvana · $host', style: TextStyle(color: c.muted, fontSize: 14)),
+          Text(passkey ? (vi ? 'nguyenvana · lưu vào Cozy Safe' : 'nguyenvana · saved in Cozy Safe') : 'nguyenvana · $host',
+              style: TextStyle(color: c.muted, fontSize: 14)),
           const SizedBox(height: 20),
           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
             TextButton(style: TextButton.styleFrom(minimumSize: const Size(64, 40)), onPressed: () {}, child: Text(vi ? 'Không, cảm ơn' : 'No thanks')),
             const SizedBox(width: 8),
-            FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(88, 40)), onPressed: () {}, child: Text(vi ? 'Lưu' : 'Save')),
+            FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(88, 40)), onPressed: () {},
+                child: Text(passkey ? (vi ? 'Tiếp tục' : 'Continue') : (vi ? 'Lưu' : 'Save'))),
           ]),
         ]),
       ),

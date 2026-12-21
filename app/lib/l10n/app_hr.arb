@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Zadrži obje",
   "autofillSaveOffer": "Nudi spremanje novih prijava",
   "autofillSaveOfferNote": "Nakon što se negdje prijavite, Android pita želite li spremiti prijavu u Cozy Safe. Sprema se tek nakon otiska prsta.",
-  "autofillSafeVault": "Ispuna se može isključiti za svaki trezor, uključujući one Strogo povjerljivo."
+  "autofillSafeVault": "Ispuna se može isključiti za svaki trezor, uključujući one Strogo povjerljivo.",
+  "passkey": "Pristupni ključ",
+  "passkeyMade": "Izrađeno {date}",
+  "passkeySaveTitle": "Spremi pristupni ključ",
+  "passkeySaveLockedTitle": "Otključajte za spremanje pristupnog ključa za {host}",
+  "passkeySaveLockedBody": "Nijedan ključ ne nastaje dok trezor nije otvoren.",
+  "passkeySaveWhat": "Sljedeći put kad se prijavite na {host}, dovoljan je Face ID ili otisak prsta. Ključ ostaje u vašem trezoru.",
+  "passkeySaveWhere": "Gdje se sprema",
+  "passkeySaveAttach": "Uz lozinku koju već imate",
+  "passkeySaveSeparate": "Kao zasebna prijava",
+  "passkeySaveGo": "Spremi pristupni ključ",
+  "autofillPasskeyNote": "I pristupni ključevi: kad web-mjesto ponudi da ga izradi, odaberite Cozy Safe i ključ će se čuvati u ovom trezoru. Potreban je {system}.",
+  "passkeySignTitle": "Otključajte za prijavu na {host} pristupnim ključem",
+  "passkeyNoneForSite": "U ovom trezoru nema pristupnog ključa za {host}."
 }

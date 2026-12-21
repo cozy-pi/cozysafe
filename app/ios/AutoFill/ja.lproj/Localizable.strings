@@ -11,3 +11,13 @@
 "Other passwords" = "その他のパスワード";
 "No passwords yet" = "パスワードはまだありません";
 "No password saved for this site" = "このサイトのパスワードは保存されていません";
+"Passkeys" = "パスキー";
+"Passkey" = "パスキー";
+"No passkey saved for this site" = "このサイトのパスキーは保存されていません";
+"Save a passkey" = "パスキーを保存";
+"Where it goes" = "保存先";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "次回 %@ にサインインするときは、Face ID だけで済みます。キーはあなたの金庫に保管されます。";
+"Save passkey" = "パスキーを保存";
+"With the password you already have" = "既存のパスワードと一緒に";
+"As a login of its own" = "別のログイン情報として";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "パスキーを保存できませんでした。Cozy Safe を開いてもう一度お試しください。";

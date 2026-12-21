@@ -17,22 +17,54 @@ import UIKit
 class CredentialProviderViewController: ASCredentialProviderViewController,
     UITableViewDataSource, UITableViewDelegate, UISearchResultsUpdating
 {
+    private struct Passkey {
+        let rp: String
+        let id: String
+        let user: String
+        let handle: String
+    }
+
     private struct Login {
         let id: String
         let name: String
         let account: String
         let hosts: [String]
+        let passkeys: [Passkey]
     }
 
+    /// A row of the list: a login's password, or one of its passkeys.
+    private enum Row {
+        case password(Login)
+        case passkey(Login, Passkey)
+    }
+
+    /// What iOS asked for (iOS 17 and later for passkeys).
+    private enum Ask {
+        /// A password (or, from a passkey request, either).
+        case fill
+        /// Sign in with a passkey: the site and the hash of the page's client data.
+        case passkey(rp: String, hash: Data)
+        /// Make a passkey: the site, the account, its user handle and the client data hash.
+        case make(rp: String, user: String, handle: Data, hash: Data)
+    }
+
+    private var ask = Ask.fill
     private var host = ""
     /// The login picked from the keyboard's suggestions, if that is how this was opened.
     private var wanted: String?
+    /// The passkey picked from the system's sheet (its credential id, base64url).
+    private var wantedPasskey: String?
+    private var all: [Login] = []
     private var mine: [Login] = []
     private var others: [Login] = []
+    /// Make: the login with the same site and account, and whether to add the passkey to it.
+    private var existing: Login?
+    private var attach = true
     private var query = ""
     private var open = false
 
     private let table = UITableView(frame: .zero, style: .insetGrouped)
+    private var navItem: UINavigationItem?
     private let search = UISearchController(searchResultsController: nil)
     private let message = UILabel()
     private let retry = UIButton(type: .system)
@@ -60,6 +92,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         let nav = UINavigationBar()
         nav.translatesAutoresizingMaskIntoConstraints = false
         let item = UINavigationItem(title: "Cozy Safe")
+        navItem = item
         item.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .cancel, target: self, action: #selector(cancel))
         nav.items = [item]
         view.addSubview(nav)
@@ -148,6 +181,59 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         unlock()
     }
 
+    // MARK: Passkeys (iOS 17)
+
+    /// The system's passkey sheet, or a passkey suggested on the keyboard: never without Face ID.
+    @available(iOS 17.0, *)
+    override func provideCredentialWithoutUserInteraction(for credentialRequest: ASCredentialRequest) {
+        extensionContext.cancelRequest(withError: NSError(
+            domain: ASExtensionErrorDomain, code: ASExtensionError.userInteractionRequired.rawValue))
+    }
+
+    /// A password or a passkey picked from the system's sheet: Face ID, then that one.
+    @available(iOS 17.0, *)
+    override func prepareInterfaceToProvideCredential(for credentialRequest: ASCredentialRequest) {
+        if let request = credentialRequest as? ASPasskeyCredentialRequest,
+           let identity = request.credentialIdentity as? ASPasskeyCredentialIdentity
+        {
+            host = identity.relyingPartyIdentifier.lowercased()
+            ask = .passkey(rp: identity.relyingPartyIdentifier, hash: request.clientDataHash)
+            wanted = identity.recordIdentifier
+            wantedPasskey = Self.b64url(identity.credentialID)
+            return unlock()
+        }
+        if let identity = credentialRequest.credentialIdentity as? ASPasswordCredentialIdentity {
+            prepareInterfaceToProvideCredential(for: identity)
+        }
+    }
+
+    /// "Passkeys" in a sign-in page's sheet: the site's passkeys first, then its passwords.
+    @available(iOS 17.0, *)
+    override func prepareCredentialList(
+        for serviceIdentifiers: [ASCredentialServiceIdentifier],
+        requestParameters: ASPasskeyCredentialRequestParameters
+    ) {
+        host = requestParameters.relyingPartyIdentifier.lowercased()
+        ask = .passkey(rp: requestParameters.relyingPartyIdentifier, hash: requestParameters.clientDataHash)
+        unlock()
+    }
+
+    /// A site makes a passkey and the person picked Cozy Safe: Face ID, then where it goes.
+    @available(iOS 17.0, *)
+    override func prepareInterface(forPasskeyRegistration registrationRequest: ASCredentialRequest) {
+        guard let request = registrationRequest as? ASPasskeyCredentialRequest,
+              let identity = request.credentialIdentity as? ASPasskeyCredentialIdentity,
+              request.supportedAlgorithms.contains(ASCOSEAlgorithmIdentifier.ES256)
+        else {
+            return extensionContext.cancelRequest(withError: NSError(
+                domain: ASExtensionErrorDomain, code: ASExtensionError.failed.rawValue))
+        }
+        host = identity.relyingPartyIdentifier.lowercased()
+        ask = .make(rp: identity.relyingPartyIdentifier, user: identity.userName,
+                    handle: identity.userHandle, hash: request.clientDataHash)
+        unlock()
+    }
+
     /// `github.com` from a domain or a web address, without "www.".
     private static func hostOf(_ s: ASCredentialServiceIdentifier) -> String? {
         let raw = s.type == .URL ? (URL(string: s.identifier)?.host ?? s.identifier) : s.identifier
@@ -229,13 +315,37 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             close()
             return show(text("Filling is off for this vault (Cozy Safe, Settings, Fill passwords)."), retry: false)
         }
-        let all = (Self.json(cs_ext_logins()) as? [[String: Any]] ?? []).map {
-            Login(id: $0["id"] as? String ?? "", name: $0["name"] as? String ?? "",
-                  account: $0["account"] as? String ?? "", hosts: $0["hosts"] as? [String] ?? [])
+        all = (Self.json(cs_ext_logins()) as? [[String: Any]] ?? []).map { l in
+            let keys = (l["passkeys"] as? [[String: Any]] ?? []).map {
+                Passkey(rp: $0["rp"] as? String ?? "", id: $0["id"] as? String ?? "",
+                        user: $0["user"] as? String ?? "", handle: $0["handle"] as? String ?? "")
+            }
+            return Login(id: l["id"] as? String ?? "", name: l["name"] as? String ?? "",
+                         account: l["account"] as? String ?? "", hosts: l["hosts"] as? [String] ?? [],
+                         passkeys: keys)
         }.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-        if let wanted, all.contains(where: { $0.id == wanted }) { return fill(wanted) }
-        mine = all.filter { Self.matches(host, $0.hosts) }
-        others = all.filter { !Self.matches(host, $0.hosts) }
+        switch ask {
+        case .fill:
+            if let wanted, all.contains(where: { $0.id == wanted }) { return fill(wanted) }
+        case .passkey:
+            if let wanted, let wantedPasskey,
+               let login = all.first(where: { $0.id == wanted }),
+               let key = login.passkeys.first(where: { $0.id == wantedPasskey })
+            {
+                return signIn(login, key)
+            }
+        case .make(_, let user, _, _):
+            existing = all.first {
+                Self.matches(host, $0.hosts) && $0.account.caseInsensitiveCompare(user) == .orderedSame
+            }
+            attach = existing != nil
+        }
+        mine = all.filter { Self.matches(host, $0.hosts) || $0.passkeys.contains { $0.rp == host } }
+        others = all.filter { l in !mine.contains { $0.id == l.id } }
+        if making {
+            table.tableHeaderView = nil
+            navItem?.title = text("Save a passkey")
+        }
         view.viewWithTag(1)?.isHidden = true
         table.isHidden = false
         table.reloadData()
@@ -267,46 +377,200 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         }
     }
 
-    private func section(_ i: Int) -> [Login] { i == 0 ? shown(mine) : shown(others) }
+    private var making: Bool { if case .make = ask { return true } else { return false } }
+    private var passkeyAsk: Bool { if case .passkey = ask { return true } else { return false } }
 
-    func numberOfSections(in tableView: UITableView) -> Int { 2 }
+    /// The sections shown: a title and rows (an empty site section says it has nothing).
+    private var sections: [(title: String?, rows: [Row])] {
+        if making { return [] }
+        var out: [(String?, [Row])] = []
+        if passkeyAsk {
+            let keys = shown(mine).flatMap { l in
+                l.passkeys.filter { $0.rp == host }.map { Row.passkey(l, $0) }
+            }
+            out.append((text("Passkeys"), keys))
+        }
+        let site = shown(mine).filter { !passkeyAsk || $0.hosts.contains { Self.matches(host, [$0]) } }
+        out.append((host.isEmpty ? nil : String(format: text("For %@"), host), site.map { .password($0) }))
+        let rest = shown(others)
+        if !rest.isEmpty { out.append((text("Other passwords"), rest.map { .password($0) })) }
+        return out
+    }
+
+    func numberOfSections(in tableView: UITableView) -> Int { making ? (existing == nil ? 2 : 3) : sections.count }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection s: Int) -> Int {
-        // The site's section always shows, to say when it has nothing.
-        s == 0 && section(0).isEmpty && query.isEmpty ? 1 : section(s).count
+        if making { return makeRows(s) }
+        let rows = sections[s].rows
+        // The first section always shows, to say when it has nothing.
+        return rows.isEmpty && s == 0 && query.isEmpty ? 1 : rows.count
     }
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection s: Int) -> String? {
-        if s == 0 {
-            if host.isEmpty { return nil }
-            return String(format: text("For %@"), host)
-        }
-        return section(1).isEmpty ? nil : text("Other passwords")
+        if making { return existing != nil && s == 1 ? text("Where it goes") : nil }
+        return sections[s].title
+    }
+
+    func tableView(_ tableView: UITableView, titleForFooterInSection s: Int) -> String? {
+        guard making, s == 0, case .make(let rp, _, _, _) = ask else { return nil }
+        return String(format: text("Next time you sign in to %@, Face ID is all it takes. The key stays in your vault."), rp)
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
+        if making { return makeCell(path) }
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
-        let rows = section(path.section)
+        let rows = sections[path.section].rows
         if rows.isEmpty {
-            cell.textLabel?.text = host.isEmpty ? text("No passwords yet") : text("No password saved for this site")
+            cell.textLabel?.text = passkeyAsk && path.section == 0
+                ? text("No passkey saved for this site")
+                : (host.isEmpty ? text("No passwords yet") : text("No password saved for this site"))
             cell.textLabel?.textColor = .secondaryLabel
             cell.selectionStyle = .none
             return cell
         }
-        let login = rows[path.row]
-        cell.textLabel?.text = login.name
-        cell.detailTextLabel?.text = login.account
+        switch rows[path.row] {
+        case .password(let login):
+            cell.textLabel?.text = login.name
+            cell.detailTextLabel?.text = login.account
+            cell.imageView?.image = UIImage(systemName: "key.fill")
+        case .passkey(let login, let key):
+            cell.textLabel?.text = login.name
+            cell.detailTextLabel?.text = text("Passkey") + " · " + (key.user.isEmpty ? login.account : key.user)
+            cell.imageView?.image = UIImage(systemName: "person.badge.key.fill")
+        }
         cell.detailTextLabel?.textColor = .secondaryLabel
-        cell.imageView?.image = UIImage(systemName: "key.fill")
         cell.imageView?.tintColor = .systemBlue
         return cell
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt path: IndexPath) {
         tableView.deselectRow(at: path, animated: true)
-        let rows = section(path.section)
+        if making { return makeTap(path) }
+        let rows = sections[path.section].rows
         guard path.row < rows.count else { return }
-        fill(rows[path.row].id)
+        switch rows[path.row] {
+        case .password(let login): fill(login.id)
+        case .passkey(let login, let key): signIn(login, key)
+        }
+    }
+
+    // MARK: - Making a passkey
+
+    private func makeRows(_ s: Int) -> Int {
+        if existing != nil && s == 1 { return 2 }
+        return 1
+    }
+
+    private func makeCell(_ path: IndexPath) -> UITableViewCell {
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        let last = existing == nil ? 1 : 2
+        switch path.section {
+        case 0:
+            guard case .make(let rp, let user, _, _) = ask else { break }
+            cell.textLabel?.text = user.isEmpty ? rp : user
+            cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
+            cell.detailTextLabel?.text = rp
+            cell.detailTextLabel?.textColor = .secondaryLabel
+            cell.imageView?.image = UIImage(systemName: "person.badge.key.fill")
+            cell.imageView?.tintColor = .systemBlue
+            cell.selectionStyle = .none
+        case last:
+            cell.textLabel?.text = text("Save passkey")
+            cell.textLabel?.textColor = .systemBlue
+            cell.textLabel?.textAlignment = .center
+            cell.textLabel?.font = .preferredFont(forTextStyle: .headline)
+        default:
+            let first = path.row == 0
+            cell.textLabel?.text = first ? text("With the password you already have") : text("As a login of its own")
+            if first, let existing {
+                cell.detailTextLabel?.text = existing.name + " · " + existing.account
+                cell.detailTextLabel?.textColor = .secondaryLabel
+            }
+            cell.accessoryType = (first == attach) ? .checkmark : .none
+        }
+        return cell
+    }
+
+    private func makeTap(_ path: IndexPath) {
+        let last = existing == nil ? 1 : 2
+        if path.section == last { return make() }
+        if existing != nil && path.section == 1 {
+            attach = path.row == 0
+            table.reloadSections(IndexSet(integer: 1), with: .none)
+        }
+    }
+
+    /// Makes the key in the vault (Rust keeps it), tells iOS about it and hands back the
+    /// public part.
+    private func make() {
+        guard #available(iOS 17.0, *), case .make(let rp, let user, let handle, let hash) = ask else { return }
+        let login = attach ? existing?.id : nil
+        let name = Self.niceName(rp)
+        let made = Self.withOptional(login) { lid in
+            name.withCString { n in rp.withCString { r in user.withCString { u in
+                Self.b64url(handle).withCString { h in Self.json(cs_ext_passkey_create(lid, n, r, u, h)) }
+            } } }
+        } as? [String: Any]
+        close()
+        guard let made, let item = made["itemId"] as? String,
+              let credB64 = made["credentialId"] as? String, let cred = Self.data(credB64),
+              let att = (made["attestationObject"] as? String).flatMap(Self.data)
+        else {
+            return show(text("Couldn't save the passkey. Open Cozy Safe and try again."), retry: false)
+        }
+        // Offered on the keyboard and in the system's sheet from now on (the app sends
+        // the whole list again the next time the vault opens).
+        let identity = ASPasskeyCredentialIdentity(
+            relyingPartyIdentifier: rp, userName: user, credentialID: cred, userHandle: handle,
+            recordIdentifier: item)
+        ASCredentialIdentityStore.shared.saveCredentialIdentities([identity]) { _, _ in }
+        extensionContext.completeRegistrationRequest(using: ASPasskeyRegistrationCredential(
+            relyingParty: rp, clientDataHash: hash, credentialID: cred, attestationObject: att))
+    }
+
+    /// Signs the site's challenge with one passkey and closes the vault.
+    private func signIn(_ login: Login, _ key: Passkey) {
+        guard #available(iOS 17.0, *), case .passkey(let rp, let hash) = ask else { return }
+        let res = login.id.withCString { i in key.id.withCString { c in rp.withCString { r in
+            hash.withUnsafeBytes { raw in
+                Self.json(cs_ext_passkey_assert(i, c, r, raw.bindMemory(to: UInt8.self).baseAddress, raw.count))
+            }
+        } } } as? [String: Any]
+        close()
+        guard let res, let auth = (res["authenticatorData"] as? String).flatMap(Self.data),
+              let sig = (res["signature"] as? String).flatMap(Self.data),
+              let cred = Self.data(key.id)
+        else {
+            return show(text("Couldn't open your vault. Open Cozy Safe and try again."), retry: false)
+        }
+        let handle = (res["userHandle"] as? String).flatMap(Self.data) ?? Data()
+        extensionContext.completeAssertionRequest(using: ASPasskeyAssertionCredential(
+            userHandle: handle, relyingParty: rp, signature: sig, clientDataHash: hash,
+            authenticatorData: auth, credentialID: cred))
+    }
+
+    /// `github.com` → `Github`: a login's name made from its site (as on Android's save page).
+    private static func niceName(_ host: String) -> String {
+        var parts = host.split(separator: ".").map(String.init)
+        if parts.first == "www" { parts.removeFirst() }
+        let main = parts.count >= 2 ? parts[parts.count - 2] : (parts.first ?? host)
+        return main.isEmpty ? host : main.prefix(1).uppercased() + main.dropFirst()
+    }
+
+    private static func withOptional<T>(_ s: String?, _ body: (UnsafePointer<CChar>?) -> T) -> T {
+        guard let s else { return body(nil) }
+        return s.withCString { body($0) }
+    }
+
+    static func b64url(_ d: Data) -> String {
+        d.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+    }
+
+    static func data(_ s: String) -> Data? {
+        var b = s.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while b.count % 4 != 0 { b += "=" }
+        return Data(base64Encoded: b)
     }
 
     /// Hands one login to iOS and closes the vault.

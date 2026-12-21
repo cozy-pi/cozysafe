@@ -11,3 +11,13 @@
 "Other passwords" = "इतर पासवर्ड";
 "No passwords yet" = "अजून कोणतेही पासवर्ड नाहीत";
 "No password saved for this site" = "या साइटसाठी कोणताही पासवर्ड सेव्ह केलेला नाही";
+"Passkeys" = "पासकी";
+"Passkey" = "पासकी";
+"No passkey saved for this site" = "या साइटसाठी कोणतीही पासकी सेव्ह केलेली नाही";
+"Save a passkey" = "पासकी सेव्ह करा";
+"Where it goes" = "कुठे सेव्ह करायची";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "पुढच्या वेळी %@ वर साइन इन करताना फक्त Face ID पुरेसा आहे. की तुमच्या तिजोरीतच राहते.";
+"Save passkey" = "पासकी सेव्ह करा";
+"With the password you already have" = "आधीच असलेल्या पासवर्डसोबत";
+"As a login of its own" = "वेगळे लॉगिन म्हणून";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "पासकी सेव्ह करता आली नाही. Cozy Safe उघडा आणि पुन्हा प्रयत्न करा.";

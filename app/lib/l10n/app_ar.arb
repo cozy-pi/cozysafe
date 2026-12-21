@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "الاحتفاظ بالاثنين",
   "autofillSaveOffer": "عرض حفظ بيانات الدخول الجديدة",
   "autofillSaveOfferNote": "بعد تسجيل دخولك في أي مكان، يسألك Android هل تريد حفظ بيانات الدخول في Cozy Safe. لا تُحفظ إلا بعد بصمة إصبعك.",
-  "autofillSafeVault": "يمكن إيقاف الملء لكل خزنة، بما فيها خزائن سري للغاية."
+  "autofillSafeVault": "يمكن إيقاف الملء لكل خزنة، بما فيها خزائن سري للغاية.",
+  "passkey": "مفتاح المرور",
+  "passkeyMade": "أُنشئ في {date}",
+  "passkeySaveTitle": "حفظ مفتاح مرور",
+  "passkeySaveLockedTitle": "افتح الخزنة لحفظ مفتاح مرور لـ {host}",
+  "passkeySaveLockedBody": "لا يُنشأ أي مفتاح قبل فتح الخزنة.",
+  "passkeySaveWhat": "في المرة القادمة التي تسجّل فيها الدخول إلى {host}، يكفي Face ID أو بصمة إصبعك. يبقى المفتاح في خزنتك.",
+  "passkeySaveWhere": "مكان الحفظ",
+  "passkeySaveAttach": "مع كلمة السر الموجودة لديك",
+  "passkeySaveSeparate": "كبيانات دخول مستقلة",
+  "passkeySaveGo": "حفظ مفتاح المرور",
+  "autofillPasskeyNote": "ومفاتيح المرور أيضًا: عندما يعرض موقع إنشاء مفتاح، اختر Cozy Safe ليُحفظ في هذه الخزنة. يتطلب {system}.",
+  "passkeySignTitle": "افتح الخزنة لتسجيل الدخول إلى {host} بمفتاح مرور",
+  "passkeyNoneForSite": "لا يوجد مفتاح مرور لـ {host} في هذه الخزنة."
 }

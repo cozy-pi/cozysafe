@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Zachowaj oba",
   "autofillSaveOffer": "Proponuj zapisanie nowych danych logowania",
   "autofillSaveOfferNote": "Gdy gdzieś się zalogujesz, Android zapyta, czy zapisać dane logowania w Cozy Safe. Zostaną zapisane dopiero po odcisku palca.",
-  "autofillSafeVault": "Wypełnianie można wyłączyć dla każdego sejfu, także ściśle tajnych."
+  "autofillSafeVault": "Wypełnianie można wyłączyć dla każdego sejfu, także ściśle tajnych.",
+  "passkey": "Klucz dostępu",
+  "passkeyMade": "Utworzono {date}",
+  "passkeySaveTitle": "Zapisz klucz dostępu",
+  "passkeySaveLockedTitle": "Odblokuj, aby zapisać klucz dostępu dla {host}",
+  "passkeySaveLockedBody": "Żaden klucz nie powstanie, dopóki sejf nie jest otwarty.",
+  "passkeySaveWhat": "Przy następnym logowaniu do {host} wystarczy Face ID lub odcisk palca. Klucz zostaje w Twoim sejfie.",
+  "passkeySaveWhere": "Gdzie zapisać",
+  "passkeySaveAttach": "Razem z hasłem, które już masz",
+  "passkeySaveSeparate": "Jako osobne dane logowania",
+  "passkeySaveGo": "Zapisz klucz dostępu",
+  "autofillPasskeyNote": "Również klucze dostępu: gdy witryna zaproponuje utworzenie klucza, wybierz Cozy Safe, a zostanie on zapisany w tym sejfie. Wymaga {system}.",
+  "passkeySignTitle": "Odblokuj, aby zalogować się do {host} kluczem dostępu",
+  "passkeyNoneForSite": "W tym sejfie nie ma klucza dostępu dla {host}."
 }

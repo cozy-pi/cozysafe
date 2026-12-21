@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Conservar ambos",
   "autofillSaveOffer": "Ofrecer guardar nuevos inicios de sesión",
   "autofillSaveOfferNote": "Cuando inicias sesión en algún sitio, Android pregunta si quieres guardar el inicio de sesión en Cozy Safe. Solo se guarda tras tu huella.",
-  "autofillSafeVault": "El relleno se puede desactivar en cada caja fuerte, incluidas las de Alto secreto."
+  "autofillSafeVault": "El relleno se puede desactivar en cada caja fuerte, incluidas las de Alto secreto.",
+  "passkey": "Llave de acceso",
+  "passkeyMade": "Creada el {date}",
+  "passkeySaveTitle": "Guardar una llave de acceso",
+  "passkeySaveLockedTitle": "Desbloquea para guardar una llave de acceso para {host}",
+  "passkeySaveLockedBody": "No se crea ninguna llave hasta que la caja fuerte esté abierta.",
+  "passkeySaveWhat": "La próxima vez que inicies sesión en {host}, bastará con Face ID o tu huella. La llave se queda en tu caja fuerte.",
+  "passkeySaveWhere": "Dónde se guarda",
+  "passkeySaveAttach": "Con la contraseña que ya tienes",
+  "passkeySaveSeparate": "Como inicio de sesión aparte",
+  "passkeySaveGo": "Guardar llave de acceso",
+  "autofillPasskeyNote": "También llaves de acceso: cuando un sitio te ofrezca crear una, elige Cozy Safe y se guardará en esta caja fuerte. Requiere {system}.",
+  "passkeySignTitle": "Desbloquea para iniciar sesión en {host} con una llave de acceso",
+  "passkeyNoneForSite": "No hay ninguna llave de acceso para {host} en esta caja fuerte."
 }

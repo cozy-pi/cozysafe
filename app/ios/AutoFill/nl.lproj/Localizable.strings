@@ -11,3 +11,13 @@
 "Other passwords" = "Andere wachtwoorden";
 "No passwords yet" = "Nog geen wachtwoorden";
 "No password saved for this site" = "Geen wachtwoord bewaard voor deze site";
+"Passkeys" = "Toegangssleutels";
+"Passkey" = "Toegangssleutel";
+"No passkey saved for this site" = "Geen toegangssleutel bewaard voor deze site";
+"Save a passkey" = "Toegangssleutel opslaan";
+"Where it goes" = "Waar hij komt";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "De volgende keer dat je inlogt bij %@, is Face ID genoeg. De sleutel blijft in je kluis.";
+"Save passkey" = "Toegangssleutel opslaan";
+"With the password you already have" = "Bij het wachtwoord dat je al hebt";
+"As a login of its own" = "Als aparte inloggegevens";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Kan de toegangssleutel niet opslaan. Open Cozy Safe en probeer het opnieuw.";

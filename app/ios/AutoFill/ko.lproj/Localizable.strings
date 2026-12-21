@@ -11,3 +11,13 @@
 "Other passwords" = "다른 비밀번호";
 "No passwords yet" = "아직 비밀번호가 없습니다";
 "No password saved for this site" = "이 사이트에 저장된 비밀번호가 없습니다";
+"Passkeys" = "패스키";
+"Passkey" = "패스키";
+"No passkey saved for this site" = "이 사이트에 저장된 패스키가 없습니다";
+"Save a passkey" = "패스키 저장";
+"Where it goes" = "저장 위치";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "다음에 %@에 로그인할 때는 Face ID만 있으면 됩니다. 키는 금고에 보관됩니다.";
+"Save passkey" = "패스키 저장";
+"With the password you already have" = "기존 비밀번호와 함께";
+"As a login of its own" = "별도의 로그인 정보로";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "패스키를 저장하지 못했습니다. Cozy Safe를 열고 다시 시도하세요.";

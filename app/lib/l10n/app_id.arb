@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Simpan keduanya",
   "autofillSaveOffer": "Tawarkan untuk menyimpan login baru",
   "autofillSaveOfferNote": "Setelah Anda masuk di suatu tempat, Android bertanya apakah login disimpan ke Cozy Safe. Login baru disimpan setelah sidik jari Anda.",
-  "autofillSafeVault": "Pengisian bisa dimatikan untuk setiap brankas, termasuk yang Sangat Rahasia."
+  "autofillSafeVault": "Pengisian bisa dimatikan untuk setiap brankas, termasuk yang Sangat Rahasia.",
+  "passkey": "Kunci sandi",
+  "passkeyMade": "Dibuat {date}",
+  "passkeySaveTitle": "Simpan kunci sandi",
+  "passkeySaveLockedTitle": "Buka kunci untuk menyimpan kunci sandi untuk {host}",
+  "passkeySaveLockedBody": "Tidak ada kunci yang dibuat sebelum brankas dibuka.",
+  "passkeySaveWhat": "Lain kali Anda masuk ke {host}, cukup dengan Face ID atau sidik jari. Kuncinya tetap di brankas Anda.",
+  "passkeySaveWhere": "Disimpan di mana",
+  "passkeySaveAttach": "Bersama kata sandi yang sudah ada",
+  "passkeySaveSeparate": "Sebagai login tersendiri",
+  "passkeySaveGo": "Simpan kunci sandi",
+  "autofillPasskeyNote": "Kunci sandi juga: saat situs menawarkan untuk membuatnya, pilih Cozy Safe dan kunci akan disimpan di brankas ini. Memerlukan {system}.",
+  "passkeySignTitle": "Buka kunci untuk masuk ke {host} dengan kunci sandi",
+  "passkeyNoneForSite": "Belum ada kunci sandi untuk {host} di brankas ini."
 }

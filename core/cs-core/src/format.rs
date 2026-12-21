@@ -358,26 +358,78 @@ impl PinFile {
 pub struct Summary {
     pub account: String,
     pub hosts: Vec<String>,
+    /// A login's passkeys, without their keys (so the system can offer them before the
+    /// vault opens). Always written for a login, empty or not: absent means an older app
+    /// rewrote the record without it, and the summary is read again from the content.
+    pub passkeys: Option<Vec<PasskeyRef>>,
     /// The `data_hash` of the content it was read from: when the record's differs (the
     /// content came from sync or from the version history), it is read again.
     pub of: String,
 }
 
+/// One passkey as lists see it: the site (`rp`), its credential id and the site's user
+/// handle (both base64url) and the account name. Public: never the key.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PasskeyRef {
+    pub rp: String,
+    pub id: String,
+    pub user: String,
+    pub handle: String,
+}
+
+impl PasskeyRef {
+    pub(crate) fn value(&self) -> Value {
+        Object::new()
+            .str("rp", &self.rp)
+            .str("id", &self.id)
+            .str("user", &self.user)
+            .str("handle", &self.handle)
+            .build()
+    }
+
+    /// None unless it has at least a site and an id.
+    pub(crate) fn read(f: &Fields<'_>) -> Option<Self> {
+        let s = |k| f.str(k).ok().flatten().unwrap_or_default().to_owned();
+        let p = Self {
+            rp: s("rp"),
+            id: s("id"),
+            user: s("user"),
+            handle: s("handle"),
+        };
+        (!p.rp.is_empty() && !p.id.is_empty()).then_some(p)
+    }
+}
+
 impl Summary {
     fn value(&self) -> Value {
         let hosts = self.hosts.iter().cloned().map(Value::String).collect();
-        Object::new()
+        let mut o = Object::new()
             .str("account", &self.account)
-            .put("hosts", Value::Array(hosts))
-            .str("of", &self.of)
-            .build()
+            .put("hosts", Value::Array(hosts));
+        if let Some(keys) = &self.passkeys {
+            o = o.put(
+                "passkeys",
+                Value::Array(keys.iter().map(PasskeyRef::value).collect()),
+            );
+        }
+        o.str("of", &self.of).build()
     }
 
     /// None when it is not one: the summary is rebuilt then, never the item lost.
     fn read(f: &Fields<'_>) -> Option<Self> {
+        let passkeys = match f.get("passkeys") {
+            Some(Value::Array(list)) => Some(
+                list.iter()
+                    .filter_map(Fields::of)
+                    .filter_map(|p| PasskeyRef::read(&p))
+                    .collect(),
+            ),
+            _ => None,
+        };
         Some(Self {
             account: f.str("account").ok()?.unwrap_or_default().to_owned(),
             hosts: f.strings("hosts").ok()?.unwrap_or_default(),
+            passkeys,
             of: f.str("of").ok()?.unwrap_or_default().to_owned(),
         })
     }

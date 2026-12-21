@@ -11,3 +11,13 @@
 "Other passwords" = "Kata laluan lain";
 "No passwords yet" = "Belum ada kata laluan";
 "No password saved for this site" = "Tiada kata laluan disimpan untuk laman ini";
+"Passkeys" = "Kunci laluan";
+"Passkey" = "Kunci laluan";
+"No passkey saved for this site" = "Tiada kunci laluan disimpan untuk laman ini";
+"Save a passkey" = "Simpan kunci laluan";
+"Where it goes" = "Di mana disimpan";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Lain kali anda log masuk ke %@, Face ID sudah memadai. Kunci itu kekal dalam peti besi anda.";
+"Save passkey" = "Simpan kunci laluan";
+"With the password you already have" = "Bersama kata laluan yang sedia ada";
+"As a login of its own" = "Sebagai log masuk tersendiri";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Tidak dapat menyimpan kunci laluan. Buka Cozy Safe dan cuba lagi.";

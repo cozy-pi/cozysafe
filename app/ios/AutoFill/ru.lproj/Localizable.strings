@@ -11,3 +11,13 @@
 "Other passwords" = "Другие пароли";
 "No passwords yet" = "Паролей пока нет";
 "No password saved for this site" = "Для этого сайта нет сохранённого пароля";
+"Passkeys" = "Ключи доступа";
+"Passkey" = "Ключ доступа";
+"No passkey saved for this site" = "Для этого сайта нет сохранённого ключа доступа";
+"Save a passkey" = "Сохранить ключ доступа";
+"Where it goes" = "Куда сохранить";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "В следующий раз для входа на %@ хватит Face ID. Ключ остаётся в вашем сейфе.";
+"Save passkey" = "Сохранить ключ доступа";
+"With the password you already have" = "К уже имеющемуся паролю";
+"As a login of its own" = "Отдельным логином";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Не удалось сохранить ключ доступа. Откройте Cozy Safe и попробуйте снова.";

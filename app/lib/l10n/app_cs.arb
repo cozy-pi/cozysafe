@@ -1063,5 +1063,18 @@
   "autofillSaveAsNew": "Ponechat obojí",
   "autofillSaveOffer": "Nabízet uložení nových přihlášení",
   "autofillSaveOfferNote": "Když se někde přihlásíte, Android se zeptá, zda přihlášení uložit do Cozy Safe. Uloží se až po ověření otiskem prstu.",
-  "autofillSafeVault": "Vyplňování lze vypnout pro každý trezor zvlášť, včetně trezorů Přísně tajné."
+  "autofillSafeVault": "Vyplňování lze vypnout pro každý trezor zvlášť, včetně trezorů Přísně tajné.",
+  "passkey": "Přístupový klíč",
+  "passkeyMade": "Vytvořeno {date}",
+  "passkeySaveTitle": "Uložit přístupový klíč",
+  "passkeySaveLockedTitle": "Odemkněte a uložte přístupový klíč pro {host}",
+  "passkeySaveLockedBody": "Dokud není trezor otevřený, žádný klíč se nevytvoří.",
+  "passkeySaveWhat": "Při příštím přihlášení k {host} stačí Face ID nebo otisk prstu. Klíč zůstává ve vašem trezoru.",
+  "passkeySaveWhere": "Kam uložit",
+  "passkeySaveAttach": "K heslu, které už máte",
+  "passkeySaveSeparate": "Jako samostatné přihlášení",
+  "passkeySaveGo": "Uložit přístupový klíč",
+  "autofillPasskeyNote": "I přístupové klíče: když web nabídne jeho vytvoření, vyberte Cozy Safe a klíč se uloží do tohoto trezoru. Vyžaduje {system}.",
+  "passkeySignTitle": "Odemkněte a přihlaste se k {host} přístupovým klíčem",
+  "passkeyNoneForSite": "V tomto trezoru není žádný přístupový klíč pro {host}."
 }

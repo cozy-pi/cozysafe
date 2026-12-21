@@ -11,3 +11,13 @@
 "Other passwords" = "Iba pang password";
 "No passwords yet" = "Wala pang password";
 "No password saved for this site" = "Walang naka-save na password para sa site na ito";
+"Passkeys" = "Mga passkey";
+"Passkey" = "Passkey";
+"No passkey saved for this site" = "Walang naka-save na passkey para sa site na ito";
+"Save a passkey" = "Mag-save ng passkey";
+"Where it goes" = "Saan ito ise-save";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "Sa susunod na mag-sign in ka sa %@, Face ID lang ang kailangan. Mananatili ang key sa vault mo.";
+"Save passkey" = "I-save ang passkey";
+"With the password you already have" = "Kasama ng password na mayroon ka na";
+"As a login of its own" = "Bilang hiwalay na login";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "Hindi ma-save ang passkey. Buksan ang Cozy Safe at subukan ulit.";

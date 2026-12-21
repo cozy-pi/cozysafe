@@ -11,3 +11,13 @@
 "Other passwords" = "பிற கடவுச்சொற்கள்";
 "No passwords yet" = "இன்னும் கடவுச்சொற்கள் இல்லை";
 "No password saved for this site" = "இந்தத் தளத்துக்குக் கடவுச்சொல் எதுவும் சேமிக்கப்படவில்லை";
+"Passkeys" = "பாஸ்கீகள்";
+"Passkey" = "பாஸ்கீ";
+"No passkey saved for this site" = "இந்தத் தளத்துக்குப் பாஸ்கீ எதுவும் சேமிக்கப்படவில்லை";
+"Save a passkey" = "பாஸ்கீயைச் சேமி";
+"Where it goes" = "எங்கே சேமிப்பது";
+"Next time you sign in to %@, Face ID is all it takes. The key stays in your vault." = "அடுத்த முறை %@-இல் உள்நுழைய Face ID போதும். கீ உங்கள் பெட்டகத்திலேயே இருக்கும்.";
+"Save passkey" = "பாஸ்கீயைச் சேமி";
+"With the password you already have" = "ஏற்கெனவே உள்ள கடவுச்சொல்லுடன்";
+"As a login of its own" = "தனி உள்நுழைவாக";
+"Couldn't save the passkey. Open Cozy Safe and try again." = "பாஸ்கீயைச் சேமிக்க முடியவில்லை. Cozy Safe-ஐத் திறந்து மீண்டும் முயலுங்கள்.";

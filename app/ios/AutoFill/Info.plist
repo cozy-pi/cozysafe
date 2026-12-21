@@ -30,6 +30,9 @@
 			<dict>
 				<key>ProvidesPasswords</key>
 				<true/>
+				<!-- iOS 17 and later: make and sign in with passkeys kept in the vault. -->
+				<key>ProvidesPasskeys</key>
+				<true/>
 			</dict>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>
