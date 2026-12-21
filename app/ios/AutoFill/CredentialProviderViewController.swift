@@ -305,7 +305,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         }
     }
 
-    private enum KeyResult { case key(Data), none, cancelled }
+    private enum KeyResult { case key(Data), none(OSStatus), cancelled }
 
     /// The Face ID key (lib/biometric.dart: service "cozysafe.biometric", account
     /// "vault-unlock-key", a base64 string); iOS asks for Face ID to read it.
@@ -324,9 +324,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         var item: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &item)
         if status == errSecUserCanceled || status == errSecAuthFailed { return .cancelled }
-        guard status == errSecSuccess, let data = item as? Data,
-              let b64 = String(data: data, encoding: .utf8), let key = Data(base64Encoded: b64)
-        else { return .none }
+        guard status == errSecSuccess else { return .none(status) }
+        guard let data = item as? Data, let b64 = String(data: data, encoding: .utf8),
+              let key = Data(base64Encoded: b64)
+        else { return .none(1) }
         return .key(key)
     }
 
@@ -335,8 +336,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         switch result {
         case .cancelled:
             return show(text("Your passwords stay locked until Face ID."))
-        case .none:
-            return show(text("Turn on Face ID in Cozy Safe and open your vault there once."), retry: false)
+        case .none(let status):
+            // The Keychain's code helps tell a key that was never shared from one that can't be read.
+            return show(text("Turn on Face ID in Cozy Safe and open your vault there once.") + " (\(status))", retry: false)
         case .key(let k):
             key = k
         }
