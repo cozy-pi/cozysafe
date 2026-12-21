@@ -26,6 +26,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     private struct Login {
         let id: String
+        let kind: String
+        let otp: Bool
         let name: String
         let account: String
         let hosts: [String]
@@ -36,6 +38,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     private enum Row {
         case password(Login)
         case passkey(Login, Passkey)
+        case code(Login)
     }
 
     /// What iOS asked for (iOS 17 and later for passkeys).
@@ -46,6 +49,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         case passkey(rp: String, hash: Data)
         /// Make a passkey: the site, the account, its user handle and the client data hash.
         case make(rp: String, user: String, handle: Data, hash: Data)
+        /// A verification code (iOS 18): a one-time code field.
+        case code
     }
 
     private var ask = Ask.fill
@@ -202,9 +207,25 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             wantedPasskey = Self.b64url(identity.credentialID)
             return unlock()
         }
+        if #available(iOS 18.0, *), let identity = credentialRequest.credentialIdentity as? ASOneTimeCodeCredentialIdentity {
+            host = Self.hostOf(identity.serviceIdentifier) ?? ""
+            ask = .code
+            wanted = identity.recordIdentifier
+            return unlock()
+        }
         if let identity = credentialRequest.credentialIdentity as? ASPasswordCredentialIdentity {
             prepareInterfaceToProvideCredential(for: identity)
         }
+    }
+
+    // MARK: Verification codes (iOS 18)
+
+    /// "Verification codes" on a one-time code field: Face ID, then the site's codes first.
+    @available(iOS 18.0, *)
+    override func prepareOneTimeCodeCredentialList(for serviceIdentifiers: [ASCredentialServiceIdentifier]) {
+        host = serviceIdentifiers.lazy.compactMap(Self.hostOf).first ?? ""
+        ask = .code
+        unlock()
     }
 
     /// "Passkeys" in a sign-in page's sheet: the site's passkeys first, then its passwords.
@@ -320,13 +341,16 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
                 Passkey(rp: $0["rp"] as? String ?? "", id: $0["id"] as? String ?? "",
                         user: $0["user"] as? String ?? "", handle: $0["handle"] as? String ?? "")
             }
-            return Login(id: l["id"] as? String ?? "", name: l["name"] as? String ?? "",
+            return Login(id: l["id"] as? String ?? "", kind: l["kind"] as? String ?? "login",
+                         otp: l["otp"] as? Bool ?? false, name: l["name"] as? String ?? "",
                          account: l["account"] as? String ?? "", hosts: l["hosts"] as? [String] ?? [],
                          passkeys: keys)
         }.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         switch ask {
         case .fill:
-            if let wanted, all.contains(where: { $0.id == wanted }) { return fill(wanted) }
+            if let wanted, all.contains(where: { $0.id == wanted && $0.kind == "login" }) { return fill(wanted) }
+        case .code:
+            if let wanted, all.contains(where: { $0.id == wanted && $0.otp }) { return giveCode(wanted) }
         case .passkey:
             if let wanted, let wantedPasskey,
                let login = all.first(where: { $0.id == wanted }),
@@ -379,10 +403,21 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
 
     private var making: Bool { if case .make = ask { return true } else { return false } }
     private var passkeyAsk: Bool { if case .passkey = ask { return true } else { return false } }
+    private var codeAsk: Bool { if case .code = ask { return true } else { return false } }
 
     /// The sections shown: a title and rows (an empty site section says it has nothing).
     private var sections: [(title: String?, rows: [Row])] {
         if making { return [] }
+        if codeAsk {
+            let coded = all.filter(\.otp)
+            let site = shown(coded.filter { Self.matches(host, $0.hosts) })
+            let rest = shown(coded.filter { !Self.matches(host, $0.hosts) })
+            var out: [(String?, [Row])] = [
+                (host.isEmpty ? text("Verification codes") : String(format: text("For %@"), host), site.map { .code($0) }),
+            ]
+            if !rest.isEmpty { out.append((host.isEmpty ? nil : text("Verification codes"), rest.map { .code($0) })) }
+            return out
+        }
         var out: [(String?, [Row])] = []
         if passkeyAsk {
             let keys = shown(mine).flatMap { l in
@@ -390,9 +425,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             }
             out.append((text("Passkeys"), keys))
         }
-        let site = shown(mine).filter { !passkeyAsk || $0.hosts.contains { Self.matches(host, [$0]) } }
+        let site = shown(mine).filter { $0.kind == "login" && (!passkeyAsk || $0.hosts.contains { Self.matches(host, [$0]) }) }
         out.append((host.isEmpty ? nil : String(format: text("For %@"), host), site.map { .password($0) }))
-        let rest = shown(others)
+        let rest = shown(others).filter { $0.kind == "login" }
         if !rest.isEmpty { out.append((text("Other passwords"), rest.map { .password($0) })) }
         return out
     }
@@ -421,7 +456,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
         let rows = sections[path.section].rows
         if rows.isEmpty {
-            cell.textLabel?.text = passkeyAsk && path.section == 0
+            cell.textLabel?.text = codeAsk
+                ? text("No verification code for this site")
+                : passkeyAsk && path.section == 0
                 ? text("No passkey saved for this site")
                 : (host.isEmpty ? text("No passwords yet") : text("No password saved for this site"))
             cell.textLabel?.textColor = .secondaryLabel
@@ -437,6 +474,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             cell.textLabel?.text = login.name
             cell.detailTextLabel?.text = text("Passkey") + " · " + (key.user.isEmpty ? login.account : key.user)
             cell.imageView?.image = UIImage(systemName: "person.badge.key.fill")
+        case .code(let login):
+            cell.textLabel?.text = login.name
+            cell.detailTextLabel?.text = login.account
+            cell.imageView?.image = UIImage(systemName: "123.rectangle.fill")
         }
         cell.detailTextLabel?.textColor = .secondaryLabel
         cell.imageView?.tintColor = .systemBlue
@@ -451,6 +492,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         switch rows[path.row] {
         case .password(let login): fill(login.id)
         case .passkey(let login, let key): signIn(login, key)
+        case .code(let login): giveCode(login.id)
         }
     }
 
@@ -571,6 +613,16 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         var b = s.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
         while b.count % 4 != 0 { b += "=" }
         return Data(base64Encoded: b)
+    }
+
+    /// Hands the code of one item to iOS (worked out by Rust; the secret stays there).
+    private func giveCode(_ id: String) {
+        let res = id.withCString { Self.json(cs_ext_code($0)) } as? [String: Any]
+        close()
+        guard #available(iOS 18.0, *), let code = res?["code"] as? String else {
+            return show(text("Couldn't open your vault. Open Cozy Safe and try again."), retry: false)
+        }
+        extensionContext.completeOneTimeCodeRequest(using: ASOneTimeCodeCredential(code: code))
     }
 
     /// Hands one login to iOS and closes the vault.

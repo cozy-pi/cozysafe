@@ -21,3 +21,5 @@
 "With the password you already have" = "Cùng mật khẩu đã có";
 "As a login of its own" = "Thành một mục riêng";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Chưa lưu được passkey. Mở Cozy Safe rồi thử lại.";
+"Verification codes" = "Mã xác minh";
+"No verification code for this site" = "Chưa có mã xác minh nào cho trang này";

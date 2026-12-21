@@ -24,6 +24,8 @@ on both.
   passkey, pick Cozy Safe and it is kept in your vault, with the password you already have
   for that site or as a login of its own. Signing in then takes only Face ID or your
   fingerprint. A login shows its passkeys; the key itself never leaves the vault.
+- iPhone and iPad with iOS 18: verification codes too. In a code field, pick Cozy Safe
+  and the site's two-factor code fills in after Face ID.
 - Android: save logins from other apps and browsers. After you sign in somewhere, Android
   asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
   check the name and account before saving. If the vault already has that account for the

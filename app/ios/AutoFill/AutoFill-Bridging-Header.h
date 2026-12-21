@@ -10,5 +10,6 @@ char *cs_ext_passkey_create(const char *login_id, const char *name, const char *
                             const char *user, const char *handle);
 char *cs_ext_passkey_assert(const char *item_id, const char *credential_id, const char *rp,
                             const uint8_t *hash, size_t len);
+char *cs_ext_code(const char *id);
 void cs_ext_lock(void);
 void cs_ext_free(char *s);

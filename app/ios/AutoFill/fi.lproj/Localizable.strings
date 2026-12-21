@@ -21,3 +21,5 @@
 "With the password you already have" = "Olemassa olevan salasanan yhteyteen";
 "As a login of its own" = "Omana kirjautumisenaan";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Pääsyavaimen tallentaminen epäonnistui. Avaa Cozy Safe ja yritä uudelleen.";
+"Verification codes" = "Vahvistuskoodit";
+"No verification code for this site" = "Tälle sivustolle ei ole vahvistuskoodia";

@@ -21,3 +21,5 @@
 "With the password you already have" = "Razem z hasłem, które już masz";
 "As a login of its own" = "Jako osobne dane logowania";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Nie udało się zapisać klucza dostępu. Otwórz Cozy Safe i spróbuj ponownie.";
+"Verification codes" = "Kody weryfikacyjne";
+"No verification code for this site" = "Brak kodu weryfikacyjnego dla tej witryny";

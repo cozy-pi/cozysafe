@@ -21,3 +21,5 @@
 "With the password you already have" = "আগের পাসওয়ার্ডের সঙ্গে";
 "As a login of its own" = "আলাদা লগইন হিসেবে";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "পাসকি সেভ করা যায়নি। Cozy Safe খুলে আবার চেষ্টা করুন।";
+"Verification codes" = "যাচাইকরণ কোড";
+"No verification code for this site" = "এই সাইটের জন্য কোনো যাচাইকরণ কোড নেই";

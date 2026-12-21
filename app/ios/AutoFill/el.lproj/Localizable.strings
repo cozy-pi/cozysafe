@@ -21,3 +21,5 @@
 "With the password you already have" = "Μαζί με τον κωδικό που ήδη έχετε";
 "As a login of its own" = "Ως ξεχωριστή σύνδεση";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Δεν ήταν δυνατή η αποθήκευση του κλειδιού πρόσβασης. Ανοίξτε το Cozy Safe και δοκιμάστε ξανά.";
+"Verification codes" = "Κωδικοί επαλήθευσης";
+"No verification code for this site" = "Δεν υπάρχει κωδικός επαλήθευσης για αυτόν τον ιστότοπο";

@@ -67,6 +67,8 @@ pub struct ItemMeta {
     pub hosts: Vec<String>,
     /// A login's passkeys, without their keys; empty for every other kind.
     pub passkeys: Vec<crate::format::PasskeyRef>,
+    /// A one-time code item, or a login with a one-time code.
+    pub has_otp: bool,
 }
 
 /// The item kinds. Use these, never the string literals.
@@ -980,6 +982,8 @@ pub fn meta(id: String, r: ItemRecord) -> ItemMeta {
     ItemMeta {
         account: summary.account,
         hosts: summary.hosts,
+        // A one-time code item is one; a login says so in its summary.
+        has_otp: r.kind == kind::OTP || summary.otp,
         passkeys: summary.passkeys.unwrap_or_default(),
         modified_ms: r.modified_ms.unwrap_or(r.created_ms),
         id,
@@ -1380,6 +1384,16 @@ mod tests {
             .unwrap();
         let r = v.record(&plain.id).unwrap();
         assert_eq!(r.summary.unwrap().passkeys, Some(Vec::new()));
+        assert!(!plain.has_otp);
+        let coded = v
+            .add_entry(
+                kind::LOGIN,
+                "Bank",
+                br#"{"v":1,"otp":{"secret":"JBSWY3DPEHPK3PXP"}}"#,
+                1,
+            )
+            .unwrap();
+        assert!(coded.has_otp);
 
         // An older app rewrote the summary without `passkeys`: read again on unlock.
         let mut r = v.record(&it.id).unwrap();

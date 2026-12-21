@@ -37,7 +37,7 @@ class FakeVault implements RustLibApi {
           durationMs: duration == null ? null : i64(duration),
           tagIds: tags,
           isFavorite: false,
-          modifiedMs: i64(now - ago), account: '', hosts: const [], passkeys: const [],
+          modifiedMs: i64(now - ago), account: '', hosts: const [], passkeys: const [], hasOtp: false,
         );
     _items.addAll([
       it('t1', ItemKind.tag, 'Giấy tờ tùy thân', 0),
@@ -102,7 +102,7 @@ class FakeVault implements RustLibApi {
       createdMs: created, sizeBytes: BigInt.from(_docs[id]?.$1.length ?? 0),
       deletedMs: null, durationMs: null, tagIds: const [], isFavorite: false, modifiedMs: created,
       account: '${d[kind == ItemKind.login ? 'username' : 'account'] ?? ''}',
-      hosts: [for (final u in urls) Uri.tryParse(u.contains('://') ? u : 'https://$u')?.host ?? u], passkeys: const [],
+      hosts: [for (final u in urls) Uri.tryParse(u.contains('://') ? u : 'https://$u')?.host ?? u], passkeys: const [], hasOtp: false,
     );
   }
 
@@ -121,7 +121,7 @@ class FakeVault implements RustLibApi {
         isFavorite: favorite ?? i.isFavorite,
         modifiedMs: i.modifiedMs,
         account: i.account,
-        hosts: i.hosts, passkeys: const [],
+        hosts: i.hosts, passkeys: const [], hasOtp: false,
       );
 
   void _replace(String id, ItemInfo Function(ItemInfo) f) {
@@ -203,7 +203,7 @@ class FakeVault implements RustLibApi {
           id: id, kind: ItemKind.note, name: a<String>('title'), mime: 'text/plain',
           createdMs: a<PlatformInt64>('createdMs'), sizeBytes: BigInt.from(text.length),
           deletedMs: null, durationMs: null, tagIds: const [],
-          isFavorite: false, modifiedMs: a<PlatformInt64>('createdMs'), account: '', hosts: const [], passkeys: const [],
+          isFavorite: false, modifiedMs: a<PlatformInt64>('createdMs'), account: '', hosts: const [], passkeys: const [], hasOtp: false,
         );
         _items.add(item);
         return _f(item);
@@ -244,7 +244,7 @@ class FakeVault implements RustLibApi {
         final t = ItemInfo(
           id: 't${_next++}', kind: ItemKind.tag, name: a<String>('name'), mime: '',
           createdMs: a<PlatformInt64>('createdMs'), sizeBytes: BigInt.zero, deletedMs: null, durationMs: null,
-          tagIds: const [], isFavorite: false, modifiedMs: a<PlatformInt64>('createdMs'), account: '', hosts: const [], passkeys: const [],
+          tagIds: const [], isFavorite: false, modifiedMs: a<PlatformInt64>('createdMs'), account: '', hosts: const [], passkeys: const [], hasOtp: false,
         );
         _items.add(t);
         return _f(t);

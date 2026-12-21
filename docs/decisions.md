@@ -1264,6 +1264,12 @@ settings (owner 2026-12-20).
   then every passkey for the site is signed at once and Android lists them, each line
   handing back its own finished sign-in (PasskeyDoneActivity), so there is no second
   unlock. No attestation, no counter, as other synced passkey providers.
+- Verification codes on iOS 18 (owner 2026-12-21, "làm đủ như app Mật khẩu"): the
+  extension offers the vault's one-time codes in a code field, the site's first, behind
+  Face ID; the code is worked out by Rust (`app/rust/src/totp.rs`), so the secret stays
+  there. A login's summary says whether it has a code (`otp`), so the app can hand iOS each
+  of its sites as a code suggestion (site and name, never the code). Strong password
+  suggestions stay Apple's own: iOS does not offer them to other apps.
 - iOS (2026-12-21): a credential provider extension (`app/ios/AutoFill`, bundle id
   `<app>.autofill`). An extension gets about 120 MB, too little for Flutter, so it is native
   Swift over a second copy of the Rust library built for it alone (`build-rust.sh`, C

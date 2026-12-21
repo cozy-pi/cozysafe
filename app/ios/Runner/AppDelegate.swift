@@ -229,7 +229,7 @@ import Vision
           // The keyboard's suggestions: site and account name only, never a password. An
           // empty list (or hints turned off) clears them.
           // Passkeys too on iOS 17 and later (site, account name, credential id, user
-          // handle; never the key).
+          // handle; never the key), and one-time codes on iOS 18 (site and name only).
           let rows = (call.arguments as? [[String: String]]) ?? []
           let passwords = rows.compactMap { row -> ASPasswordCredentialIdentity? in
             guard row["kind"] == nil, let host = row["host"], let id = row["id"], !host.isEmpty else { return nil }
@@ -251,7 +251,16 @@ import Vision
                   relyingPartyIdentifier: rp, userName: row["user"] ?? "", credentialID: cred,
                   userHandle: handle, recordIdentifier: id)
               }
-              let all: [ASCredentialIdentity] = passwords + passkeys
+              var codes: [ASCredentialIdentity] = []
+              if #available(iOS 18.0, *) {
+                codes = rows.compactMap { row -> ASOneTimeCodeCredentialIdentity? in
+                  guard row["kind"] == "code", let host = row["host"], let id = row["id"] else { return nil }
+                  return ASOneTimeCodeCredentialIdentity(
+                    serviceIdentifier: ASCredentialServiceIdentifier(identifier: host, type: .domain),
+                    label: row["user"] ?? host, recordIdentifier: id)
+                }
+              }
+              let all: [ASCredentialIdentity] = passwords + passkeys + codes
               if all.isEmpty {
                 store.removeAllCredentialIdentities(done)
               } else {

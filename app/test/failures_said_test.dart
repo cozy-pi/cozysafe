@@ -38,7 +38,7 @@ ItemInfo _item(String id, String kind, String name, {bool deleted = true}) => It
       deletedMs: deleted ? _now - 86400000 : null,
       tagIds: const [],
       isFavorite: false,
-      modifiedMs: _now, account: '', hosts: const [], passkeys: const [],
+      modifiedMs: _now, account: '', hosts: const [], passkeys: const [], hasOtp: false,
     );
 
 class _Fake implements RustLibApi {

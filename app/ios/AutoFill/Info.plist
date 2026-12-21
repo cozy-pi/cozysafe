@@ -33,6 +33,9 @@
 				<!-- iOS 17 and later: make and sign in with passkeys kept in the vault. -->
 				<key>ProvidesPasskeys</key>
 				<true/>
+				<!-- iOS 18 and later: verification codes (TOTP) kept in the vault. -->
+				<key>ProvidesOneTimeCodes</key>
+				<true/>
 			</dict>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>

@@ -83,7 +83,7 @@ ItemInfo _item(String id, String kind, String name, int sizeBytes,
       durationMs: duration,
       tagIds: [for (final t in tags) t.padRight(32, '_')],
       isFavorite: fav,
-      modifiedMs: _now - ago, account: account, hosts: const [], passkeys: const [],
+      modifiedMs: _now - ago, account: account, hosts: const [], passkeys: const [], hasOtp: false,
     );
 
 /// What people keep in a vault, named in each language: (en, vi).

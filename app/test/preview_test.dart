@@ -132,7 +132,7 @@ ItemInfo _item(String id, String kind, String name, int sizeBytes,
       isFavorite: fav,
       modifiedMs: _now - ago,
       account: account,
-      hosts: hosts, passkeys: const [],
+      hosts: hosts, passkeys: const [], hasOtp: false,
     );
 
 /// Secure items (ADR 0009): a few logins, one with its one-time code, a one-time code

@@ -21,3 +21,5 @@
 "With the password you already have" = "既存のパスワードと一緒に";
 "As a login of its own" = "別のログイン情報として";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "パスキーを保存できませんでした。Cozy Safe を開いてもう一度お試しください。";
+"Verification codes" = "確認コード";
+"No verification code for this site" = "このサイトの確認コードはありません";

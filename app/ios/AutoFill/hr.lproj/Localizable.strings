@@ -21,3 +21,5 @@
 "With the password you already have" = "Uz lozinku koju već imate";
 "As a login of its own" = "Kao zasebna prijava";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Pristupni ključ nije spremljen. Otvorite Cozy Safe i pokušajte ponovno.";
+"Verification codes" = "Kodovi za provjeru";
+"No verification code for this site" = "Za ovu stranicu nema koda za provjeru";

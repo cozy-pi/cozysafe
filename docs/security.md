@@ -460,6 +460,9 @@ encrypted store, not a file.
   an app that is not a browser carries that app's own origin, so a look-alike app cannot
   sign in to the real site with your passkey. The site, account name and passkey ids are
   shown by the system before the vault opens (as for passwords' suggestions).
+- Verification codes (iOS 18): filled only after Face ID, one at a time; the code is
+  worked out inside the Rust core, which never hands the secret out. iOS's suggestion list
+  holds the site and the login's name for logins with a code, never the code.
 
 ## Things from outside, and temporary files (2026-10-30)
 

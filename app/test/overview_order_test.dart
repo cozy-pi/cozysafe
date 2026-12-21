@@ -20,7 +20,7 @@ ItemInfo _item(int n, String kind) => ItemInfo(
       isFavorite: false,
       modifiedMs: PlatformInt64Util.from(n),
       account: '',
-      hosts: const [], passkeys: const [],
+      hosts: const [], passkeys: const [], hasOtp: false,
     );
 
 void main() {

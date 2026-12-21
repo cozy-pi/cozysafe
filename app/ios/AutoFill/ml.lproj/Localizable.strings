@@ -21,3 +21,5 @@
 "With the password you already have" = "ഇപ്പോഴുള്ള പാസ്‌വേഡിനൊപ്പം";
 "As a login of its own" = "പ്രത്യേക ലോഗിനായി";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "പാസ്‌കീ സേവ് ചെയ്യാനായില്ല. Cozy Safe തുറന്ന് വീണ്ടും ശ്രമിക്കുക.";
+"Verification codes" = "സ്ഥിരീകരണ കോഡുകൾ";
+"No verification code for this site" = "ഈ സൈറ്റിനായി സ്ഥിരീകരണ കോഡ് ഇല്ല";

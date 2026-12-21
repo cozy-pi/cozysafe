@@ -21,3 +21,5 @@
 "With the password you already have" = "आधीच असलेल्या पासवर्डसोबत";
 "As a login of its own" = "वेगळे लॉगिन म्हणून";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "पासकी सेव्ह करता आली नाही. Cozy Safe उघडा आणि पुन्हा प्रयत्न करा.";
+"Verification codes" = "पडताळणी कोड";
+"No verification code for this site" = "या साइटसाठी कोणताही पडताळणी कोड नाही";

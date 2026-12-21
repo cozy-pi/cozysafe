@@ -21,3 +21,5 @@
 "With the password you already have" = "기존 비밀번호와 함께";
 "As a login of its own" = "별도의 로그인 정보로";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "패스키를 저장하지 못했습니다. Cozy Safe를 열고 다시 시도하세요.";
+"Verification codes" = "확인 코드";
+"No verification code for this site" = "이 사이트에 대한 확인 코드가 없습니다";

@@ -63,10 +63,14 @@ pub fn summary_of(kind: &str, content: &[u8]) -> Result<Summary> {
             .collect(),
         _ => Vec::new(),
     });
+    let otp = kind == crate::items::kind::LOGIN
+        && matches!(f.get("otp"), Some(o @ Value::Object(_))
+            if Fields::of(o).and_then(|o| o.str("secret").ok().flatten()).is_some_and(|s| !s.trim().is_empty()));
     Ok(Summary {
         account,
         hosts,
         passkeys,
+        otp,
         of: String::new(),
     })
 }

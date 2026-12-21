@@ -21,3 +21,5 @@
 "With the password you already have" = "与已有的密码放在一起";
 "As a login of its own" = "作为单独的登录信息";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "无法保存通行密钥。请打开 Cozy Safe 后重试。";
+"Verification codes" = "验证码";
+"No verification code for this site" = "此网站没有验证码";

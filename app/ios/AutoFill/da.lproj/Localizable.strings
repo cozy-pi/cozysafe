@@ -21,3 +21,5 @@
 "With the password you already have" = "Sammen med den adgangskode, du allerede har";
 "As a login of its own" = "Som sit eget login";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Adgangsnøglen kunne ikke gemmes. Åbn Cozy Safe, og prøv igen.";
+"Verification codes" = "Bekræftelseskoder";
+"No verification code for this site" = "Ingen bekræftelseskode for dette websted";

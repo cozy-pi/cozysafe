@@ -86,6 +86,8 @@ struct SSummary {
     hosts: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     passkeys: Option<Vec<SPasskey>>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    otp: bool,
     #[serde(default)]
     of: String,
 }
@@ -229,6 +231,7 @@ fn record(s: &SItemRecord) -> ItemRecord {
                     })
                     .collect()
             }),
+            otp: m.otp,
             of: m.of.clone(),
         }),
         legacy_folder_id: s.legacy_folder_id.clone(),
@@ -478,6 +481,7 @@ fn item_record() {
                         })
                         .collect()
                 }),
+                otp: r.coin(),
                 of: r.string(),
             }),
             legacy_folder_id: None,

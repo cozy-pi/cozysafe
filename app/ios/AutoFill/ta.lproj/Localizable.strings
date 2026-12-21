@@ -21,3 +21,5 @@
 "With the password you already have" = "ஏற்கெனவே உள்ள கடவுச்சொல்லுடன்";
 "As a login of its own" = "தனி உள்நுழைவாக";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "பாஸ்கீயைச் சேமிக்க முடியவில்லை. Cozy Safe-ஐத் திறந்து மீண்டும் முயலுங்கள்.";
+"Verification codes" = "சரிபார்ப்புக் குறியீடுகள்";
+"No verification code for this site" = "இந்தத் தளத்துக்குச் சரிபார்ப்புக் குறியீடு எதுவும் இல்லை";

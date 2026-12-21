@@ -21,3 +21,5 @@
 "With the password you already have" = "Amb la contrasenya que ja tens";
 "As a login of its own" = "Com a inici de sessió a part";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "No s'ha pogut desar la clau d'accés. Obre Cozy Safe i torna-ho a provar.";
+"Verification codes" = "Codis de verificació";
+"No verification code for this site" = "No hi ha cap codi de verificació per a aquest lloc";

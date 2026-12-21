@@ -5,7 +5,7 @@ import 'package:cozysafe/passkey_flow.dart';
 import 'package:cozysafe/src/rust/api/vault.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-ItemInfo _login(String id, String account, List<String> hosts, {List<PasskeyInfo> keys = const [], int? deleted}) => ItemInfo(
+ItemInfo _login(String id, String account, List<String> hosts, {List<PasskeyInfo> keys = const [], int? deleted, bool otp = false}) => ItemInfo(
       id: id,
       kind: ItemKind.login,
       name: id,
@@ -18,7 +18,7 @@ ItemInfo _login(String id, String account, List<String> hosts, {List<PasskeyInfo
       modifiedMs: 0,
       account: account,
       hosts: hosts,
-      passkeys: keys,
+      passkeys: keys, hasOtp: otp,
     );
 
 PasskeyInfo _key(String rp, String id, {String user = 'me'}) => PasskeyInfo(rp: rp, id: id, user: user, handle: 'aGFuZGxl');
@@ -59,6 +59,8 @@ void main() {
       {'kind': 'passkey', 'id': 'a', 'host': 'github.com', 'user': 'octo', 'cred': 'k1', 'handle': 'aGFuZGxl'},
     ]);
     expect(rows.any((r) => r.containsKey('key')), isFalse);
+    // A login with a one-time code: one code suggestion per site, labelled with its name.
+    expect(hintRows([_login('b', 'me', ['bank.vn'], otp: true)]).last, {'kind': 'code', 'id': 'b', 'host': 'bank.vn', 'user': 'b'});
   });
 
   test('a login lists its passkeys, never their keys', () {

@@ -362,6 +362,10 @@ pub struct Summary {
     /// vault opens). Always written for a login, empty or not: absent means an older app
     /// rewrote the record without it, and the summary is read again from the content.
     pub passkeys: Option<Vec<PasskeyRef>>,
+    /// A login with a one-time code (`otp` with a secret), so the system can offer the
+    /// code for its sites. Written only when true; trusted only with [`Self::passkeys`],
+    /// which says the summary was written by an app that knows it.
+    pub otp: bool,
     /// The `data_hash` of the content it was read from: when the record's differs (the
     /// content came from sync or from the version history), it is read again.
     pub of: String,
@@ -412,6 +416,9 @@ impl Summary {
                 Value::Array(keys.iter().map(PasskeyRef::value).collect()),
             );
         }
+        if self.otp {
+            o = o.put("otp", Value::Bool(true));
+        }
         o.str("of", &self.of).build()
     }
 
@@ -430,6 +437,7 @@ impl Summary {
             account: f.str("account").ok()?.unwrap_or_default().to_owned(),
             hosts: f.strings("hosts").ok()?.unwrap_or_default(),
             passkeys,
+            otp: f.bool("otp").ok().flatten().unwrap_or(false),
             of: f.str("of").ok()?.unwrap_or_default().to_owned(),
         })
     }

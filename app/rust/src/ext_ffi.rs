@@ -78,8 +78,8 @@ pub unsafe extern "C" fn cs_ext_open(
 }
 
 /// The open vault's logins from their summary (no password, no key):
-/// `[{"id","name","account","hosts":[…],"passkeys":[{"rp","id","user","handle"}]}]`, or
-/// null when no vault is open.
+/// `[{"id","kind","name","account","hosts":[…],"passkeys":[{"rp","id","user","handle"}],
+/// "otp"}]` (logins, and one-time code items), or null when no vault is open.
 #[no_mangle]
 pub extern "C" fn cs_ext_logins() -> *mut c_char {
     let Ok(items) = vault::list_items() else {
@@ -87,7 +87,7 @@ pub extern "C" fn cs_ext_logins() -> *mut c_char {
     };
     let rows: Vec<String> = items
         .iter()
-        .filter(|i| i.kind == "login" && i.deleted_ms.is_none())
+        .filter(|i| (i.kind == "login" || i.kind == "otp") && i.deleted_ms.is_none())
         .map(|i| {
             let hosts: Vec<String> = i.hosts.iter().map(|h| esc(h)).collect();
             let keys: Vec<String> = i
@@ -104,12 +104,14 @@ pub extern "C" fn cs_ext_logins() -> *mut c_char {
                 })
                 .collect();
             format!(
-                r#"{{"id":{},"name":{},"account":{},"hosts":[{}],"passkeys":[{}]}}"#,
+                r#"{{"id":{},"kind":{},"name":{},"account":{},"hosts":[{}],"passkeys":[{}],"otp":{}}}"#,
                 esc(&i.id),
+                esc(&i.kind),
                 esc(&i.name),
                 esc(&i.account),
                 hosts.join(","),
-                keys.join(",")
+                keys.join(","),
+                i.has_otp
             )
         })
         .collect();
@@ -194,6 +196,51 @@ pub unsafe extern "C" fn cs_ext_passkey_assert(
             esc(&a.user_handle)
         )),
         Err(_) => std::ptr::null_mut(),
+    }
+}
+
+/// The one-time code of item `id` now (a login's `otp`, or a one-time code item's own
+/// fields): `{"code"}`, or null. The secret stays here.
+///
+/// # Safety
+/// `id` as in [`arg`].
+#[no_mangle]
+pub unsafe extern "C" fn cs_ext_code(id: *const c_char) -> *mut c_char {
+    use cs_vault::json::{self, Value};
+    let Some(id) = arg(id) else {
+        return std::ptr::null_mut();
+    };
+    let Ok(doc) = vault::entry_json(id) else {
+        return std::ptr::null_mut();
+    };
+    let doc = zeroize::Zeroizing::new(doc.json);
+    let Ok(Value::Object(top)) = json::parse(doc.as_bytes()) else {
+        return std::ptr::null_mut();
+    };
+    let field =
+        |o: &[(String, Value)], k: &str| o.iter().find(|(n, _)| n == k).map(|(_, v)| v.clone());
+    // A login keeps it under "otp"; a one-time code item at the top.
+    let otp = match field(&top, "otp") {
+        Some(Value::Object(o)) => o,
+        _ => top,
+    };
+    let text = |k| match field(&otp, k) {
+        Some(Value::String(s)) => s,
+        _ => String::new(),
+    };
+    let num = |k, d: u64| match field(&otp, k) {
+        Some(Value::Int(n)) if n > 0 => n as u64,
+        _ => d,
+    };
+    let secret = zeroize::Zeroizing::new(text("secret"));
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let digits = u32::try_from(num("digits", 6)).unwrap_or(6);
+    match crate::totp::code(&secret, &text("algo"), digits, num("period", 30), now) {
+        Some(c) => out(format!(r#"{{"code":{}}}"#, esc(&c))),
+        None => std::ptr::null_mut(),
     }
 }
 

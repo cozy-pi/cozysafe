@@ -16,7 +16,7 @@ ItemInfo _login(String id, String account, List<String> hosts, {int? deleted, St
       isFavorite: false,
       modifiedMs: 0,
       account: account,
-      hosts: hosts, passkeys: const [],
+      hosts: hosts, passkeys: const [], hasOtp: false,
     );
 
 void main() {

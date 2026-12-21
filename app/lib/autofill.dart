@@ -99,7 +99,8 @@ abstract final class Autofill {
 /// One keyboard suggestion per site of each login in the vault: its id, the site and the
 /// account name, never the password (the extension asks for Face ID before filling).
 /// iOS 17 and later also get each passkey (`kind: passkey`): its site, account name,
-/// credential id and user handle (base64url), never its key.
+/// credential id and user handle (base64url), never its key; iOS 18 and later each site
+/// of a login with a one-time code (`kind: code`, its name as the label), never the code.
 List<Map<String, String>> hintRows(Iterable<rust.ItemInfo> items) => [
   for (final i in items)
     if (i.kind == ItemKind.login && i.deletedMs == null) ...[
@@ -107,6 +108,9 @@ List<Map<String, String>> hintRows(Iterable<rust.ItemInfo> items) => [
         if (h.isNotEmpty) {'id': i.id, 'host': h, 'user': i.account},
       for (final p in i.passkeys)
         {'kind': 'passkey', 'id': i.id, 'host': p.rp, 'user': p.user, 'cred': p.id, 'handle': p.handle},
+      if (i.hasOtp)
+        for (final h in i.hosts)
+          if (h.isNotEmpty) {'kind': 'code', 'id': i.id, 'host': h, 'user': i.name},
     ],
 ];
 

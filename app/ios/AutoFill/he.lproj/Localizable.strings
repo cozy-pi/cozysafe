@@ -21,3 +21,5 @@
 "With the password you already have" = "יחד עם הסיסמה שכבר קיימת";
 "As a login of its own" = "כפרטי כניסה נפרדים";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "לא ניתן היה לשמור את מפתח הגישה. פתחו את Cozy Safe ונסו שוב.";
+"Verification codes" = "קודי אימות";
+"No verification code for this site" = "אין קוד אימות לאתר הזה";

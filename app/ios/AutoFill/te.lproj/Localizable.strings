@@ -21,3 +21,5 @@
 "With the password you already have" = "ఇప్పటికే ఉన్న పాస్‌వర్డ్‌తో పాటు";
 "As a login of its own" = "ప్రత్యేక లాగిన్‌గా";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "పాస్‌కీని సేవ్ చేయలేకపోయాం. Cozy Safe తెరిచి మళ్లీ ప్రయత్నించండి.";
+"Verification codes" = "ధృవీకరణ కోడ్‌లు";
+"No verification code for this site" = "ఈ సైట్‌కు ఏ ధృవీకరణ కోడ్ లేదు";

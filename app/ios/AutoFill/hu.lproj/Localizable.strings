@@ -21,3 +21,5 @@
 "With the password you already have" = "A meglévő jelszó mellé";
 "As a login of its own" = "Külön belépésként";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Nem sikerült menteni a jelkulcsot. Nyissa meg a Cozy Safe-et, és próbálja újra.";
+"Verification codes" = "Ellenőrző kódok";
+"No verification code for this site" = "Ehhez a webhelyhez nincs ellenőrző kód";

@@ -1066,6 +1066,8 @@ pub struct ItemInfo {
     pub hosts: Vec<String>,
     /// A login's passkeys, without their keys (docs/data-model.md).
     pub passkeys: Vec<PasskeyInfo>,
+    /// A one-time code item, or a login with a one-time code.
+    pub has_otp: bool,
 }
 
 /// One passkey of a login as lists see it: the site, the credential id and user handle
@@ -1103,6 +1105,7 @@ impl From<ItemMeta> for ItemInfo {
                     handle: p.handle,
                 })
                 .collect(),
+            has_otp: m.has_otp,
         }
     }
 }

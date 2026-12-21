@@ -21,3 +21,5 @@
 "With the password you already have" = "รวมกับรหัสผ่านที่มีอยู่แล้ว";
 "As a login of its own" = "เป็นข้อมูลเข้าสู่ระบบแยกต่างหาก";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "บันทึกพาสคีย์ไม่ได้ เปิด Cozy Safe แล้วลองอีกครั้ง";
+"Verification codes" = "รหัสตรวจสอบ";
+"No verification code for this site" = "ไม่มีรหัสตรวจสอบสำหรับเว็บไซต์นี้";

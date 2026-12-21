@@ -21,3 +21,5 @@
 "With the password you already have" = "Bersama kata sandi yang sudah ada";
 "As a login of its own" = "Sebagai login tersendiri";
 "Couldn't save the passkey. Open Cozy Safe and try again." = "Kunci sandi tidak dapat disimpan. Buka Cozy Safe, lalu coba lagi.";
+"Verification codes" = "Kode verifikasi";
+"No verification code for this site" = "Belum ada kode verifikasi untuk situs ini";
