@@ -1,0 +1,2 @@
+// The extension's version is the app's (Flutter writes it on every build).
+#include "../Flutter/Generated.xcconfig"

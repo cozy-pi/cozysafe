@@ -23,7 +23,7 @@
 #   gh workflow run release.yml -R cozy-pi/cozysafe --ref beta
 # Always internal testers only (TestFlight, Play internal). Needs, once and by hand: the
 # app in App Store Connect and in Google Play (Play takes its first bundle by hand). CI
-# registers the bundle id and makes the profile itself (tools/asc-beta-profile.mjs).
+# registers the bundle ids and makes the profiles itself (tools/asc-ios-profiles.mjs).
 # Google Drive and the system password manager are tied to the app id, so they work in
 # the beta only once it has its own OAuth clients and cozypi.com's association files name it.
 name: release

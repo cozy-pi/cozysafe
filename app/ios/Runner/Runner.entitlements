@@ -9,5 +9,11 @@
 	<array>
 		<string>webcredentials:cozypi.com</string>
 	</array>
+	<!-- Shared with the AutoFill extension (AutoFill/): the vault's files and the Face ID
+	     key. Cozy Safe Beta's own group is set by testflight.yml. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.cozypi.cozysafe</string>
+	</array>
 </dict>
 </plist>
