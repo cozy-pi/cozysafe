@@ -69,6 +69,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     private var attach = true
     private var query = ""
     private var open = false
+    /// iOS asks before the page is on screen, and the Keychain refuses Face ID then
+    /// (errSecInteractionNotAllowed): unlocking waits until the page shows.
+    private var shown = false
+    private var pending = false
 
     private let table = UITableView(frame: .zero, style: .insetGrouped)
     private var navItem: UINavigationItem?
@@ -150,6 +154,15 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor, constant: -8),
         ])
         show(text("Your passwords stay locked until Face ID."))
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        shown = true
+        if pending {
+            pending = false
+            unlock()
+        }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -293,6 +306,10 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     // MARK: - Opening the vault
 
     @objc private func unlock() {
+        guard shown else {
+            pending = true
+            return
+        }
         guard let support = Self.support else {
             return show(text("Open Cozy Safe once, then try again."), retry: false)
         }
@@ -312,6 +329,24 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     private static func readKey(group: String, reason: String) -> KeyResult {
         let context = LAContext()
         context.localizedReason = reason
+        // Face ID first, on its own: the Keychain then reads with the context it opened,
+        // without showing anything itself.
+        let done = DispatchSemaphore(value: 0)
+        var passed = false
+        var failure: LAError.Code?
+        context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: reason) { ok, error in
+            passed = ok
+            failure = (error as? LAError)?.code
+            done.signal()
+        }
+        done.wait()
+        if !passed {
+            switch failure {
+            case .biometryNotEnrolled?, .biometryNotAvailable?: return .none(Int32(failure!.rawValue))
+            default: return .cancelled
+            }
+        }
+        context.interactionNotAllowed = true
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: "cozysafe.biometric",
