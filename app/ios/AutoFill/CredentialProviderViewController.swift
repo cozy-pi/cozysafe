@@ -286,7 +286,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             saveButton.bottomAnchor.constraint(equalTo: sheet.bottomAnchor, constant: -10),
             saveButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 50),
         ])
-        show(lockMessage)
+        waiting()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -317,6 +317,17 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         topBar.isHidden = false
         lockStack.isHidden = false
         if !open { chip.isHidden = true }
+    }
+
+    /// While Face ID asks: an empty page with only the close button. The locked page
+    /// (with its button to try again) comes only if Face ID is cancelled.
+    private func waiting() {
+        table.isHidden = true
+        nav.isHidden = true
+        sheet.isHidden = true
+        lockStack.isHidden = true
+        chip.isHidden = true
+        topBar.isHidden = false
     }
 
     /// What Face ID opens the vault for.
@@ -470,8 +481,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         guard let support = Self.support else {
             return show(text("Open Cozy Safe once, then try again."), retry: false)
         }
-        // iOS may say what it wants after the page loaded: the words follow it.
-        show(lockMessage)
+        // Face ID shows its own sheet: nothing of ours behind it, or it looks like two.
+        waiting()
         unlocking = true
         retry.isEnabled = false
         let library = support.appendingPathComponent("library").path
