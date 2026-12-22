@@ -73,6 +73,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     /// (errSecInteractionNotAllowed): unlocking waits until the page shows.
     private var shown = false
     private var pending = false
+    /// Face ID is being asked: a second tap on the button waits for it.
+    private var unlocking = false
 
     /// The open vault's name, shown at the top of the save page.
     private var vaultName = ""
@@ -156,6 +158,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         tile.layer.cornerCurve = .continuous
         chipLabel.font = Self.font(12, .medium, .caption1)
         chipLabel.adjustsFontForContentSizeCategory = true
+        chipLabel.maximumContentSizeCategory = .accessibilityMedium
         chipLabel.textColor = .secondaryLabel
         chip.addArrangedSubview(tile)
         chip.addArrangedSubview(chipLabel)
@@ -244,7 +247,9 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             topBar.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
             topBar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 14),
             topBar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -14),
-            topBar.heightAnchor.constraint(equalToConstant: 40),
+            topBar.heightAnchor.constraint(greaterThanOrEqualToConstant: 40),
+            chip.topAnchor.constraint(greaterThanOrEqualTo: topBar.topAnchor),
+            chip.bottomAnchor.constraint(lessThanOrEqualTo: topBar.bottomAnchor),
             closeButton.leadingAnchor.constraint(equalTo: topBar.leadingAnchor),
             closeButton.centerYAnchor.constraint(equalTo: topBar.centerYAnchor),
             closeButton.widthAnchor.constraint(equalToConstant: 36),
@@ -311,6 +316,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         sheet.isHidden = true
         topBar.isHidden = false
         lockStack.isHidden = false
+        if !open { chip.isHidden = true }
     }
 
     /// What Face ID opens the vault for.
@@ -460,11 +466,14 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             pending = true
             return
         }
+        guard !unlocking, !open else { return }
         guard let support = Self.support else {
             return show(text("Open Cozy Safe once, then try again."), retry: false)
         }
         // iOS may say what it wants after the page loaded: the words follow it.
         show(lockMessage)
+        unlocking = true
+        retry.isEnabled = false
         let library = support.appendingPathComponent("library").path
         let reason = form ? lockHeading : text("Open your vault to fill a password.")
         let group = Self.group
@@ -519,6 +528,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
     }
 
     private func opened(_ result: KeyResult, library: String, support: URL) {
+        unlocking = false
+        retry.isEnabled = true
         var key: Data
         switch result {
         case .cancelled:
@@ -817,7 +828,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         let holder = UIView()
         holder.addSubview(tile)
         holder.addSubview(ring)
-        holder.isAccessibilityElement = false
+        holder.accessibilityElementsHidden = true
         NSLayoutConstraint.activate([
             holder.widthAnchor.constraint(equalToConstant: 60),
             holder.heightAnchor.constraint(equalToConstant: 60),
@@ -911,6 +922,8 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
         let refresh = { [weak self, weak eye, weak value, weak words] in
             guard let self, let eye, let value else { return }
             value.text = self.revealed ? password : Self.hidden
+            value.numberOfLines = self.revealed ? 0 : 1
+            value.lineBreakMode = self.revealed ? .byCharWrapping : .byTruncatingMiddle
             value.font = self.revealed ? UIFontMetrics.default.scaledFont(for: .monospacedSystemFont(ofSize: 15, weight: .medium))
                 : Self.font(16, .medium)
             eye.setImage(UIImage(systemName: self.revealed ? "eye.slash" : "eye"), for: .normal)
@@ -938,7 +951,7 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
                 let pad = UIView()
                 pad.addSubview(hair)
                 NSLayoutConstraint.activate([
-                    pad.heightAnchor.constraint(equalToConstant: 1 / max(UIScreen.main.scale, 1)),
+                    pad.heightAnchor.constraint(equalToConstant: 1 / max(view.traitCollection.displayScale, 1)),
                     hair.topAnchor.constraint(equalTo: pad.topAnchor),
                     hair.bottomAnchor.constraint(equalTo: pad.bottomAnchor),
                     hair.leadingAnchor.constraint(equalTo: pad.leadingAnchor, constant: 54),
