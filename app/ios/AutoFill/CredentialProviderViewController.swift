@@ -247,7 +247,14 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             topBar.topAnchor.constraint(equalTo: safe.topAnchor, constant: 8),
             topBar.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 14),
             topBar.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -14),
+            // 40 high, taller only when large text makes the vault's name taller (without the
+            // preferred height the bar takes every free point and squeezes the page away).
             topBar.heightAnchor.constraint(greaterThanOrEqualToConstant: 40),
+            {
+                let h = topBar.heightAnchor.constraint(equalToConstant: 40)
+                h.priority = .defaultHigh
+                return h
+            }(),
             chip.topAnchor.constraint(greaterThanOrEqualTo: topBar.topAnchor),
             chip.bottomAnchor.constraint(lessThanOrEqualTo: topBar.bottomAnchor),
             closeButton.leadingAnchor.constraint(equalTo: topBar.leadingAnchor),
@@ -285,6 +292,11 @@ class CredentialProviderViewController: ASCredentialProviderViewController,
             saveButton.trailingAnchor.constraint(equalTo: sheet.trailingAnchor, constant: -16),
             saveButton.bottomAnchor.constraint(equalTo: sheet.bottomAnchor, constant: -10),
             saveButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 50),
+            {
+                let h = saveButton.heightAnchor.constraint(equalToConstant: 50)
+                h.priority = .defaultHigh
+                return h
+            }(),
         ])
         waiting()
     }
