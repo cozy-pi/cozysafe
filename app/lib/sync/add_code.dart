@@ -8,6 +8,7 @@ import '../screens/common.dart' show oldDevicePath;
 import '../platform.dart';
 import '../theme.dart';
 import 'progress.dart' show SyncLink;
+import '../widgets/guide_text.dart';
 
 /// Adding a device by a code (ADR 0003, point 11, 2026-11-01): the two devices find each
 /// other on the Wi-Fi and make a key together (X-Wing, the new device committing to its
@@ -105,13 +106,13 @@ class _AddCodeSearchingState extends State<AddCodeSearching> {
         Text(l.addCodeSearching,
             textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.title3, fontWeight: FontWeight.w700, height: 1.3)),
         const SizedBox(height: 8),
-        Text(l.restoreFromDeviceInviteAt(oldDevicePath(l, invite: true)), key: const ValueKey('add-code-how'), textAlign: TextAlign.center, style: hint),
+        GuideText(l.restoreFromDeviceInviteAt(oldDevicePath(l, invite: true)), key: const ValueKey('add-code-how'), textAlign: TextAlign.center, style: hint),
         if (_late) ...[
           const SizedBox(height: 14),
           Text(l.syncNearbyNone, key: const ValueKey('add-code-late'), textAlign: TextAlign.center, style: hint),
           if (Device.iOS) ...[
             const SizedBox(height: 6),
-            Text(l.syncFindLocalNetwork, textAlign: TextAlign.center, style: hint),
+            GuideText(l.syncFindLocalNetwork, textAlign: TextAlign.center, style: hint),
           ],
         ],
       ],

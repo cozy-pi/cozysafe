@@ -760,7 +760,7 @@
   "wordsCheckNow": "এখনই যাচাই করুন",
   "wordsSkipConfirm": "এড়িয়ে যান",
   "wordsUncheckedTipTitle": "আপনার 24টি শব্দ এখনও যাচাই করা হয়নি",
-  "wordsUncheckedTipBody": "এগুলো যে এই ভল্ট খোলে তা নিশ্চিত হতে একবার আবার লিখুন। এটি আছে {where}-এ।",
+  "wordsUncheckedTipBody": "এগুলো যে এই ভল্ট খোলে তা নিশ্চিত হতে {where}-এ একবার আবার লিখুন।",
   "modePassword": "পাসওয়ার্ড",
   "newPassword": "নতুন পাসওয়ার্ড",
   "addNotePassword": "একটি লগইন, এককালীন কোড বা রিকভারি কোড, কপি করার জন্য তৈরি।",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "এই সাইটের জন্য এখনও কোনো লগইন সেভ করা নেই।",
   "autofillOthers": "অন্যান্য লগইন",
   "autofillNeedsBiometric": "আগে Cozy Safe-এ Face ID বা আঙুলের ছাপ দিয়ে খোলা চালু করুন, তারপর এখান থেকে পূরণ করুন।",
-  "autofillVaultOff": "এই ভল্টের লগইন দেখানো হচ্ছে না। Cozy Safe, সেটিংস, পাসওয়ার্ড পূরণ-এ গিয়ে চালু করুন।",
-  "autofillChromeNote": "Chrome-এ সেটিংস > অটোফিল পরিষেবা খুলে \"অটোফিল করার অন্য পরিষেবা\" বেছে নিন, তারপর Chrome আবার চালু করুন।",
+  "autofillVaultOff": "এই ভল্টের লগইন দেখানো হচ্ছে না। Cozy Safe-এ চালু করুন: সেটিংস → পাসওয়ার্ড পূরণ।",
+  "autofillChromeNote": "Chrome-এ আরও একটি ধাপ লাগবে: Chrome-এ সেটিংস → অটোফিল পরিষেবা খুলুন, \"অটোফিল করার অন্য পরিষেবা\" বেছে নিন, তারপর Chrome আবার চালু করুন।",
   "autofillSaveTitle": "Cozy Safe-এ সেভ করুন",
   "autofillSaveLockedTitle": "{host}-এর লগইন সেভ করতে আনলক করুন",
   "autofillSaveLockedBody": "ভল্ট খোলার আগে কিছুই সেভ করা হয় না।",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "পাসকি সেভ করুন",
   "autofillPasskeyNote": "পাসকিও: কোনো সাইট পাসকি তৈরি করতে বললে Cozy Safe বেছে নিন, এটি এই ভল্টে রাখা হবে। {system} প্রয়োজন।",
   "passkeySignTitle": "পাসকি দিয়ে {host}-এ সাইন ইন করতে আনলক করুন",
-  "passkeyNoneForSite": "এই ভল্টে {host}-এর জন্য কোনো পাসকি নেই।"
+  "passkeyNoneForSite": "এই ভল্টে {host}-এর জন্য কোনো পাসকি নেই।",
+  "autofillTipTitle": "যেকোনো জায়গায় আপনার পাসওয়ার্ড পূরণ করুন",
+  "autofillTipBody": "তখন Safari, Chrome ও অন্যান্য অ্যাপে সাইন-ইনের ঘরে আপনার ভল্টের পাসওয়ার্ড দেখাবে, আর আপনি আনলক করার পরেই একটি পূরণ হবে। পরে করতে চাইলে: {path}।"
 }

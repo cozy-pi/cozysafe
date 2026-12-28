@@ -760,7 +760,7 @@
   "wordsCheckNow": "आता तपासा",
   "wordsSkipConfirm": "वगळा",
   "wordsUncheckedTipTitle": "तुमचे 24 शब्द अजून तपासलेले नाहीत",
-  "wordsUncheckedTipBody": "ते या तिजोरीला उघडतात याची खात्री करण्यासाठी एकदा पुन्हा टाइप करा. हे {where} मध्ये आहे.",
+  "wordsUncheckedTipBody": "ते या तिजोरीला उघडतात याची खात्री करण्यासाठी {where} मध्ये एकदा पुन्हा टाइप करा.",
   "modePassword": "पासवर्ड",
   "newPassword": "नवीन पासवर्ड",
   "addNotePassword": "लॉगिन, एकवेळचा कोड किंवा रिकव्हरी कोड, कॉपी करायला तयार.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "या साइटसाठी अजून कोणतेही लॉगिन सेव्ह केलेले नाही.",
   "autofillOthers": "इतर लॉगिन",
   "autofillNeedsBiometric": "आधी Cozy Safe मध्ये Face ID किंवा फिंगरप्रिंटने उघडणे सुरू करा, मग इथून भरा.",
-  "autofillVaultOff": "या तिजोरीतील लॉगिन सुचवले जात नाहीत. ते Cozy Safe, सेटिंग्ज, पासवर्ड भरा मध्ये सुरू करा.",
-  "autofillChromeNote": "Chrome मध्ये सेटिंग्ज > ऑटोफिल सेवा देखील उघडा आणि \"दुसरी सेवा वापरून ऑटोफिल करा\" निवडा, मग Chrome रीस्टार्ट करा.",
+  "autofillVaultOff": "या तिजोरीतील लॉगिन सुचवले जात नाहीत. ते Cozy Safe मध्ये सुरू करा: सेटिंग्ज → पासवर्ड भरा.",
+  "autofillChromeNote": "Chrome साठी आणखी एक पायरी: Chrome मध्ये सेटिंग्ज → ऑटोफिल सेवा उघडा, \"दुसरी सेवा वापरून ऑटोफिल करा\" निवडा, मग Chrome रीस्टार्ट करा.",
   "autofillSaveTitle": "Cozy Safe मध्ये सेव्ह करा",
   "autofillSaveLockedTitle": "{host} चे लॉगिन सेव्ह करण्यासाठी अनलॉक करा",
   "autofillSaveLockedBody": "तिजोरी उघडेपर्यंत काहीही सेव्ह होत नाही.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "पासकी सेव्ह करा",
   "autofillPasskeyNote": "पासकीसुद्धा: एखादी साइट पासकी तयार करायला सांगेल तेव्हा Cozy Safe निवडा, ती या तिजोरीत ठेवली जाईल. {system} आवश्यक आहे.",
   "passkeySignTitle": "पासकीने {host} वर साइन इन करण्यासाठी अनलॉक करा",
-  "passkeyNoneForSite": "या तिजोरीत {host} साठी कोणतीही पासकी नाही."
+  "passkeyNoneForSite": "या तिजोरीत {host} साठी कोणतीही पासकी नाही.",
+  "autofillTipTitle": "तुमचे पासवर्ड कुठेही भरा",
+  "autofillTipBody": "मग Safari, Chrome आणि इतर ॲप्समधील साइन-इन फील्ड तुमच्या तिजोरीतील पासवर्ड सुचवतील, आणि तुम्ही अनलॉक केल्यानंतरच एक भरतील. नंतर करण्यासाठी: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "ਹੁਣੇ ਜਾਂਚੋ",
   "wordsSkipConfirm": "ਛੱਡੋ",
   "wordsUncheckedTipTitle": "ਤੁਹਾਡੇ 24 ਸ਼ਬਦ ਅਜੇ ਜਾਂਚੇ ਨਹੀਂ ਗਏ",
-  "wordsUncheckedTipBody": "ਪੱਕਾ ਕਰਨ ਲਈ ਕਿ ਇਹ ਇਸ ਤਿਜੋਰੀ ਨੂੰ ਖੋਲ੍ਹਦੇ ਹਨ, ਇੱਕ ਵਾਰ ਇਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਟਾਈਪ ਕਰੋ। ਇਹ {where} ਵਿੱਚ ਹੈ।",
+  "wordsUncheckedTipBody": "ਪੱਕਾ ਕਰਨ ਲਈ ਕਿ ਇਹ ਇਸ ਤਿਜੋਰੀ ਨੂੰ ਖੋਲ੍ਹਦੇ ਹਨ, {where} ਵਿੱਚ ਇੱਕ ਵਾਰ ਇਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਟਾਈਪ ਕਰੋ।",
   "modePassword": "ਪਾਸਵਰਡ",
   "newPassword": "ਨਵਾਂ ਪਾਸਵਰਡ",
   "addNotePassword": "ਲੌਗਇਨ, ਇੱਕ-ਵਾਰ ਵਾਲਾ ਕੋਡ ਜਾਂ ਰਿਕਵਰੀ ਕੋਡ, ਕਾਪੀ ਕਰਨ ਲਈ ਤਿਆਰ।",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "ਇਸ ਸਾਈਟ ਲਈ ਅਜੇ ਕੋਈ ਲੌਗਇਨ ਸੇਵ ਨਹੀਂ ਹੈ।",
   "autofillOthers": "ਹੋਰ ਲੌਗਇਨ",
   "autofillNeedsBiometric": "ਪਹਿਲਾਂ Cozy Safe ਵਿੱਚ Face ID ਜਾਂ ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਨਾਲ ਖੋਲ੍ਹਣਾ ਚਾਲੂ ਕਰੋ, ਫਿਰ ਇੱਥੋਂ ਭਰੋ।",
-  "autofillVaultOff": "ਇਸ ਤਿਜੋਰੀ ਦੇ ਲੌਗਇਨ ਨਹੀਂ ਸੁਝਾਏ ਜਾਂਦੇ। ਇਹਨਾਂ ਨੂੰ Cozy Safe, ਸੈਟਿੰਗਾਂ, ਪਾਸਵਰਡ ਭਰੋ ਵਿੱਚ ਚਾਲੂ ਕਰੋ।",
-  "autofillChromeNote": "Chrome ਵਿੱਚ ਸੈਟਿੰਗਾਂ > ਆਟੋਫਿਲ ਸੇਵਾਵਾਂ ਵੀ ਖੋਲ੍ਹੋ ਅਤੇ \"ਕਿਸੇ ਹੋਰ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਆਟੋਫਿਲ ਕਰਨਾ\" ਚੁਣੋ, ਫਿਰ Chrome ਮੁੜ-ਚਾਲੂ ਕਰੋ।",
+  "autofillVaultOff": "ਇਸ ਤਿਜੋਰੀ ਦੇ ਲੌਗਇਨ ਨਹੀਂ ਸੁਝਾਏ ਜਾਂਦੇ। ਇਹਨਾਂ ਨੂੰ Cozy Safe ਵਿੱਚ ਚਾਲੂ ਕਰੋ: ਸੈਟਿੰਗਾਂ → ਪਾਸਵਰਡ ਭਰੋ।",
+  "autofillChromeNote": "Chrome ਲਈ ਇੱਕ ਕਦਮ ਹੋਰ: Chrome ਵਿੱਚ ਸੈਟਿੰਗਾਂ → ਆਟੋਫਿਲ ਸੇਵਾਵਾਂ ਖੋਲ੍ਹੋ, \"ਕਿਸੇ ਹੋਰ ਸੇਵਾ ਦੀ ਵਰਤੋਂ ਕਰ ਕੇ ਆਟੋਫਿਲ ਕਰਨਾ\" ਚੁਣੋ, ਫਿਰ Chrome ਮੁੜ-ਚਾਲੂ ਕਰੋ।",
   "autofillSaveTitle": "Cozy Safe ਵਿੱਚ ਸੇਵ ਕਰੋ",
   "autofillSaveLockedTitle": "{host} ਦਾ ਲੌਗਇਨ ਸੇਵ ਕਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
   "autofillSaveLockedBody": "ਤਿਜੋਰੀ ਖੁੱਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਵੀ ਸੇਵ ਨਹੀਂ ਹੁੰਦਾ।",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "ਪਾਸਕੀ ਸੇਵ ਕਰੋ",
   "autofillPasskeyNote": "ਪਾਸਕੀਆਂ ਵੀ: ਜਦੋਂ ਕੋਈ ਸਾਈਟ ਪਾਸਕੀ ਬਣਾਉਣ ਲਈ ਕਹੇ, ਤਾਂ Cozy Safe ਚੁਣੋ, ਇਹ ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ ਰੱਖੀ ਜਾਵੇਗੀ। {system} ਲੋੜੀਂਦਾ ਹੈ।",
   "passkeySignTitle": "ਪਾਸਕੀ ਨਾਲ {host} 'ਤੇ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਅਨਲਾਕ ਕਰੋ",
-  "passkeyNoneForSite": "ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ {host} ਲਈ ਕੋਈ ਪਾਸਕੀ ਨਹੀਂ ਹੈ।"
+  "passkeyNoneForSite": "ਇਸ ਤਿਜੋਰੀ ਵਿੱਚ {host} ਲਈ ਕੋਈ ਪਾਸਕੀ ਨਹੀਂ ਹੈ।",
+  "autofillTipTitle": "ਆਪਣੇ ਪਾਸਵਰਡ ਕਿਤੇ ਵੀ ਭਰੋ",
+  "autofillTipBody": "ਫਿਰ Safari, Chrome ਅਤੇ ਹੋਰ ਐਪਾਂ ਵਿੱਚ ਸਾਈਨ-ਇਨ ਖਾਨੇ ਤੁਹਾਡੀ ਤਿਜੋਰੀ ਦੇ ਪਾਸਵਰਡ ਸੁਝਾਉਣਗੇ, ਅਤੇ ਤੁਹਾਡੇ ਅਨਲੌਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇੱਕ ਭਰਨਗੇ। ਬਾਅਦ ਵਿੱਚ ਕਰਨ ਲਈ: {path}।"
 }

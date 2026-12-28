@@ -22,7 +22,8 @@ Photos does. We learn its layout and sizes; we never copy Apple's icons or artwo
    on the Settings button); each common kind of file its icon and colour
    (`FileKind`, `lib/file_kinds.dart`); and since 2026-11-07 each kind of password its
    own (`entryKindColor`: a login orange, a two-factor code blue, recovery codes purple),
-   wherever its icon shows.
+   wherever its icon shows; and since 2026-12-24 the way into Settings in a guide's
+   words, in deep red (`GuideText`, below).
 2. **Few buttons, each on its own.** A button that does one thing is its own glass
    circle, apart from the others. Buttons share one glass only when they are one set to
    pick from (the section tabs, a segmented switch).
@@ -104,6 +105,7 @@ later (docs/backlog.md).
 | A one-time code: its row in a list, its colour, the pie for the time left | `CodeRow`, `codeColor`, `CodeRing` | `widgets/code_row.dart`, `screens/entry_page.dart` |
 | A new icon | `Sym` (Material Symbols Rounded) | `widgets/symbols.dart` |
 | Red for Delete, recording and a failure's mark | `recordRed(context)`: no red of its own anywhere | `theme.dart` |
+| Text that sends someone into Settings: the Settings word and its steps (`Settings → Sync`), and a setting named in quotes, in deep red and a little bolder | `GuideText`, `guideSpans` (`also:` for a setting's name) | `widgets/guide_text.dart` |
 | Red for an error's words and a field's ring | `Theme.of(context).colorScheme.error` (as `recordRed` in dark; deeper in light, so small text reads at 4.5:1) | `theme.dart` |
 
 ## 4. Layouts
@@ -267,6 +269,19 @@ button says "Got it". When it names a setting, it also has a Settings button tha
 that very row, lit (`_openSettings(focus:)`), as the screenshot card does: every text
 that sends someone to a setting offers that same button. The words name the place with
 `settingsPath()`, never typed by hand (test/settings_path_test.dart keeps it true).
+
+**Where to go** (owner 2026-12-24: "the steps in another colour, so they are easy to see"):
+every text that sends someone somewhere in Settings, the app's or the device's, writes the
+way as `Settings → Page → Row`, arrows after the Settings word (never commas), and shows it
+with `GuideText`, which lights it in deep red (`#B3261E` light, the system's `#FF453A` dark,
+chosen by the mode). Tips, `askCard`, toasts and the AutoFill pages already do. Another
+app's settings in its own word (Chrome's "Configuración →") light too: any word right
+before an arrow starts a way.
+
+**An invitation** (owner 2026-12-24, turning on AutoFill): a lone tip whose action is the
+point gets `later:` ("Not now"): the action is the filled button and Not now the plain one.
+Once only, at the moment it helps (the vault's first login), never in the start tour, and
+nothing lasting on the page after; Settings keeps the way to do it later.
 
 **Hidden for the beta** (owner 2026-10-29: a simpler app first): groups and selecting
 many, each behind one switch in `lib/hidden_features.dart`. Nothing is deleted; a screen

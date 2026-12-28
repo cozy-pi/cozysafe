@@ -20,6 +20,7 @@ import '../widgets/vault_bar.dart' show entryKindColor;
 import 'common.dart';
 import 'entry_page.dart' show EntryGroup;
 import 'otp_import.dart' show ImportRow;
+import '../widgets/guide_text.dart';
 
 /// Moving logins from another password manager (a review by two test users, 2026-12-11:
 /// typing fifty logins by hand is where a switch stops): its CSV export, read here, each
@@ -193,7 +194,7 @@ class _PasswordImportScreenState extends State<PasswordImportScreen> with VaultL
           child: Text.rich(
             TextSpan(children: [
               TextSpan(text: '$app  ', style: const TextStyle(fontWeight: FontWeight.w600)),
-              TextSpan(text: path, style: TextStyle(color: c.muted)),
+              ...guideSpans(context, path, TextStyle(color: c.muted)),
             ]),
             style: const TextStyle(fontSize: CsType.subhead, height: 1.35),
           ),

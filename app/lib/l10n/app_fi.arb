@@ -760,7 +760,7 @@
   "wordsCheckNow": "Tarkista nyt",
   "wordsSkipConfirm": "Ohita",
   "wordsUncheckedTipTitle": "24 sanaasi ei ole vielä tarkistettu",
-  "wordsUncheckedTipBody": "Kirjoita ne kerran takaisin varmistaaksesi, että ne avaavat tämän holvin. Se löytyy kohdasta {where}.",
+  "wordsUncheckedTipBody": "Kirjoita ne kerran takaisin kohdassa {where} varmistaaksesi, että ne avaavat tämän holvin.",
   "modePassword": "Salasanat",
   "newPassword": "Uusi salasana",
   "addNotePassword": "Kirjautumistiedot, kertakäyttökoodi tai palautuskoodit valmiina kopioitaviksi.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Tälle sivustolle ei ole vielä tallennettu kirjautumistietoja.",
   "autofillOthers": "Muut kirjautumistiedot",
   "autofillNeedsBiometric": "Ota ensin käyttöön avaus Face ID:llä tai sormenjäljellä Cozy Safessa ja täytä sitten täältä.",
-  "autofillVaultOff": "Tämän holvin kirjautumistietoja ei tarjota. Ota ne käyttöön: Cozy Safe, Asetukset, Täytä salasanat.",
-  "autofillChromeNote": "Avaa myös Chromessa Asetukset > Automaattisen täytön palvelut, valitse \"Automaattinen täyttö toisen palvelun avulla\" ja käynnistä Chrome uudelleen.",
+  "autofillVaultOff": "Tämän holvin kirjautumistietoja ei tarjota. Ota ne käyttöön Cozy Safessa: Asetukset → Täytä salasanat.",
+  "autofillChromeNote": "Chrome vaatii vielä yhden vaiheen: avaa Chromessa Asetukset → Automaattisen täytön palvelut, valitse ”Automaattinen täyttö toisen palvelun avulla” ja käynnistä Chrome uudelleen.",
   "autofillSaveTitle": "Tallenna Cozy Safeen",
   "autofillSaveLockedTitle": "Avaa lukitus tallentaaksesi kirjautumistiedot: {host}",
   "autofillSaveLockedBody": "Mitään ei tallenneta ennen kuin holvi on auki.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Tallenna pääsyavain",
   "autofillPasskeyNote": "Myös pääsyavaimet: kun sivusto tarjoaa luomaan sellaisen, valitse Cozy Safe, niin se säilytetään tässä holvissa. Vaatii {system}.",
   "passkeySignTitle": "Avaa kirjautuaksesi sivustolle {host} pääsyavaimella",
-  "passkeyNoneForSite": "Tässä holvissa ei ole pääsyavainta sivustolle {host}."
+  "passkeyNoneForSite": "Tässä holvissa ei ole pääsyavainta sivustolle {host}.",
+  "autofillTipTitle": "Täytä salasanasi missä vain",
+  "autofillTipBody": "Silloin Safarin, Chromen ja muiden appien kirjautumiskentät tarjoavat holvisi salasanoja ja täyttävät sellaisen vasta, kun olet avannut lukituksen. Voit tehdä sen myöhemmin: {path}."
 }

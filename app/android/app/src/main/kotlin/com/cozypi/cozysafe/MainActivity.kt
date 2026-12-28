@@ -355,7 +355,8 @@ class MainActivity : FlutterFragmentActivity() {
                     Build.VERSION.SDK_INT >= 26 &&
                         getSystemService(android.view.autofill.AutofillManager::class.java)?.hasEnabledAutofillServices() == true
                 )
-                "openSettings" -> {
+                // "turnOn" is Android's own choice of service too: it already takes one tap.
+                "openSettings", "turnOn" -> {
                     if (Build.VERSION.SDK_INT >= 26) {
                         try {
                             startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE, Uri.parse("package:$packageName")))

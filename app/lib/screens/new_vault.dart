@@ -28,6 +28,7 @@ import 'tour.dart' show TourKind;
 import 'top_secret_page.dart';
 import '../top_secret_mode.dart';
 import 'vault_home.dart';
+import '../widgets/guide_text.dart';
 
 /// Create a vault, a few taps (owner 2026-11-05: "chỉ cần bấm bấm là được"): its mode →
 /// (another vault here) its 24 words, the device's or its own → (new words) the words,
@@ -628,7 +629,7 @@ class _NewVaultScreenState extends State<NewVaultScreen> {
       // No table (owner 2026-11-03: hard to follow; five of its seven rows were the same
       // on both sides): each choice says what it does and whom it suits.
       const SizedBox(height: 14),
-      Text('${l.topSecretPerVault} ${l.modeChangeLater}', style: TextStyle(color: ink.withValues(alpha: .6), fontSize: CsType.footnote, height: 1.35)),
+      GuideText('${l.topSecretPerVault} ${l.modeChangeLater}', style: TextStyle(color: ink.withValues(alpha: .6), fontSize: CsType.footnote, height: 1.35)),
     ]);
   }
 

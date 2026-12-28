@@ -760,7 +760,7 @@
   "wordsCheckNow": "Vérifier maintenant",
   "wordsSkipConfirm": "Passer",
   "wordsUncheckedTipTitle": "Vos 24 mots ne sont pas encore vérifiés",
-  "wordsUncheckedTipBody": "Retapez-les une fois pour être sûr qu'ils ouvrent ce coffre. C'est dans {where}.",
+  "wordsUncheckedTipBody": "Retapez-les une fois dans {where} pour être sûr qu'ils ouvrent ce coffre.",
   "modePassword": "Mots de passe",
   "newPassword": "Nouveau mot de passe",
   "addNotePassword": "Un identifiant, un code à usage unique ou des codes de secours, prêts à copier.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Aucun identifiant enregistré pour ce site.",
   "autofillOthers": "Autres identifiants",
   "autofillNeedsBiometric": "Activez d'abord le déverrouillage par Face ID ou empreinte dans Cozy Safe, puis remplissez depuis ici.",
-  "autofillVaultOff": "Les identifiants de ce coffre ne sont pas proposés. Activez-les dans Cozy Safe, Réglages, Remplir les mots de passe.",
-  "autofillChromeNote": "Dans Chrome, ouvrez aussi Paramètres > Services de saisie automatique, choisissez « Saisie automatique avec un autre service », puis redémarrez Chrome.",
+  "autofillVaultOff": "Les identifiants de ce coffre ne sont pas proposés. Activez-les dans Cozy Safe : Réglages → Remplir les mots de passe.",
+  "autofillChromeNote": "Chrome demande une étape de plus : dans Chrome, ouvrez Paramètres → Services de saisie automatique, choisissez « Saisie automatique avec un autre service », puis redémarrez Chrome.",
   "autofillSaveTitle": "Enregistrer dans Cozy Safe",
   "autofillSaveLockedTitle": "Déverrouiller pour enregistrer l'identifiant de {host}",
   "autofillSaveLockedBody": "Rien n'est enregistré avant l'ouverture du coffre.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Enregistrer la clé d'accès",
   "autofillPasskeyNote": "Les clés d'accès aussi : quand un site propose d'en créer une, choisissez Cozy Safe et elle sera conservée dans ce coffre. Nécessite {system}.",
   "passkeySignTitle": "Déverrouillez pour vous connecter à {host} avec une clé d'accès",
-  "passkeyNoneForSite": "Aucune clé d'accès pour {host} dans ce coffre."
+  "passkeyNoneForSite": "Aucune clé d'accès pour {host} dans ce coffre.",
+  "autofillTipTitle": "Remplissez vos mots de passe partout",
+  "autofillTipBody": "Les champs de connexion de Safari, Chrome et d'autres apps vous proposeront alors les mots de passe de votre coffre, et n'en rempliront un qu'après le déverrouillage. Pour le faire plus tard : {path}."
 }

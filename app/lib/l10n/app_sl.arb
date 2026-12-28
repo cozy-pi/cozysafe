@@ -760,7 +760,7 @@
   "wordsCheckNow": "Preveri zdaj",
   "wordsSkipConfirm": "Preskoči",
   "wordsUncheckedTipTitle": "Vaših 24 besed še ni preverjenih",
-  "wordsUncheckedTipBody": "Enkrat jih vnesite nazaj, da boste prepričani, da odprejo ta trezor. To je v {where}.",
+  "wordsUncheckedTipBody": "Enkrat jih vnesite nazaj v razdelku {where}, da boste prepričani, da odprejo ta trezor.",
   "modePassword": "Gesla",
   "newPassword": "Novo geslo",
   "addNotePassword": "Prijava, enkratna koda ali obnovitvene kode, pripravljeno za kopiranje.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Za to spletno mesto še ni shranjene prijave.",
   "autofillOthers": "Druge prijave",
   "autofillNeedsBiometric": "Najprej v Cozy Safe vklopite odklepanje s Face ID ali prstnim odtisom, nato izpolnite od tukaj.",
-  "autofillVaultOff": "Prijave iz tega trezorja niso ponujene. Vklopite jih v Cozy Safe, Nastavitve, Izpolnjevanje gesel.",
-  "autofillChromeNote": "V Chromu odprite tudi Nastavitve > Storitve samodejnega izpolnjevanja, izberite »Samodejno izpolnjevanje z drugo storitvijo«, nato znova zaženite Chrome.",
+  "autofillVaultOff": "Prijave iz tega trezorja niso ponujene. Vklopite jih v Cozy Safe: Nastavitve → Izpolnjevanje gesel.",
+  "autofillChromeNote": "Chrome potrebuje še en korak: v Chromu odprite Nastavitve → Storitve samodejnega izpolnjevanja, izberite »Samodejno izpolnjevanje z drugo storitvijo«, nato znova zaženite Chrome.",
   "autofillSaveTitle": "Shrani v Cozy Safe",
   "autofillSaveLockedTitle": "Odklenite za shranjevanje prijave za {host}",
   "autofillSaveLockedBody": "Preden je trezor odprt, se nič ne shrani.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Shrani ključ za dostop",
   "autofillPasskeyNote": "Tudi ključi za dostop: ko spletno mesto ponudi ustvarjanje ključa, izberite Cozy Safe in shranjen bo v tem trezorju. Zahteva {system}.",
   "passkeySignTitle": "Odklenite, da se s ključem za dostop prijavite v {host}",
-  "passkeyNoneForSite": "V tem trezorju ni ključa za dostop za {host}."
+  "passkeyNoneForSite": "V tem trezorju ni ključa za dostop za {host}.",
+  "autofillTipTitle": "Izpolnite svoja gesla kjer koli",
+  "autofillTipBody": "Polja za prijavo v Safariju, Chromu in drugih aplikacijah vam bodo nato ponudila gesla iz vašega trezorja in eno izpolnila šele, ko odklenete. Pozneje to storite tukaj: {path}."
 }

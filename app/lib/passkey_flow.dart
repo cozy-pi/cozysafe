@@ -10,6 +10,7 @@ import 'screens/passkey_save.dart';
 import 'src/rust/api/passkey.dart' as pk;
 import 'src/rust/api/vault.dart' as rust;
 import 'theme.dart';
+import 'widgets/guide_text.dart';
 
 /// Android 14+ Credential Manager in AutofillActivity (CozyCredentialService): a site or
 /// app asks to make a passkey ([PasskeyMakeFlow]) or to sign in with one
@@ -139,7 +140,7 @@ mixin _Unlocking<T extends StatefulWidget> on State<T>, WidgetsBindingObserver {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.lock_rounded, size: 56, color: c.muted),
             const SizedBox(height: 16),
-            Text(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
+            GuideText(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
           ]),
         ),
       ),

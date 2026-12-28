@@ -760,7 +760,7 @@
   "wordsCheckNow": "Sjekk nå",
   "wordsSkipConfirm": "Hopp over",
   "wordsUncheckedTipTitle": "De 24 ordene dine er ikke sjekket ennå",
-  "wordsUncheckedTipBody": "Skriv dem inn igjen én gang for å være sikker på at de åpner dette hvelvet. Du finner det i {where}.",
+  "wordsUncheckedTipBody": "Skriv dem inn igjen én gang i {where} for å være sikker på at de åpner dette hvelvet.",
   "modePassword": "Passord",
   "newPassword": "Nytt passord",
   "addNotePassword": "En pålogging, en engangskode eller gjenopprettingskoder, klare til å kopieres.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Ingen pålogging lagret for dette nettstedet ennå.",
   "autofillOthers": "Andre pålogginger",
   "autofillNeedsBiometric": "Slå først på opplåsing med Face ID eller fingeravtrykk i Cozy Safe, og fyll så ut herfra.",
-  "autofillVaultOff": "Pålogginger fra dette hvelvet foreslås ikke. Slå dem på i Cozy Safe, Innstillinger, Fyll ut passord.",
-  "autofillChromeNote": "I Chrome åpner du også Innstillinger > Autofylltjenester og velger «Autofyll med en annen tjeneste», og deretter starter du Chrome på nytt.",
+  "autofillVaultOff": "Pålogginger fra dette hvelvet foreslås ikke. Slå dem på i Cozy Safe: Innstillinger → Fyll ut passord.",
+  "autofillChromeNote": "Chrome trenger ett trinn til: I Chrome åpner du Innstillinger → Autofylltjenester, velger «Autofyll med en annen tjeneste» og starter Chrome på nytt.",
   "autofillSaveTitle": "Lagre i Cozy Safe",
   "autofillSaveLockedTitle": "Lås opp for å lagre påloggingen for {host}",
   "autofillSaveLockedBody": "Ingenting lagres før hvelvet er åpnet.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Lagre passnøkkel",
   "autofillPasskeyNote": "Også passnøkler: Når et nettsted tilbyr å lage en, velger du Cozy Safe, så oppbevares den i dette hvelvet. Krever {system}.",
   "passkeySignTitle": "Lås opp for å logge på {host} med en passnøkkel",
-  "passkeyNoneForSite": "Ingen passnøkkel for {host} i dette hvelvet."
+  "passkeyNoneForSite": "Ingen passnøkkel for {host} i dette hvelvet.",
+  "autofillTipTitle": "Fyll ut passordene dine hvor som helst",
+  "autofillTipBody": "Da foreslår påloggingsfelt i Safari, Chrome og andre apper passordene i hvelvet ditt, og fyller ut ett først etter at du har låst opp. Du kan også gjøre det senere: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "Şimdi kontrol et",
   "wordsSkipConfirm": "Atla",
   "wordsUncheckedTipTitle": "24 kelimeniz henüz kontrol edilmedi",
-  "wordsUncheckedTipBody": "Bu kasayı açtıklarından emin olmak için bir kez yeniden yazın. {where} bölümünde.",
+  "wordsUncheckedTipBody": "Bu kasayı açtıklarından emin olmak için {where} bölümünde bir kez yeniden yazın.",
   "modePassword": "Parolalar",
   "newPassword": "Yeni parola",
   "addNotePassword": "Bir giriş, tek kullanımlık kod veya kurtarma kodları, kopyalamaya hazır.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Bu site için henüz kayıtlı giriş yok.",
   "autofillOthers": "Diğer girişler",
   "autofillNeedsBiometric": "Önce Cozy Safe'te Face ID veya parmak iziyle kilit açmayı etkinleştirin, ardından buradan doldurun.",
-  "autofillVaultOff": "Bu kasanın girişleri önerilmiyor. Bunları Cozy Safe, Ayarlar, Parolaları doldur bölümünden açın.",
-  "autofillChromeNote": "Chrome'da da Ayarlar > Otomatik doldurma hizmetleri'ni açıp \"Başka bir hizmet kullanarak otomatik doldur\"u seçin, ardından Chrome'u yeniden başlatın.",
+  "autofillVaultOff": "Bu kasanın girişleri önerilmiyor. Bunları Cozy Safe'te açın: Ayarlar → Parolaları doldur.",
+  "autofillChromeNote": "Chrome'da bir adım daha gerekiyor: Chrome'da şunu açın: Ayarlar → Otomatik doldurma hizmetleri. Ardından \"Başka bir hizmet kullanarak otomatik doldur\" seçeneğini belirleyip Chrome'u yeniden başlatın.",
   "autofillSaveTitle": "Cozy Safe'e kaydet",
   "autofillSaveLockedTitle": "{host} girişini kaydetmek için kilidi açın",
   "autofillSaveLockedBody": "Kasa açılmadan hiçbir şey kaydedilmez.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Geçiş anahtarını kaydet",
   "autofillPasskeyNote": "Geçiş anahtarları da: bir site oluşturmayı önerdiğinde Cozy Safe'i seçin, anahtar bu kasada saklanır. {system} gerekir.",
   "passkeySignTitle": "{host} sitesine geçiş anahtarıyla girmek için kilidi aç",
-  "passkeyNoneForSite": "Bu kasada {host} için geçiş anahtarı yok."
+  "passkeyNoneForSite": "Bu kasada {host} için geçiş anahtarı yok.",
+  "autofillTipTitle": "Parolalarınızı her yerde doldurun",
+  "autofillTipBody": "Böylece Safari, Chrome ve diğer uygulamalardaki giriş alanları kasanızdaki parolaları önerir ve birini ancak kilidi açtıktan sonra doldurur. Daha sonra yapmak için: {path}."
 }

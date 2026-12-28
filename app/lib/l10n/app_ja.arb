@@ -760,7 +760,7 @@
   "wordsCheckNow": "今すぐ確認",
   "wordsSkipConfirm": "スキップ",
   "wordsUncheckedTipTitle": "24 語はまだ確認されていません",
-  "wordsUncheckedTipBody": "一度入力し直して、この金庫を開けられるか確かめましょう。{where} にあります。",
+  "wordsUncheckedTipBody": "{where} で一度入力し直して、この金庫を開けられるか確かめましょう。",
   "modePassword": "パスワード",
   "newPassword": "新規パスワード",
   "addNotePassword": "ログイン、ワンタイムコード、リカバリーコード。すぐにコピーできます。",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "このサイトのログイン情報はまだありません。",
   "autofillOthers": "その他のログイン情報",
   "autofillNeedsBiometric": "先に Cozy Safe で Face ID または指紋によるロック解除をオンにしてから、ここで入力してください。",
-  "autofillVaultOff": "この金庫のログイン情報は候補に出ません。Cozy Safe の「設定」>「パスワードを自動入力」でオンにしてください。",
-  "autofillChromeNote": "Chrome でも [設定] > [自動入力サービス] を開いて [別のサービスを使用して自動入力] を選び、Chrome を再起動します。",
+  "autofillVaultOff": "この金庫のログイン情報は候補に出ません。Cozy Safe でオンにしてください：設定 → パスワードを自動入力。",
+  "autofillChromeNote": "Chrome ではもう一手順必要です：Chrome で 設定 → 自動入力サービス を開き、[別のサービスを使用して自動入力] を選んでから Chrome を再起動します。",
   "autofillSaveTitle": "Cozy Safe に保存",
   "autofillSaveLockedTitle": "ロックを解除して {host} のログイン情報を保存",
   "autofillSaveLockedBody": "金庫を開くまで、何も保存されません。",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "パスキーを保存",
   "autofillPasskeyNote": "パスキーにも対応：サイトでパスキーの作成を求められたら Cozy Safe を選ぶと、この金庫に保管されます。{system} が必要です。",
   "passkeySignTitle": "ロックを解除してパスキーで {host} にサインイン",
-  "passkeyNoneForSite": "この金庫には {host} のパスキーがありません。"
+  "passkeyNoneForSite": "この金庫には {host} のパスキーがありません。",
+  "autofillTipTitle": "パスワードをどこでも入力",
+  "autofillTipBody": "Safari、Chrome などのアプリのサインイン欄に金庫のパスワードが候補として表示され、ロックを解除したときだけ入力されます。あとで設定するには：{path}。"
 }

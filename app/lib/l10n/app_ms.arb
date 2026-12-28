@@ -760,7 +760,7 @@
   "wordsCheckNow": "Semak sekarang",
   "wordsSkipConfirm": "Langkau",
   "wordsUncheckedTipTitle": "24 perkataan anda belum disemak",
-  "wordsUncheckedTipBody": "Taipkannya semula sekali untuk memastikan ia membuka peti besi ini. Ia ada dalam {where}.",
+  "wordsUncheckedTipBody": "Taipkannya semula sekali dalam {where} untuk memastikan ia membuka peti besi ini.",
   "modePassword": "Kata laluan",
   "newPassword": "Kata laluan baharu",
   "addNotePassword": "Log masuk, kod sekali guna atau kod pemulihan, sedia untuk disalin.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Belum ada log masuk disimpan untuk laman ini.",
   "autofillOthers": "Log masuk lain",
   "autofillNeedsBiometric": "Hidupkan dahulu buka kunci dengan Face ID atau cap jari dalam Cozy Safe, kemudian isi dari sini.",
-  "autofillVaultOff": "Log masuk peti besi ini tidak ditawarkan. Hidupkannya dalam Cozy Safe, Tetapan, Isi kata laluan.",
-  "autofillChromeNote": "Dalam Chrome, buka juga Tetapan > Perkhidmatan autolengkap, pilih \"Autolengkap menggunakan perkhidmatan lain\", kemudian mulakan semula Chrome.",
+  "autofillVaultOff": "Log masuk peti besi ini tidak ditawarkan. Hidupkannya dalam Cozy Safe: Tetapan → Isi kata laluan.",
+  "autofillChromeNote": "Chrome perlukan satu langkah lagi: dalam Chrome, buka Tetapan → Perkhidmatan autolengkap, pilih \"Autolengkap menggunakan perkhidmatan lain\", kemudian mulakan semula Chrome.",
   "autofillSaveTitle": "Simpan ke Cozy Safe",
   "autofillSaveLockedTitle": "Buka kunci untuk menyimpan log masuk bagi {host}",
   "autofillSaveLockedBody": "Tiada apa-apa disimpan sebelum peti besi dibuka.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Simpan kunci laluan",
   "autofillPasskeyNote": "Kunci laluan juga: apabila laman menawarkan untuk membuatnya, pilih Cozy Safe dan ia disimpan dalam peti besi ini. Memerlukan {system}.",
   "passkeySignTitle": "Buka kunci untuk log masuk ke {host} dengan kunci laluan",
-  "passkeyNoneForSite": "Tiada kunci laluan untuk {host} dalam peti besi ini."
+  "passkeyNoneForSite": "Tiada kunci laluan untuk {host} dalam peti besi ini.",
+  "autofillTipTitle": "Isi kata laluan anda di mana-mana",
+  "autofillTipBody": "Medan log masuk dalam Safari, Chrome dan app lain kemudian akan mencadangkan kata laluan dalam peti besi anda, dan hanya mengisi satu selepas anda membuka kunci. Untuk melakukannya kemudian: {path}."
 }

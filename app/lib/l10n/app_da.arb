@@ -760,7 +760,7 @@
   "wordsCheckNow": "Tjek nu",
   "wordsSkipConfirm": "Spring over",
   "wordsUncheckedTipTitle": "Dine 24 ord er ikke tjekket endnu",
-  "wordsUncheckedTipBody": "Skriv dem igen én gang for at være sikker på, at de åbner denne boks. Det findes under {where}.",
+  "wordsUncheckedTipBody": "Skriv dem igen én gang under {where} for at være sikker på, at de åbner denne boks.",
   "modePassword": "Adgangskoder",
   "newPassword": "Ny adgangskode",
   "addNotePassword": "Et login, en engangskode eller gendannelseskoder, klar til at kopiere.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Intet login gemt for dette websted endnu.",
   "autofillOthers": "Andre logins",
   "autofillNeedsBiometric": "Slå først oplåsning med Face ID eller fingeraftryk til i Cozy Safe, og udfyld så herfra.",
-  "autofillVaultOff": "Logins fra denne boks tilbydes ikke. Slå dem til i Cozy Safe, Indstillinger, Udfyld adgangskoder.",
-  "autofillChromeNote": "Åbn også Indstillinger > Tjenester til autofyld i Chrome, vælg \"Autofyld ved hjælp af en anden tjeneste\", og genstart Chrome.",
+  "autofillVaultOff": "Logins fra denne boks tilbydes ikke. Slå dem til i Cozy Safe: Indstillinger → Udfyld adgangskoder.",
+  "autofillChromeNote": "Chrome kræver ét trin mere: Åbn Indstillinger → Tjenester til autofyld i Chrome, vælg \"Autofyld ved hjælp af en anden tjeneste\", og genstart Chrome.",
   "autofillSaveTitle": "Gem i Cozy Safe",
   "autofillSaveLockedTitle": "Lås op for at gemme login til {host}",
   "autofillSaveLockedBody": "Intet gemmes, før boksen er åben.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Gem adgangsnøgle",
   "autofillPasskeyNote": "Også adgangsnøgler: Når et websted tilbyder at oprette en, så vælg Cozy Safe, og den gemmes i denne boks. Kræver {system}.",
   "passkeySignTitle": "Lås op for at logge ind på {host} med en adgangsnøgle",
-  "passkeyNoneForSite": "Ingen adgangsnøgle til {host} i denne boks."
+  "passkeyNoneForSite": "Ingen adgangsnøgle til {host} i denne boks.",
+  "autofillTipTitle": "Udfyld dine adgangskoder overalt",
+  "autofillTipBody": "Så foreslår loginfelter i Safari, Chrome og andre apps adgangskoderne i din boks og udfylder først én, når du har låst op. Du kan også gøre det senere: {path}."
 }

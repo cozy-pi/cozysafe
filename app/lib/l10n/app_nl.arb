@@ -760,7 +760,7 @@
   "wordsCheckNow": "Nu controleren",
   "wordsSkipConfirm": "Overslaan",
   "wordsUncheckedTipTitle": "Je 24 woorden zijn nog niet gecontroleerd",
-  "wordsUncheckedTipBody": "Typ ze één keer terug om zeker te weten dat ze deze kluis openen. Dat kan in {where}.",
+  "wordsUncheckedTipBody": "Typ ze één keer terug in {where} om zeker te weten dat ze deze kluis openen.",
   "modePassword": "Wachtwoorden",
   "newPassword": "Nieuw wachtwoord",
   "addNotePassword": "Een login, een eenmalige code of herstelcodes, klaar om te kopiëren.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Nog geen login bewaard voor deze site.",
   "autofillOthers": "Andere logins",
   "autofillNeedsBiometric": "Zet eerst ontgrendelen met Face ID of vingerafdruk aan in Cozy Safe en vul daarna hier in.",
-  "autofillVaultOff": "Inloggegevens van deze kluis worden niet aangeboden. Zet ze aan in Cozy Safe, Instellingen, Wachtwoorden invullen.",
-  "autofillChromeNote": "Open in Chrome ook Instellingen > Services voor automatisch invullen, kies 'Automatisch invullen met een andere service' en start Chrome daarna opnieuw.",
+  "autofillVaultOff": "Inloggegevens van deze kluis worden niet aangeboden. Zet ze aan in Cozy Safe: Instellingen → Wachtwoorden invullen.",
+  "autofillChromeNote": "Chrome heeft nog één stap nodig: open in Chrome Instellingen → Services voor automatisch invullen, kies 'Automatisch invullen met een andere service' en start Chrome daarna opnieuw.",
   "autofillSaveTitle": "Opslaan in Cozy Safe",
   "autofillSaveLockedTitle": "Ontgrendel om de inloggegevens voor {host} op te slaan",
   "autofillSaveLockedBody": "Er wordt niets opgeslagen voordat de kluis open is.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Toegangssleutel opslaan",
   "autofillPasskeyNote": "Ook toegangssleutels: als een site aanbiedt er een te maken, kies dan Cozy Safe en hij wordt in deze kluis bewaard. Vereist {system}.",
   "passkeySignTitle": "Ontgrendel om met een toegangssleutel in te loggen bij {host}",
-  "passkeyNoneForSite": "Geen toegangssleutel voor {host} in deze kluis."
+  "passkeyNoneForSite": "Geen toegangssleutel voor {host} in deze kluis.",
+  "autofillTipTitle": "Vul je wachtwoorden overal in",
+  "autofillTipBody": "Inlogvelden in Safari, Chrome en andere apps bieden dan de wachtwoorden uit je kluis aan, en vullen er pas een in nadat je hebt ontgrendeld. Later kan het via {path}."
 }

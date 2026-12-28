@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
+import '../widgets/guide_text.dart';
 
 /// Which tour: right after a vault is made (every tip), or after restoring one on a new
 /// device (owner 2026-10-25). A restored vault came from its second copy and was opened
@@ -21,6 +22,8 @@ class TourTip {
     this.note,
     this.prepare,
     this.action,
+    this.later,
+    this.also = const [],
   });
 
   /// Names the bubble in tests (`tip-<id>`).
@@ -36,6 +39,11 @@ class TourTip {
   /// A lone tip's second button (owner 2026-11-04): its word, and what it opens after
   /// the tip closes, the setting it is about. A tour of many tips has none (below).
   final (String, VoidCallback)? action;
+  /// A lone tip that invites (owner 2026-12-24, turning on AutoFill): [action] becomes the
+  /// filled button and this word ("Not now") the plain one that closes it.
+  final String? later;
+  /// Words lit with the Settings steps in [body] (guide_text.dart): a setting's name.
+  final List<String> also;
 }
 
 /// How the tour ended: Done ([done]) or Skip ([skipped]); null after Back. No tip has a
@@ -214,7 +222,7 @@ class _CoachTourState extends State<CoachTour> {
             const SizedBox(height: 4),
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
-              child: Text(tip.body, style: const TextStyle(fontSize: CsType.subhead, height: 1.35)),
+              child: GuideText(tip.body, also: tip.also, style: const TextStyle(fontSize: CsType.subhead, height: 1.35)),
             ),
             if (tip.note case final note?) ...[
               const SizedBox(height: 10),
@@ -240,7 +248,18 @@ class _CoachTourState extends State<CoachTour> {
               children: [
                 // Skip on every tip but the very last, where Done ends it anyway.
                 // A real button, not grey words (owner 2026-10-27: it went unseen).
-                if (_total == 1 && tip.action != null)
+                if (_total == 1 && tip.action != null && tip.later != null)
+                  OutlinedButton(
+                    key: const ValueKey('tip-later'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(88, Ui.tap),
+                      shape: const StadiumBorder(),
+                      foregroundColor: Theme.of(context).colorScheme.onSurface,
+                    ),
+                    onPressed: () => Navigator.of(context).pop(TourEnd.skipped),
+                    child: Text(tip.later!),
+                  )
+                else if (_total == 1 && tip.action != null)
                   OutlinedButton(
                     key: const ValueKey('tip-action'),
                     style: OutlinedButton.styleFrom(
@@ -266,12 +285,23 @@ class _CoachTourState extends State<CoachTour> {
                     child: Text(l.tourSkip),
                   ),
                 const Spacer(),
-                FilledButton(
-                  key: const ValueKey('tip-next'),
-                  style: FilledButton.styleFrom(minimumSize: const Size(88, Ui.tap), shape: const StadiumBorder()),
-                  onPressed: _next,
-                  child: Text(_total == 1 ? l.gotIt : end ? l.tourDone : l.tourNext),
-                ),
+                if (_total == 1 && tip.action != null && tip.later != null)
+                  FilledButton(
+                    key: const ValueKey('tip-action'),
+                    style: FilledButton.styleFrom(minimumSize: const Size(88, Ui.tap), shape: const StadiumBorder()),
+                    onPressed: () {
+                      Navigator.of(context).pop(TourEnd.done);
+                      tip.action!.$2();
+                    },
+                    child: Text(tip.action!.$1),
+                  )
+                else
+                  FilledButton(
+                    key: const ValueKey('tip-next'),
+                    style: FilledButton.styleFrom(minimumSize: const Size(88, Ui.tap), shape: const StadiumBorder()),
+                    onPressed: _next,
+                    child: Text(_total == 1 ? l.gotIt : end ? l.tourDone : l.tourNext),
+                  ),
               ],
             ),
           ],

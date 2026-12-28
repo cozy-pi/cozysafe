@@ -760,7 +760,7 @@
   "wordsCheckNow": "Provjeri sada",
   "wordsSkipConfirm": "Preskoči",
   "wordsUncheckedTipTitle": "Vaše 24 riječi još nisu provjerene",
-  "wordsUncheckedTipBody": "Upišite ih jednom da budete sigurni da otvaraju ovaj trezor. Nalazi se u {where}.",
+  "wordsUncheckedTipBody": "Upišite ih jednom u izborniku {where} da budete sigurni da otvaraju ovaj trezor.",
   "modePassword": "Lozinke",
   "newPassword": "Nova lozinka",
   "addNotePassword": "Prijava, jednokratni kôd ili kôdovi za oporavak, spremni za kopiranje.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Za ovu stranicu još nema spremljene prijave.",
   "autofillOthers": "Ostale prijave",
   "autofillNeedsBiometric": "Najprije u Cozy Safeu uključite otključavanje pomoću Face ID-ja ili otiska prsta, a zatim ispunite odavde.",
-  "autofillVaultOff": "Prijave iz ovog trezora ne nude se. Uključite ih u Cozy Safe, Postavke, Ispuna lozinki.",
-  "autofillChromeNote": "U Chromeu otvorite i Postavke > Usluge automatskog popunjavanja, odaberite „Automatsko popunjavanje pomoću druge usluge”, zatim ponovno pokrenite Chrome.",
+  "autofillVaultOff": "Prijave iz ovog trezora ne nude se. Uključite ih u Cozy Safe: Postavke → Ispuna lozinki.",
+  "autofillChromeNote": "Chrome traži još jedan korak: u Chromeu otvorite Postavke → Usluge automatskog popunjavanja, odaberite „Automatsko popunjavanje pomoću druge usluge” i zatim ponovno pokrenite Chrome.",
   "autofillSaveTitle": "Spremi u Cozy Safe",
   "autofillSaveLockedTitle": "Otključajte za spremanje prijave za {host}",
   "autofillSaveLockedBody": "Ništa se ne sprema prije otvaranja trezora.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Spremi pristupni ključ",
   "autofillPasskeyNote": "I pristupni ključevi: kad web-mjesto ponudi da ga izradi, odaberite Cozy Safe i ključ će se čuvati u ovom trezoru. Potreban je {system}.",
   "passkeySignTitle": "Otključajte za prijavu na {host} pristupnim ključem",
-  "passkeyNoneForSite": "U ovom trezoru nema pristupnog ključa za {host}."
+  "passkeyNoneForSite": "U ovom trezoru nema pristupnog ključa za {host}.",
+  "autofillTipTitle": "Ispunite svoje lozinke bilo gdje",
+  "autofillTipBody": "Polja za prijavu u Safariju, Chromeu i drugim aplikacijama tada nude lozinke iz vašeg trezora, a ispunjavaju ih tek nakon što otključate. Možete i kasnije: {path}."
 }

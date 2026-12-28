@@ -45,6 +45,28 @@ abstract final class Autofill {
     }
   }
 
+  /// Asks to become the password provider in as few taps as the system allows: iOS 18 shows
+  /// its own "Turn on" prompt in the app; iOS 17 opens the AutoFill page of Settings;
+  /// Android shows its own choice of Autofill service. True when it is on afterwards (on
+  /// iOS 17 and Android the person is still on the system's page: [enabled] tells later).
+  static Future<bool> turnOn() async {
+    if (debugTurnOn case final f?) return f();
+    try {
+      return await channel.invokeMethod<bool>('turnOn') ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      await openSettings();
+      return false;
+    }
+  }
+
+  static Future<bool> Function()? debugTurnOn;
+
+  /// Once, when a vault first has a login and filling is off (owner 2026-12-24, as other
+  /// password managers ask): the tip on the vault's page (vault_home.dart).
+  static const invitePref = 'autofill-invite-seen';
+
   /// This vault's logins may be offered (on by default, Top Secret vaults too).
   static bool vaultOn(String vaultId) => Prefs.read('autofill-$vaultId') != '0';
   static void setVaultOn(String vaultId, bool on) => Prefs.write('autofill-$vaultId', on ? '1' : '0');

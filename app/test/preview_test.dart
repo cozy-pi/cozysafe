@@ -518,6 +518,7 @@ void _screen(String name, String caption, Widget Function() home,
       if (section != null) Prefs.write('vault-section', section);
       Prefs.write('add-column-hint', '3'); // the drag hint has been seen; no mid-nudge shots
       Prefs.write('blur-tip-seen', '1'); // the Library's one-off tip too (its own shot: blur-tip)
+      Prefs.write(Autofill.invitePref, '1'); // and the AutoFill invitation (autofill-invite)
       Prefs.write('last-backup', '$_now'); // backed up today: no backup reminder (its own shots: backup-nudge*)
       Links.debugCanOpen = true; // phone links; mac-feedback turns it off
       AddCodeSearching.debugLate = false;
@@ -711,7 +712,7 @@ void main() {
     });
   }
   // Review 2026-11-14: the wait shows while it lasts; a forgotten password has a way in.
-  _screen('lock-wrong-twice', 'Màn khoá · nhập sai mật khẩu lần thứ hai (máy có Face ID)', lock,
+  _screen('lock-wrong-twice', 'Màn khoá · nhập sai mật khẩu lần thứ hai (máy có Face ID)', change: 'Chữ “Cài đặt” trong gợi ý quên mật khẩu tô màu đỏ đậm', lock,
       setup: () => BiometricUnlock.debugKind = BiometricKind.face,
       act: (t) async {
     for (final wrong in ['mat khau sai mot', 'mat khau sai hai']) {
@@ -784,7 +785,7 @@ void main() {
   }
   _screen('library', 'Thư viện (mặc định: nút + ở giữa thanh)', home, section: 'library',
 );
-  _screen('blur-tip', 'Thư viện · lần đầu thấy ảnh bị làm mờ', home, section: 'library', after: 0,
+  _screen('blur-tip', 'Thư viện · lần đầu thấy ảnh bị làm mờ', change: 'Đường dẫn Cài đặt và tên mục cài đặt tô màu đỏ đậm', home, section: 'library', after: 0,
       setup: () => Prefs.write('blur-tip-seen', '0'),
       act: (t) async {
     for (var i = 0; i < 12; i++) {
@@ -970,7 +971,7 @@ void main() {
       });
   _screen('home-nudge', 'Trang chủ: két chỉ ở máy này', home, section: 'home',
       setup: () => SecondPlaceNudge.debugShow = true);
-  _screen('shot-blocked', 'Vừa chụp màn hình · đang bật chặn (két Tuyệt mật mặc định, hoặc tự bật)', home, section: 'library',
+  _screen('shot-blocked', 'Vừa chụp màn hình · đang bật chặn (két Tuyệt mật mặc định, hoặc tự bật)', change: 'Đường dẫn Cài đặt và tên mục “Chặn chụp màn hình” tô màu đỏ đậm', home, section: 'library',
       setup: () => Prefs.write('block-screenshots', '1'), act: (t) async {
     PrivacyCover.onScreenshot?.call();
     await t.pumpAndSettle();
@@ -2221,15 +2222,13 @@ void main() {
     await Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('autofill-row'))), alignment: .5);
     await t.pumpAndSettle();
   });
-  _screen('autofill-off', 'Cài đặt → Tự điền mật khẩu · iPhone, chưa bật', autofillPage, setup: autofill);
+  _screen('autofill-off', 'Cài đặt → Tự điền mật khẩu · iPhone, chưa bật', change: 'Bước “Cài đặt → Cài đặt chung → …” tô màu đỏ đậm', autofillPage, setup: autofill);
   _screen('autofill-on', 'Cài đặt → Tự điền mật khẩu · iPhone, đã bật', autofillPage, setup: () => autofill(on: true),
-      change: 'MỚI: một dòng nói Cozy Safe giữ được cả passkey (cần iOS 17)',
       marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
-  _screen('autofill-android-off', 'Cài đặt → Tự điền mật khẩu · Android, chưa bật', () => autofillPage(finger: true),
+  _screen('autofill-android-off', 'Cài đặt → Tự điền mật khẩu · Android, chưa bật', change: 'Câu Chrome viết lại gọn hơn, đường dẫn tô màu đỏ đậm', () => autofillPage(finger: true),
       setup: () => autofill(android: true));
   _screen('autofill-android-on', 'Cài đặt → Tự điền mật khẩu · Android, đã bật', () => autofillPage(finger: true),
       setup: () => autofill(on: true, android: true),
-      change: 'MỚI: dòng passkey (cần Android 14)',
       marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
   Widget picker(String host, {bool locked = false, bool finger = false}) => AutofillPicker(
         host: host,
@@ -2286,16 +2285,12 @@ void main() {
   _screen('passkey-ask', 'Trang web mời tạo passkey (minh hoạ, bảng do iOS/Android vẽ) · chọn Cozy Safe',
       () => const _FakeSite(host: 'github.com', android: false, save: true, passkey: true));
   _screen('passkey-save-locked', 'Chọn Cozy Safe: mở khoá trước', () => passkeySaver(locked: true),
-      change: 'MỚI: chưa mở két thì chưa tạo khoá; Face ID tự hỏi ngay, nút để hỏi lại',
       marks: [() => find.byKey(const ValueKey('passkey-save-unlock'))]);
   _screen('passkey-save-attach', 'Đã có mật khẩu GitHub cùng tài khoản: gắn passkey vào đó', () => passkeySaver(existing: _entries.firstWhere((e) => e.id.startsWith('pw2'))),
-      change: 'MỚI: mặc định gắn passkey vào mục mật khẩu đã có (cùng trang, cùng tài khoản), hoặc lưu thành mục riêng',
       marks: [() => find.byKey(const ValueKey('passkey-save-attach')), () => find.byKey(const ValueKey('passkey-save-go'))]);
   _screen('passkey-save-new', 'Trang chưa có gì trong két (shopee.vn): tạo mục mới', () => passkeySaver(host: 'shopee.vn'),
-      change: 'MỚI: chưa có gì thì tạo một mục đăng nhập mới chỉ có passkey',
       marks: [() => find.byKey(const ValueKey('passkey-save-what'))]);
   _screen('password-passkey', 'Mật khẩu · mở GitHub: có passkey', () => EntryScreen(item: entry('pw2')),
-      change: 'MỚI: nhóm Passkey (trang + ngày tạo); khoá không bao giờ hiện hay chép được',
       marks: [() => find.byKey(const ValueKey('entry-passkey-0'))]);
   _screen('settings-security', 'Cài đặt · Bảo mật (iPhone)', () => settings(vault),
       act: (t) async {
@@ -2411,7 +2406,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Tự khoá'));
   });
-  _screen('tip-lock-away', 'Gợi ý Tự khoá khi đã tắt “Khoá ngay khi rời ứng dụng”: chỉ vào Cài đặt',
+  _screen('tip-lock-away', 'Gợi ý Tự khoá khi đã tắt “Khoá ngay khi rời ứng dụng”: chỉ vào Cài đặt', change: 'Chữ “Cài đặt” tô màu đỏ đậm',
       () => const VaultHomeScreen(libraryDir: '', vault: vault, tour: TourKind.guide),
       setup: () {
     CoachTour.debugStart = 4;
@@ -2946,8 +2941,25 @@ void main() {
     await t.pumpAndSettle();
   });
   // Once, on a later open, when the four words were skipped.
-  _screen('words-unchecked-tip', 'Mở két lần sau · 24 từ chưa kiểm: mẹo một lần', home,
+  _screen('words-unchecked-tip', 'Mở két lần sau · 24 từ chưa kiểm: mẹo một lần', change: 'Câu viết lại gọn hơn, “Cài đặt” tô màu đỏ đậm', home,
       setup: () => Prefs.write(wordsUncheckedPref('v'), '1'),
+      act: (t) async {
+    for (var i = 0; i < 14; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.pump(const Duration(milliseconds: 400));
+  });
+
+  // Once, when a vault has a login and AutoFill is off (2026-12-24).
+  _screen('autofill-invite', 'MỚI: két có mật khẩu, Tự điền đang tắt · lời mời một lần', home, section: 'password',
+      change: 'MỚI: lời mời bật Tự điền, chỉ hiện một lần. Lời viết lại, đường dẫn Cài đặt tô màu đỏ đậm. Bật: iOS 18 hiện bảng hỏi của Apple ngay trong app, iOS 17 mở trang Tự điền, Android hiện bảng chọn dịch vụ',
+      marks: [() => find.byKey(const ValueKey('tip-action'))],
+      setup: () {
+        withEntries();
+        Prefs.write(Autofill.invitePref, '0');
+        Autofill.debugSupported = true;
+        Autofill.debugEnabled = false;
+      },
       act: (t) async {
     for (var i = 0; i < 14; i++) {
       await t.pump(const Duration(milliseconds: 100));

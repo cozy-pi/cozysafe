@@ -760,7 +760,7 @@
   "wordsCheckNow": "Skontrolovať teraz",
   "wordsSkipConfirm": "Preskočiť",
   "wordsUncheckedTipTitle": "Vašich 24 slov ešte nie je skontrolovaných",
-  "wordsUncheckedTipBody": "Raz ich napíšte späť, aby ste mali istotu, že tento trezor otvoria. Nájdete to v časti {where}.",
+  "wordsUncheckedTipBody": "Raz ich napíšte späť v časti {where}, aby ste mali istotu, že tento trezor otvoria.",
   "modePassword": "Heslá",
   "newPassword": "Nové heslo",
   "addNotePassword": "Prihlasovacie údaje, jednorazový kód alebo záchranné kódy, pripravené na kopírovanie.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Pre túto stránku zatiaľ nie je uložené žiadne prihlásenie.",
   "autofillOthers": "Ďalšie prihlásenia",
   "autofillNeedsBiometric": "Najprv v Cozy Safe zapnite odomykanie pomocou Face ID alebo odtlačku prsta, potom vypĺňajte odtiaľto.",
-  "autofillVaultOff": "Prihlasovacie údaje z tohto trezora sa neponúkajú. Zapnite ich v Cozy Safe, Nastavenia, Vypĺňanie hesiel.",
-  "autofillChromeNote": "V Chrome tiež otvorte Nastavenia > Služby automatického dopĺňania, zvoľte „Automatické dopĺňanie pomocou inej služby“ a potom Chrome reštartujte.",
+  "autofillVaultOff": "Prihlasovacie údaje z tohto trezora sa neponúkajú. Zapnite ich v Cozy Safe: Nastavenia → Vypĺňanie hesiel.",
+  "autofillChromeNote": "Chrome potrebuje ešte jeden krok: v Chrome otvorte Nastavenia → Služby automatického dopĺňania, zvoľte „Automatické dopĺňanie pomocou inej služby“ a potom Chrome reštartujte.",
   "autofillSaveTitle": "Uložiť do Cozy Safe",
   "autofillSaveLockedTitle": "Odomknite a uložte prihlasovacie údaje pre {host}",
   "autofillSaveLockedBody": "Nič sa neuloží, kým sa trezor neotvorí.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Uložiť prístupový kľúč",
   "autofillPasskeyNote": "Aj prístupové kľúče: keď web ponúkne jeho vytvorenie, vyberte Cozy Safe a kľúč sa uloží do tohto trezora. Vyžaduje {system}.",
   "passkeySignTitle": "Odomknite a prihláste sa do {host} prístupovým kľúčom",
-  "passkeyNoneForSite": "V tomto trezore nie je žiadny prístupový kľúč pre {host}."
+  "passkeyNoneForSite": "V tomto trezore nie je žiadny prístupový kľúč pre {host}.",
+  "autofillTipTitle": "Vyplňujte svoje heslá kdekoľvek",
+  "autofillTipBody": "Prihlasovacie polia v Safari, Chrome a ďalších aplikáciách vám potom ponúknu heslá z vášho trezoru a vyplnia ich až po odomknutí. Neskôr to zapnete tu: {path}."
 }

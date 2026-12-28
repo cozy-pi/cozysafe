@@ -760,7 +760,7 @@
   "wordsCheckNow": "Sprawdź teraz",
   "wordsSkipConfirm": "Pomiń",
   "wordsUncheckedTipTitle": "Twoje 24 słowa nie są jeszcze sprawdzone",
-  "wordsUncheckedTipBody": "Wpisz je raz, aby mieć pewność, że otwierają ten sejf. Znajdziesz to w {where}.",
+  "wordsUncheckedTipBody": "Wpisz je raz w sekcji {where}, aby mieć pewność, że otwierają ten sejf.",
   "modePassword": "Hasła",
   "newPassword": "Nowe hasło",
   "addNotePassword": "Dane logowania, kod jednorazowy lub kody odzyskiwania, gotowe do skopiowania.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Brak zapisanego loginu dla tej witryny.",
   "autofillOthers": "Inne loginy",
   "autofillNeedsBiometric": "Najpierw włącz w Cozy Safe odblokowywanie przez Face ID lub odcisk palca, a potem wypełniaj stąd.",
-  "autofillVaultOff": "Dane logowania z tego sejfu nie są proponowane. Włącz je w Cozy Safe, Ustawienia, Wypełnianie haseł.",
-  "autofillChromeNote": "W Chrome otwórz też Ustawienia > Usługi autouzupełniania, wybierz „Autouzupełnianie przy użyciu innej usługi”, a potem uruchom Chrome ponownie.",
+  "autofillVaultOff": "Dane logowania z tego sejfu nie są proponowane. Włącz je w Cozy Safe: Ustawienia → Wypełnianie haseł.",
+  "autofillChromeNote": "Chrome wymaga jeszcze jednego kroku: w Chrome otwórz Ustawienia → Usługi autouzupełniania, wybierz „Autouzupełnianie przy użyciu innej usługi”, a potem uruchom Chrome ponownie.",
   "autofillSaveTitle": "Zapisz w Cozy Safe",
   "autofillSaveLockedTitle": "Odblokuj, aby zapisać dane logowania do {host}",
   "autofillSaveLockedBody": "Nic nie zostanie zapisane, dopóki sejf nie jest otwarty.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Zapisz klucz dostępu",
   "autofillPasskeyNote": "Również klucze dostępu: gdy witryna zaproponuje utworzenie klucza, wybierz Cozy Safe, a zostanie on zapisany w tym sejfie. Wymaga {system}.",
   "passkeySignTitle": "Odblokuj, aby zalogować się do {host} kluczem dostępu",
-  "passkeyNoneForSite": "W tym sejfie nie ma klucza dostępu dla {host}."
+  "passkeyNoneForSite": "W tym sejfie nie ma klucza dostępu dla {host}.",
+  "autofillTipTitle": "Wypełniaj swoje hasła wszędzie",
+  "autofillTipBody": "Pola logowania w Safari, Chrome i innych aplikacjach podpowiedzą wtedy hasła z Twojego sejfu, a wypełnią je dopiero po odblokowaniu. Możesz to zrobić później: {path}."
 }

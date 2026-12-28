@@ -760,7 +760,7 @@
   "wordsCheckNow": "Comprova ara",
   "wordsSkipConfirm": "Omet",
   "wordsUncheckedTipTitle": "Encara no has comprovat les 24 paraules",
-  "wordsUncheckedTipBody": "Torna-les a escriure una vegada per assegurar-te que obren aquesta caixa forta. Ho trobaràs a {where}.",
+  "wordsUncheckedTipBody": "Torna-les a escriure una vegada a {where} per assegurar-te que obren aquesta caixa forta.",
   "modePassword": "Contrasenyes",
   "newPassword": "Contrasenya nova",
   "addNotePassword": "Un inici de sessió, un codi d'un sol ús o codis de recuperació, a punt per copiar.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Encara no hi ha cap inici de sessió desat per a aquest lloc.",
   "autofillOthers": "Altres inicis de sessió",
   "autofillNeedsBiometric": "Primer activa el desbloqueig amb Face ID o l'empremta a Cozy Safe i després emplena des d'aquí.",
-  "autofillVaultOff": "No s'ofereixen els inicis de sessió d'aquesta caixa forta. Activa'ls a Cozy Safe, Configuració, Emplena contrasenyes.",
-  "autofillChromeNote": "A Chrome, obre també Configuració > Serveis d'emplenament automàtic i tria «Emplenament automàtic amb un altre servei»; després reinicia Chrome.",
+  "autofillVaultOff": "No s'ofereixen els inicis de sessió d'aquesta caixa forta. Activa'ls a Cozy Safe: Configuració → Emplena contrasenyes.",
+  "autofillChromeNote": "Chrome necessita un pas més: a Chrome, obre Configuració → Serveis d'emplenament automàtic, tria «Emplenament automàtic amb un altre servei» i reinicia Chrome.",
   "autofillSaveTitle": "Desa a Cozy Safe",
   "autofillSaveLockedTitle": "Desbloqueja per desar l'inici de sessió de {host}",
   "autofillSaveLockedBody": "No es desa res abans d'obrir la caixa forta.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Desa la clau d'accés",
   "autofillPasskeyNote": "També claus d'accés: quan un lloc t'ofereixi crear-ne una, tria Cozy Safe i es guardarà en aquesta caixa forta. Cal {system}.",
   "passkeySignTitle": "Desbloqueja per iniciar sessió a {host} amb una clau d'accés",
-  "passkeyNoneForSite": "Aquesta caixa forta no té cap clau d'accés per a {host}."
+  "passkeyNoneForSite": "Aquesta caixa forta no té cap clau d'accés per a {host}.",
+  "autofillTipTitle": "Emplena les teves contrasenyes a tot arreu",
+  "autofillTipBody": "Aleshores, els camps d'inici de sessió de Safari, Chrome i altres apps t'oferiran les contrasenyes de la teva caixa forta i només n'emplenaran una quan l'hagis desbloquejada. Per fer-ho més tard: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "Verificați acum",
   "wordsSkipConfirm": "Omiteți",
   "wordsUncheckedTipTitle": "Cele 24 de cuvinte nu sunt încă verificate",
-  "wordsUncheckedTipBody": "Introduceți-le o dată ca să fiți sigur că deschid acest seif. Găsiți asta în {where}.",
+  "wordsUncheckedTipBody": "Introduceți-le o dată în {where} ca să fiți sigur că deschid acest seif.",
   "modePassword": "Parole",
   "newPassword": "Parolă nouă",
   "addNotePassword": "Date de autentificare, un cod unic sau coduri de recuperare, gata de copiat.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Încă nu există nicio autentificare salvată pentru acest site.",
   "autofillOthers": "Alte autentificări",
   "autofillNeedsBiometric": "Activați mai întâi deblocarea cu Face ID sau cu amprenta în Cozy Safe, apoi completați de aici.",
-  "autofillVaultOff": "Datele de autentificare din acest seif nu sunt oferite. Activați-le în Cozy Safe, Setări, Completare parole.",
-  "autofillChromeNote": "În Chrome, deschideți și Setări > Servicii de completare automată, alegeți „Completează automat folosind alt serviciu”, apoi reporniți Chrome.",
+  "autofillVaultOff": "Datele de autentificare din acest seif nu sunt oferite. Activați-le în Cozy Safe: Setări → Completare parole.",
+  "autofillChromeNote": "Chrome mai are nevoie de un pas: în Chrome, deschideți Setări → Servicii de completare automată, alegeți „Completează automat folosind alt serviciu”, apoi reporniți Chrome.",
   "autofillSaveTitle": "Salvați în Cozy Safe",
   "autofillSaveLockedTitle": "Deblocați pentru a salva datele de autentificare pentru {host}",
   "autofillSaveLockedBody": "Nimic nu se salvează înainte ca seiful să fie deschis.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Salvați cheia de acces",
   "autofillPasskeyNote": "Și chei de acces: când un site se oferă să creeze una, alegeți Cozy Safe și va fi păstrată în acest seif. Necesită {system}.",
   "passkeySignTitle": "Deblocați pentru a vă conecta la {host} cu o cheie de acces",
-  "passkeyNoneForSite": "Nicio cheie de acces pentru {host} în acest seif."
+  "passkeyNoneForSite": "Nicio cheie de acces pentru {host} în acest seif.",
+  "autofillTipTitle": "Completați-vă parolele oriunde",
+  "autofillTipBody": "Câmpurile de autentificare din Safari, Chrome și alte aplicații vă vor propune atunci parolele din seif și vor completa una doar după ce deblocați. Pentru mai târziu: {path}."
 }

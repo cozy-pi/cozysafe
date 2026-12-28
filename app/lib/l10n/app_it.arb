@@ -760,7 +760,7 @@
   "wordsCheckNow": "Controlla ora",
   "wordsSkipConfirm": "Salta",
   "wordsUncheckedTipTitle": "Le tue 24 parole non sono ancora controllate",
-  "wordsUncheckedTipBody": "Riscrivile una volta per essere sicuro che aprano questa cassaforte. Si trova in {where}.",
+  "wordsUncheckedTipBody": "Riscrivile una volta in {where} per essere sicuro che aprano questa cassaforte.",
   "modePassword": "Password",
   "newPassword": "Nuova password",
   "addNotePassword": "Un login, un codice monouso o codici di recupero, pronti da copiare.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Ancora nessun login salvato per questo sito.",
   "autofillOthers": "Altri login",
   "autofillNeedsBiometric": "Attiva prima lo sblocco con Face ID o impronta digitale in Cozy Safe, poi inserisci da qui.",
-  "autofillVaultOff": "I login di questa cassaforte non vengono proposti. Attivali in Cozy Safe, Impostazioni, Inserisci password.",
-  "autofillChromeNote": "In Chrome apri anche Impostazioni > Servizi di compilazione automatica, scegli \"Usa un altro servizio di compilazione automatica\", poi riavvia Chrome.",
+  "autofillVaultOff": "I login di questa cassaforte non vengono proposti. Attivali in Cozy Safe: Impostazioni → Inserisci password.",
+  "autofillChromeNote": "Chrome richiede un passaggio in più: in Chrome apri Impostazioni → Servizi di compilazione automatica, scegli \"Usa un altro servizio di compilazione automatica\", poi riavvia Chrome.",
   "autofillSaveTitle": "Salva in Cozy Safe",
   "autofillSaveLockedTitle": "Sblocca per salvare il login di {host}",
   "autofillSaveLockedBody": "Nulla viene salvato prima che la cassaforte sia aperta.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Salva passkey",
   "autofillPasskeyNote": "Anche le passkey: quando un sito propone di crearne una, scegli Cozy Safe e verrà conservata in questa cassaforte. Richiede {system}.",
   "passkeySignTitle": "Sblocca per accedere a {host} con una passkey",
-  "passkeyNoneForSite": "Nessuna passkey per {host} in questa cassaforte."
+  "passkeyNoneForSite": "Nessuna passkey per {host} in questa cassaforte.",
+  "autofillTipTitle": "Inserisci le tue password ovunque",
+  "autofillTipBody": "I campi di accesso in Safari, Chrome e altre app ti proporranno così le password della tua cassaforte e ne inseriranno una solo dopo lo sblocco. Per farlo più tardi: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "Comprobar ahora",
   "wordsSkipConfirm": "Omitir",
   "wordsUncheckedTipTitle": "Tus 24 palabras aún no están comprobadas",
-  "wordsUncheckedTipBody": "Escríbelas una vez para asegurarte de que abren esta caja fuerte. Está en {where}.",
+  "wordsUncheckedTipBody": "Escríbelas una vez en {where} para asegurarte de que abren esta caja fuerte.",
   "modePassword": "Contraseñas",
   "newPassword": "Nueva contraseña",
   "addNotePassword": "Un inicio de sesión, un código de un solo uso o códigos de recuperación, listos para copiar.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Aún no hay inicios de sesión guardados para este sitio.",
   "autofillOthers": "Otros inicios de sesión",
   "autofillNeedsBiometric": "Primero activa el desbloqueo con Face ID o huella dactilar en Cozy Safe y luego rellena desde aquí.",
-  "autofillVaultOff": "No se ofrecen los inicios de sesión de esta caja fuerte. Actívalos en Cozy Safe, Ajustes, Rellenar contraseñas.",
-  "autofillChromeNote": "En Chrome, abre también Configuración > Servicios de autocompletado, elige «Autocompletar con otro servicio» y reinicia Chrome.",
+  "autofillVaultOff": "No se ofrecen los inicios de sesión de esta caja fuerte. Actívalos en Cozy Safe: Ajustes → Rellenar contraseñas.",
+  "autofillChromeNote": "Chrome necesita un paso más: en Chrome, abre Configuración → Servicios de autocompletado, elige «Autocompletar con otro servicio» y reinicia Chrome.",
   "autofillSaveTitle": "Guardar en Cozy Safe",
   "autofillSaveLockedTitle": "Desbloquea para guardar el inicio de sesión de {host}",
   "autofillSaveLockedBody": "No se guarda nada antes de abrir la caja fuerte.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Guardar llave de acceso",
   "autofillPasskeyNote": "También llaves de acceso: cuando un sitio te ofrezca crear una, elige Cozy Safe y se guardará en esta caja fuerte. Requiere {system}.",
   "passkeySignTitle": "Desbloquea para iniciar sesión en {host} con una llave de acceso",
-  "passkeyNoneForSite": "No hay ninguna llave de acceso para {host} en esta caja fuerte."
+  "passkeyNoneForSite": "No hay ninguna llave de acceso para {host} en esta caja fuerte.",
+  "autofillTipTitle": "Rellena tus contraseñas en cualquier sitio",
+  "autofillTipBody": "Así, los campos de inicio de sesión de Safari, Chrome y otras apps te ofrecerán las contraseñas de tu caja fuerte y solo rellenarán una después de que la desbloquees. Para hacerlo más tarde: {path}."
 }

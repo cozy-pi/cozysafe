@@ -760,7 +760,7 @@
   "wordsCheckNow": "Kontrollera nu",
   "wordsSkipConfirm": "Hoppa över",
   "wordsUncheckedTipTitle": "Dina 24 ord är inte kontrollerade än",
-  "wordsUncheckedTipBody": "Skriv tillbaka dem en gång för att vara säker på att de öppnar valvet. Det finns i {where}.",
+  "wordsUncheckedTipBody": "Skriv tillbaka dem en gång i {where} för att vara säker på att de öppnar valvet.",
   "modePassword": "Lösenord",
   "newPassword": "Nytt lösenord",
   "addNotePassword": "En inloggning, en engångskod eller återställningskoder, redo att kopiera.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Ingen inloggning sparad för den här webbplatsen än.",
   "autofillOthers": "Andra inloggningar",
   "autofillNeedsBiometric": "Slå först på upplåsning med Face ID eller fingeravtryck i Cozy Safe och fyll sedan i härifrån.",
-  "autofillVaultOff": "Inloggningar från det här valvet erbjuds inte. Slå på dem i Cozy Safe, Inställningar, Fyll i lösenord.",
-  "autofillChromeNote": "Öppna även Inställningar > Autofylltjänster i Chrome, välj ”Autofyll med en annan tjänst” och starta sedan om Chrome.",
+  "autofillVaultOff": "Inloggningar från det här valvet erbjuds inte. Slå på dem i Cozy Safe: Inställningar → Fyll i lösenord.",
+  "autofillChromeNote": "Chrome behöver ett steg till: öppna Inställningar → Autofylltjänster i Chrome, välj ”Autofyll med en annan tjänst” och starta sedan om Chrome.",
   "autofillSaveTitle": "Spara i Cozy Safe",
   "autofillSaveLockedTitle": "Lås upp för att spara inloggningen för {host}",
   "autofillSaveLockedBody": "Inget sparas innan valvet är öppet.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Spara lösennyckel",
   "autofillPasskeyNote": "Även lösennycklar: när en webbplats erbjuder att skapa en väljer du Cozy Safe, så sparas den i det här valvet. Kräver {system}.",
   "passkeySignTitle": "Lås upp för att logga in på {host} med en lösennyckel",
-  "passkeyNoneForSite": "Ingen lösennyckel för {host} i det här valvet."
+  "passkeyNoneForSite": "Ingen lösennyckel för {host} i det här valvet.",
+  "autofillTipTitle": "Fyll i dina lösenord var som helst",
+  "autofillTipBody": "Då föreslår inloggningsfält i Safari, Chrome och andra appar lösenorden i ditt valv och fyller i ett först efter att du har låst upp. Du kan också göra det senare: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "હમણાં તપાસો",
   "wordsSkipConfirm": "છોડો",
   "wordsUncheckedTipTitle": "તમારા 24 શબ્દો હજી તપાસ્યા નથી",
-  "wordsUncheckedTipBody": "તે આ તિજોરી ખોલે છે તેની ખાતરી કરવા એક વાર પાછા ટાઇપ કરો. તે {where} માં છે.",
+  "wordsUncheckedTipBody": "તે આ તિજોરી ખોલે છે તેની ખાતરી કરવા {where} માં એક વાર પાછા ટાઇપ કરો.",
   "modePassword": "પાસવર્ડ",
   "newPassword": "નવો પાસવર્ડ",
   "addNotePassword": "લૉગિન, એક વારનો કોડ કે રિકવરી કોડ, કૉપિ કરવા તૈયાર.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "આ સાઇટ માટે હજી કોઈ લૉગિન સેવ કરેલું નથી.",
   "autofillOthers": "અન્ય લૉગિન",
   "autofillNeedsBiometric": "પહેલાં Cozy Safe માં Face ID અથવા ફિંગરપ્રિન્ટથી ખોલવાનું ચાલુ કરો, પછી અહીંથી ભરો.",
-  "autofillVaultOff": "આ તિજોરીના લૉગિન સૂચવાતા નથી. તેમને Cozy Safe, સેટિંગ્સ, પાસવર્ડ ભરો માં ચાલુ કરો.",
-  "autofillChromeNote": "Chromeમાં સેટિંગ > ઑટોમૅટિક રીતે ભરવાની સુવિધાઓ પણ ખોલો અને \"અન્ય સેવાનો ઉપયોગ કરીને ઑટોમૅટિક રીતે ભરવાની સુવિધા\" પસંદ કરો, પછી Chrome ફરી શરૂ કરો.",
+  "autofillVaultOff": "આ તિજોરીના લૉગિન સૂચવાતા નથી. તેમને Cozy Safe માં ચાલુ કરો: સેટિંગ્સ → પાસવર્ડ ભરો.",
+  "autofillChromeNote": "Chrome માં એક પગલું વધુ જોઈએ: Chrome માં સેટિંગ → ઑટોમૅટિક રીતે ભરવાની સુવિધાઓ ખોલો, \"અન્ય સેવાનો ઉપયોગ કરીને ઑટોમૅટિક રીતે ભરવાની સુવિધા\" પસંદ કરો, પછી Chrome ફરી શરૂ કરો.",
   "autofillSaveTitle": "Cozy Safe માં સાચવો",
   "autofillSaveLockedTitle": "{host} નું લૉગિન સાચવવા માટે અનલૉક કરો",
   "autofillSaveLockedBody": "તિજોરી ખૂલે તે પહેલાં કંઈ સાચવાતું નથી.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "પાસકી સાચવો",
   "autofillPasskeyNote": "પાસકી પણ: કોઈ સાઇટ પાસકી બનાવવાનું કહે ત્યારે Cozy Safe પસંદ કરો, તે આ તિજોરીમાં રહેશે. {system} જરૂરી છે.",
   "passkeySignTitle": "પાસકી વડે {host} માં સાઇન ઇન કરવા અનલૉક કરો",
-  "passkeyNoneForSite": "આ તિજોરીમાં {host} માટે કોઈ પાસકી નથી."
+  "passkeyNoneForSite": "આ તિજોરીમાં {host} માટે કોઈ પાસકી નથી.",
+  "autofillTipTitle": "તમારા પાસવર્ડ ગમે ત્યાં ભરો",
+  "autofillTipBody": "પછી Safari, Chrome અને બીજી ઍપમાં સાઇન-ઇન ખાનું તમારી તિજોરીના પાસવર્ડ સૂચવશે, અને તમે અનલૉક કરો પછી જ એક ભરશે. પછીથી કરવા માટે: {path}."
 }

@@ -15,6 +15,8 @@ import Vision
   /// shows the dial on the page colour (white or black, as the phone is set) instead of
   /// what was on screen.
   private var covers: [ObjectIdentifier: UIView] = [:]
+  /// When the app last asked iOS to turn on AutoFill ("turnOn", lib/autofill.dart).
+  private var lastTurnOnAsk = Date.distantPast
   /// Set by Dart while the Face ID prompt is up: the prompt makes the app inactive, and a
   /// cover then would hide the vault opening (lib/privacy.dart).
   private var coverSuspended = false
@@ -217,6 +219,20 @@ import Vision
         case "enabled":
           ASCredentialIdentityStore.shared.getState { state in
             DispatchQueue.main.async { result(state.isEnabled) }
+          }
+        case "turnOn":
+          // iOS 18: the system's own prompt, in the app. It answers nothing to a second
+          // request within 10 seconds, so a quick second tap opens Settings instead.
+          if #available(iOS 18.0, *), Date().timeIntervalSince(self.lastTurnOnAsk) > 10 {
+            self.lastTurnOnAsk = Date()
+            ASSettingsHelper.requestToTurnOnCredentialProviderExtension { on in
+              DispatchQueue.main.async { result(on) }
+            }
+          } else if #available(iOS 17.0, *) {
+            ASSettingsHelper.openCredentialProviderAppSettings { _ in DispatchQueue.main.async { result(false) } }
+          } else {
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            result(false)
           }
         case "openSettings":
           if #available(iOS 17.0, *) {

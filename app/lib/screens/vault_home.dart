@@ -91,6 +91,7 @@ import 'password_import.dart';
 import 'entry_page.dart';
 import '../widgets/entry_row.dart';
 import '../widgets/code_row.dart';
+import '../widgets/guide_text.dart';
 
 /// Inside an open vault (docs/ui.md, vault bar): a large title, the tags as a row of
 /// chips, the content edge to edge, and floating glass at the bottom: the lock, the four
@@ -587,6 +588,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       Autofill.syncHints(_vault.id, items); // iOS keyboard suggestions
       _blurTip();
       _wordsTip();
+      _autofillTip();
     } on rust.VaultError catch (e) {
       if (!mounted) return;
       if (e == rust.VaultError.locked) return _lock(animate: false);
@@ -1749,7 +1751,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
               Text(blocked ? l.shotBlockedBody : l.shotSavedBody, style: const TextStyle(fontSize: CsType.callout, height: 1.45)),
               if (blocked) ...[
                 const SizedBox(height: 10),
-                Text(l.shotBlockedHow(l.blockScreenshots, settingsPath(l, SettingsSpot.blockScreenshots)), style: TextStyle(fontSize: CsType.subhead, height: 1.45, color: c.muted)),
+                GuideText(l.shotBlockedHow(l.blockScreenshots, settingsPath(l, SettingsSpot.blockScreenshots)), also: [l.blockScreenshots], style: TextStyle(fontSize: CsType.subhead, height: 1.45, color: c.muted)),
               ] else ...[
                 const SizedBox(height: 6),
                 CsSwitchLine(
@@ -3235,7 +3237,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       final l = AppLocalizations.of(context);
       await showCoachTour(context, [
         TourTip(id: 'blur', target: () => _firstItemRect() ?? target, title: l.blurTipTitle,
-            body: l.blurTipBody(l.blurThumbs, settingsPath(l, SettingsSpot.blurThumbs)),
+            body: l.blurTipBody(l.blurThumbs, settingsPath(l, SettingsSpot.blurThumbs)), also: [l.blurThumbs],
             // As the screenshot card: Settings opens on the very row, lit.
             action: (l.settings, () {
               if (mounted && !_locked) _openSettings(focus: SettingsSpot.blurThumbs);
@@ -3277,6 +3279,46 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       ]);
     } finally {
       _wordsTipBusy = false;
+    }
+  }
+
+  bool _autofillTipBusy = false;
+
+  /// Once, the first time a vault has a login while filling is off (owner 2026-12-24, as
+  /// Bitwarden and Proton Pass ask): an invitation to turn on AutoFill, whose button asks
+  /// the system in one tap where it can (Autofill.turnOn). Not right after a new vault's
+  /// tour, not in a Top Secret vault (its Settings has no Fill passwords row), never again
+  /// once answered; Settings, Fill passwords stays for later.
+  Future<void> _autofillTip() async {
+    if (_autofillTipBusy || widget.tour != null || TopSecretMode.on || !Autofill.supported) return;
+    if (Prefs.read(Autofill.invitePref) == '1') return;
+    bool ready() =>
+        mounted &&
+        !_locked &&
+        !_adding &&
+        !_selecting &&
+        (ModalRoute.of(context)?.isCurrent ?? false) &&
+        (_items ?? const <rust.ItemInfo>[]).any((i) => i.kind == ItemKind.login && i.deletedMs == null);
+    if (!ready()) return;
+    _autofillTipBusy = true;
+    try {
+      if (await TestLogin.isOpen()) return;
+      if (await Autofill.enabled()) {
+        Prefs.write(Autofill.invitePref, '1'); // on already: nothing to invite to
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      if (!ready() || !mounted) return;
+      Prefs.write(Autofill.invitePref, '1');
+      final l = AppLocalizations.of(context);
+      await showCoachTour(context, [
+        TourTip(id: 'autofill-invite', target: () => null, title: l.autofillTipTitle,
+            body: l.autofillTipBody('${l.settings} → ${l.autofillTitle}'),
+            later: l.biometricOfferNo,
+            action: (l.biometricOfferYes, () => Autofill.turnOn())),
+      ]);
+    } finally {
+      _autofillTipBusy = false;
     }
   }
 

@@ -760,7 +760,7 @@
   "wordsCheckNow": "Kiểm ngay",
   "wordsSkipConfirm": "Vẫn bỏ qua",
   "wordsUncheckedTipTitle": "24 từ chưa được kiểm",
-  "wordsUncheckedTipBody": "Gõ lại một lần cho chắc chúng mở được két này. Ở {where}.",
+  "wordsUncheckedTipBody": "Gõ lại một lần cho chắc chúng mở được két này, ở {where}.",
   "modePassword": "Mật khẩu",
   "newPassword": "Mật khẩu mới",
   "addNotePassword": "Tài khoản đăng nhập, mã xác minh hay mã dự phòng, chép là dùng được.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Chưa có mật khẩu nào cho trang này.",
   "autofillOthers": "Mật khẩu khác",
   "autofillNeedsBiometric": "Hãy bật mở khoá bằng Face ID hoặc vân tay trong Cozy Safe trước, rồi điền từ đây.",
-  "autofillVaultOff": "Két này đang không đưa mật khẩu ra. Bật lại trong Cozy Safe, Cài đặt, Tự điền mật khẩu.",
-  "autofillChromeNote": "Với Chrome, mở thêm Cài đặt, Dịch vụ tự động điền, chọn \"Tự động điền bằng dịch vụ khác\" rồi mở lại Chrome.",
+  "autofillVaultOff": "Két này đang không đưa mật khẩu ra. Bật lại trong Cozy Safe: Cài đặt → Tự điền mật khẩu.",
+  "autofillChromeNote": "Chrome cần thêm một bước: trong Chrome, mở Cài đặt → Dịch vụ tự động điền, chọn “Tự động điền bằng dịch vụ khác”, rồi mở lại Chrome.",
   "autofillSaveTitle": "Lưu vào Cozy Safe",
   "autofillSaveLockedTitle": "Mở khoá để lưu mật khẩu của {host}",
   "autofillSaveLockedBody": "Chưa mở két thì chưa lưu gì.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Lưu passkey",
   "autofillPasskeyNote": "Cả passkey: khi trang web mời tạo passkey, chọn Cozy Safe là khoá được giữ trong két này. Cần {system}.",
   "passkeySignTitle": "Mở khoá để đăng nhập {host} bằng passkey",
-  "passkeyNoneForSite": "Két này chưa có passkey nào cho {host}."
+  "passkeyNoneForSite": "Két này chưa có passkey nào cho {host}.",
+  "autofillTipTitle": "Điền mật khẩu ở mọi nơi",
+  "autofillTipBody": "Khi đó, ô đăng nhập ở Safari, Chrome và các app khác sẽ gợi ý mật khẩu trong két, mở khoá xong mới điền. Để sau thì bật ở {path}."
 }

@@ -19,6 +19,7 @@ import 'src/rust/api/vault.dart' as rust;
 import 'src/rust/frb_generated.dart';
 import 'theme.dart';
 import 'top_secret_mode.dart';
+import 'widgets/guide_text.dart';
 
 /// Android's Autofill page (AutofillActivity, in a process of its own): another app's
 /// login field asked, the person tapped "Cozy Safe". Unlocks with the fingerprint, lists
@@ -194,7 +195,7 @@ class _AutofillFlowState extends State<AutofillFlow> with WidgetsBindingObserver
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.lock_rounded, size: 56, color: c.muted),
               const SizedBox(height: 16),
-              Text(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
+              GuideText(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
             ]),
           ),
         ),
@@ -371,7 +372,7 @@ class _AutofillSaveFlowState extends State<AutofillSaveFlow> with WidgetsBinding
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.lock_rounded, size: 56, color: c.muted),
               const SizedBox(height: 16),
-              Text(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
+              GuideText(m, key: const ValueKey('autofill-message'), textAlign: TextAlign.center, style: const TextStyle(fontSize: CsType.body, height: 1.4)),
             ]),
           ),
         ),

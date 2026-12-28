@@ -760,7 +760,7 @@
   "wordsCheckNow": "Conferir agora",
   "wordsSkipConfirm": "Pular",
   "wordsUncheckedTipTitle": "Suas 24 palavras ainda não foram conferidas",
-  "wordsUncheckedTipBody": "Digite-as uma vez para ter certeza de que abrem este cofre. Fica em {where}.",
+  "wordsUncheckedTipBody": "Digite-as uma vez em {where} para ter certeza de que abrem este cofre.",
   "modePassword": "Senhas",
   "newPassword": "Nova senha",
   "addNotePassword": "Um login, um código de uso único ou códigos de recuperação, prontos para copiar.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Ainda não há login salvo para este site.",
   "autofillOthers": "Outros logins",
   "autofillNeedsBiometric": "Primeiro ative o desbloqueio com Face ID ou digital no Cozy Safe e depois preencha daqui.",
-  "autofillVaultOff": "Os logins deste cofre não são oferecidos. Ative-os no Cozy Safe, Ajustes, Preencher senhas.",
-  "autofillChromeNote": "No Chrome, abra também Configurações > Preenchimento automático, escolha \"Preenchimento automático usando outro serviço\" e reinicie o Chrome.",
+  "autofillVaultOff": "Os logins deste cofre não são oferecidos. Ative-os no Cozy Safe: Ajustes → Preencher senhas.",
+  "autofillChromeNote": "O Chrome precisa de mais um passo: no Chrome, abra Configurações → Preenchimento automático, escolha \"Preenchimento automático usando outro serviço\" e reinicie o Chrome.",
   "autofillSaveTitle": "Salvar no Cozy Safe",
   "autofillSaveLockedTitle": "Desbloqueie para salvar o login de {host}",
   "autofillSaveLockedBody": "Nada é salvo antes de o cofre ser aberto.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Salvar chave-senha",
   "autofillPasskeyNote": "Chaves-senha também: quando um site oferecer criar uma, escolha o Cozy Safe e ela fica guardada neste cofre. Requer {system}.",
   "passkeySignTitle": "Desbloqueie para entrar em {host} com uma chave-senha",
-  "passkeyNoneForSite": "Nenhuma chave-senha para {host} neste cofre."
+  "passkeyNoneForSite": "Nenhuma chave-senha para {host} neste cofre.",
+  "autofillTipTitle": "Preencha suas senhas em qualquer lugar",
+  "autofillTipBody": "Assim, os campos de login no Safari, no Chrome e em outros apps vão sugerir as senhas do seu cofre e só preenchem uma depois que você desbloquear. Para fazer isso depois: {path}."
 }

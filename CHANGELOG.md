@@ -41,6 +41,11 @@ on both.
   a Wi-Fi you do not trust, change it.
 
 ### Changed
+- Turning on AutoFill: once the vault has its first password, Cozy Safe offers to turn it
+  on, once. On iOS 18 one tap on Turn on shows the system's own question in the app; on
+  iOS 17 it opens the AutoFill page of Settings; on Android the list of Autofill services.
+- Where to go in Settings now stands out in red in every guide, and the steps are written
+  as Settings → Page → Row.
 - Restore on the lock screen asks for the phone's owner (Face ID, fingerprint or passcode).
   Restoring beside a vault, or giving a new vault or a changed password beside another one,
   counts as a password try.

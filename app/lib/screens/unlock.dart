@@ -31,6 +31,7 @@ import '../widgets/drive_logo.dart';
 import '../widgets/readable.dart';
 import '../top_secret_mode.dart';
 import '../test_login.dart';
+import '../widgets/guide_text.dart';
 
 /// The lock screen (design B2, docs/ui.md). Biometrics are asked for right away; the
 /// vault password is the fallback (decisions 2026-10-28: no more PIN, it was the
@@ -571,7 +572,7 @@ class _UnlockScreenState extends State<UnlockScreen> with WidgetsBindingObserver
                     // Windows and Linux said nothing at all).
                     if (_wrongEntered >= 2) ...[
                       const SizedBox(height: 8),
-                      Text(
+                      GuideText(
                         _bioOn && _bioKind != null ? l.forgotPasswordHint : l.forgotPasswordNoBio,
                         key: const ValueKey('lock-forgot-hint'),
                         textAlign: TextAlign.center,

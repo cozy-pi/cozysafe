@@ -760,7 +760,7 @@
   "wordsCheckNow": "Ellenőrzés most",
   "wordsSkipConfirm": "Kihagyás",
   "wordsUncheckedTipTitle": "A 24 szava még nincs ellenőrizve",
-  "wordsUncheckedTipBody": "Írja be őket egyszer, hogy biztos legyen benne, hogy megnyitják ezt a széfet. Itt találja: {where}.",
+  "wordsUncheckedTipBody": "Hogy biztos legyen benne, hogy megnyitják ezt a széfet, írja be őket egyszer itt: {where}.",
   "modePassword": "Jelszavak",
   "newPassword": "Új jelszó",
   "addNotePassword": "Bejelentkezési adatok, egyszeri kód vagy helyreállító kódok, másolásra készen.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Ehhez a webhelyhez még nincs mentett belépés.",
   "autofillOthers": "Egyéb belépések",
   "autofillNeedsBiometric": "Előbb kapcsolja be a Cozy Safe-ben a Face ID-s vagy ujjlenyomatos feloldást, aztán töltse ki innen.",
-  "autofillVaultOff": "E széf belépési adatai nincsenek felajánlva. Kapcsolja be őket itt: Cozy Safe, Beállítások, Jelszavak kitöltése.",
-  "autofillChromeNote": "A Chrome-ban is nyissa meg a Beállítások > Automatikus kitöltési szolgáltatások menüt, válassza az „Automatikus kitöltés másik szolgáltatással” lehetőséget, majd indítsa újra a Chrome-ot.",
+  "autofillVaultOff": "E széf belépési adatai nincsenek felajánlva. Kapcsolja be őket a Cozy Safe-ben: Beállítások → Jelszavak kitöltése.",
+  "autofillChromeNote": "A Chrome-nak még egy lépés kell: a Chrome-ban nyissa meg a Beállítások → Automatikus kitöltési szolgáltatások menüt, válassza az „Automatikus kitöltés másik szolgáltatással” lehetőséget, majd indítsa újra a Chrome-ot.",
   "autofillSaveTitle": "Mentés a Cozy Safe-be",
   "autofillSaveLockedTitle": "Oldja fel a(z) {host} belépési adatainak mentéséhez",
   "autofillSaveLockedBody": "A széf megnyitása előtt semmi nem mentődik.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Jelkulcs mentése",
   "autofillPasskeyNote": "Jelkulcsok is: ha egy webhely felajánlja egy létrehozását, válassza a Cozy Safe-et, és ebben a széfben marad. Szükséges: {system}.",
   "passkeySignTitle": "Oldja fel a jelkulcsos belépéshez: {host}",
-  "passkeyNoneForSite": "Ebben a széfben nincs jelkulcs ehhez: {host}."
+  "passkeyNoneForSite": "Ebben a széfben nincs jelkulcs ehhez: {host}.",
+  "autofillTipTitle": "Töltse ki jelszavait bárhol",
+  "autofillTipBody": "Ekkor a Safari, a Chrome és más appok bejelentkezési mezői felkínálják a széfje jelszavait, és csak a feloldás után töltenek ki egyet. Később itt teheti meg: {path}."
 }

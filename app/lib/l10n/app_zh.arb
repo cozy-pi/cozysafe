@@ -760,7 +760,7 @@
   "wordsCheckNow": "立即核对",
   "wordsSkipConfirm": "跳过",
   "wordsUncheckedTipTitle": "你的 24 个单词尚未核对",
-  "wordsUncheckedTipBody": "重新输入一次，确认它们能打开这个保险箱。位于{where}。",
+  "wordsUncheckedTipBody": "在{where}中重新输入一次，确认它们能打开这个保险箱。",
   "modePassword": "密码",
   "newPassword": "新建密码",
   "addNotePassword": "登录信息、一次性验证码或恢复码，随时可复制。",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "此网站还没有保存的登录信息。",
   "autofillOthers": "其他登录信息",
   "autofillNeedsBiometric": "请先在 Cozy Safe 中开启 Face ID 或指纹解锁，然后再从这里填充。",
-  "autofillVaultOff": "此保险箱中的登录信息未提供。请在 Cozy Safe 的“设置”>“自动填充密码”中开启。",
-  "autofillChromeNote": "在 Chrome 中也要打开“设置”>“自动填充服务”，选择“使用其他自动填充服务”，然后重启 Chrome。",
+  "autofillVaultOff": "此保险箱中的登录信息未提供。请在 Cozy Safe 中开启：设置 → 自动填充密码。",
+  "autofillChromeNote": "Chrome 还需要一步：在 Chrome 中打开 设置 → 自动填充服务，选择“使用其他自动填充服务”，然后重启 Chrome。",
   "autofillSaveTitle": "保存到 Cozy Safe",
   "autofillSaveLockedTitle": "解锁以保存 {host} 的登录信息",
   "autofillSaveLockedBody": "保险箱打开之前不会保存任何内容。",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "保存通行密钥",
   "autofillPasskeyNote": "也支持通行密钥：网站提出创建时，选择 Cozy Safe，密钥就会保存在此保险箱中。需要 {system}。",
   "passkeySignTitle": "解锁以使用通行密钥登录 {host}",
-  "passkeyNoneForSite": "此保险箱中没有 {host} 的通行密钥。"
+  "passkeyNoneForSite": "此保险箱中没有 {host} 的通行密钥。",
+  "autofillTipTitle": "在任何地方填充你的密码",
+  "autofillTipBody": "这样，Safari、Chrome 和其他 App 的登录栏就会提供你保险箱里的密码，并且只在你解锁后才填充。以后再开启：{path}。"
 }

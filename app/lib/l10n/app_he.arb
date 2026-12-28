@@ -760,7 +760,7 @@
   "wordsCheckNow": "בדיקה עכשיו",
   "wordsSkipConfirm": "דילוג",
   "wordsUncheckedTipTitle": "24 המילים שלכם עדיין לא נבדקו",
-  "wordsUncheckedTipBody": "הקלידו אותן בחזרה פעם אחת כדי לוודא שהן פותחות את הכספת הזו. זה נמצא ב{where}.",
+  "wordsUncheckedTipBody": "הקלידו אותן בחזרה פעם אחת ב{where} כדי לוודא שהן פותחות את הכספת הזו.",
   "modePassword": "סיסמאות",
   "newPassword": "סיסמה חדשה",
   "addNotePassword": "פרטי כניסה, קוד חד-פעמי או קודי שחזור, מוכנים להעתקה.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "עדיין לא נשמרו פרטי כניסה לאתר הזה.",
   "autofillOthers": "פרטי כניסה אחרים",
   "autofillNeedsBiometric": "קודם הפעילו ב-Cozy Safe פתיחה עם Face ID או טביעת אצבע, ואז מלאו מכאן.",
-  "autofillVaultOff": "פרטי הכניסה מהכספת הזו לא מוצעים. הפעילו אותם ב-Cozy Safe, הגדרות, מילוי סיסמאות.",
-  "autofillChromeNote": "ב-Chrome, פתחו גם את הגדרות > שירותי מילוי אוטומטי, בחרו ב\"מילוי אוטומטי באמצעות שירות אחר\" ואז הפעילו מחדש את Chrome.",
+  "autofillVaultOff": "פרטי הכניסה מהכספת הזו לא מוצעים. הפעילו אותם ב-Cozy Safe: הגדרות → מילוי סיסמאות.",
+  "autofillChromeNote": "ב-Chrome צריך עוד שלב אחד: ב-Chrome, פתחו את הגדרות → שירותי מילוי אוטומטי, בחרו ב\"מילוי אוטומטי באמצעות שירות אחר\" ואז הפעילו מחדש את Chrome.",
   "autofillSaveTitle": "שמירה ב-Cozy Safe",
   "autofillSaveLockedTitle": "פתחו כדי לשמור את פרטי הכניסה של {host}",
   "autofillSaveLockedBody": "שום דבר לא נשמר לפני שהכספת נפתחת.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "שמירת מפתח הגישה",
   "autofillPasskeyNote": "גם מפתחות גישה: כשאתר מציע ליצור מפתח, בחרו ב-Cozy Safe והוא יישמר בכספת הזו. נדרש {system}.",
   "passkeySignTitle": "פתחו כדי להיכנס ל-{host} עם מפתח גישה",
-  "passkeyNoneForSite": "אין בכספת הזו מפתח גישה ל-{host}."
+  "passkeyNoneForSite": "אין בכספת הזו מפתח גישה ל-{host}.",
+  "autofillTipTitle": "מילוי הסיסמאות שלכם בכל מקום",
+  "autofillTipBody": "אז שדות ההתחברות ב-Safari, ב-Chrome ובאפליקציות אחרות יציעו את הסיסמאות שבכספת שלכם, וימלאו אחת רק אחרי שתבטלו את הנעילה. כדי לעשות זאת אחר כך: {path}."
 }

@@ -760,7 +760,7 @@
   "wordsCheckNow": "Suriin ngayon",
   "wordsSkipConfirm": "Laktawan",
   "wordsUncheckedTipTitle": "Hindi pa nasusuri ang iyong 24 na salita",
-  "wordsUncheckedTipBody": "I-type pabalik ang mga ito nang isang beses para matiyak na nabubuksan nila ang vault na ito. Nasa {where} ito.",
+  "wordsUncheckedTipBody": "I-type pabalik ang mga ito nang isang beses sa {where} para matiyak na nabubuksan nila ang vault na ito.",
   "modePassword": "Mga password",
   "newPassword": "Bagong password",
   "addNotePassword": "Isang login, one-time code o recovery code, handang kopyahin.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Wala pang naka-save na login para sa site na ito.",
   "autofillOthers": "Iba pang login",
   "autofillNeedsBiometric": "I-on muna ang pag-unlock gamit ang Face ID o fingerprint sa Cozy Safe, saka mag-fill mula rito.",
-  "autofillVaultOff": "Hindi iminumungkahi ang mga login ng vault na ito. I-on ang mga ito sa Cozy Safe, Settings, Pag-fill ng password.",
-  "autofillChromeNote": "Sa Chrome, buksan din ang Mga Setting > Mga serbisyo ng autofill, piliin ang \"Autofill gamit ang ibang serbisyo,\" saka i-restart ang Chrome.",
+  "autofillVaultOff": "Hindi iminumungkahi ang mga login ng vault na ito. I-on ang mga ito sa Cozy Safe: Settings → Pag-fill ng password.",
+  "autofillChromeNote": "May isa pang hakbang ang Chrome: sa Chrome, buksan ang Mga Setting → Mga serbisyo ng autofill, piliin ang \"Autofill gamit ang ibang serbisyo,\" saka i-restart ang Chrome.",
   "autofillSaveTitle": "I-save sa Cozy Safe",
   "autofillSaveLockedTitle": "I-unlock para i-save ang login para sa {host}",
   "autofillSaveLockedBody": "Walang sine-save bago mabuksan ang vault.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "I-save ang passkey",
   "autofillPasskeyNote": "Pati mga passkey: kapag nag-alok ang isang site na gumawa nito, piliin ang Cozy Safe at itatago ito sa vault na ito. Kailangan ang {system}.",
   "passkeySignTitle": "I-unlock para mag-sign in sa {host} gamit ang passkey",
-  "passkeyNoneForSite": "Walang passkey para sa {host} sa vault na ito."
+  "passkeyNoneForSite": "Walang passkey para sa {host} sa vault na ito.",
+  "autofillTipTitle": "I-fill ang iyong mga password kahit saan",
+  "autofillTipBody": "Mag-aalok na ang mga sign-in field sa Safari, Chrome at iba pang app ng mga password sa iyong vault, at magfi-fill lang ng isa pagkatapos mong i-unlock. Para gawin ito mamaya: {path}."
 }

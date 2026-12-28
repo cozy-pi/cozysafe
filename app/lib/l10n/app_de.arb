@@ -760,7 +760,7 @@
   "wordsCheckNow": "Jetzt prüfen",
   "wordsSkipConfirm": "Überspringen",
   "wordsUncheckedTipTitle": "Ihre 24 Wörter sind noch nicht geprüft",
-  "wordsUncheckedTipBody": "Geben Sie sie einmal ein, um sicherzugehen, dass sie diesen Tresor öffnen. Zu finden unter {where}.",
+  "wordsUncheckedTipBody": "Geben Sie sie unter {where} einmal ein, um sicherzugehen, dass sie diesen Tresor öffnen.",
   "modePassword": "Passwörter",
   "newPassword": "Neues Passwort",
   "addNotePassword": "Ein Login, ein Einmalcode oder Wiederherstellungscodes, bereit zum Kopieren.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "Noch kein Login für diese Website gespeichert.",
   "autofillOthers": "Weitere Logins",
   "autofillNeedsBiometric": "Aktivieren Sie zuerst das Entsperren mit Face ID oder Fingerabdruck in Cozy Safe und füllen Sie dann hier aus.",
-  "autofillVaultOff": "Die Logins dieses Tresors werden nicht angeboten. Aktivieren Sie sie in Cozy Safe, Einstellungen, Passwörter ausfüllen.",
-  "autofillChromeNote": "Öffnen Sie in Chrome außerdem Einstellungen > Autofill-Services, wählen Sie „Autofill mit einem anderen Dienst“ und starten Sie Chrome neu.",
+  "autofillVaultOff": "Die Logins dieses Tresors werden nicht angeboten. Aktivieren Sie sie in Cozy Safe: Einstellungen → Passwörter ausfüllen.",
+  "autofillChromeNote": "Chrome braucht noch einen Schritt: Öffnen Sie in Chrome Einstellungen → Autofill-Services, wählen Sie „Autofill mit einem anderen Dienst“ und starten Sie Chrome neu.",
   "autofillSaveTitle": "In Cozy Safe speichern",
   "autofillSaveLockedTitle": "Entsperren, um den Login für {host} zu speichern",
   "autofillSaveLockedBody": "Vor dem Öffnen des Tresors wird nichts gespeichert.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "Passkey speichern",
   "autofillPasskeyNote": "Auch Passkeys: Wenn eine Website anbietet, einen zu erstellen, wählen Sie Cozy Safe – er wird in diesem Tresor aufbewahrt. Erfordert {system}.",
   "passkeySignTitle": "Entsperren, um sich mit einem Passkey bei {host} anzumelden",
-  "passkeyNoneForSite": "In diesem Tresor gibt es keinen Passkey für {host}."
+  "passkeyNoneForSite": "In diesem Tresor gibt es keinen Passkey für {host}.",
+  "autofillTipTitle": "Ihre Passwörter überall ausfüllen",
+  "autofillTipBody": "Anmeldefelder in Safari, Chrome und anderen Apps schlagen dann die Passwörter aus Ihrem Tresor vor und füllen eines erst aus, nachdem Sie entsperrt haben. Später geht das unter {path}."
 }

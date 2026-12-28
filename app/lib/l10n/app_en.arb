@@ -935,7 +935,7 @@
   "wordsCheckNow": "Check now",
   "wordsSkipConfirm": "Skip",
   "wordsUncheckedTipTitle": "Your 24 words are not checked yet",
-  "wordsUncheckedTipBody": "Type them back once to be sure they open this vault. It is in {where}.",
+  "wordsUncheckedTipBody": "Type them back once to be sure they open this vault, in {where}.",
   "@wordsUncheckedTipBody": {"placeholders": {"where": {"type": "String"}}},
   "modePassword": "Passwords",
   "@modePassword": {"description": "The section of secure items (logins, one-time codes, recovery codes): tab and title."},
@@ -1439,8 +1439,8 @@
   "autofillNoneForSite": "No login saved for this site yet.",
   "autofillOthers": "Other logins",
   "autofillNeedsBiometric": "Turn on Face ID or fingerprint unlock in Cozy Safe first, then fill from here.",
-  "autofillVaultOff": "This vault's logins are not offered. Turn them on in Cozy Safe, Settings, Fill passwords.",
-  "autofillChromeNote": "In Chrome, also open Settings, Autofill services and choose \"Autofill using another service\", then restart Chrome.",
+  "autofillVaultOff": "This vault's logins are not offered. Turn them on in Cozy Safe: Settings → Fill passwords.",
+  "autofillChromeNote": "Chrome needs one more step: in Chrome, open Settings → Autofill services, choose “Autofill using another service”, then restart Chrome.",
   "autofillSaveTitle": "Save to Cozy Safe",
   "autofillSaveLockedTitle": "Unlock to save the login for {host}",
   "@autofillSaveLockedTitle": {"placeholders": {"host": {"type": "String"}}},
@@ -1473,5 +1473,13 @@
   "passkeySignTitle": "Unlock to sign in to {host} with a passkey",
   "@passkeySignTitle": {"placeholders": {"host": {"type": "String"}}},
   "passkeyNoneForSite": "No passkey for {host} in this vault.",
-  "@passkeyNoneForSite": {"placeholders": {"host": {"type": "String"}}}
+  "@passkeyNoneForSite": {"placeholders": {"host": {"type": "String"}}},
+  "autofillTipTitle": "Fill your passwords anywhere",
+  "autofillTipBody": "Sign-in fields in Safari, Chrome and other apps then offer the passwords in your vault, and fill one only after you unlock. To do it later: {path}.",
+  "@autofillTipBody": {
+    "description": "One-time invitation to make Cozy Safe the device's password provider. {path} is where to turn it on later: Settings → Fill passwords.",
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  }
 }

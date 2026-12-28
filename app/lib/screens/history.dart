@@ -18,6 +18,7 @@ import 'file_view.dart' show fileSize;
 import '../top_secret_mode.dart';
 import 'common.dart';
 import 'entry_page.dart' show EntryScreen;
+import '../widgets/guide_text.dart';
 
 /// How much (owner 2026-10-27, space first to keep versions as long as possible):
 /// 500 MB · 1 GB · 5 GB · no limit, or Off; 1 GB unless changed. Under it nothing goes;
@@ -128,7 +129,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         if (versions.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            child: Text(
+            child: GuideText(
               _days == 0 ? l.historyIsOff : l.historyEmptyAny,
               key: const ValueKey('history-empty'),
               style: TextStyle(color: c.muted, height: 1.4),

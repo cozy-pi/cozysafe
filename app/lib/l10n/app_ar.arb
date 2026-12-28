@@ -760,7 +760,7 @@
   "wordsCheckNow": "التحقق الآن",
   "wordsSkipConfirm": "تخطٍّ",
   "wordsUncheckedTipTitle": "لم يتم التحقق من كلماتك الـ 24 بعد",
-  "wordsUncheckedTipBody": "اكتبها مرة واحدة للتأكد من أنها تفتح هذه الخزنة. ستجد ذلك في {where}.",
+  "wordsUncheckedTipBody": "اكتبها مرة واحدة في {where} للتأكد من أنها تفتح هذه الخزنة.",
   "modePassword": "كلمات السر",
   "newPassword": "كلمة سر جديدة",
   "addNotePassword": "بيانات دخول أو رمز لمرة واحدة أو رموز استرداد، جاهزة للنسخ.",
@@ -1050,8 +1050,8 @@
   "autofillNoneForSite": "لا توجد بيانات دخول محفوظة لهذا الموقع بعد.",
   "autofillOthers": "بيانات دخول أخرى",
   "autofillNeedsBiometric": "فعّل الفتح باستخدام Face ID أو بصمة الإصبع في Cozy Safe أولًا، ثم املأ من هنا.",
-  "autofillVaultOff": "لا تُقترح بيانات دخول هذه الخزنة. فعّلها في Cozy Safe، الإعدادات، ملء كلمات السر.",
-  "autofillChromeNote": "في Chrome، افتح أيضًا الإعدادات ثم خدمات الملء التلقائي واختر \"الملء التلقائي باستخدام خدمة أخرى\"، ثم أعد تشغيل Chrome.",
+  "autofillVaultOff": "لا تُقترح بيانات دخول هذه الخزنة. فعّلها في Cozy Safe: الإعدادات → ملء كلمات السر.",
+  "autofillChromeNote": "يحتاج Chrome إلى خطوة أخرى: في Chrome، افتح الإعدادات → خدمات الملء التلقائي، واختر «الملء التلقائي باستخدام خدمة أخرى»، ثم أعد تشغيل Chrome.",
   "autofillSaveTitle": "الحفظ في Cozy Safe",
   "autofillSaveLockedTitle": "افتح القفل لحفظ بيانات الدخول لـ {host}",
   "autofillSaveLockedBody": "لا يُحفظ أي شيء قبل فتح الخزنة.",
@@ -1076,5 +1076,7 @@
   "passkeySaveGo": "حفظ مفتاح المرور",
   "autofillPasskeyNote": "ومفاتيح المرور أيضًا: عندما يعرض موقع إنشاء مفتاح، اختر Cozy Safe ليُحفظ في هذه الخزنة. يتطلب {system}.",
   "passkeySignTitle": "افتح الخزنة لتسجيل الدخول إلى {host} بمفتاح مرور",
-  "passkeyNoneForSite": "لا يوجد مفتاح مرور لـ {host} في هذه الخزنة."
+  "passkeyNoneForSite": "لا يوجد مفتاح مرور لـ {host} في هذه الخزنة.",
+  "autofillTipTitle": "املأ كلمات السر في أي مكان",
+  "autofillTipBody": "عندها تقترح حقول تسجيل الدخول في Safari وChrome والتطبيقات الأخرى كلمات السر الموجودة في خزنتك، ولا تملأ أيًّا منها إلا بعد أن تفتح القفل. لفعل ذلك لاحقًا: {path}."
 }

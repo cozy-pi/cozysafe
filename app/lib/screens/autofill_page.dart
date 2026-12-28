@@ -7,6 +7,7 @@ import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
 import '../widgets/cs_switch.dart';
 import 'settings.dart' show SettingsGroup, SettingsHue, SettingsRow;
+import '../widgets/guide_text.dart';
 
 /// Settings → Fill passwords (owner 2026-12-20): whether the device lists Cozy Safe as a
 /// password provider, how to turn it on, and what this vault offers. The system owns the
@@ -62,7 +63,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
     Widget note(String text, {Key? key}) => Padding(
           key: key,
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
-          child: Text(text, style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.4)),
+          child: GuideText(text, style: TextStyle(color: c.muted, fontSize: CsType.footnote, height: 1.4)),
         );
 
     return ListView(
@@ -105,7 +106,7 @@ class _AutofillPageState extends State<AutofillPage> with WidgetsBindingObserver
               padding: const EdgeInsetsDirectional.fromSTEB(4, 6, 4, 6),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 SizedBox(width: 24, child: Text('${i + 1}.', style: const TextStyle(fontSize: CsType.body))),
-                Expanded(child: Text(step, style: const TextStyle(fontSize: CsType.body, height: 1.35))),
+                Expanded(child: GuideText(step, style: const TextStyle(fontSize: CsType.body, height: 1.35))),
               ]),
             ),
         ] else ...[
