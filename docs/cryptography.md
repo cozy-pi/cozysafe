@@ -324,7 +324,7 @@ its public key and commits to a nonce first) and an 8-digit code that the new de
 and the person types on the old device, which compares it in constant time and reads
 nothing from the new device before it matched (since 0.3.1; the code never crosses). The
 old device then shows 4 digits of the same exchange, typed and compared on the new one
-(mode 12, since 1.1.9), so a device standing in for the old one is never given the
+(mode 12, since 1.1.21), so a device standing in for the old one is never given the
 password; then the password and the 24 words cross that channel ([ADR 0010](adr/0010-post-quantum-device-add.md)).
 
 **Share inbox.** Not built. ADR 0001 describes one; there is no inbox code.

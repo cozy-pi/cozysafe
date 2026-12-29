@@ -10,7 +10,7 @@ How a vault stores data and how it is protected, as built: [data-model.md](data-
 
 A security review: since 0.3.1 the old device checked the new one's code, but the new
 device believed any device that said it matched. Someone on the same Wi-Fi during a restore
-could answer first and be given the vault password. Built for 1.1.9:
+could answer first and be given the vault password. Built for 1.1.21:
 
 - **Once the 8 digits matched, the old device shows 4 digits; the person types them on the
   new device**, before it asks for the password ([ADR 0003](adr/0003-sync.md) point 11).

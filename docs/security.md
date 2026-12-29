@@ -562,7 +562,7 @@ attack. Moving a vault is done by the app's own backup file or sync.
   (0.3.1). Face ID, fingerprint or passcode every time before the 2-minute wait starts
   (it can end with the 24 words leaving the device). The new device shows 8 digits; the
   person types them on the old device, which compares them itself: 3 tries, then it
-  closes. Then the old device shows 4 digits, typed and compared on the new one (1.1.9),
+  closes. Then the old device shows 4 digits, typed and compared on the new one (1.1.21),
   so the new device knows it too is talking to the device in the person's hands; only
   after that is the vault password typed and sent (3 tries). A
   device on the Wi-Fi that merely says it is the new one gets nothing: no one types its

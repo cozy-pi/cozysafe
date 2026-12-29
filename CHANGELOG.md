@@ -4,7 +4,7 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
-## 1.1.9 (unreleased)
+## 1.1.21 (2026-12-29)
 
 A security review of the whole app. Update every device: adding a device needs this version
 on both.
