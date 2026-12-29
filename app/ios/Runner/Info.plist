@@ -58,6 +58,8 @@
 	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Move photos and videos into your encrypted vault, and remove the originals from Photos when you ask.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Save photos and videos from your vault back to Photos when you ask.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Voice memos you record go straight into your encrypted vault.</string>
 	<!-- Google sign-in, only for syncing with Google Drive (scope drive.file). -->

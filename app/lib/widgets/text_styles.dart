@@ -96,7 +96,8 @@ class NoteTextController extends TextEditingController {
   }
 }
 
-/// Copy from a reader: what was copied is noted so it is wiped from the clipboard later.
+/// The menu of a text from the vault: what Copy or Cut takes is noted, so it is wiped from
+/// the clipboard later. Goes with [CopyAware], the keyboard's way to the same two.
 Widget copyAwareMenu(BuildContext context, EditableTextState state) {
   final sel = state.textEditingValue.selection;
   final picked = sel.isValid && !sel.isCollapsed ? sel.textInside(state.textEditingValue.text) : null;
@@ -104,7 +105,7 @@ Widget copyAwareMenu(BuildContext context, EditableTextState state) {
     anchors: state.contextMenuAnchors,
     buttonItems: [
       for (final it in state.contextMenuButtonItems)
-        if (it.type == ContextMenuButtonType.copy && picked != null)
+        if ((it.type == ContextMenuButtonType.copy || it.type == ContextMenuButtonType.cut) && picked != null)
           it.copyWith(onPressed: () {
             it.onPressed?.call();
             LockGuard.copied(picked);
@@ -113,6 +114,31 @@ Widget copyAwareMenu(BuildContext context, EditableTextState state) {
           it,
     ],
   );
+}
+
+/// Keyboard Copy and Cut (⌘C, ⌘X, Ctrl+C, Ctrl+X) in the texts under it: done as usual,
+/// and noted to be wiped as [copyAwareMenu] does. They never went through the menu, so
+/// what they copied stayed on the clipboard for good.
+class CopyAware extends StatelessWidget {
+  const CopyAware({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Actions(actions: {CopySelectionTextIntent: _NotedCopy()}, child: child);
+}
+
+class _NotedCopy extends Action<CopySelectionTextIntent> {
+  @override
+  Object? invoke(CopySelectionTextIntent intent) {
+    // Before the copy: Cut takes the text out of the field.
+    final value = FocusManager.instance.primaryFocus?.context
+        ?.findAncestorStateOfType<EditableTextState>()
+        ?.textEditingValue;
+    final sel = value?.selection;
+    final done = callingAction?.invoke(intent);
+    if (value != null && sel != null && sel.isValid && !sel.isCollapsed) LockGuard.copied(sel.textInside(value.text));
+    return done;
+  }
 }
 
 const _mono = TextStyle(fontFamily: 'monospace', fontFamilyFallback: ['Menlo', 'Roboto Mono'], fontSize: CsType.footnote, height: 1.5);
@@ -131,10 +157,12 @@ class CodeCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
       decoration: BoxDecoration(color: ink.withValues(alpha: .06), borderRadius: BorderRadius.circular(Ui.radius)),
-      child: SelectableText.rich(
-        TextSpan(style: _mono.copyWith(color: ink), children: spans),
-        key: const ValueKey('text-view'),
-        contextMenuBuilder: copyAwareMenu,
+      child: CopyAware(
+        child: SelectableText.rich(
+          TextSpan(style: _mono.copyWith(color: ink), children: spans),
+          key: const ValueKey('text-view'),
+          contextMenuBuilder: copyAwareMenu,
+        ),
       ),
     );
   }
@@ -167,11 +195,13 @@ class ProseText extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => SelectableText(
-        text,
-        key: const ValueKey('text-view'),
-        contextMenuBuilder: copyAwareMenu,
-        style: const TextStyle(fontSize: CsType.body, height: 1.6),
+  Widget build(BuildContext context) => CopyAware(
+        child: SelectableText(
+          text,
+          key: const ValueKey('text-view'),
+          contextMenuBuilder: copyAwareMenu,
+          style: const TextStyle(fontSize: CsType.body, height: 1.6),
+        ),
       );
 }
 
@@ -232,7 +262,9 @@ class _MarkdownLiteState extends State<MarkdownLite> {
     final body = TextStyle(fontSize: widget.fontSize, height: 1.6);
     Widget para(String s, {TextStyle? style}) {
       final span = TextSpan(style: (style ?? body).copyWith(color: (style ?? body).color ?? ink), children: _inline(s, ink));
-      return widget.selectable ? SelectableText.rich(span, contextMenuBuilder: copyAwareMenu) : Text.rich(span);
+      return widget.selectable
+          ? CopyAware(child: SelectableText.rich(span, contextMenuBuilder: copyAwareMenu))
+          : Text.rich(span);
     }
     for (var i = 0; i < lines.length; i++) {
       final line = lines[i];

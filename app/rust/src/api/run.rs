@@ -83,7 +83,16 @@ pub fn run_mode() -> Option<RunMode> {
 pub fn end_run() {
     *run() = Run::Ended;
     super::vault::lock();
+    super::vault::end_lock();
     super::vault::forget_secret_key();
+}
+
+/// Tests only: the mode as if another kind of vault had opened.
+#[cfg(test)]
+pub(crate) fn force_mode(next: RunMode) {
+    if let Run::Started { mode, .. } = &mut *run() {
+        *mode = next;
+    }
 }
 
 /// Whether this run is in Top Secret Mode. A run not started (or ended) counts as Top

@@ -9,6 +9,7 @@ import 'new_vault.dart';
 import 'restore_flow.dart';
 import '../widgets/readable.dart';
 import '../test_login.dart';
+import '../widgets/guide_text.dart';
 
 /// The first screen on a device with no vault (owner 2026-10-24): two choices, nothing
 /// else to read. "Restore" asks where the vault is first. A new vault on a device that
@@ -159,7 +160,7 @@ class BigChoice extends StatelessWidget {
                   children: [
                     Text(title, style: TextStyle(color: ink, fontSize: CsType.body, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 2),
-                    Text(note, style: TextStyle(color: ink.withValues(alpha: .7), fontSize: CsType.subhead, height: 1.3)),
+                    GuideText(note, style: TextStyle(color: ink.withValues(alpha: .7), fontSize: CsType.subhead, height: 1.3)),
                   ],
                 ),
               ),

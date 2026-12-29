@@ -1,5 +1,6 @@
-# Installable builds for every desktop and Android. Runs on demand and on `v*` tags;
-# a tag also publishes a GitHub release with all files attached. File names carry
+# Installable builds for every desktop and Android. On demand it only builds; a GitHub
+# release with all files attached comes from release.yml alone, after its checks (a pushed
+# `v*` tag used to publish one too, with no check at all). File names carry
 # no version, so https://github.com/cozy-pi/cozysafe/releases/latest/download/<file>
 # (used by safe.cozypi.com) always serves the newest release.
 #
@@ -15,8 +16,6 @@ on:
         description: "Android: Cozy Safe Beta (com.cozypi.cozysafe.beta), installs next to Cozy Safe"
         type: boolean
         default: false
-  push:
-    tags: ["v*"]
   # From release.yml: one version name for every platform.
   workflow_call:
     inputs:
@@ -90,6 +89,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           cache-targets: false # cargokit builds into Flutter's build tree; cached below
@@ -200,6 +201,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           cache-targets: false # cargokit builds into Flutter's build tree; cached below
@@ -230,6 +233,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           cache-targets: false # cargokit builds into Flutter's build tree; cached below
@@ -288,6 +293,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           cache-targets: false # cargokit builds into Flutter's build tree; cached below
@@ -332,6 +339,7 @@ jobs:
         with:
           sparse-checkout: app/macos/Runner/Release.entitlements
           sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: macos-built
@@ -565,6 +573,7 @@ jobs:
         with:
           sparse-checkout: tools
           path: src
+          persist-credentials: false
       - name: Google Play, the same build into closed testing (alpha, reviewed by Google)
         if: ${{ inputs.closed_test && !inputs.internal_only }}
         env:
@@ -580,7 +589,7 @@ jobs:
           { echo "### Google Play"; echo '```'; cat play.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   release:
-    if: (startsWith(github.ref, 'refs/tags/') || inputs.publish) && !inputs.internal_only
+    if: inputs.publish && !inputs.internal_only
     needs: [android-sign, linux, windows, macos-notarize]
     runs-on: ubuntu-latest
     permissions:
@@ -588,18 +597,37 @@ jobs:
       id-token: write
       attestations: write
     steps:
+      # Each platform's artifact by name, in a folder of its own, and from each the one file
+      # people download: unpacked together, a file in one could replace another platform's.
+      # (The .aab is for Google Play, the .msix for the Microsoft Store and the .pkg for the
+      # Mac App Store: none installs from a download.)
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          merge-multiple: true
-      # The .aab is for Google Play, the .msix for the Microsoft Store (signed by the store) and
-      # the .pkg for the Mac App Store: none installs from a download.
-      - run: rm -f CozySafe-*.aab CozySafe-*.msix CozySafe-*-appstore.pkg && sha256sum CozySafe-* > SHA256SUMS.txt
+          name: android
+          path: from/android
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux
+          path: from/linux
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: from/windows
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos
+          path: from/macos
+      - run: |
+          mv from/android/CozySafe-android.apk from/linux/CozySafe-linux-x64.tar.gz \
+            from/windows/CozySafe-windows-x64.zip from/macos/CozySafe-macos.dmg .
+          rm -r from
+          sha256sum CozySafe-* > SHA256SUMS.txt
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: CozySafe-*
       - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+          TAG: ${{ format('v{0}', inputs.version) }}
         run: |
           # Install links on the release page (owner 2026-12-06): the stores' own badges, used
           # as Apple, Google and Microsoft allow (unchanged, linking to this app, with their trademark

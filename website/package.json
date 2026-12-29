@@ -1,0 +1,8 @@
+{
+  "name": "cozysafe-site",
+  "private": true,
+  "description": "The tool that deploys the site (website.yml). The pages themselves need nothing from npm.",
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  }
+}

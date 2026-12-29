@@ -45,7 +45,8 @@ object BlockStore {
                 val key = entry(name) ?: return result.success(null)
                 client.retrieveBytes(RetrieveBytesRequest.Builder().setKeys(listOf(key)).build())
                     .addOnSuccessListener { r -> result.success(r.blockstoreDataMap[key]?.bytes) }
-                    .addOnFailureListener { result.success(null) }
+                    // Not "none there": a removal is confirmed by finding nothing.
+                    .addOnFailureListener { result.error("find", null, null) }
             }
             // The names of every entry of ours, without the prefix.
             "keys" -> client.retrieveBytes(RetrieveBytesRequest.Builder().setRetrieveAll(true).build())

@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'hw_key.dart';
 import 'key_backup.dart';
+import 'src/rust/api/run.dart' as run_api;
 import 'src/rust/api/vault.dart' as rust;
 
 /// This device's Secret Key in the platform keystore (ADR 0001): Keychain on Apple
@@ -184,13 +186,27 @@ class PinStore {
   /// Record a wrong PIN; returns the wait it caused. At [wipeAt] in a row the caller
   /// removes the PIN ([wipe]).
   static Future<Duration> addFail() async {
-    final n = (await fails()) + 1;
-    final wait = waitFor(n);
-    try {
-      await _storage.write(key: _fails, value: '$n');
-      if (wait > Duration.zero) await TryWait.start(_storage, _until, wait);
-    } catch (_) {}
+    final wait = waitFor(await _oneMore(_fails));
+    if (wait > Duration.zero) await TryWait.start(_storage, _until, wait);
     return wait;
+  }
+
+  /// Misses not in the keystore yet, per count: it could not be read or written.
+  static final _unsaved = <String, int>{};
+
+  /// One more miss in the count [name]; how many that makes, as far as is known. A count
+  /// that cannot be read is never written over: read as none, one failed read gave every
+  /// free try back. The miss is kept here and added once the keystore answers again.
+  static Future<int> _oneMore(String name) async {
+    final here = _unsaved[name] = (_unsaved[name] ?? 0) + 1;
+    try {
+      final n = (int.tryParse(await _storage.read(key: name) ?? '') ?? 0) + here;
+      await _storage.write(key: name, value: '$n');
+      _unsaved[name] = 0;
+      return n;
+    } catch (_) {
+      return here;
+    }
   }
 
   /// Too many wrong PINs: every PIN copy on this device goes (the vault keeps opening
@@ -215,19 +231,72 @@ class PinStore {
   static Future<DateTime?> passwordWaitUntil() => TryWait.until(_storage, _pwUntil);
 
   static Future<Duration> addPasswordFail() async {
-    var n = 0;
-    try {
-      n = (int.tryParse(await _storage.read(key: _pwFails) ?? '') ?? 0) + 1;
-    } catch (_) {}
-    final wait = passwordWaitFor(n);
-    try {
-      await _storage.write(key: _pwFails, value: '$n');
-      if (wait > Duration.zero) await TryWait.start(_storage, _pwUntil, wait);
-    } catch (_) {}
+    final wait = passwordWaitFor(await _oneMore(_pwFails));
+    if (wait > Duration.zero) await TryWait.start(_storage, _pwUntil, wait);
     return wait;
   }
 
+  // Whose opening forgives. The count is one for every vault here (a guess is aimed at all
+  // of them), so "any vault opened" must not clear it: someone holding the phone could
+  // restore a vault of their own, guess nine times, open theirs, and guess again.
+  static const _pwVouched = 'password-vouched';
+  static const _pwForgiven = 'password-forgive-wait';
+
+  /// The vaults on this device, by id: the folders on disk, so a locked one counts too.
+  static List<String> Function() vaultsHere = _vaultsHere;
+  static List<String> _vaultsHere() {
+    try {
+      return [
+        for (final dir in run_api.libraryDirs())
+          if (Directory('$dir/vaults') case final vaults when vaults.existsSync())
+            for (final v in vaults.listSync())
+              if (v is Directory) v.uri.pathSegments.lastWhere((s) => s.isNotEmpty),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  static Future<Set<String>> _vouched() async =>
+      (await _storage.read(key: _pwVouched) ?? '').split(',').where((id) => id.isNotEmpty).toSet();
+
+  /// With none of the vaults noted before still here (the first one made, or an app from
+  /// before this rule), the ones here now are the owner's. At start and as a vault shows.
+  static Future<void> vouch() async {
+    try {
+      final here = vaultsHere();
+      if (here.isEmpty || here.any((await _vouched()).contains)) return;
+      await _storage.write(key: _pwVouched, value: here.join(','));
+    } catch (_) {} // unreadable is not "none": left as it is
+  }
+
+  /// Vault [id] opened. Wrong passwords from before are forgotten when that says the owner
+  /// is here: [owner] (Face ID or a fingerprint, the phone's own answer), or a vault
+  /// that was here before. Either also takes in the vaults added since. A vault added later
+  /// and only ever opened with its password forgives at most once an hour: enough for one
+  /// used every day, too little to guess another one with.
+  static Future<void> opened(String id, {bool owner = false}) async {
+    try {
+      final here = vaultsHere();
+      final known = await _vouched();
+      if (owner || known.contains(id) || !here.any(known.contains)) {
+        if (here.isNotEmpty) await _storage.write(key: _pwVouched, value: here.join(','));
+        return await resetPasswordFails();
+      }
+      await countQuietTryLeftBehind();
+      if (await TryWait.until(_storage, _pwForgiven) != null) return;
+      await resetPasswordFails();
+      await TryWait.start(_storage, _pwForgiven, const Duration(hours: 1));
+    } catch (_) {}
+  }
+
+  /// The open vault's own password typed right on a page inside it: as if it opened.
+  static Future<void> openVaultProved() async {
+    if (rust.openVaultInfo()?.id case final id?) await opened(id);
+  }
+
   static Future<void> resetPasswordFails() async {
+    _unsaved.remove(_pwFails);
     try {
       await _storage.write(key: _pwFails, value: '0');
       await _storage.delete(key: _pwQuiet);
@@ -272,6 +341,7 @@ class PinStore {
   }
 
   static Future<void> resetFails() async {
+    _unsaved.remove(_fails);
     try {
       await _storage.write(key: _fails, value: '0');
       await TryWait.clear(_storage, _until);
@@ -310,13 +380,20 @@ abstract final class TryWait {
   @visibleForTesting
   static DateTime Function() wall = DateTime.now;
 
+  /// The wait as it was last known, for when the keystore does not answer.
+  static final _left = <String, Duration>{};
+
   static Future<void> start(FlutterSecureStorage storage, String name, Duration wait) async {
     _seen[name] = monotonic();
-    await storage.write(key: name, value: '${wait.inMilliseconds}|${wall().millisecondsSinceEpoch}');
+    _left[name] = wait;
+    try {
+      await storage.write(key: name, value: '${wait.inMilliseconds}|${wall().millisecondsSinceEpoch}');
+    } catch (_) {}
   }
 
   static Future<void> clear(FlutterSecureStorage storage, String name) async {
     _seen.remove(name);
+    _left.remove(name);
     await storage.delete(key: name);
   }
 
@@ -336,6 +413,7 @@ abstract final class TryWait {
         if (gone > Duration.zero) left -= gone;
       }
       _seen[name] = mono;
+      _left[name] = left;
       if (left <= Duration.zero) {
         await clear(storage, name);
         return null;
@@ -343,7 +421,11 @@ abstract final class TryWait {
       await storage.write(key: name, value: '${left.inMilliseconds}|${wall().millisecondsSinceEpoch}');
       return wall().add(left);
     } catch (_) {
-      return null;
+      final known = _left[name];
+      final seen = _seen[name];
+      if (known == null || seen == null) return null;
+      final left = known - (monotonic() - seen);
+      return left > Duration.zero ? wall().add(left) : null;
     }
   }
 }

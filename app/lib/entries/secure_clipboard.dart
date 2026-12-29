@@ -17,10 +17,13 @@ import '../top_secret_mode.dart';
 /// cleared on time while the app runs; if the process dies first, a note kept natively
 /// (a time, never the text: `SecureClipboard.kt`) has it cleared the next time the app
 /// is in front; on a Mac concealed, transient and this Mac only, cleared natively if
-/// unchanged. Elsewhere a timer.
+/// unchanged. On Windows the copy stays out of the clipboard history (Win+V), the cloud
+/// clipboard and clipboard managers that ask (`flutter_window.cpp`); on Linux it carries
+/// the mark clipboard managers that know it leave alone (`my_application.cc`). Both are
+/// cleared by a timer, while the app runs.
 abstract final class SecureClipboard {
   static const _channel = MethodChannel('cozysafe/privacy');
-  static const _mac = MethodChannel('cozysafe/clipboard');
+  static const _desktop = MethodChannel('cozysafe/clipboard');
 
   /// Settings → copied passwords are cleared after: seconds, 0 for never.
   static const pref = 'secret-clipboard-seconds';
@@ -47,12 +50,10 @@ abstract final class SecureClipboard {
     // the clipboard under the password.
     LockGuard.replaced();
     var native = false;
-    final channel = Device.iOS || Device.android ? _channel : (Device.macOS ? _mac : null);
-    if (channel != null) {
-      try {
-        native = await channel.invokeMethod<bool>('copySecret', {'text': text, 'seconds': s}) ?? false;
-      } catch (_) {}
-    }
+    final channel = Device.desktop ? _desktop : _channel;
+    try {
+      native = await channel.invokeMethod<bool>('copySecret', {'text': text, 'seconds': s}) ?? false;
+    } catch (_) {}
     if (!native) await Clipboard.setData(ClipboardData(text: text));
     _timer?.cancel();
     // The system clears it on iPhone and Mac: reading the clipboard back to check would

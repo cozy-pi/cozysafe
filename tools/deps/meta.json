@@ -3139,10 +3139,10 @@
    "via": ""
   },
   "subtle@2.6.1": {
-   "direct": false,
+   "direct": true,
    "kind": "runtime",
    "native": false,
-   "via": "ed25519-dalek"
+   "via": ""
   },
   "syn@2.0.119": {
    "direct": false,

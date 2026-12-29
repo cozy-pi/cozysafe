@@ -11,6 +11,12 @@ import 'secret_key_store.dart';
 import 'src/rust/api/vault.dart' show VaultInfo, setTopSecret;
 import 'temp_files.dart';
 
+/// Forget every picture decoded from a vault (Flutter keeps up to 64 MB for reuse): as the
+/// vault locks, and as a run ends.
+void dropDecodedPictures() => PaintingBinding.instance.imageCache
+  ..clear()
+  ..clearLiveImages();
+
 /// Top Secret Mode (ADR 0007): what the app does with what is in a vault, never how the
 /// vault is locked (the password and the 24 words are the same either way). On: nothing
 /// in the vault is decoded in the app (no photo, video, PDF or thumbnail; files open in
@@ -49,11 +55,7 @@ abstract final class TopSecretMode {
     VaultCode.remember(vault);
     // A Top secret vault's 24 words never stay in the cloud (ADR 0008): its set may have
     // been sent from an everyday vault sharing it, or before its mode was turned on.
-    if (vault.topSecret) {
-      _noCloudCopy(vault.libraryDir);
-    } else {
-      _nameInCloud(vault);
-    }
+    KeyBackup.finishRemovals().then((_) => vault.topSecret ? _noCloudCopy(vault.libraryDir) : _nameInCloud(vault));
   }
 
   static Future<void> _nameInCloud(VaultInfo vault) async {
@@ -64,9 +66,12 @@ abstract final class TopSecretMode {
     } catch (_) {}
   }
 
+  /// At every opening, whatever this device remembers: the copy may come from another
+  /// device or an install before, or a removal may have failed.
   static Future<void> _noCloudCopy(String dir) async {
+    if (!KeyBackup.supported) return;
     final key = await SecretKeyStore.read(dir.isEmpty ? null : dir);
-    if (key != null && KeyBackup.isOn(key)) await KeyBackup.remove(key);
+    if (key != null) await KeyBackup.remove(key);
   }
 
   /// End this run before the app starts again: Rust locks, forgets its keys and refuses
@@ -76,9 +81,7 @@ abstract final class TopSecretMode {
   static Future<void> endRun() async {
     rust.endRun();
     await clearTemp();
-    PaintingBinding.instance.imageCache
-      ..clear()
-      ..clearLiveImages();
+    dropDecodedPictures();
   }
 
   /// Turn the open vault's mode on or off, then end the run.

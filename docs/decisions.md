@@ -6,6 +6,21 @@ depends on memory. Details live in the linked docs; this page is the index.
 How a vault stores data and how it is protected, as built: [data-model.md](data-model.md),
 [cryptography.md](cryptography.md).
 
+## 2026-12-16 — Set up a new device: the new device checks the old one too
+
+A security review: since 0.3.1 the old device checked the new one's code, but the new
+device believed any device that said it matched. Someone on the same Wi-Fi during a restore
+could answer first and be given the vault password. Built for 1.1.21:
+
+- **Once the 8 digits matched, the old device shows 4 digits; the person types them on the
+  new device**, before it asks for the password ([ADR 0003](adr/0003-sync.md) point 11).
+  Four, not eight: only the old device's own screen can give the person a code to type.
+  Considered and not taken: a "did the other device accept it?" question (tapped through)
+  and typing the password on the old device (the longest thing to type, twice).
+- Mode 12; apps up to 1.1.8 are refused on both sides, no fallback.
+- A stranger who sends a byte now and then can no longer hold a wait past Cancel or its
+  end, and a run cancelled stays cancelled when another starts.
+
 ## 2026-12-16 — Store screenshots: Library first, the blur shown, a device and a headline
 
 **Owner:** too few pictures; the important ones first, the Library above all; the blurred
@@ -48,7 +63,7 @@ Not done, for the owner:
   that expires. Left as it is unless the owner reverses that.
 - **Changing the Recovery Key**: what happens to the copy on Google Drive and on other
   devices is not said on the page; to check in code before writing it.
-- **Bigger work**: AutoFill (iOS extension, Android service), passkeys, a browser
+- **Bigger work**: AutoFill on macOS (Android done 2026-12-20, iOS 2026-12-21), passkeys, a browser
   extension on computers, version history in sync, document scanning (two sides as one
   item), emergency access for a relative (against "no recovery", needs a design).
 - Seen in the review but already there: the system's text size is followed (no
@@ -1207,3 +1222,84 @@ before relying on it.
   items, MB, speed and time left. Android keeps syncing with the phone locked (a
   foreground service with a notification); iPhone continues by itself on return.
 - Google Drive reuses one HTTPS connection (keep-alive).
+
+## Filling passwords into other apps (2026-12-20)
+
+Asked for by many testers; on by default once the person picks Cozy Safe in the system's
+settings (owner 2026-12-20).
+- Android first: an Autofill service (CozyAutofillService) that reads only the form and
+  offers one line, "Cozy Safe". Tapping it opens AutofillActivity in a process of its own
+  (`:autofill`), so a vault open in the app is never touched or locked by it.
+- The fingerprint opens the vault every time (biometric unlock must be on); the vault locks
+  again as soon as a login is picked or the page is left. Only the picked login's password
+  is read.
+- Sites are matched only for browsers (a fixed list of packages): any other app could claim
+  a bank's domain on its own fields, so an app is named by its package and the person picks.
+- Each vault can be left out (Settings, Fill passwords). A Top Secret vault fills like any
+  other (owner 2026-12-21: "passwords belong in Top Secret"); Top Secret Mode is about what
+  the app decodes, not how the vault opens, and the fingerprint is asked every time anyway.
+- Saving (owner 2026-12-21, "Save to Cozy Safe"): every fill response carries a SaveInfo
+  (password, plus the account when found; a sign-up form's new password too) unless the
+  switch "Offer to save new logins" is off. The service reads that switch as the pref file
+  `autofill-save` in the app's files folder; it never opens a vault. Save opens
+  AutofillActivity in save mode (Android 9+, `SaveCallback.onSuccess(IntentSender)`): the
+  fingerprint first, then name, account and the masked password to check. The same account
+  on the same site already in the vault: "Update password" (main) or "Keep both"; never a
+  silent duplicate. A login from an app keeps `androidapp://<package>` as its site, so
+  filling finds it again. Top Secret vaults save too.
+- Filling answers with the picked login as a Dataset, so the locked line is a Dataset with
+  its own authentication (a whole-response authentication must answer with a FillResponse;
+  Android drops a Dataset there, which Beta 1.1.10 did). The login is read with `entryJson`:
+  raw content of a secure item is always refused (ADR 0009), which Beta 1.1.10 also tripped.
+- Passkeys (owner 2026-12-21, "giữ chữ passkey"; the word stays English in Vietnamese):
+  kept in a login, beside its password, so one site is one item. A site asking to make one
+  opens the vault first, then offers the login with the same site and account (the
+  default) or a login of its own. The key is made, kept and used by Rust only
+  (cryptography.md, section 8); lists see the site, account name and ids through the
+  item's summary, which a login always carries even empty, so a summary an older app
+  rewrote is read again. iOS 17+: the AutoFill extension (native) makes and signs; the app
+  hands every passkey's identity to iOS with the passwords' (keyboard suggestions switch).
+  Android 14+: CozyCredentialService answers "Cozy Safe" without opening anything; making
+  goes through AutofillActivity; signing in is an authentication action: the fingerprint,
+  then every passkey for the site is signed at once and Android lists them, each line
+  handing back its own finished sign-in (PasskeyDoneActivity), so there is no second
+  unlock. No attestation, no counter, as other synced passkey providers.
+- Verification codes on iOS 18 (owner 2026-12-21, "làm đủ như app Mật khẩu"): the
+  extension offers the vault's one-time codes in a code field, the site's first, behind
+  Face ID; the code is worked out by Rust (`app/rust/src/totp.rs`), so the secret stays
+  there. A login's summary says whether it has a code (`otp`), so the app can hand iOS each
+  of its sites as a code suggestion (site and name, never the code). Strong password
+  suggestions stay Apple's own: iOS does not offer them to other apps.
+- Saving passwords on iOS 26.2 (owner 2026-12-21, on iOS 26): the extension declares
+  `SupportsSavePasswordCredentials` and answers `ASSavePasswordRequest` with the same page
+  as making a passkey: the account and site, then (when the vault has that account for the
+  site) Update password or Keep both, as Android's save page. Never without Face ID. Rust
+  writes it (`cs_ext_save_password`), keeping a login's other fields. Generating passwords
+  (`ASGeneratePasswordsRequest`) waits: its capability key is not documented yet.
+- iOS (2026-12-21): a credential provider extension (`app/ios/AutoFill`, bundle id
+  `<app>.autofill`). An extension gets about 120 MB, too little for Flutter, so it is native
+  Swift over a second copy of the Rust library built for it alone (`build-rust.sh`, C
+  functions in `app/rust/src/ext_ffi.rs`). It opens the vault with the Face ID key only, as
+  the Android page does with the fingerprint, lists the site's logins first, and locks once
+  one is picked or the sheet goes away.
+- To be reachable from the extension, the vault moves into the App Group
+  `group.<bundle id>`: at start the app moves its support folder into `<group>/support`
+  once (`lib/app_paths.dart`, a marker file, each entry renamed, rolled back on failure),
+  and the Face ID key moves into the group's keychain access group. The old keychain item
+  is left where it was: a delete without an access group would delete in every group.
+- Keyboard suggestions (iOS, on by default, a switch): the site and account name of each
+  login go to `ASCredentialIdentityStore`; never a password. Picking one still asks Face ID
+  and fills that login. Turning the switch or the vault off clears them.
+- The App Group cannot be put on a bundle id through the App Store Connect API: it is done
+  once by hand in the developer portal; `tools/asc-ios-profiles.mjs` refuses a profile
+  without it and says what to do. App Store Connect wants the AutoFill capability on the
+  app as well as on the extension (error 90729).
+- macOS waits.
+
+## Save to Photos (2026-12-20)
+
+An App Store review asked to select many photos and move them back to Photos at once.
+Select is shown again (hidden since 2026-10-29). Each item is exported to the app's private
+temp folder, handed to Photos (iOS asks only for leave to add) or MediaStore (Android 10+
+needs no permission; 9 and older ask to write), and the temp copy is deleted. Items leave the
+vault only if the person turned that on and every one was saved.

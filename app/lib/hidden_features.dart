@@ -6,6 +6,7 @@
 /// before stay in the vault and in sync.
 const groupsShown = false;
 
-/// Selecting many at once. Off: no Select in ⋯ or the long-press menu, and holding then
+/// Selecting many at once (back on 2026-12-20: a review asked to save many photos to
+/// Photos at once, which needs it). Off: no Select in ⋯ or the long-press menu, and holding then
 /// dragging across items does not select them (the vault and Recently deleted).
-const selectShown = false;
+const selectShown = true;

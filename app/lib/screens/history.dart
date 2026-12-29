@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../src/rust/api/history.dart' as hist;
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
+import '../widgets/text_styles.dart';
 import '../widgets/confirm_delete.dart';
 import '../widgets/toast.dart';
 import '../widgets/vault_bar.dart';
@@ -17,6 +18,7 @@ import 'file_view.dart' show fileSize;
 import '../top_secret_mode.dart';
 import 'common.dart';
 import 'entry_page.dart' show EntryScreen;
+import '../widgets/guide_text.dart';
 
 /// How much (owner 2026-10-27, space first to keep versions as long as possible):
 /// 500 MB · 1 GB · 5 GB · no limit, or Off; 1 GB unless changed. Under it nothing goes;
@@ -127,7 +129,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         if (versions.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            child: Text(
+            child: GuideText(
               _days == 0 ? l.historyIsOff : l.historyEmptyAny,
               key: const ValueKey('history-empty'),
               style: TextStyle(color: c.muted, height: 1.4),
@@ -300,10 +302,13 @@ class _VersionPageState extends State<_VersionPage> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Ui.groupRadius)),
-        child: SelectableText(
-          text,
-          key: const ValueKey('history-text'),
-          style: const TextStyle(fontSize: CsType.callout, height: 1.45),
+        child: CopyAware(
+          child: SelectableText(
+            text,
+            key: const ValueKey('history-text'),
+            contextMenuBuilder: copyAwareMenu,
+            style: const TextStyle(fontSize: CsType.callout, height: 1.45),
+          ),
         ),
       );
     }

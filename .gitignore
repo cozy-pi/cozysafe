@@ -3,3 +3,6 @@ docs/*.txt
 /core/target
 /tools/core-offline/target
 .wrangler/
+__pycache__/
+*.pyc
+node_modules/

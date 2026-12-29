@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Apri la tua cassaforte con Face ID.";
 "NSLocalNetworkUsageDescription" = "Sincronizza la tua cassaforte con l’altro tuo dispositivo sulla stessa Wi-Fi, solo quando la avvii tu. L’altro dispositivo può unirsi solo se ha questa cassaforte e il codice monouso che gli mostri. Tutto ciò che viene inviato è cifrato.";
 "NSMicrophoneUsageDescription" = "I memo vocali che registri vanno direttamente nella tua cassaforte cifrata.";
+"NSPhotoLibraryAddUsageDescription" = "Salva foto e video dalla tua cassaforte di nuovo in Foto quando lo chiedi.";
 "NSPhotoLibraryUsageDescription" = "Sposta foto e video nella tua cassaforte cifrata e rimuovi gli originali da Foto quando lo chiedi.";

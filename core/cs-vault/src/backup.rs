@@ -19,7 +19,7 @@ use std::io::{self, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 
 use crate::items::ITEM_EXTS;
-use crate::{Error, Result, HEADER_FILE, LIBRARY_FILE, VAULTS_DIR};
+use crate::{Error, Result, HEADER_FILE, LIBRARY_FILE, MAX_HEADER_LEN, SALT_LEN, VAULTS_DIR};
 
 const MAGIC: &[u8; 16] = b"COZYSAFE-BACKUP1";
 const ITEMS_DIR: &str = "items";
@@ -77,14 +77,36 @@ pub fn import<R: Read>(input: R, dir: &Path) -> Result<u32> {
 }
 
 /// The restored library's header, if it came: readable, and an Argon2 cost no lower
-/// than the floor (a backup naming less was tampered with).
+/// than the floor (a backup naming less was tampered with). Every vault's header too: a
+/// backup is made only of vaults whose header reads, so one that does not was damaged or
+/// made by someone else.
 fn check_library(dir: &Path) -> Result<()> {
     if !dir.join(LIBRARY_FILE).is_file() {
         return Ok(()); // refused as not a backup by the caller
     }
     let header = crate::read_library_header(dir).map_err(|_| Error::BadBackup)?;
     cs_crypto::kdf::KdfParams::from(header.kdf).check()?;
+    crate::decode_array::<SALT_LEN>(&header.salt, "library salt").map_err(|_| Error::BadBackup)?;
+    for vault in fs::read_dir(dir.join(VAULTS_DIR))
+        .into_iter()
+        .flatten()
+        .flatten()
+    {
+        if vault.path().join(HEADER_FILE).is_file() {
+            check_vault_header(&vault.path()).ok_or(Error::BadBackup)?;
+        }
+    }
     Ok(())
+}
+
+/// A vault's header: readable, with a salt, wraps and meta that are what they should be.
+fn check_vault_header(vault_dir: &Path) -> Option<()> {
+    let h = crate::read_header(vault_dir)?;
+    crate::decode_array::<SALT_LEN>(&h.salt, "vault salt").ok()?;
+    for sealed in [&h.wrapped_master_key, &h.prev_wrapped_master_key, &h.meta] {
+        cs_core::hex::decode(sealed)?;
+    }
+    Some(())
 }
 
 fn staging_dir(dir: &Path) -> PathBuf {
@@ -119,6 +141,10 @@ fn read_into<R: Read>(input: R, dir: &Path) -> Result<u32> {
         let name = String::from_utf8(name).map_err(|_| Error::BadBackup)?;
         let rel = allowed(&name).ok_or(Error::BadBackup)?;
         let size = u64::from_be_bytes(read_n(&mut input)?);
+        let header = rel.ends_with(LIBRARY_FILE) || rel.ends_with(HEADER_FILE);
+        if header && size > MAX_HEADER_LEN {
+            return Err(Error::BadBackup);
+        }
         let path = dir.join(in_bucket(rel));
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
@@ -298,6 +324,55 @@ pub(crate) mod tests {
             import(&file[..], &target),
             Err(Error::LibraryExists)
         ));
+    }
+
+    /// A backup of one vault whose file named `name` (its ending) holds `bytes` instead.
+    fn with_file(name: &str, bytes: &[u8]) -> Vec<u8> {
+        let a = tempfile::tempdir().unwrap();
+        Library::open_or_create(a.path(), FAST, sk())
+            .unwrap()
+            .create_vault("A", pw())
+            .unwrap();
+        let mut file = MAGIC.to_vec();
+        let all = files(a.path()).unwrap();
+        for (rel, path) in &all {
+            let body = if rel.ends_with(name) {
+                bytes.to_vec()
+            } else {
+                fs::read(path).unwrap()
+            };
+            file.extend((rel.len() as u16).to_be_bytes());
+            file.extend(rel.as_bytes());
+            file.extend((body.len() as u64).to_be_bytes());
+            file.extend(body);
+        }
+        file.extend(0u16.to_be_bytes());
+        file.extend((all.len() as u32).to_be_bytes());
+        file
+    }
+
+    #[test]
+    fn a_backup_with_an_endless_or_unreadable_header_is_refused() {
+        let b = tempfile::tempdir().unwrap();
+        let target = b.path().join("library");
+        let long = vec![b' '; MAX_HEADER_LEN as usize + 1];
+        for name in [LIBRARY_FILE, HEADER_FILE] {
+            for bytes in [&long[..], b"{}", b"not json"] {
+                assert!(
+                    matches!(
+                        import(&with_file(name, bytes)[..], &target),
+                        Err(Error::BadBackup)
+                    ),
+                    "{name}"
+                );
+                assert!(!target.exists() && !staging_dir(&target).exists());
+            }
+        }
+        // The same backup with nothing changed restores.
+        import(&with_file("nothing", b"")[..], &target).unwrap();
+        // A header grown too long afterwards does not open, nor stop the rest.
+        fs::write(target.join(LIBRARY_FILE), &long).unwrap();
+        assert!(crate::read_library_header(&target).is_err());
     }
 
     #[test]

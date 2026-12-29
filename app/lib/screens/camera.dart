@@ -478,10 +478,22 @@ class CameraViewState extends State<CameraView> with VaultLockAware {
     });
   }
 
+  /// The video is being saved for the lock: the camera lets go after, not before.
+  bool _savingForLock = false;
+
   Future<void> _saveBeforeLock() async {
     final c = _controller;
-    if (_recording && c != null) await _finishVideo(c);
-    if (vaultLock.locked) _release();
+    if (_recording && c != null) {
+      _savingForLock = true;
+      LockGuard.filesSaving++;
+      try {
+        await _finishVideo(c);
+      } finally {
+        LockGuard.filesSaving--;
+        _savingForLock = false;
+      }
+    }
+    if (mounted && vaultLock.locked) _release();
   }
 
   /// The screen stays under the lock; the camera itself lets go (a recording is saved
@@ -492,7 +504,7 @@ class CameraViewState extends State<CameraView> with VaultLockAware {
       _wantShot = false;
       _saving = false;
     }
-    if (!_recording) _release();
+    if (!_recording && !_savingForLock) _release();
   }
 
   @override

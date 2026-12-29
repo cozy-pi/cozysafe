@@ -6,6 +6,12 @@
 //! call can reach, and the vault is dropped (its keys wiped) the moment that hold ends.
 //! Opening the same vault again while the sync still runs puts the held one back, so
 //! there is never a second copy writing the same index.
+//!
+//! Locking comes in two steps, so that text not written yet is not lost and nothing
+//! stays readable meanwhile: [`Slot::begin_close`] takes the vault out of the UI's reach at
+//! once (no read, no change) and leaves only [`Slot::save`] a way to it, for what was
+//! typed before the lock; [`Slot::end_close`] ends that. A save already under way keeps
+//! the vault until it is written, as a sync does.
 
 use std::sync::{Arc, Mutex, MutexGuard, Weak};
 
@@ -34,9 +40,14 @@ struct Entry<V: Kept> {
 pub(crate) struct Slot<V: Kept> {
     /// The vault the UI may use; empty while locked.
     open: Mutex<Option<Entry<V>>>,
-    /// The vault a running sync holds (its id), to hand back if it opens again meanwhile.
-    held: Mutex<Option<(String, Weak<Mutex<V>>)>>,
+    /// The vault being locked: only [`Slot::save`] reaches it ([`Slot::begin_close`]).
+    closing: Mutex<Option<Arc<Mutex<V>>>>,
+    /// The vaults a running sync or save holds (their ids), to hand back if one opens
+    /// again meanwhile.
+    held: Mutex<Held<V>>,
 }
+
+type Held<V> = Vec<(String, Weak<Mutex<V>>)>;
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(|p| p.into_inner())
@@ -46,7 +57,8 @@ impl<V: Kept> Slot<V> {
     pub(crate) const fn new() -> Self {
         Slot {
             open: Mutex::new(None),
-            held: Mutex::new(None),
+            closing: Mutex::new(None),
+            held: Mutex::new(Vec::new()),
         }
     }
 
@@ -57,9 +69,9 @@ impl<V: Kept> Slot<V> {
         let id = vault.id().to_owned();
         let reader = vault.reader().map(|r| Arc::new(Mutex::new(r)));
         let held = lock(&self.held)
-            .as_ref()
+            .iter()
             .filter(|(held_id, _)| *held_id == id)
-            .and_then(|(_, w)| w.upgrade());
+            .find_map(|(_, w)| w.upgrade());
         let vault = match held {
             Some(shared) => {
                 drop(vault);
@@ -84,13 +96,65 @@ impl<V: Kept> Slot<V> {
         drop(old);
     }
 
+    /// Lock, first step: no read and no change reaches the vault from here on, only
+    /// [`Slot::save`], until [`Slot::end_close`].
+    pub(crate) fn begin_close(&self) {
+        // The slot stays taken until the vault is in `closing`: a save asked for meanwhile
+        // must find it in one or the other.
+        let mut open = lock(&self.open);
+        let Some(old) = open.take() else {
+            return;
+        };
+        self.note_held(&old.id, &old.vault);
+        let before = lock(&self.closing).replace(old.vault);
+        drop(open);
+        // The reader goes now, its keys wiped.
+        drop(old.reader);
+        drop(before);
+    }
+
+    /// Lock, last step: what was typed before the lock is written (or failed). The vault
+    /// is dropped unless a sync or a save under way still holds it, or it is open again.
+    pub(crate) fn end_close(&self) {
+        let old = lock(&self.closing).take();
+        drop(old);
+    }
+
+    /// Run `f`, a write of what the person made, with the vault being locked if there is
+    /// one, else the open one. Unlike [`Slot::with`], a call that waited for a sync and
+    /// finds the vault locked meanwhile still writes: the vault stays, out of the UI's
+    /// reach, until it has.
+    pub(crate) fn save<T>(&self, f: impl FnOnce(&V) -> T) -> Option<T> {
+        let shared = {
+            let open = lock(&self.open);
+            let closing = lock(&self.closing).clone();
+            match (closing, open.as_ref()) {
+                (Some(v), _) => v,
+                (None, Some(e)) => {
+                    self.note_held(&e.id, &e.vault);
+                    e.vault.clone()
+                }
+                (None, None) => return None,
+            }
+        };
+        let v = lock(&shared);
+        Some(f(&v))
+    }
+
+    /// Remember that `vault` may outlive the lock; the ones gone are forgotten.
+    fn note_held(&self, id: &str, vault: &Arc<Mutex<V>>) {
+        let mut held = lock(&self.held);
+        held.retain(|(_, w)| w.strong_count() > 0 && !std::ptr::eq(w.as_ptr(), Arc::as_ptr(vault)));
+        held.push((id.to_owned(), Arc::downgrade(vault)));
+    }
+
     /// Whether vault `id` is open now or still held by a running sync behind the lock: it
     /// must not be deleted then.
     pub(crate) fn in_use(&self, id: &str) -> bool {
         self.open_id().as_deref() == Some(id)
             || lock(&self.held)
-                .as_ref()
-                .is_some_and(|(held, w)| held == id && w.strong_count() > 0)
+                .iter()
+                .any(|(held, w)| held == id && w.strong_count() > 0)
     }
 
     /// The id of the vault open now.
@@ -176,34 +240,25 @@ impl<V: Kept> Slot<V> {
             let e = g.as_ref()?;
             (e.id.clone(), e.vault.clone())
         };
-        *lock(&self.held) = Some((id, Arc::downgrade(&vault)));
-        Some(Hold { slot: self, vault })
+        self.note_held(&id, &vault);
+        Some(Hold {
+            vault,
+            slot: std::marker::PhantomData,
+        })
     }
 }
 
 /// A running sync's own handle on the vault (see the module). Dropping it ends the hold;
 /// the vault goes with it unless it is open in the UI.
 pub(crate) struct Hold<'a, V: Kept> {
-    slot: &'a Slot<V>,
     vault: Arc<Mutex<V>>,
+    slot: std::marker::PhantomData<&'a Slot<V>>,
 }
 
 impl<V: Kept> Hold<'_, V> {
     /// Run `f` with the held vault, locked or not.
     pub(crate) fn with<T>(&self, f: impl FnOnce(&V) -> T) -> T {
         f(&lock(&self.vault))
-    }
-}
-
-impl<V: Kept> Drop for Hold<'_, V> {
-    fn drop(&mut self) {
-        let mut held = lock(&self.slot.held);
-        if held
-            .as_ref()
-            .is_some_and(|(_, w)| std::ptr::eq(w.as_ptr(), Arc::as_ptr(&self.vault)))
-        {
-            *held = None;
-        }
     }
 }
 
@@ -313,7 +368,7 @@ mod tests {
             "the sync wrote after the lock"
         );
         assert_eq!(alive.load(Ordering::SeqCst), 0, "dropped as the sync ended");
-        assert!(lock(&SLOT.held).is_none());
+        assert!(!SLOT.in_use("v1"));
     }
 
     #[test]
@@ -331,8 +386,8 @@ mod tests {
         assert_eq!(SLOT.put(Fake::new("v1", &alive, &writes)), "v1");
         assert_eq!(alive.load(Ordering::SeqCst), 1, "one copy, the held one");
         let held = lock(&SLOT.held)
-            .as_ref()
-            .and_then(|(_, w)| w.upgrade())
+            .iter()
+            .find_map(|(_, w)| w.upgrade())
             .unwrap();
         assert!(SLOT.is_current(&held));
         drop(held);
@@ -444,6 +499,104 @@ mod tests {
         assert_eq!(SLOT.read(|v| v.id.clone()).as_deref(), Some("v1"));
         SLOT.clear();
         assert!(SLOT.read(|_| ()).is_none());
+        assert_eq!(alive.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn locking_refuses_reads_at_once_and_still_writes_what_was_typed() {
+        static SLOT: Slot<Fake> = Slot::new();
+        let (alive, writes) = counters();
+        SLOT.put(Fake::new("v1", &alive, &writes).reading());
+        let hold = SLOT.hold().unwrap();
+        let (busy_tx, busy) = mpsc::channel();
+        let (go, go_rx) = mpsc::channel::<()>();
+        let held = &hold;
+        thread::scope(|s| {
+            s.spawn(move || {
+                held.with(|_| {
+                    busy_tx.send(()).unwrap();
+                    go_rx.recv().unwrap();
+                })
+            });
+            busy.recv().unwrap();
+            SLOT.begin_close();
+            // Locked for every read and change, with the sync still at work.
+            assert!(SLOT.read(|_| ()).is_none());
+            assert!(SLOT.with(|_| ()).is_none());
+            assert!(SLOT.change(|_| ()).is_none());
+            assert!(SLOT.glance().is_none());
+            assert_eq!(alive.load(Ordering::SeqCst), 1, "the reader went");
+            assert!(SLOT.in_use("v1"));
+            // A save asked for after that still lands, once the sync lets go.
+            let save = s.spawn(|| SLOT.save(Fake::write));
+            go.send(()).unwrap();
+            assert!(save.join().unwrap().is_some());
+        });
+        assert_eq!(writes.load(Ordering::SeqCst), 1);
+        drop(hold);
+        assert_eq!(alive.load(Ordering::SeqCst), 1, "kept for more saves");
+        SLOT.end_close();
+        assert_eq!(alive.load(Ordering::SeqCst), 0);
+        assert!(SLOT.save(|_| ()).is_none(), "locked: no more saves");
+        assert!(!SLOT.in_use("v1"));
+    }
+
+    #[test]
+    fn a_save_waiting_on_a_sync_outlives_the_whole_lock() {
+        static SLOT: Slot<Fake> = Slot::new();
+        let (alive, writes) = counters();
+        SLOT.put(Fake::new("v1", &alive, &writes));
+        let hold = SLOT.hold().unwrap();
+        let (busy_tx, busy) = mpsc::channel();
+        let (go, go_rx) = mpsc::channel::<()>();
+        let held = &hold;
+        thread::scope(|s| {
+            s.spawn(move || {
+                held.with(|_| {
+                    busy_tx.send(()).unwrap();
+                    go_rx.recv().unwrap();
+                })
+            });
+            busy.recv().unwrap();
+            let save = s.spawn(|| SLOT.save(Fake::write));
+            // The save holds the vault (the slot, the hold and it) before the lock comes.
+            while Arc::strong_count(&held.vault) < 3 {
+                thread::yield_now();
+            }
+            SLOT.clear();
+            go.send(()).unwrap();
+            assert!(save.join().unwrap().is_some());
+        });
+        assert_eq!(writes.load(Ordering::SeqCst), 1);
+        drop(hold);
+        assert_eq!(alive.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn opened_again_while_closing_it_is_the_same_vault_and_another_takes_no_late_save() {
+        static SLOT: Slot<Fake> = Slot::new();
+        let (alive, writes) = counters();
+        let (_, other_writes) = counters();
+        SLOT.put(Fake::new("v1", &alive, &writes));
+        SLOT.begin_close();
+        SLOT.put(Fake::new("v1", &alive, &writes));
+        assert_eq!(alive.load(Ordering::SeqCst), 1, "never a second copy");
+        SLOT.end_close();
+        assert!(
+            SLOT.with(|_| ()).is_some(),
+            "ending the lock leaves it open"
+        );
+
+        // Another vault opened before the first one's text is written: it goes to the first.
+        SLOT.begin_close();
+        SLOT.put(Fake::new("v2", &alive, &other_writes));
+        SLOT.save(Fake::write);
+        assert_eq!(writes.load(Ordering::SeqCst), 1);
+        assert_eq!(other_writes.load(Ordering::SeqCst), 0);
+        SLOT.end_close();
+        SLOT.save(Fake::write);
+        assert_eq!(other_writes.load(Ordering::SeqCst), 1);
+        SLOT.clear();
         assert_eq!(alive.load(Ordering::SeqCst), 0);
     }
 }

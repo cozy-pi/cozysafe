@@ -50,7 +50,8 @@ flowchart TD
   computers. The vault identity keys and adding a new device on the Wi-Fi are hybrid
   (classical and post-quantum together). What is left: the TLS to Google (see
   [Post-quantum status](#post-quantum-status)).
-- **Pure Rust core**, no `unsafe`, keys wiped from memory when dropped (`zeroize`).
+- **Pure Rust core**, no `unsafe`, keys and the decrypted chunks of a file wiped from
+  memory when dropped (`zeroize`), keys compared in constant time (`subtle`).
   Memory is not locked, so keys may be paged out.
 
 ## 1. Primitives
@@ -67,6 +68,7 @@ flowchart TD
 | X-Wing (ML-KEM-768 + X25519, draft-connolly-cfrg-xwing-kem-11) | `ml-kem` 0.3.4, `x25519-dalek` 3.0.0, `sha3`, `shake` | 32-byte seed, SHA3-256 combiner | Sealing a message to a vault identity. |
 | X-Wing, ephemeral | `cs_identity::xwing` | Fresh key pair per session, the new device commits to a nonce first | Adding a new device over the Wi-Fi ([ADR 0010](adr/0010-post-quantum-device-add.md)). |
 | TLS 1.3 | `rustls` 0.23 with `ring` | Mozilla roots bundled | HTTPS to Google (content is already sealed). |
+| ECDSA P-256 with SHA-256 (ES256, COSE -7) | `ring` 0.17 | PKCS#8 key, ASN.1 DER signature | Passkeys kept in a login (section 8). |
 | OS CSPRNG | `OsRng` (via `getrandom`) | | Every key, salt, nonce and id. |
 
 ### Argon2id limits
@@ -122,7 +124,7 @@ Subkey labels in use (`kdf::subkey`):
 | `identity/v1/<vault id>` | Master Key | Identity seed. |
 | `p2p/v1/<vault id>` | Master Key | Nearby-device pairing key. Only a device holding the vault can derive it. |
 | `hello/…`, `probe/…`, `session/to-joiner/…`, `session/to-host/…`, `session/check/…`, `session/restored/…`, `restore-proof/…` | Pairing key | Nearby-device handshake, per-direction session keys, the 3-digit check number. |
-| `p2p-add/v2/key/<T>`, `p2p-add/v2/code/<T>` | X-Wing shared secret; `T` = SHA-256 of the token, public key, ciphertext and both nonces | Adding a device: session key and 8-digit code. |
+| `p2p-add/v2/key/<T>`, `p2p-add/v2/code/<T>`, `p2p-add/v2/back/<T>` | X-Wing shared secret; `T` = SHA-256 of the token, public key, ciphertext and both nonces | Adding a device: session key, the 8-digit code and the 4 digits shown back. |
 
 Source: `core/cs-crypto/src/lib.rs` (`KEY_LEN`, `SECRET_KEY_LEN`, `SALT_LEN`,
 `SecretKey::fingerprint`), `core/cs-crypto/src/kdf.rs` (`KdfParams`, `derive_root`,
@@ -188,6 +190,8 @@ iPhone, Android Keystore AES-GCM). PIN files of vaults that have a password are 
 
 `set_password` derives a new root from the new password, a new KEK with the **same**
 vault salt, and re-wraps the same Master Key. Nothing else changes, so it is instant.
+The new wrap is the only one left in the header, also after a Recovery Key change that was
+left half-way (below).
 Biometric unlock keeps working. Backups and sync locks made before still open with the
 old password.
 
@@ -196,13 +200,22 @@ old password.
 Crash-safe, in this order:
 
 1. Each password vault in the library keeps its old wrap in `prev_wrapped_master_key`
-   and gets a new wrap under the new words (`rewrap`). Every password vault must be
-   given its password first.
+   and gets a new wrap under the new words (`rewrap`), with their fingerprint beside it
+   (`secret_key`). Every password vault must be given its password first.
 2. `library.json` records both fingerprints (`prev_secret_key`).
 3. The app stores the new key in the keystore.
-4. The next open with the new key drops the old wrap and fingerprint.
+4. The next open with the new key drops the old wrap and fingerprint. A vault whose
+   header does not name the new key (a change made by 1.1.8 or older) keeps its old wrap,
+   and the library the old fingerprint, until its password has opened the new one.
 
-Stopped anywhere, the key the device holds still opens the vault.
+Stopped anywhere, the key the device holds still opens the vault, as long as nothing is
+re-wrapped meanwhile. Between steps 2 and 4 the run that made the change cannot tell which
+key the keystore has, so it refuses a password change or a change to yet another key
+(`KeyChangePending`; before 2026-12-16 it did not, and a password change at that moment
+could leave no wrap the new words open). After the app starts again the key read from the
+keystore is the one the device has: the new one finishes the change; with the old one, the
+change never arrived, and the next password change makes the old words the library's only
+ones again and drops both wraps of the change.
 
 ### Top Secret Mode
 
@@ -218,7 +231,8 @@ with what is inside the vault ([ADR 0006](adr/0006-top-secret-mode.md),
   vault is in.
 
 Source: `core/cs-crypto/src/kdf.rs`, `core/cs-core/src/vault.rs` (`create_unchecked_with`,
-`find_key`, `set_password`, `change_secret_key_all`, `rewrap`, `accept_key`,
+`find_key`, `set_password`, `holds_its_key`, `change_secret_key_all`, `rewrap`,
+`accept_key`, `finish_key_change`,
 `enable_biometric`, `unlock_biometric`, `identity_seed`, `p2p_key`),
 `core/cs-core/src/pin.rs`, `core/cs-core/src/items.rs` (`add_item_timed`, `unwrap_dek`),
 `app/lib/biometric.dart`, `app/lib/secret_key_store.dart`, `app/lib/key_backup.dart`,
@@ -292,7 +306,9 @@ cost below the floor.
 the same sealed bytes as on disk, plus sealed journal and head files and a plain lock.
 Records carry the SHA-256 of their sealed content (`data_hash`, `thumb_hash`), so a place
 cannot swap the content under a record without being caught. Records, journal entries and
-heads are refused above 1 MiB, and a note read whole for a conflict copy above 64 MiB.
+heads are refused above 1 MiB, a note read whole for a conflict copy above 64 MiB, a
+preview above 32 MiB, and content as soon as it is longer than its record's size comes to
+once encrypted.
 Google Drive access uses the `drive.file` scope (only the app's own files) over TLS 1.3. Details: [ADR 0003](adr/0003-sync.md).
 
 **Joining from a place.** A new device reads the newest lock, checks its Argon2 cost,
@@ -306,8 +322,10 @@ prove the Master Key before any item is served. **Adding a device** that has nei
 vault nor the words uses an X-Wing exchange (ML-KEM-768 + X25519; the new device sends
 its public key and commits to a nonce first) and an 8-digit code that the new device shows
 and the person types on the old device, which compares it in constant time and reads
-nothing from the new device before it matched (mode 11, since 0.3.1; the code never
-crosses); then the password and the 24 words cross that channel ([ADR 0010](adr/0010-post-quantum-device-add.md)).
+nothing from the new device before it matched (since 0.3.1; the code never crosses). The
+old device then shows 4 digits of the same exchange, typed and compared on the new one
+(mode 12, since 1.1.21), so a device standing in for the old one is never given the
+password; then the password and the 24 words cross that channel ([ADR 0010](adr/0010-post-quantum-device-add.md)).
 
 **Share inbox.** Not built. ADR 0001 describes one; there is no inbox code.
 
@@ -333,7 +351,7 @@ Google Block Store, both end-to-end encrypted by Apple / Google. Whoever takes o
 account gets the words but still needs the password.
 
 Source: `core/cs-vault/src/backup.rs`, `core/cs-vault/src/sync.rs` (`MAX_SMALL`,
-`MAX_NOTE`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
+`MAX_NOTE`, `MAX_THUMB`), `core/cs-vault/src/join.rs`, `core/cs-net/src/p2p.rs` (`add_keys`,
 `ADD_CODE_DIGITS`), `core/cs-net/src/drive.rs`, `app/lib/temp_files.dart`,
 `app/lib/lock_guard.dart`, `app/lib/key_backup.dart`, `app/lib/words_export.dart`.
 
@@ -349,8 +367,9 @@ Source: `core/cs-vault/src/backup.rs`, `core/cs-vault/src/sync.rs` (`MAX_SMALL`,
 - **Wrong tries:** after 9 wrong passwords in a row (only tries of 8 characters or more
   count), the app makes you wait, longer each time (1, 5, 15, then 60 minutes), with a
   countdown the phone's clock cannot shorten. The count is the app's (the keystore), one
-  for every page that takes the password; a password tried while it is typed counts even
-  if the app is closed on it (`docs/security.md`).
+  for every page that says whether a password opens a vault here, a restore beside one
+  included; a password tried while it is typed counts even if the app is closed on it. A
+  vault brought here later cannot clear it more than once an hour (`docs/security.md`).
 
 Source: `core/cs-crypto/src/secret_key_text.rs`, `core/cs-core/src/passwords.rs`
 (`MIN_PASSWORD_LEN`, `MIN_DISTINCT_CHARS`), `core/cs-vault/src/passphrase.rs`
@@ -386,6 +405,28 @@ Source: `core/cs-identity/src/lib.rs` (`ED25519_LEN`, `ML_DSA_LEN`, `ML_DSA_SIG_
 `PUBLIC_LEN`, `SIGNATURE_LEN`), `core/cs-identity/src/xwing.rs` (`PUBLIC_LEN`,
 `CIPHERTEXT_LEN`), `app/rust/src/api/vault.rs` (`prepare_vault`).
 
+## 8. Passkeys
+
+Cozy Safe is the authenticator for passkeys kept in a login (iOS 17+ through the AutoFill
+extension, Android 14+ through Credential Manager). `app/rust/src/api/passkey.rs`:
+
+- **Key:** a fresh P-256 pair per passkey (`ring`, the OS random source). The private key
+  goes into the login's document as PKCS#8 DER (base64url) and is encrypted with it like
+  the password; it is never sent to Dart or Swift, which ask Rust to make or sign.
+- **Credential id:** 16 random bytes. **AAGUID:** zero. **Attestation:** `none`.
+- **Flags:** user present, user verified (Face ID or the fingerprint opened the vault),
+  backup eligible and backed up (the vault syncs); attested data on registration only.
+- **Counter:** always 0, as for every synced passkey.
+- **Signature:** over authenticator data ‖ the client data hash the system (or the
+  browser) gives; on Android the client data of an app that is not a browser is made with
+  that app's own origin (`android:apk-key-hash:`), so another app's sign-in to a site is
+  refused by the site.
+- **Seen before the vault opens:** each passkey's site, account name, credential id and
+  user handle, in the item's sealed `summary` and in the system's list of suggestions
+  (iOS `ASCredentialIdentityStore`). Never the key.
+
+Not post-quantum: a site chooses the algorithm, and today's sites accept ES256.
+
 ## Post-quantum status
 
 The rule every part must follow: [security.md](security.md#quantum-computers-the-rule-owner-2026-11-06)
@@ -412,9 +453,11 @@ Full list: [threat-model.md](threat-model.md). Rules for the app: [security.md](
 | Someone holds the locked phone | Password or biometrics needed; biometric key is useless off the device; iOS Data Protection. |
 | A tampered `library.json`, lock or backup with a cheaper Argon2 cost | Refused below `ACCEPTED_FLOOR`. |
 | Blobs swapped, reordered, truncated or moved between items or vaults | AEAD with AAD naming vault, item and role; STREAM counter and last-chunk flag. |
+| An older version of an item's content put back under it on the device | The same hashes, checked when the item, its preview or a kept version is read (a text preview of the first bytes of a file is not). An older record put back together with its content is not noticed (no rollback counter). |
 | A sync place rolling back or swapping content | `data_hash` / `thumb_hash` sealed in the record; files never overwritten. |
 | A stranger on the Wi-Fi | Cannot find or pair without a key from the vault or the 24 words; frames sealed and numbered. |
 | Someone in the middle while adding a device | Commitment + 8-digit code shown on the new device, typed and compared on the old one. |
+| A device on the Wi-Fi that stands in for the old one | The new device sends no name and no password before the 4 digits the old one shows were typed on it and matched. |
 | A device on the Wi-Fi that claims to be the new one | The old device goes on only after the code typed on it matched; the claim alone gets no password try. |
 | A crafted backup writing outside the library | Only exact library path shapes are accepted. |
 | Not covered | Malware on the device, a forced unlock, losing both the words and the password, memory attacks on an unlocked phone. |

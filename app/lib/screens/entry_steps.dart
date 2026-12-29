@@ -175,6 +175,17 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
   @override
   void vaultLocking() {
     _hide();
+    // Still being written (a sync can hold it up): emptied right after, if still locked.
+    if (_lockSave case final save?) {
+      save.whenComplete(() {
+        if (mounted && vaultLock.locked) _empty();
+      });
+      return;
+    }
+    _empty();
+  }
+
+  void _empty() {
     for (final c in [_password, _key, _codes]) {
       c.clear();
     }
@@ -597,8 +608,16 @@ class EntryWizardState extends State<EntryWizard> with WidgetsBindingObserver, V
   }
 
   /// The vault is locking: keep what can be kept, quietly (as the editor does).
-  Future<void> _saveOnLock() async {
-    if (!_dirty || !_canSave) return;
+  Future<void> _saveOnLock() {
+    if (!_dirty || !_canSave) return Future.value();
+    return _lockSave = _saveQuietly().whenComplete(() => _lockSave = null);
+  }
+
+  /// The save the lock is waiting for: the fields are emptied once it has read them
+  /// ([vaultLocking]).
+  Future<void>? _lockSave;
+
+  Future<void> _saveQuietly() async {
     try {
       await _save();
     } on rust.VaultError catch (e) {

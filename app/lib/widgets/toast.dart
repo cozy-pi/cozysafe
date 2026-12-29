@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme.dart' show CsType;
 
 import 'vault_bar.dart';
+import 'guide_text.dart';
 
 /// Short messages ("Moved to Recently deleted · Undo", "Copied", errors): a glass capsule in
 /// the app's black-and-white language (docs/ui.md), never the Material default box.
@@ -217,7 +218,7 @@ class _Toast extends StatelessWidget {
             children: [
               if (icon != null) ...[Icon(icon, size: 20, color: ink), const SizedBox(width: 10)],
               Expanded(
-                child: Text(
+                child: GuideText(
                   text,
                   // An error is its sentence plus a line with its code (withCode): room for both.
                   maxLines: 4,

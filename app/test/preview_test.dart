@@ -51,6 +51,12 @@ import 'package:cozysafe/key_backup.dart';
 import 'package:cozysafe/screens/error_report.dart';
 import 'package:cozysafe/screens/key_check.dart';
 import 'package:cozysafe/screens/reopen_vault.dart';
+import 'package:cozysafe/autofill.dart';
+import 'package:cozysafe/originals.dart';
+import 'package:cozysafe/screens/autofill_page.dart';
+import 'package:cozysafe/screens/autofill_picker.dart';
+import 'package:cozysafe/screens/autofill_save.dart';
+import 'package:cozysafe/screens/passkey_save.dart';
 import 'package:cozysafe/screens/settings.dart';
 import 'package:cozysafe/screens/tour.dart';
 import 'package:cozysafe/screens/trash.dart';
@@ -126,7 +132,7 @@ ItemInfo _item(String id, String kind, String name, int sizeBytes,
       isFavorite: fav,
       modifiedMs: _now - ago,
       account: account,
-      hosts: hosts,
+      hosts: hosts, passkeys: const [], hasOtp: false,
     );
 
 /// Secure items (ADR 0009): a few logins, one with its one-time code, a one-time code
@@ -169,7 +175,8 @@ const _totpKey = {'secret': 'JBSWY3DPEHPK3PXP', 'algo': 'SHA1', 'digits': 6, 'pe
 const _entryDocs = <String, Map<String, Object?>>{
   'pw1': {'v': 1, 'username': 'nguyenvana@gmail.com', 'password': 'k7Rq-2mXv!pL9wZe_4Hs', 'urls': ['https://accounts.google.com'], 'otp': _totpKey,
     'notes': 'Số điện thoại khôi phục: 0912 345 678'},
-  'pw2': {'v': 1, 'username': 'nguyenvana', 'password': 'Gh!8qPz2-vNw4Ls', 'urls': ['https://github.com/login']},
+  'pw2': {'v': 1, 'username': 'nguyenvana', 'password': 'Gh!8qPz2-vNw4Ls', 'urls': ['https://github.com/login'],
+      'passkeys': [{'id': 'pk1', 'rp': 'github.com', 'user': 'nguyenvana', 'created': 1797811200000}]},
   'pw3': {'v': 1, 'username': '0912 345 678', 'password': 'Vcb#2026-an', 'urls': ['https://vcbdigibank.vietcombank.com.vn']},
   'pw4': {'v': 1, 'password': 'hoaMai2024@', 'notes': 'Mạng 5G: TP-Link_5G_BaNgoai'},
   'pw5': {'v': 1, ..._totpKey, 'issuer': 'Facebook', 'account': 'nguyenvana@gmail.com'},
@@ -511,6 +518,7 @@ void _screen(String name, String caption, Widget Function() home,
       if (section != null) Prefs.write('vault-section', section);
       Prefs.write('add-column-hint', '3'); // the drag hint has been seen; no mid-nudge shots
       Prefs.write('blur-tip-seen', '1'); // the Library's one-off tip too (its own shot: blur-tip)
+      Prefs.write(Autofill.invitePref, '1'); // and the AutoFill invitation (autofill-invite)
       Prefs.write('last-backup', '$_now'); // backed up today: no backup reminder (its own shots: backup-nudge*)
       Links.debugCanOpen = true; // phone links; mac-feedback turns it off
       AddCodeSearching.debugLate = false;
@@ -580,6 +588,10 @@ void _screen(String name, String caption, Widget Function() home,
       ChangeKeyScreen.debugStep = null;
       ScanCodePage.debugPreview = null;
       VaultHomeScreen.debugReveal = false;
+      Originals.debugSave = null;
+      Autofill.debugSupported = null;
+      Autofill.debugEnabled = null;
+      Autofill.debugAndroid = null;
       thumbsRevealed.value = false;
       QuickLook.debugStillAudio = false;
       QuickLook.debugPdfPage = null;
@@ -700,7 +712,7 @@ void main() {
     });
   }
   // Review 2026-11-14: the wait shows while it lasts; a forgotten password has a way in.
-  _screen('lock-wrong-twice', 'Màn khoá · nhập sai mật khẩu lần thứ hai (máy có Face ID)', lock,
+  _screen('lock-wrong-twice', 'Màn khoá · nhập sai mật khẩu lần thứ hai (máy có Face ID)', change: 'Chữ “Cài đặt” trong gợi ý quên mật khẩu tô màu đỏ đậm', lock,
       setup: () => BiometricUnlock.debugKind = BiometricKind.face,
       act: (t) async {
     for (final wrong in ['mat khau sai mot', 'mat khau sai hai']) {
@@ -735,12 +747,11 @@ void main() {
   });
   _screen('lock-fingerprint', 'Màn khoá · máy dùng vân tay', lock,
       setup: () => BiometricUnlock.debugKind = BiometricKind.fingerprint);
-  _screen('lock-menu', 'Màn khoá · nút ⋯', change: 'MỚI: dòng Quên mật khẩu? ở đầu menu', lock,
+  _screen('lock-menu', 'Màn khoá · nút ⋯', lock,
       act: (t) => t.tap(find.byKey(const ValueKey('more-button'))));
   for (final bio in [true, false]) {
     _screen(bio ? 'lock-forgot' : 'lock-forgot-nobio',
-        bio ? 'Màn khoá · ⋯ → Quên mật khẩu? (máy có Face ID)' : 'Màn khoá · ⋯ → Quên mật khẩu? (không bật Face ID)', lock,
-        change: 'MỚI', setup: bio ? null : () => BiometricUnlock.debugKind = null, act: (t) async {
+        bio ? 'Màn khoá · ⋯ → Quên mật khẩu? (máy có Face ID)' : 'Màn khoá · ⋯ → Quên mật khẩu? (không bật Face ID)', lock, setup: bio ? null : () => BiometricUnlock.debugKind = null, act: (t) async {
       await t.tap(find.byKey(const ValueKey('more-button')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('lock-forgot')));
@@ -774,7 +785,7 @@ void main() {
   }
   _screen('library', 'Thư viện (mặc định: nút + ở giữa thanh)', home, section: 'library',
 );
-  _screen('blur-tip', 'Thư viện · lần đầu thấy ảnh bị làm mờ', home, section: 'library', after: 0,
+  _screen('blur-tip', 'Thư viện · lần đầu thấy ảnh bị làm mờ', change: 'Đường dẫn Cài đặt và tên mục cài đặt tô màu đỏ đậm', home, section: 'library', after: 0,
       setup: () => Prefs.write('blur-tip-seen', '0'),
       act: (t) async {
     for (var i = 0; i < 12; i++) {
@@ -910,7 +921,7 @@ void main() {
       section: 'home', setup: () => drive(pending: true, waiting: SyncWait.wifi));
   _screen('home-sync-offline', 'Trang chủ · mất mạng giữa chừng, sẽ tự thử lại', home,
       section: 'home', setup: () => drive(pending: true, waiting: SyncWait.network));
-  _screen('home-sync-failed', 'Trang chủ · đồng bộ lỗi / Drive đầy / cần đăng nhập lại', change: 'MỚI: dải báo bằng chữ (lý do + Xem cách sửa), không chỉ mây đỏ', home,
+  _screen('home-sync-failed', 'Trang chủ · đồng bộ lỗi / Drive đầy / cần đăng nhập lại', home,
       section: 'home', setup: () => drive(failed: true));
   // iPad and computer (owner 2026-10-27): three columns, the sync always in sight.
   const ipad = Size(1180, 820), ipadUp = Size(820, 1180), mac = Size(1440, 900), win = Size(1280, 800);
@@ -960,7 +971,7 @@ void main() {
       });
   _screen('home-nudge', 'Trang chủ: két chỉ ở máy này', home, section: 'home',
       setup: () => SecondPlaceNudge.debugShow = true);
-  _screen('shot-blocked', 'Vừa chụp màn hình · đang bật chặn (két Tuyệt mật mặc định, hoặc tự bật)', home, section: 'library',
+  _screen('shot-blocked', 'Vừa chụp màn hình · đang bật chặn (két Tuyệt mật mặc định, hoặc tự bật)', change: 'Đường dẫn Cài đặt và tên mục “Chặn chụp màn hình” tô màu đỏ đậm', home, section: 'library',
       setup: () => Prefs.write('block-screenshots', '1'), act: (t) async {
     PrivacyCover.onScreenshot?.call();
     await t.pumpAndSettle();
@@ -974,7 +985,7 @@ void main() {
     PrivacyCover.onScreenshot?.call();
     await t.pump(const Duration(milliseconds: 600));
   });
-  _screen('settings-page-screen', 'Cài đặt → Hiện trên màn hình', change: 'MỚI: công tắc Che mã xác minh trong danh sách', () => settings(vault),
+  _screen('settings-page-screen', 'Cài đặt → Hiện trên màn hình', () => settings(vault),
       setup: () {
     Settings.debugIOS = true;
     SettingsScreen.debugPage = 'screen';
@@ -1128,7 +1139,6 @@ void main() {
   }
   for (final narrow in [false, true]) {
     _screen(narrow ? 'steps-site-393' : 'steps-site', '${narrow ? 'iPhone 393 pt · ' : ''}Đăng nhập · bước 1: trang web nào?', wizard,
-        change: narrow ? null : 'MỚI: nút Nhập từ app khác (tệp CSV)',
         size: narrow ? const Size(393, 852) : _phone,
         setup: withEntries,
         act: toLogin);
@@ -1274,13 +1284,11 @@ void main() {
   });
   _screen('ts-codes-list', 'Két Tuyệt mật · Mật khẩu: mã không hiện trong danh sách', home, section: 'password', setup: withCodes);
   // A review by two test users (2026-12-11): moving in, checking, copying, hiding codes.
-  _screen('passwords-more-menu', 'Mật khẩu · bấm ⋯', home, section: 'password', setup: withCodes,
-      change: 'MỚI: Nhập mật khẩu (từ tệp CSV) và Kiểm tra mật khẩu', act: (t) async {
+  _screen('passwords-more-menu', 'Mật khẩu · bấm ⋯', home, section: 'password', setup: withCodes, act: (t) async {
     await t.tap(find.byKey(const ValueKey('more-button')));
     await t.pumpAndSettle();
   });
-  _screen('login-menu', 'Mật khẩu · giữ lâu một đăng nhập', home, section: 'password', setup: withEntries,
-      change: 'MỚI: Chép tên đăng nhập và Chép mật khẩu ngay trong menu, khỏi mở trang', act: (t) async {
+  _screen('login-menu', 'Mật khẩu · giữ lâu một đăng nhập', home, section: 'password', setup: withEntries, act: (t) async {
     await t.longPress(find.text('GitHub').first);
     await t.pumpAndSettle();
   });
@@ -1288,7 +1296,7 @@ void main() {
       setup: () {
     withCodes();
     Prefs.write(hideCodesPref, '1');
-  }, change: 'MỚI: mã thành chấm, vòng thời gian vẫn chạy; chạm vẫn chép mã');
+  });
   final csvSample = CsvImport([
     ImportedLogin(name: 'Google', username: 'nguyenvana@gmail.com', password: 'x'),
     ImportedLogin(name: 'Facebook', username: 'nguyenvana', password: 'x', totp: Totp(secret: 'JBSWY3DPEHPK3PXP')),
@@ -1297,16 +1305,12 @@ void main() {
     ImportedLogin(name: 'Zalo', username: '0912 345 678', password: 'x'),
     ImportedLogin(name: 'netflix.com', username: 'nguyenvana@gmail.com', password: 'x'),
   ], 2);
-  _screen('csv-guide', 'Nhập mật khẩu · lấy tệp CSV ở app cũ', () => PasswordImportScreen(items: _entries),
-      change: 'MỚI: nhập đăng nhập từ Chrome, Apple, 1Password, Bitwarden, Proton Pass, Firefox, KeePassXC');
-  _screen('csv-list', 'Nhập mật khẩu · đọc xong tệp', () => PasswordImportScreen(items: _entries, debugFile: csvSample),
-      change: 'MỚI: chọn mục cần thêm; mục đã có (Google) bỏ chọn sẵn; mục có mã xác minh ghi rõ; thẻ/ghi chú bỏ qua');
+  _screen('csv-guide', 'Nhập mật khẩu · lấy tệp CSV ở app cũ', () => PasswordImportScreen(items: _entries));
+  _screen('csv-list', 'Nhập mật khẩu · đọc xong tệp', () => PasswordImportScreen(items: _entries, debugFile: csvSample));
   _screen('password-check', 'Kiểm tra mật khẩu · có mục cần đổi', () => PasswordCheckScreen(
-          items: () => _entries, onOpen: (_) async {}, debugResult: PasswordCheck(reused: [_entries[0], _entries[1]], weak: [_entries[3]], checked: 4)),
-      change: 'MỚI: mật khẩu dùng cho nhiều đăng nhập, mật khẩu yếu; kiểm ngay trên máy, không gửi đi');
+          items: () => _entries, onOpen: (_) async {}, debugResult: PasswordCheck(reused: [_entries[0], _entries[1]], weak: [_entries[3]], checked: 4)));
   _screen('password-check-clean', 'Kiểm tra mật khẩu · không có gì phải đổi', () => PasswordCheckScreen(
-          items: () => _entries, onOpen: (_) async {}, debugResult: const PasswordCheck(reused: [], weak: [], checked: 4)),
-      change: 'MỚI');
+          items: () => _entries, onOpen: (_) async {}, debugResult: const PasswordCheck(reused: [], weak: [], checked: 4)));
   _screen('password-otp', 'Mật khẩu · mã xác minh', () => EntryScreen(item: entry('pw5')));
   _screen('password-codes', 'Mật khẩu · mã dự phòng', () => EntryScreen(item: entry('pw6')));
   _screen('password-codes-shown', 'Mật khẩu · mã dự phòng · bấm mắt', () => EntryScreen(item: entry('pw6')),
@@ -1623,15 +1627,34 @@ void main() {
   });
   }
   if (selectShown) {
-    _screen('select', 'Đang chọn', home, section: 'library', act: (t) async {
-    await _viaMore(t, 'select-button');
-    await t.pump();
-    await t.tap(find.byType(PrivateThumb).at(2));
-    await t.pump();
-    await t.tap(find.byType(PrivateThumb).at(4));
-  });
+    Future<void> pickTwo(WidgetTester t) async {
+      await _viaMore(t, 'select-button');
+      await t.pump();
+      await t.tap(find.byType(PrivateThumb).at(2));
+      await t.pump();
+      await t.tap(find.byType(PrivateThumb).at(4));
+      await t.pump();
+    }
+    void canSave() => Originals.debugSave = (n) async => n;
+    _screen('select', 'Thư viện · chọn 2 ảnh', home, section: 'library', setup: canSave, act: pickTwo);
+    _screen('select-save-ask', 'Chọn 2 ảnh → Lưu vào Ảnh: hỏi trước', home, section: 'library', setup: canSave, act: (t) async {
+      await pickTwo(t);
+      await t.tap(find.byKey(const ValueKey('select-save-photos')));
+      await t.pumpAndSettle();
+    });
+    _screen('select-save-done', 'Lưu xong (đã bật Xoá khỏi két)', home, section: 'library', setup: canSave, after: 0, act: (t) async {
+      await pickTwo(t);
+      await t.tap(find.byKey(const ValueKey('select-save-photos')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('save-photos-remove')));
+      await t.pump();
+      await t.tap(find.byKey(const ValueKey('save-photos-go')));
+      for (var i = 0; i < 12; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    });
   }
-  _screen('photo-menu', 'Thư viện · bấm giữ một ảnh', home, section: 'library', act: (t) async {
+  _screen('photo-menu', 'Thư viện · bấm giữ một ảnh', home, section: 'library', setup: () => Originals.debugSave = (n) async => n, act: (t) async {
     await t.longPress(find.byType(PrivateThumb).at(2));
     await t.pumpAndSettle();
   });
@@ -1832,7 +1855,7 @@ void main() {
     SyncScreen.debugAccount = 'ban.do@gmail.com';
     Prefs.write(AutoSync.pref, '1');
   });
-  _screen('sync-drive-page', 'Đồng bộ · bấm Google Drive (đã có tài khoản): Đồng bộ ngay · email + Tự động đồng bộ + Chỉ khi có Wi‑Fi · Gỡ tài khoản', change: 'MỚI: dòng Đồng bộ lần cuối dưới email', () => page('Đồng bộ', SyncScreen(libraryDir: '', onSynced: () {})),
+  _screen('sync-drive-page', 'Đồng bộ · bấm Google Drive (đã có tài khoản): Đồng bộ ngay · email + Tự động đồng bộ + Chỉ khi có Wi‑Fi · Gỡ tài khoản', () => page('Đồng bộ', SyncScreen(libraryDir: '', onSynced: () {})),
       setup: () {
     SyncScreen.debugLog = syncLog;
     SyncScreen.debugDrive = true;
@@ -1904,7 +1927,7 @@ void main() {
   Widget invite() => page('Thiết lập máy mới', InvitePage(address: '192.168.1.37', mirror: '', onSynced: () {}));
   Widget added(List<SyncEvent> events) => page('Từ máy khác', SyncProgress(restoring: true, events: Stream.fromIterable(events), onSynced: () {}, waiting: const AddCodeSearching()));
   _screen('add-code-waiting', 'Máy cũ · Thiết lập máy mới: chờ máy mới tìm tới (2 phút)', invite, setup: () => InvitePage.debugSeconds = 107);
-  _screen('add-code-searching', 'Máy mới · Khôi phục → Từ máy khác: tìm máy cũ trên Wi-Fi', change: 'Câu chỉ đường cho máy cũ ghép từ đúng tên nút trên trang Đồng bộ', () => added(const []),
+  _screen('add-code-searching', 'Máy mới · Khôi phục → Từ máy khác: tìm máy cũ trên Wi-Fi', () => added(const []),
  setup: () => AddCodeSearching.debugLate = false);
   _screen('add-code-searching-late', 'Máy mới · tìm máy cũ đã 20 giây chưa thấy', () => added(const []),
  setup: () => AddCodeSearching.debugLate = true);
@@ -1923,6 +1946,11 @@ void main() {
     InvitePage.debugSeconds = 107;
     InvitePage.debugEvents = Stream.value(_named(SyncStep.askCode, '', 2));
   });
+  _screen('add-code-back-shown', 'Máy cũ · mã 8 số đã khớp: hiện 4 số để gõ lại trên máy mới', invite, setup: () {
+    InvitePage.debugSeconds = 107;
+    InvitePage.debugEvents = Stream.value(_named(SyncStep.addCode, '4821', 0));
+  });
+  _screen('add-code-back-entry', 'Máy mới · gõ 4 số máy cũ đang hiện, rồi mới tới mật khẩu két', () => added([_named(SyncStep.askCode, '', 3)]));
   _screen('add-code-closed', 'Máy cũ · gõ sai mã 3 lần: mã không khớp, đóng kết nối', invite,
       setup: () {
     InvitePage.debugSeconds = 107;
@@ -1986,7 +2014,7 @@ void main() {
     NearbyPage.debugHosting = hosting;
     NearbyPage.debugEvents = Stream.value(found(['']));
   });
-  _screen('sync-nearby-confirm', 'Hai máy đã kết nối: tên máy + mã 472, tự đồng bộ sau 5 giây, chỉ còn nút Huỷ', change: 'MỚI: một dòng vì sao 3 số là đủ: chỉ máy đã có két mới nối được', nearby,
+  _screen('sync-nearby-confirm', 'Hai máy đã kết nối: tên máy + mã 472, tự đồng bộ sau 5 giây, chỉ còn nút Huỷ', nearby,
       setup: () {
     NearbyPage.debugHosting = hosting;
     NearbyPage.debugEvents = Stream.value(named(SyncStep.confirm, 'iPhone 15 Pro Max', 472));
@@ -2025,7 +2053,7 @@ void main() {
         waiting: Builder(builder: (context) => NearbyLooking(lead: AppLocalizations.of(context).restoreNearbyLead, restoring: true, onScan: () {})),
       )));
   _screen('sync-restore-connected', 'Máy mới (khôi phục): đã kết nối với máy cũ, cùng mã — không phải bấm gì', () => page('Khôi phục', SyncProgress(restoring: true, events: Stream.value(named(SyncStep.connected, 'iPhone 15 Pro Max', 318)), onSynced: () {})));
-  _screen('sync-peer-wrong-password', 'Máy cũ: máy mới nhập sai mật khẩu — máy cũ dừng, chỉ mới gửi ổ khoá của két', change: 'Bỏ "Mã lỗi: peerWrongPassword": gõ sai ở máy kia không phải lỗi app', () => page('Đồng bộ với máy gần đây', SyncProgress(events: Stream.value(ev(SyncStep.peerWrongPassword)), onSynced: () {})));
+  _screen('sync-peer-wrong-password', 'Máy cũ: máy mới nhập sai mật khẩu — máy cũ dừng, chỉ mới gửi ổ khoá của két', () => page('Đồng bộ với máy gần đây', SyncProgress(events: Stream.value(ev(SyncStep.peerWrongPassword)), onSynced: () {})));
   _screen('restore-already-here', 'Khôi phục một két đã có trên máy này (cùng 24 từ + mật khẩu)',
       () => page('Khôi phục', SyncProgress(restoring: true, events: Stream.value(ev(SyncStep.alreadyHere)), onSynced: () {})));
   _screen('restore-wrong-password', 'Máy mới: sai mật khẩu', () => page('Khôi phục', SyncProgress(restoring: true, events: Stream.value(ev(SyncStep.wrongPassword)), onSynced: () {})));
@@ -2049,7 +2077,7 @@ void main() {
     await t.drag(find.byType(Scrollable).first, const Offset(0, 220));
     await t.pumpAndSettle();
   });
-  _screen('key-backup-ask', 'Bật Giữ 24 từ trong iCloud Keychain: hỏi lại, nói rõ đánh đổi', change: 'MỚI: thêm câu Đánh đổi (ai vào được tài khoản Apple + biết mật khẩu) và chỉ dùng trên iPhone/iPad/Mac', () => settings(vault),
+  _screen('key-backup-ask', 'Bật Giữ 24 từ trong iCloud Keychain: hỏi lại, nói rõ đánh đổi', () => settings(vault),
       setup: () {
     SettingsScreen.debugSyncLog = const [];
     KeyBackup.debugSupported = true;
@@ -2174,6 +2202,96 @@ void main() {
   });
   _screen('reopen-vault-off', 'Cài đặt → Mở lại két này (không có bản sao trên mây)', () => reopen(cloud: false),
       setup: reopenFacts);
+  // Filling passwords into other apps (owner 2026-12-20).
+  void autofill({bool on = false, bool android = false}) {
+    Autofill.debugSupported = true;
+    Autofill.debugEnabled = on;
+    if (android) {
+      Autofill.debugAndroid = true;
+      BiometricUnlock.debugKind = BiometricKind.fingerprint;
+    }
+  }
+  Widget autofillPage({bool finger = false}) => Builder(
+      builder: (context) => Scaffold(
+            appBar: AppBar(title: Text(AppLocalizations.of(context).autofillTitle)),
+            body: AutofillPage(vault: vault, bioKind: finger ? BiometricKind.fingerprint : BiometricKind.face),
+          ));
+  _screen('settings-autofill-row', 'Cài đặt · dòng Tự điền mật khẩu (dưới Xoá mật khẩu đã chép)', () => settings(vault),
+      setup: autofill, act: (t) async {
+    await t.scrollUntilVisible(find.byKey(const ValueKey('autofill-row')), 200, scrollable: find.byType(Scrollable).first);
+    await Scrollable.ensureVisible(t.element(find.byKey(const ValueKey('autofill-row'))), alignment: .5);
+    await t.pumpAndSettle();
+  });
+  _screen('autofill-off', 'Cài đặt → Tự điền mật khẩu · iPhone, chưa bật', change: 'Bước “Cài đặt → Cài đặt chung → …” tô màu đỏ đậm', autofillPage, setup: autofill);
+  _screen('autofill-on', 'Cài đặt → Tự điền mật khẩu · iPhone, đã bật', autofillPage, setup: () => autofill(on: true),
+      marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
+  _screen('autofill-android-off', 'Cài đặt → Tự điền mật khẩu · Android, chưa bật', change: 'Câu Chrome viết lại gọn hơn, đường dẫn tô màu đỏ đậm', () => autofillPage(finger: true),
+      setup: () => autofill(android: true));
+  _screen('autofill-android-on', 'Cài đặt → Tự điền mật khẩu · Android, đã bật', () => autofillPage(finger: true),
+      setup: () => autofill(on: true, android: true),
+      marks: [() => find.byKey(const ValueKey('autofill-passkey-note'))]);
+  Widget picker(String host, {bool locked = false, bool finger = false}) => AutofillPicker(
+        host: host,
+        vault: vault,
+        logins: _entries,
+        locked: locked,
+        bioKind: finger ? BiometricKind.fingerprint : BiometricKind.face,
+        onUnlock: () {},
+        onPick: (_) {},
+        onCancel: () {},
+      );
+  _screen('autofill-site-ios', 'Trang web khác (Safari, iPhone) · chạm ô đăng nhập: gợi ý Cozy Safe trên bàn phím',
+      () => const _FakeSite(host: 'github.com', android: false));
+  _screen('autofill-site-android', 'Trang web khác (Chrome, Android) · chạm ô đăng nhập: gợi ý Cozy Safe',
+      () => const _FakeSite(host: 'github.com', android: true));
+  _screen('autofill-pick-locked', 'Chạm Cozy Safe ở trang web: mở khoá trước', () => picker('github.com', locked: true));
+  _screen('autofill-pick', 'Đã mở khoá: mật khẩu của trang lên đầu', () => picker('github.com'));
+  _screen('autofill-pick-none', 'Trang chưa có mật khẩu nào (shopee.vn)', () => picker('shopee.vn'));
+  _screen('autofill-pick-android', 'Android · mở khoá bằng vân tay', () => picker('github.com', locked: true, finger: true),
+      setup: () => BiometricUnlock.debugKind = BiometricKind.fingerprint);
+  Widget saver({bool locked = false, ItemInfo? existing}) => AutofillSave(
+        host: 'github.com',
+        account: 'nguyenvana',
+        password: 'Hn7#kLq2-xWm9Rt',
+        vault: locked ? null : vault,
+        locked: locked,
+        bioKind: BiometricKind.fingerprint,
+        existing: existing,
+        onUnlock: () {},
+        onSave: ({required name, required account, required update}) {},
+        onCancel: () {},
+      );
+  _screen('autofill-save-ask', 'Chrome (Android) · đăng nhập xong: Android hỏi lưu vào Cozy Safe',
+      () => const _FakeSite(host: 'github.com', android: true, save: true),
+      setup: () => autofill(on: true, android: true));
+  _screen('autofill-save-locked', 'Bấm Lưu: Cozy Safe mở ra, quét vân tay trước', () => saver(locked: true),
+      setup: () => autofill(on: true, android: true));
+  _screen('autofill-save', 'Đã mở khoá: xem lại rồi Lưu', () => saver(),
+      setup: () => autofill(on: true, android: true));
+  _screen('autofill-save-update', 'Tài khoản này ở github.com đã có: cập nhật mật khẩu', () => saver(existing: _entries.firstWhere((e) => e.id.startsWith('pw2'))),
+      setup: () => autofill(on: true, android: true));
+  // Passkeys (owner 2026-12-21: "làm passkey luôn").
+  Widget passkeySaver({bool locked = false, String host = 'github.com', ItemInfo? existing}) => PasskeySave(
+        host: host,
+        account: 'nguyenvana',
+        vault: locked ? null : vault,
+        locked: locked,
+        bioKind: BiometricKind.face,
+        existing: existing,
+        onUnlock: () {},
+        onSave: ({required attach}) {},
+        onCancel: () {},
+      );
+  _screen('passkey-ask', 'Trang web mời tạo passkey (minh hoạ, bảng do iOS/Android vẽ) · chọn Cozy Safe',
+      () => const _FakeSite(host: 'github.com', android: false, save: true, passkey: true));
+  _screen('passkey-save-locked', 'Chọn Cozy Safe: mở khoá trước', () => passkeySaver(locked: true),
+      marks: [() => find.byKey(const ValueKey('passkey-save-unlock'))]);
+  _screen('passkey-save-attach', 'Đã có mật khẩu GitHub cùng tài khoản: gắn passkey vào đó', () => passkeySaver(existing: _entries.firstWhere((e) => e.id.startsWith('pw2'))),
+      marks: [() => find.byKey(const ValueKey('passkey-save-attach')), () => find.byKey(const ValueKey('passkey-save-go'))]);
+  _screen('passkey-save-new', 'Trang chưa có gì trong két (shopee.vn): tạo mục mới', () => passkeySaver(host: 'shopee.vn'),
+      marks: [() => find.byKey(const ValueKey('passkey-save-what'))]);
+  _screen('password-passkey', 'Mật khẩu · mở GitHub: có passkey', () => EntryScreen(item: entry('pw2')),
+      marks: [() => find.byKey(const ValueKey('entry-passkey-0'))]);
   _screen('settings-security', 'Cài đặt · Bảo mật (iPhone)', () => settings(vault),
       act: (t) async {
     await t.scrollUntilVisible(find.text('Tự khoá'), 200, scrollable: find.byType(Scrollable).first);
@@ -2288,7 +2406,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Tự khoá'));
   });
-  _screen('tip-lock-away', 'Gợi ý Tự khoá khi đã tắt “Khoá ngay khi rời ứng dụng”: chỉ vào Cài đặt',
+  _screen('tip-lock-away', 'Gợi ý Tự khoá khi đã tắt “Khoá ngay khi rời ứng dụng”: chỉ vào Cài đặt', change: 'Chữ “Cài đặt” tô màu đỏ đậm',
       () => const VaultHomeScreen(libraryDir: '', vault: vault, tour: TourKind.guide),
       setup: () {
     CoachTour.debugStart = 4;
@@ -2525,9 +2643,8 @@ void main() {
   }
   const words = 'bounce announce episode wreck engine define poet hand figure slide beef confirm frown notice actor mom surround nurse feature ski gadget volume cousin cancel';
   _screen('kit-password', 'Khoá khôi phục: sau Face ID còn phải nhập mật khẩu két', () => const KitPasswordScreen(libraryDir: ''));
-  _screen('kit', 'Khoá khôi phục: 24 từ che sẵn, có nút Đổi khoá khôi phục', change: 'MỚI: nút In ra (tệp PDF một trang A4 để in); ba nút một hàng như lúc tạo két', () => EmergencyKitScreen(keyText: words, confirm: false, onChange: () {}));
-  _screen('kit-print-ask', 'Khoá khôi phục · bấm In ra', () => const EmergencyKitScreen(keyText: words, confirm: false),
-      change: 'MỚI: hỏi trước khi tạo PDF; iPhone mở bảng chia sẻ (có In), Android/máy tính chọn nơi lưu', act: (t) async {
+  _screen('kit', 'Khoá khôi phục: 24 từ che sẵn, có nút Đổi khoá khôi phục', () => EmergencyKitScreen(keyText: words, confirm: false, onChange: () {}));
+  _screen('kit-print-ask', 'Khoá khôi phục · bấm In ra', () => const EmergencyKitScreen(keyText: words, confirm: false), act: (t) async {
     await t.tap(find.byKey(const ValueKey('kit-print')));
     await t.pumpAndSettle();
   });
@@ -2554,7 +2671,7 @@ void main() {
       act: (t) async {
     await t.enterText(find.byType(TextField).first, 'orange kettle whispers at dawn');
   });
-  _screen('password-common', 'Mật khẩu: bị từ chối vì quá phổ biến (kể cả thêm số)', change: 'Gợi ý có ví dụ 4 từ ngẫu nhiên', () => const BackupPasswordScreen(libraryDir: '', change: false),
+  _screen('password-common', 'Mật khẩu: bị từ chối vì quá phổ biến (kể cả thêm số)', () => const BackupPasswordScreen(libraryDir: '', change: false),
       act: (t) async {
     await t.enterText(find.byType(TextField).first, 'Sunshine2024!');
     await t.pump();
@@ -2649,7 +2766,7 @@ void main() {
     VaultManagerScreen.debugItems = 342;
     VaultManagerScreen.debugDrive = 'ban.do@gmail.com';
   });
-  _screen('welcome', 'Màn đầu tiên: Tạo két mới · Khôi phục két', change: 'Dòng dưới Khôi phục két: két đã có trên máy khác, tệp sao lưu hoặc Google Drive', () => const WelcomeScreen(libraryDir: ''));
+  _screen('welcome', 'Màn đầu tiên: Tạo két mới · Khôi phục két', () => const WelcomeScreen(libraryDir: ''));
   _screen('welcome-adding', 'Quản lý két → Tạo két mới: về màn đầu như lúc mới cài, có nút quay lại', () => const WelcomeScreen(libraryDir: '', adding: true));
   _screen('welcome-test', 'Màn đầu tiên · bản test kín Android: thêm Đăng nhập thử nghiệm', () => const WelcomeScreen(libraryDir: ''),
       setup: () => TestLogin.debugShown = true);
@@ -2694,7 +2811,7 @@ void main() {
     await t.ensureVisible(find.byKey(const ValueKey('words-no-key')));
     await t.pumpAndSettle();
   });
-  _screen('restore-source', 'Khôi phục · 1. Két đang ở đâu? (chọn nguồn trước)', change: 'Câu chỉ đường cho máy cũ ghép từ đúng tên nút trên trang Đồng bộ', () => const RestorePickScreen(libraryDir: ''),
+  _screen('restore-source', 'Khôi phục · 1. Két đang ở đâu? (chọn nguồn trước)', () => const RestorePickScreen(libraryDir: ''),
       setup: () => RestorePickScreen.debugDrive = true);
   _screen('restore-keys-file', 'Khôi phục từ tệp sao lưu · đã chọn tệp → 24 từ + mật khẩu', () => const RestoreKeysScreen(libraryDir: '', filePath: '', fileName: 'Cozy Safe 2026-10-31.cozysafe'));
   _screen('restore-drive-first', 'Khôi phục từ Google Drive · đăng nhập Drive trước, rồi 24 từ + mật khẩu', () => const DriveJoinScreen(libraryDir: ''),
@@ -2708,13 +2825,12 @@ void main() {
   });
   _screen('restore-drive', 'Khôi phục · Google Drive (24 từ đã nhập ở bước 1)', () => const DriveJoinScreen(libraryDir: '', words: 'fake', password: 'fake'),
       setup: () => DriveJoinScreen.debugAccount = 'me@example.com');
-  _screen('new-vault-biometric', 'Tạo két · Face ID: Bật hoặc Để sau (sau mật khẩu)', change: 'Thêm một câu: Face ID cũng là lối vào lại khi quên mật khẩu', () => const NewVaultScreen(libraryDir: '', first: true),
+  _screen('new-vault-biometric', 'Tạo két · Face ID: Bật hoặc Để sau (sau mật khẩu)', () => const NewVaultScreen(libraryDir: '', first: true),
       setup: () {
     useWords();
     NewVaultScreen.debugBiometricStep = true;
   });
-  _screen('new-vault-bio-later', 'Tạo két · Face ID: bấm Để sau', () => const NewVaultScreen(libraryDir: '', first: true),
-      change: 'MỚI: hỏi lại một lần, nói rõ quên mật khẩu là không đặt lại được', setup: () {
+  _screen('new-vault-bio-later', 'Tạo két · Face ID: bấm Để sau', () => const NewVaultScreen(libraryDir: '', first: true), setup: () {
     useWords();
     NewVaultScreen.debugBiometricStep = true;
   }, act: (t) async {
@@ -2752,7 +2868,7 @@ void main() {
     await tapKey(t, 'words-done');
     await t.pumpAndSettle();
   });
-  _screen('new-vault-check-skip', 'Tạo két · bấm Bỏ qua: cảnh báo trước', change: 'Kiểm ngay là nút chính; Bỏ qua thành chữ thường (trước: nút đỏ đặc)', () => const NewVaultScreen(libraryDir: '', first: true),
+  _screen('new-vault-check-skip', 'Tạo két · bấm Bỏ qua: cảnh báo trước', () => const NewVaultScreen(libraryDir: '', first: true),
       setup: useWords,
       act: (t) async {
     await cloudOff(t);
@@ -2825,8 +2941,25 @@ void main() {
     await t.pumpAndSettle();
   });
   // Once, on a later open, when the four words were skipped.
-  _screen('words-unchecked-tip', 'Mở két lần sau · 24 từ chưa kiểm: mẹo một lần', home,
+  _screen('words-unchecked-tip', 'Mở két lần sau · 24 từ chưa kiểm: mẹo một lần', change: 'Câu viết lại gọn hơn, “Cài đặt” tô màu đỏ đậm', home,
       setup: () => Prefs.write(wordsUncheckedPref('v'), '1'),
+      act: (t) async {
+    for (var i = 0; i < 14; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.pump(const Duration(milliseconds: 400));
+  });
+
+  // Once, when a vault has a login and AutoFill is off (2026-12-24).
+  _screen('autofill-invite', 'MỚI: két có mật khẩu, Tự điền đang tắt · lời mời một lần', home, section: 'password',
+      change: 'MỚI: lời mời bật Tự điền, chỉ hiện một lần. Lời viết lại, đường dẫn Cài đặt tô màu đỏ đậm. Bật: iOS 18 hiện bảng hỏi của Apple ngay trong app, iOS 17 mở trang Tự điền, Android hiện bảng chọn dịch vụ',
+      marks: [() => find.byKey(const ValueKey('tip-action'))],
+      setup: () {
+        withEntries();
+        Prefs.write(Autofill.invitePref, '0');
+        Autofill.debugSupported = true;
+        Autofill.debugEnabled = false;
+      },
       act: (t) async {
     for (var i = 0; i < 14; i++) {
       await t.pump(const Duration(milliseconds: 100));
@@ -3108,4 +3241,215 @@ class _FakePdfPage extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// A web page's login in another app (Safari or Chrome), to show where Cozy Safe appears:
+/// the system draws that part, so this is a sketch, not the app.
+class _FakeSite extends StatelessWidget {
+  const _FakeSite({required this.host, required this.android, this.save = false, this.passkey = false});
+  final String host;
+  final bool android;
+  /// With [save]: the system's "make a passkey" sheet (iOS 17+, Android 14+).
+  final bool passkey;
+  /// Signed in: Android's own "Save to Cozy Safe?" sheet instead of the keyboard.
+  final bool save;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final c = CsColors.of(context);
+    final ink = Theme.of(context).colorScheme.onSurface;
+    final page = dark ? const Color(0xFF0D1117) : Colors.white;
+    final field = dark ? const Color(0xFF161B22) : const Color(0xFFF6F8FA);
+    final keyColor = dark ? const Color(0xFF6B6B6B) : Colors.white;
+    final board = dark ? const Color(0xFF2B2B2B) : const Color(0xFFD1D3D9);
+    Widget input(String label, {bool focused = false}) => Container(
+          height: 44,
+          margin: const EdgeInsets.only(top: 6, bottom: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: field,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: focused ? const Color(0xFF2F81F7) : c.border, width: focused ? 2 : 1),
+          ),
+          child: focused ? Container(width: 2, height: 22, color: const Color(0xFF2F81F7)) : null,
+        );
+    final keyboard = Container(
+      color: board,
+      padding: const EdgeInsets.fromLTRB(4, 0, 4, 34),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        // iOS: the QuickType bar holds the suggested login, with the key for Passwords.
+        if (!android)
+          SizedBox(
+            height: 46,
+            child: Row(children: [
+              const SizedBox(width: 12),
+              Icon(Icons.key_rounded, color: ink, size: 22),
+              Container(width: 1, height: 24, margin: const EdgeInsets.symmetric(horizontal: 12), color: c.border),
+              Expanded(
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text('nguyenvana', style: TextStyle(color: ink, fontSize: 16, fontWeight: FontWeight.w600)),
+                  Text('Cozy Safe', style: TextStyle(color: c.muted, fontSize: 12)),
+                ]),
+              ),
+              const SizedBox(width: 48),
+            ]),
+          )
+        else
+          const SizedBox(height: 10),
+        for (final n in [10, 9, 9, 5])
+          SizedBox(
+            height: 50,
+            child: Row(children: [
+              for (var i = 0; i < n; i++)
+                Expanded(
+                  flex: n == 5 && i == 2 ? 5 : 1,
+                  child: Container(
+                    margin: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(color: keyColor, borderRadius: BorderRadius.circular(6)),
+                  ),
+                ),
+            ]),
+          ),
+      ]),
+    );
+    final vi = Localizations.localeOf(context).languageCode == 'vi';
+    // Android's save sheet (drawn by the system, in its language).
+    final sheet = Material(
+      color: dark ? const Color(0xFF2B2B2B) : Colors.white,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 34),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Container(
+              width: 36, height: 36,
+              decoration: BoxDecoration(color: const Color(0xFF2F6F5E), borderRadius: BorderRadius.circular(9)),
+              child: const Icon(Icons.lock_rounded, color: Colors.white, size: 20),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                  passkey
+                      ? (vi ? 'Tạo passkey cho $host?' : 'Create a passkey for $host?')
+                      : (vi ? 'Lưu mật khẩu vào Cozy Safe?' : 'Save password to Cozy Safe?'),
+                  style: TextStyle(color: ink, fontSize: 20, fontWeight: FontWeight.w500)),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          Text(passkey ? (vi ? 'nguyenvana · lưu vào Cozy Safe' : 'nguyenvana · saved in Cozy Safe') : 'nguyenvana · $host',
+              style: TextStyle(color: c.muted, fontSize: 14)),
+          const SizedBox(height: 20),
+          Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+            TextButton(style: TextButton.styleFrom(minimumSize: const Size(64, 40)), onPressed: () {}, child: Text(vi ? 'Không, cảm ơn' : 'No thanks')),
+            const SizedBox(width: 8),
+            FilledButton(style: FilledButton.styleFrom(minimumSize: const Size(88, 40)), onPressed: () {},
+                child: Text(passkey ? (vi ? 'Tiếp tục' : 'Continue') : (vi ? 'Lưu' : 'Save'))),
+          ]),
+        ]),
+      ),
+    );
+    if (save) {
+      return Scaffold(
+        backgroundColor: page,
+        body: Column(children: [
+          SafeArea(
+            bottom: false,
+            child: Container(
+              height: 44,
+              margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(22)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Icon(Icons.lock_rounded, size: 14, color: c.muted),
+                const SizedBox(width: 6),
+                Text(host, style: TextStyle(color: ink, fontSize: 15)),
+              ]),
+            ),
+          ),
+          Expanded(
+            child: Stack(children: [
+              // The site after signing in, faded behind the sheet.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 32, 24, 0),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text(vi ? 'Chào nguyenvana' : 'Welcome, nguyenvana', style: TextStyle(color: ink, fontSize: 22, fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 20),
+                  for (final w in [1.0, .8, .9, .6, .85])
+                    FractionallySizedBox(
+                      alignment: Alignment.centerLeft,
+                      widthFactor: w,
+                      child: Container(height: 14, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(7))),
+                    ),
+                ]),
+              ),
+              Positioned.fill(child: ColoredBox(color: Colors.black.withValues(alpha: .32))),
+              Positioned(left: 0, right: 0, bottom: 0, child: sheet),
+            ]),
+          ),
+        ]),
+      );
+    }
+    return Scaffold(
+      backgroundColor: page,
+      body: Column(children: [
+        SafeArea(
+          bottom: false,
+          child: Container(
+            height: 44,
+            margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: field, borderRadius: BorderRadius.circular(22)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.lock_rounded, size: 14, color: c.muted),
+              const SizedBox(width: 6),
+              Text(host, style: TextStyle(color: ink, fontSize: 15)),
+            ]),
+          ),
+        ),
+        Expanded(
+          child: Stack(children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 32, 24, 0),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('Sign in', textAlign: TextAlign.center, style: TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.w300)),
+                const SizedBox(height: 24),
+                Text('Username or email', style: TextStyle(color: ink, fontSize: 14, fontWeight: FontWeight.w600)),
+                input('user', focused: true),
+                Text('Password', style: TextStyle(color: ink, fontSize: 14, fontWeight: FontWeight.w600)),
+                input('password'),
+              ]),
+            ),
+            // Android: the Autofill service's suggestion drops down under the field.
+            if (android)
+              Positioned(
+                left: 24,
+                right: 24,
+                top: 32 + 29 + 24 + 20 + 6 + 44 + 4,
+                child: Material(
+                  elevation: 6,
+                  color: dark ? const Color(0xFF2B2B2B) : Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    child: Row(children: [
+                      Icon(Icons.lock_rounded, color: ink, size: 22),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('Cozy Safe', style: TextStyle(color: ink, fontSize: 16, fontWeight: FontWeight.w600)),
+                          Text(AppLocalizations.of(context).autofillPickTitle(host), style: TextStyle(color: c.muted, fontSize: 13)),
+                        ]),
+                      ),
+                    ]),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+        keyboard,
+      ]),
+    );
+  }
 }

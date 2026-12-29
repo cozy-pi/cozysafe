@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/app_localizations.dart';
 import '../lock_resume.dart';
+import '../password_tries.dart';
 import '../secret_key_store.dart';
 import '../src/rust/api/vault.dart' as rust;
 import '../widgets/secret.dart';
@@ -63,6 +64,12 @@ class _BackupPasswordScreenState extends State<BackupPasswordScreen> with VaultL
     final l = AppLocalizations.of(context);
     setState(() => _busy = true);
     try {
+      // It may not be another vault's here, and saying so is a try at that one's.
+      if (PinStore.vaultsHere().length > 1) {
+        final wait = await PasswordTries.take(l);
+        if (!mounted) return;
+        if (wait != null) return setState(() => _error = wait);
+      }
       final info = await rust.setPassword(dir: widget.libraryDir, password: _pw.text);
       // Before the fields empty: the password manager keeps what they hold now.
       TextInput.finishAutofillContext(shouldSave: _autofill);

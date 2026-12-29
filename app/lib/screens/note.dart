@@ -226,24 +226,6 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
     }
   }
 
-  /// The system menu, with Copy and Cut noting what left the vault so it can be
-  /// cleared from the clipboard later.
-  Widget _menu(BuildContext context, EditableTextState state) {
-    final sel = _text.selection;
-    final picked = sel.isValid && !sel.isCollapsed ? sel.textInside(_text.text) : null;
-    final items = [
-      for (final it in state.contextMenuButtonItems)
-        if ((it.type == ContextMenuButtonType.copy || it.type == ContextMenuButtonType.cut) && picked != null)
-          it.copyWith(onPressed: () {
-            it.onPressed?.call();
-            LockGuard.copied(picked);
-          })
-        else
-          it,
-    ];
-    return AdaptiveTextSelectionToolbar.buttonItems(anchors: state.contextMenuAnchors, buttonItems: items);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -290,27 +272,29 @@ class _NoteScreenState extends State<NoteScreen> with VaultLockAware {
                 )
               : Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(24, 6, 24, 12),
-                  child: TextField(
-                    controller: _text,
-                    undoController: _undo,
-                    focusNode: _focus,
-                    contextMenuBuilder: _menu,
-                    autofocus: widget.item == null,
-                    maxLines: null,
-                    expands: true,
-                    keyboardType: TextInputType.multiline,
-                    // Capital after a full stop and on the first word, as the phone's
-                    // own Notes: a field without it gets none (owner 2026-11-05).
-                    textCapitalization: TextCapitalization.sentences,
-                    textAlignVertical: TextAlignVertical.top,
-                    style: NoteTextController.body,
-                    decoration: InputDecoration(
-                      hintText: l.noteHint,
-                      hintStyle: TextStyle(color: c.muted),
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      filled: false,
+                  child: CopyAware(
+                    child: TextField(
+                      controller: _text,
+                      undoController: _undo,
+                      focusNode: _focus,
+                      contextMenuBuilder: copyAwareMenu,
+                      autofocus: widget.item == null,
+                      maxLines: null,
+                      expands: true,
+                      keyboardType: TextInputType.multiline,
+                      // Capital after a full stop and on the first word, as the phone's
+                      // own Notes: a field without it gets none (owner 2026-11-05).
+                      textCapitalization: TextCapitalization.sentences,
+                      textAlignVertical: TextAlignVertical.top,
+                      style: NoteTextController.body,
+                      decoration: InputDecoration(
+                        hintText: l.noteHint,
+                        hintStyle: TextStyle(color: c.muted),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                      ),
                     ),
                   ),
                 ),

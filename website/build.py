@@ -17,7 +17,7 @@ Google Play Data safety form.
 Style follows the app's unlock screen (docs/ui.md, design "B2"): vault green,
 blurred protected items behind, gold index. The unlock card in the hero is an
 HTML illustration of the design, not a screenshot. Edit the copy in i18n/, run
-`python3 website/build.py`, deploy with `npx wrangler deploy` from website/.
+`python3 website/build.py`; website.yml deploys it from main (by hand: wrangler.jsonc).
 """
 import hashlib, json, os, re
 

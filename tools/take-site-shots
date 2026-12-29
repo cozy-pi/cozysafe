@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Put rendered website pictures into website/public/img/s/, after checking them.
+
+  tools/take-site-shots <folder>
+
+shots.yml renders the pictures in a job that runs Flutter and other people's packages and
+may only read the repository; this runs in the job that may write to it, so nothing that
+comes from the first is trusted. The folder must hold exactly the pictures the site shows
+(SHOTS in website/build.py; en and vi, light and dark, 1x and 2x), each a plain file of a
+sane size that is a whole WebP of the expected width. One thing out of place and nothing is
+copied. Standard library only."""
+
+import re
+import stat
+import struct
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "website" / "public" / "img" / "s"
+MIN, MAX = 400, 600 * 1024  # bytes; the largest today is 61 KB
+CHUNKS = {b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ICCP"}
+
+
+def expected():
+    """{file name: width in pixels}, from this checkout's own list."""
+    sys.path.insert(0, str(ROOT / "website"))
+    sys.dont_write_bytecode = True
+    import build
+    out = {}
+    for device, screen, width in build.SHOTS:
+        for lang in ("en", "vi"):
+            for mode in ("light", "dark"):
+                for scale in (1, 2):
+                    out[f"{device}-{screen}-{lang}-{mode}-{scale}x.webp"] = width * scale
+    return out
+
+
+def webp_width(data):
+    """Width of a still WebP; ValueError when it is not one from its first byte to its last."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError("not a WebP file")
+    if struct.unpack("<I", data[4:8])[0] + 8 != len(data):
+        raise ValueError("its length is not the one in its header")
+    at, width = 12, None
+    while at < len(data):
+        if at + 8 > len(data):
+            raise ValueError("cut short")
+        kind, size = data[at:at + 4], struct.unpack("<I", data[at + 4:at + 8])[0]
+        body = data[at + 8:at + 8 + size]
+        if kind not in CHUNKS:
+            raise ValueError(f"unexpected part {kind!r}")
+        if len(body) != size or size < 10 and kind in (b"VP8 ", b"VP8X"):
+            raise ValueError("cut short")
+        if kind == b"VP8 ":
+            if body[3:6] != b"\x9d\x01\x2a":
+                raise ValueError("no picture inside")
+            width = struct.unpack("<H", body[6:8])[0] & 0x3FFF
+        elif kind == b"VP8L":
+            if size < 5 or body[0] != 0x2F:
+                raise ValueError("no picture inside")
+            width = (struct.unpack("<I", body[1:5])[0] & 0x3FFF) + 1
+        at += 8 + size + size % 2
+    if width is None:
+        raise ValueError("no picture inside")
+    return width
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    src, want, bad, good = Path(sys.argv[1]), expected(), [], {}
+    found = {p.name: p for p in src.iterdir()}
+    bad += [f"{n!r}: not a picture the site shows" for n in sorted(set(found) - set(want))]
+    bad += [f"{n}: missing" for n in sorted(set(want) - set(found))]
+    for name in sorted(set(want) & set(found)):
+        assert re.fullmatch(r"[a-z0-9-]+\.webp", name)
+        st = found[name].lstat()
+        if not stat.S_ISREG(st.st_mode):
+            bad.append(f"{name}: not a plain file")
+        elif not MIN <= st.st_size <= MAX:
+            bad.append(f"{name}: {st.st_size} bytes")
+        else:
+            data = found[name].read_bytes()
+            try:
+                width = webp_width(data)
+                if width != want[name]:
+                    raise ValueError(f"{width} pixels wide, expected {want[name]}")
+                good[name] = data
+            except ValueError as e:
+                bad.append(f"{name}: {e}")
+    if bad:
+        print("\n".join(f"::error::{b}" for b in bad))
+        sys.exit(1)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for old in OUT.iterdir():
+        if old.name not in good:
+            old.unlink()
+    for name, data in good.items():
+        (OUT / name).write_bytes(data)
+    print(f"{len(good)} pictures checked")
+
+
+if __name__ == "__main__":
+    main()

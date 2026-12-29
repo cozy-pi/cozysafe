@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../theme.dart';
 import 'vault_bar.dart' show showCard;
+import 'guide_text.dart';
 
 /// One answer to a question ([askCard], [askSheet]). The first look is the default: an
 /// outlined button the width of the card.
@@ -80,7 +81,7 @@ class _AskText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Text(text, style: TextStyle(color: CsColors.of(context).muted, fontSize: CsType.subhead, height: 1.4));
+      GuideText(text, style: TextStyle(color: CsColors.of(context).muted, fontSize: CsType.subhead, height: 1.4));
 }
 
 /// A short question in a card ([showCard]), in place of a system dialog: the title, a few

@@ -26,6 +26,7 @@ use std::io::{Read, Write};
 use std::path::PathBuf;
 
 use cs_crypto::{stream, wrap, Key};
+use zeroize::Zeroizing;
 
 use crate::format::Summary;
 use crate::vault::{write_atomic, OpenVault};
@@ -34,6 +35,7 @@ use crate::{Error, Result};
 const ITEMS_DIR: &str = "items";
 /// The files of an item, by extension.
 pub const ITEM_EXTS: [&str; 3] = ["meta", "data", "thumb"];
+const CONTENT_EXTS: [&str; 2] = ["data", "thumb"];
 /// Index meta: the files of versions up to 0.1.57 are in their buckets.
 pub const BUCKETS_DONE: &str = "items-in-buckets";
 
@@ -63,6 +65,10 @@ pub struct ItemMeta {
     /// empty for every other kind.
     pub account: String,
     pub hosts: Vec<String>,
+    /// A login's passkeys, without their keys; empty for every other kind.
+    pub passkeys: Vec<crate::format::PasskeyRef>,
+    /// A one-time code item, or a login with a one-time code.
+    pub has_otp: bool,
 }
 
 /// The item kinds. Use these, never the string literals.
@@ -295,10 +301,10 @@ impl OpenVault {
             let Ok(mut record) = self.open_record(&id, &row.sealed_record) else {
                 continue;
             };
-            let current = record
-                .summary
-                .as_ref()
-                .is_some_and(|s| s.of == record.data_hash);
+            // A login's summary without `passkeys` was rewritten by an older app.
+            let current = record.summary.as_ref().is_some_and(|s| {
+                s.of == record.data_hash && (record.kind != kind::LOGIN || s.passkeys.is_some())
+            });
             if !kind::is_entry(&record.kind) || current {
                 continue;
             }
@@ -469,6 +475,10 @@ impl OpenVault {
         let sealed = wrap::seal(&self.master_key, &json, &self.item_aad(id, "meta"));
         write_atomic(&self.new_path(id, "meta")?, &sealed)?;
         self.index.upsert(id, &columns(record), &sealed)?;
+        // The record and its content agree again: what was set aside can go.
+        for ext in CONTENT_EXTS {
+            let _ = crate::vault::remove_if_exists(&self.aside_path(id, ext)?);
+        }
         if let Some(old_sealed) = old {
             if let Ok(old_record) = self.open_record(id, &old_sealed) {
                 self.keep_record(id, &old_record, &old_sealed, record)?;
@@ -486,8 +496,10 @@ impl OpenVault {
     /// Bring the index in line with the `.meta` files: add what it misses (vaults from
     /// before the index, restored backups, an app stopped between the two writes) and
     /// drop what no longer exists. Reads only file names unless something is missing.
-    pub fn sync_index(&self) -> Result<()> {
+    /// Returns the items with content set aside ([`Self::settle_content`]).
+    pub fn sync_index(&self) -> Result<Vec<String>> {
         let mut on_disk = std::collections::HashSet::new();
+        let mut aside = Vec::new();
         // The buckets, and flat in `items/` (a move into buckets cut short).
         let mut dirs = vec![self.items_dir()];
         while let Some(at) = dirs.pop() {
@@ -499,6 +511,11 @@ impl OpenVault {
                         let name = entry.file_name().to_string_lossy().into_owned();
                         if top && is_bucket(&name) && entry.file_type()?.is_dir() {
                             dirs.push(entry.path());
+                        } else if let Some((id, _)) = name
+                            .strip_suffix(".old")
+                            .and_then(|rest| rest.split_once('.'))
+                        {
+                            aside.push(id.to_owned());
                         } else if let Some(id) = name.strip_suffix(".meta") {
                             // Only item ids: any other name (a computer's `._x.meta`, a
                             // conflict copy, a file from a tampered backup) is not an
@@ -515,7 +532,7 @@ impl OpenVault {
         }
         let indexed = self.index.ids()?;
         if on_disk == indexed {
-            return Ok(());
+            return Ok(aside);
         }
         self.index.transaction(|| {
             for id in indexed.difference(&on_disk) {
@@ -531,7 +548,55 @@ impl OpenVault {
                 }
             }
             Ok(())
-        })
+        })?;
+        Ok(aside)
+    }
+
+    /// Where the content about to be replaced waits until the record naming the new one is
+    /// written: beside it, `<item>.data.old`. Content is swapped in first and the record
+    /// second; stopped in between, the record would no longer match what is there.
+    fn aside_path(&self, id: &str, ext: &str) -> Result<PathBuf> {
+        Ok(self.path(id, ext)?.with_extension(format!("{ext}.old")))
+    }
+
+    /// Set the content and preview aside before they are replaced. [`Self::store_record`]
+    /// drops them.
+    pub(crate) fn set_content_aside(&self, id: &str) -> Result<()> {
+        self.settle_content(id)?; // a replacement that failed half-way before this one
+        for ext in CONTENT_EXTS {
+            let from = self.read_path(id, ext)?;
+            if from.exists() {
+                crate::history::link_or_copy(&from, &self.aside_path(id, ext)?)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// After a replacement cut short: put back the content the record names. Only where
+    /// nothing is replacing this item's content right now.
+    pub(crate) fn settle_content(&self, id: &str) -> Result<()> {
+        for (ext, aside) in [
+            ("data", self.aside_path(id, "data")?),
+            ("thumb", self.aside_path(id, "thumb")?),
+        ] {
+            if !aside.exists() {
+                continue;
+            }
+            let record = self.record_or_held(id)?;
+            let want = if ext == "data" {
+                &record.data_hash
+            } else {
+                &record.thumb_hash
+            };
+            let there = self.read_path(id, ext)?;
+            let right = |p: &std::path::Path| file_sha256_hex(p).is_ok_and(|h| h == *want);
+            if !want.is_empty() && !right(&there) && right(&aside) {
+                fs::rename(&aside, self.new_path(id, ext)?)?;
+            } else {
+                crate::vault::remove_if_exists(&aside)?;
+            }
+        }
+        Ok(())
     }
 
     pub fn open_record(&self, id: &str, sealed: &[u8]) -> Result<ItemRecord> {
@@ -737,6 +802,8 @@ impl OpenVault {
     pub fn restore_held(&self, id: &str) -> Result<()> {
         let mut record = self.held_record(id)?;
         record.deleted_ms = None;
+        // After the deletion itself, however far ahead the clock of the device that made it.
+        record.hlc = record.hlc.max(self.index.gone_hlc(id)?.unwrap_or(0));
         self.write_record(id, &record)?;
         self.index.forget_gone(id)?;
         crate::vault::remove_if_exists(&self.path(id, "held")?)?;
@@ -749,6 +816,7 @@ impl OpenVault {
         crate::vault::remove_if_exists(&self.path(id, "held")?)?;
         for ext in ["data", "thumb"] {
             crate::vault::remove_if_exists(&self.path(id, ext)?)?;
+            crate::vault::remove_if_exists(&self.aside_path(id, ext)?)?;
             crate::vault::remove_if_exists(&self.flat_path(id, ext)?)?;
         }
         self.clear_history(id)
@@ -786,22 +854,44 @@ impl OpenVault {
             .collect())
     }
 
-    /// Decrypt an item's content into `out`. On error, discard what was written.
+    /// Decrypt an item's content into `out`. On error, discard what was written: content
+    /// that is not the record's (an older version of it put back, which the item's key
+    /// opens just as well) is only known once all of it is read.
     pub fn read_item<W: Write>(&self, id: &str, out: W) -> Result<u64> {
-        let (_, dek) = self.record_and_key(id)?;
-        let f = fs::File::open(self.read_path(id, "data")?)?;
-        Ok(stream::decrypt(&dek, &self.item_aad(id, "data"), f, out)?)
+        let (record, dek) = self.record_and_key(id)?;
+        self.read_content(id, &record, &dek, &self.read_path(id, "data")?, out)
+    }
+
+    /// Decrypt the content at `path`, checked against `record`: its hash is of the
+    /// encrypted file, so it settles the size too. Records from before sync have none
+    /// (until their first sync) and are read as they are.
+    pub(crate) fn read_content<W: Write>(
+        &self,
+        id: &str,
+        record: &ItemRecord,
+        dek: &Key,
+        path: &std::path::Path,
+        out: W,
+    ) -> Result<u64> {
+        let mut f = HashingReader {
+            inner: fs::File::open(path)?,
+            hash: Default::default(),
+        };
+        let n = stream::decrypt(dek, &self.item_aad(id, "data"), &mut f, out)?;
+        check_hash(&record.data_hash, || f.hex())?;
+        Ok(n)
     }
 
     /// The decrypted preview, if the item has one.
-    pub fn read_thumbnail(&self, id: &str) -> Result<Option<Vec<u8>>> {
+    pub fn read_thumbnail(&self, id: &str) -> Result<Option<Zeroizing<Vec<u8>>>> {
         let (record, dek) = self.record_and_key(id)?;
         if !record.has_thumbnail {
             return Ok(None);
         }
         let sealed = fs::read(self.read_path(id, "thumb")?)?;
+        check_hash(&record.thumb_hash, || sha256_hex(&sealed))?;
         let plain = wrap::open(&dek, &sealed, &self.item_aad(id, "thumb"))?;
-        Ok(Some(plain.to_vec()))
+        Ok(Some(plain))
     }
 
     /// Remove an item. The metadata goes first, so a crash midway never shows half an item.
@@ -826,6 +916,7 @@ impl OpenVault {
         self.index.remove(id)?;
         for ext in ["data", "thumb"] {
             crate::vault::remove_if_exists(&self.path(id, ext)?)?;
+            crate::vault::remove_if_exists(&self.aside_path(id, ext)?)?;
             crate::vault::remove_if_exists(&self.flat_path(id, ext)?)?;
         }
         self.clear_history(id)
@@ -840,13 +931,17 @@ impl OpenVault {
     }
 
     fn record_and_key(&self, id: &str) -> Result<(ItemRecord, Key)> {
-        // A held item can still be looked at from Recently deleted.
-        let record = match self.record(id) {
-            Err(Error::NoSuchItem) => self.held_record(id)?,
-            other => other?,
-        };
+        let record = self.record_or_held(id)?;
         let dek = self.unwrap_dek(id, &record)?;
         Ok((record, dek))
+    }
+
+    /// A held item can still be looked at from Recently deleted.
+    fn record_or_held(&self, id: &str) -> Result<ItemRecord> {
+        match self.record(id) {
+            Err(Error::NoSuchItem) => self.held_record(id),
+            other => other,
+        }
     }
 
     /// The item's own content key, from its record.
@@ -887,6 +982,9 @@ pub fn meta(id: String, r: ItemRecord) -> ItemMeta {
     ItemMeta {
         account: summary.account,
         hosts: summary.hosts,
+        // A one-time code item is one; a login says so in its summary.
+        has_otp: r.kind == kind::OTP || summary.otp,
+        passkeys: summary.passkeys.unwrap_or_default(),
         modified_ms: r.modified_ms.unwrap_or(r.created_ms),
         id,
         kind: r.kind,
@@ -927,6 +1025,38 @@ pub fn file_sha256_hex(path: &std::path::Path) -> Result<String> {
         h.update(&buf[..n]);
     }
     Ok(crate::hex::encode(h.finalize()))
+}
+
+/// Content that is not what its record says ([`ItemRecord::data_hash`], `thumb_hash`).
+/// `want` empty: a record from before these, nothing to compare.
+pub(crate) fn check_hash(want: &str, is: impl FnOnce() -> String) -> Result<()> {
+    if want.is_empty() || is() == want {
+        Ok(())
+    } else {
+        Err(Error::Corrupt("item content does not match its record"))
+    }
+}
+
+/// A reader that hashes what goes through it (the encrypted content, as read).
+struct HashingReader<R: Read> {
+    inner: R,
+    hash: sha2::Sha256,
+}
+
+impl<R: Read> HashingReader<R> {
+    fn hex(self) -> String {
+        use sha2::Digest;
+        crate::hex::encode(self.hash.finalize())
+    }
+}
+
+impl<R: Read> Read for HashingReader<R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        use sha2::Digest;
+        let n = self.inner.read(buf)?;
+        self.hash.update(&buf[..n]);
+        Ok(n)
+    }
 }
 
 /// A writer that hashes what goes through it (the encrypted content, as written).
@@ -992,6 +1122,97 @@ mod tests {
     }
 
     #[test]
+    fn older_content_put_back_under_an_item_is_refused() {
+        let tmp = tempfile::tempdir().unwrap();
+        let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
+            .unwrap()
+            .create_vault("A", pw())
+            .unwrap();
+        let a = v.add_item(photo(b"one", 1)).unwrap();
+        let data = v.path(&a.id, "data").unwrap();
+        let first = fs::read(&data).unwrap();
+        v.replace_item(&a.id, "n", &b"two"[..]).unwrap();
+        let second = fs::read(&data).unwrap();
+        // Same item, same key: it decrypts, and only the record tells.
+        fs::write(&data, &first).unwrap();
+        assert!(matches!(
+            v.read_item(&a.id, Vec::new()),
+            Err(Error::Corrupt("item content does not match its record"))
+        ));
+        // A preview sealed with the same key, not the one of this record.
+        let (mut record, dek) = v.record_and_key(&a.id).unwrap();
+        let other = wrap::seal(&dek, b"other", &v.item_aad(&a.id, "thumb"));
+        fs::write(v.path(&a.id, "thumb").unwrap(), other).unwrap();
+        assert!(matches!(
+            v.read_thumbnail(&a.id),
+            Err(Error::Corrupt("item content does not match its record"))
+        ));
+        // The version kept in the history is checked as well.
+        let rev = v.history(&a.id).unwrap()[0].rev.clone();
+        fs::write(&data, &second).unwrap();
+        let mut out = Vec::new();
+        v.read_history_item(&a.id, &rev, &mut out).unwrap();
+        assert_eq!(out, b"one");
+        for e in fs::read_dir(v.history_dir(&a.id).unwrap()).unwrap() {
+            let p = e.unwrap().path();
+            if p.extension().is_some_and(|e| e == "data") {
+                fs::remove_file(&p).unwrap();
+                fs::write(&p, &second).unwrap();
+            }
+        }
+        assert!(v.read_history_item(&a.id, &rev, Vec::new()).is_err());
+        assert!(v.restore_history(&a.id, &rev).is_err());
+        out.clear();
+        v.read_item(&a.id, &mut out).unwrap();
+        assert_eq!(out, b"two");
+        // A record from before hashes is read as it is.
+        record.data_hash.clear();
+        record.thumb_hash.clear();
+        v.store_record(&a.id, &record).unwrap();
+        v.read_item(&a.id, Vec::new()).unwrap();
+        assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap()[..], b"other"[..]);
+    }
+
+    #[test]
+    fn an_edit_stopped_before_its_record_leaves_the_item_readable() {
+        for history_days in [30, 0] {
+            let tmp = tempfile::tempdir().unwrap();
+            let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
+                .unwrap()
+                .create_vault("A", pw())
+                .unwrap();
+            let mut limits = v.history_limits().unwrap();
+            limits.days = history_days;
+            v.set_history_limits(limits, 1).unwrap();
+            let a = v.add_item(photo(b"one", 1)).unwrap();
+            let data = v.path(&a.id, "data").unwrap();
+            // As replace_item does it, up to the new content in place.
+            let dek = v.record_and_key(&a.id).unwrap().1;
+            let mut new = Vec::new();
+            stream::encrypt(&dek, &v.item_aad(&a.id, "data"), &b"two"[..], &mut new).unwrap();
+            fs::write(data.with_extension("data.tmp"), &new).unwrap();
+            v.keep_content(&a.id).unwrap();
+            fs::rename(data.with_extension("data.tmp"), &data).unwrap();
+            assert!(v.read_item(&a.id, Vec::new()).is_err());
+            drop(v);
+            // The app starts again: the content the record names is back.
+            crate::vault::tests::forget_settled(tmp.path());
+            let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
+                .unwrap()
+                .unlock(pw())
+                .unwrap()
+                .unwrap();
+            let mut out = Vec::new();
+            v.read_item(&a.id, &mut out).unwrap();
+            assert_eq!(out, b"one");
+            assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap()[..], b"thumb"[..]);
+            // An edit that ends leaves nothing aside.
+            v.replace_item(&a.id, "n", &b"three"[..]).unwrap();
+            assert!(v.sync_index().unwrap().is_empty());
+        }
+    }
+
+    #[test]
     fn a_file_that_is_not_an_item_does_not_keep_the_vault_from_opening() {
         let tmp = tempfile::tempdir().unwrap();
         let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
@@ -1037,7 +1258,7 @@ mod tests {
         let mut out = Vec::new();
         v.read_item(&a.id, &mut out).unwrap();
         assert_eq!(out, big);
-        assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap(), b"thumb");
+        assert_eq!(v.read_thumbnail(&a.id).unwrap().unwrap()[..], b"thumb"[..]);
 
         v.delete_item(&a.id).unwrap();
         assert_eq!(v.items().unwrap().len(), 1);
@@ -1136,6 +1357,52 @@ mod tests {
             (back.name.as_str(), back.account.as_str()),
             ("GitHub 2FA", "kien@example.com")
         );
+        assert_eq!(v.restore_summaries().unwrap(), 0);
+    }
+
+    #[test]
+    fn a_logins_passkeys_are_in_its_summary_without_their_keys() {
+        let tmp = tempfile::tempdir().unwrap();
+        let v = Library::open_or_create(tmp.path(), FAST, crate::vault::tests::sk())
+            .unwrap()
+            .create_vault("A", pw())
+            .unwrap();
+        let doc = br#"{"v":1,"username":"kien","passkeys":[{"id":"Y3JlZA","rp":"github.com","user":"kien","handle":"dXNlcg","key":"secret-key-bytes","created":1},{"id":"","rp":"x.com"}]}"#;
+        let it = v.add_entry(kind::LOGIN, "GitHub", doc, 1).unwrap();
+        let want = vec![crate::format::PasskeyRef {
+            rp: "github.com".into(),
+            id: "Y3JlZA".into(),
+            user: "kien".into(),
+            handle: "dXNlcg".into(),
+        }];
+        assert_eq!(it.passkeys, want);
+        let record = v.record(&it.id).unwrap().to_json();
+        assert!(!record.windows(16).any(|w| w == b"secret-key-bytes"));
+        // Always written for a login, empty or not.
+        let plain = v
+            .add_entry(kind::LOGIN, "Mail", br#"{"v":1,"username":"a"}"#, 1)
+            .unwrap();
+        let r = v.record(&plain.id).unwrap();
+        assert_eq!(r.summary.unwrap().passkeys, Some(Vec::new()));
+        assert!(!plain.has_otp);
+        let coded = v
+            .add_entry(
+                kind::LOGIN,
+                "Bank",
+                br#"{"v":1,"otp":{"secret":"JBSWY3DPEHPK3PXP"}}"#,
+                1,
+            )
+            .unwrap();
+        assert!(coded.has_otp);
+
+        // An older app rewrote the summary without `passkeys`: read again on unlock.
+        let mut r = v.record(&it.id).unwrap();
+        r.summary.as_mut().unwrap().passkeys = None;
+        v.write_record(&it.id, &r).unwrap();
+        assert_eq!(v.restore_summaries().unwrap(), 1);
+        let back = v.items().unwrap();
+        let back = back.iter().find(|i| i.id == it.id).unwrap();
+        assert_eq!(back.passkeys, want);
         assert_eq!(v.restore_summaries().unwrap(), 0);
     }
 
@@ -1249,10 +1516,7 @@ mod tests {
         let mut out = Vec::new();
         r.read_item(&a.id, &mut out).unwrap();
         assert_eq!(out, b"first");
-        assert_eq!(
-            r.read_thumbnail(&a.id).unwrap().as_deref(),
-            Some(&b"thumb"[..])
-        );
+        assert_eq!(r.read_thumbnail(&a.id).unwrap().unwrap()[..], b"thumb"[..]);
         // A write through it fails, and the index is as it was.
         assert!(r.add_item(photo(b"second", 2)).is_err());
         assert_eq!(v.items().unwrap().len(), 1);
@@ -1384,7 +1648,10 @@ mod tests {
             (get(&real.id).size_bytes, get(&real.id).duration_ms),
             (42, Some(5))
         );
-        assert_eq!(v.read_thumbnail(&real.id).unwrap().unwrap(), b"thumb");
+        assert_eq!(
+            v.read_thumbnail(&real.id).unwrap().unwrap()[..],
+            b"thumb"[..]
+        );
         // Rewritten in format 2 when it changes.
         v.rename_item(&real.id, "IMG2.jpg").unwrap();
         let sealed = fs::read(v.path(&real.id, "meta").unwrap()).unwrap();
@@ -1562,7 +1829,7 @@ mod tests {
             let mut out = Vec::new();
             v.read_item(&m.id, &mut out).unwrap();
             assert_eq!(out, format!("photo {i}").as_bytes());
-            assert_eq!(v.read_thumbnail(&m.id).unwrap().unwrap(), b"thumb");
+            assert_eq!(v.read_thumbnail(&m.id).unwrap().unwrap()[..], b"thumb"[..]);
         }
         v.delete_item(&items[0].id).unwrap();
         assert!(!files_of(&v)

@@ -10,9 +10,73 @@
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
+  // Copied passwords (lib/entries/secure_clipboard.dart).
+  FlMethodChannel* clipboard;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
+
+// A copied password, one-time code or the 24 words: offered as text, with the mark
+// clipboard managers that know it (KDE's Klipper and others) neither show nor keep.
+static const char* kSecretHint = "x-kde-passwordManagerHint";
+enum { kSecretText, kSecretHintInfo };
+
+static void secret_get_cb(GtkClipboard* clipboard, GtkSelectionData* data,
+                          guint info, gpointer user_data) {
+  if (info == kSecretHintInfo) {
+    gtk_selection_data_set(data, gdk_atom_intern_static_string(kSecretHint), 8,
+                           reinterpret_cast<const guchar*>("secret"), 6);
+  } else {
+    gtk_selection_data_set_text(data, static_cast<const gchar*>(user_data), -1);
+  }
+}
+
+// Something else was copied, or the clipboard emptied.
+static void secret_clear_cb(GtkClipboard* clipboard, gpointer user_data) {
+  gchar* text = static_cast<gchar*>(user_data);
+  volatile gchar* p = text;
+  while (*p != '\0') {
+    *p++ = '\0';
+  }
+  g_free(text);
+}
+
+static gboolean copy_secret(const gchar* text) {
+  GtkTargetList* list = gtk_target_list_new(nullptr, 0);
+  gtk_target_list_add_text_targets(list, kSecretText);
+  gtk_target_list_add(list, gdk_atom_intern_static_string(kSecretHint), 0,
+                      kSecretHintInfo);
+  gint count = 0;
+  GtkTargetEntry* targets = gtk_target_table_new_from_list(list, &count);
+  gchar* copy = g_strdup(text);
+  gboolean done = gtk_clipboard_set_with_data(
+      gtk_clipboard_get(GDK_SELECTION_CLIPBOARD), targets, count, secret_get_cb,
+      secret_clear_cb, copy);
+  if (!done) {
+    secret_clear_cb(nullptr, copy);
+  }
+  gtk_target_table_free(targets, count);
+  gtk_target_list_unref(list);
+  return done;
+}
+
+static void clipboard_call_cb(FlMethodChannel* channel, FlMethodCall* call,
+                              gpointer user_data) {
+  g_autoptr(FlMethodResponse) response = nullptr;
+  FlValue* args = fl_method_call_get_args(call);
+  FlValue* text = fl_value_get_type(args) == FL_VALUE_TYPE_MAP
+                      ? fl_value_lookup_string(args, "text")
+                      : nullptr;
+  if (g_strcmp0(fl_method_call_get_name(call), "copySecret") != 0 ||
+      text == nullptr || fl_value_get_type(text) != FL_VALUE_TYPE_STRING) {
+    response = FL_METHOD_RESPONSE(fl_method_not_implemented_response_new());
+  } else {
+    g_autoptr(FlValue) done =
+        fl_value_new_bool(copy_secret(fl_value_get_string(text)));
+    response = FL_METHOD_RESPONSE(fl_method_success_response_new(done));
+  }
+  fl_method_call_respond(call, response, nullptr);
+}
 
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
@@ -75,6 +139,14 @@ static void my_application_activate(GApplication* application) {
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_clear_object(&self->clipboard);
+  self->clipboard = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "cozysafe/clipboard", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(self->clipboard, clipboard_call_cb,
+                                            nullptr, nullptr);
+
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
 
@@ -121,6 +193,7 @@ static void my_application_shutdown(GApplication* application) {
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
+  g_clear_object(&self->clipboard);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }
 

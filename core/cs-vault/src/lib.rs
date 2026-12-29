@@ -22,7 +22,7 @@ pub use cs_core::vault::{
     bucket_of, KeyChange, Library, OpenVault, VaultDraft, VaultSlot, CONNECTION_LOG_LEN,
     TEST_VAULT_PASSWORD,
 };
-pub use cs_core::{db, history, items, pin, Error, Result};
+pub use cs_core::{db, history, items, json, pin, Error, Result};
 pub use items::ItemMeta;
 pub use join::LibraryJoin;
 pub use sync::VaultSync;
@@ -31,7 +31,7 @@ pub use sync::VaultSync;
 pub(crate) use cs_core::format::{KdfJson, LibraryHeader, VaultHeader};
 pub(crate) use cs_core::vault::{
     aad, decode_array, id_name, open_with, read_header, read_library_header, write_atomic,
-    HEADER_FILE, LIBRARY_FILE, VAULTS_DIR,
+    HEADER_FILE, LIBRARY_FILE, MAX_HEADER_LEN, VAULTS_DIR,
 };
 pub(crate) use cs_crypto::SALT_LEN;
 

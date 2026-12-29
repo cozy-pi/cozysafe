@@ -21,3 +21,5 @@ sha2 = "0.11"
 # runs its lanes one after another; on a computer (DESKTOP_FLOOR, p = 4) unlocking takes
 # about 0.9 s instead of 0.3 s, and the key is the same (the output is defined by p).
 zeroize = "1"
+# Comparing keys in constant time. No new crate: curve25519-dalek and the AEADs bring it.
+subtle = { version = "2.6", default-features = false }

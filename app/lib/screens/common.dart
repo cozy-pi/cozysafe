@@ -33,6 +33,7 @@ String _vaultErrorSentence(AppLocalizations l, rust.VaultError e) => switch (e) 
       rust.VaultError.weakKdf => l.errorWeakKdf,
       rust.VaultError.restartForMode => l.closeAppBodyVault,
       rust.VaultError.changed => l.errorChanged,
+      rust.VaultError.keyChangePending => l.closeAppTitle,
       rust.VaultError.storage => l.errorStorage,
     };
 

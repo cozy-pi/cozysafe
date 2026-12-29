@@ -274,6 +274,7 @@ dependencies = [
  "chacha20poly1305",
  "hkdf",
  "sha2",
+ "subtle",
  "zeroize",
 ]
 
@@ -1111,6 +1112,7 @@ dependencies = [
  "cs-vault",
  "flutter_rust_bridge",
  "qrcode",
+ "ring",
  "rqrr",
  "zeroize",
 ]

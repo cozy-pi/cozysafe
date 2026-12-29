@@ -117,11 +117,11 @@ pub fn derive_root(
         .map_err(|_| Error::KdfParams)?;
     memory.resize(params.block_count(), Block::default());
     let argon = Argon2::new(Algorithm::Argon2id, Version::V0x13, params);
-    let mut out = Zeroizing::new([0u8; KEY_LEN]);
+    let mut out = Key([0u8; KEY_LEN]);
     argon
-        .hash_password_into_with_memory(&input, library_salt, out.as_mut(), &mut memory[..])
+        .hash_password_into_with_memory(&input, library_salt, &mut out.0, &mut memory[..])
         .map_err(|_| Error::KdfParams)?;
-    Ok(Key::from_bytes(*out))
+    Ok(out)
 }
 
 /// Stage 2: root key + a vault's salt → that vault's key-encryption key.
@@ -145,11 +145,12 @@ pub fn restore_pairing_key(secret: &SecretKey) -> Key {
 }
 
 fn hkdf_expand(ikm: &[u8], salt: Option<&[u8]>, info: &[u8]) -> Key {
-    let mut out = [0u8; KEY_LEN];
+    // Written straight into the key, which wipes itself: no copy stays on the stack.
+    let mut key = Key([0u8; KEY_LEN]);
     Hkdf::<Sha256>::new(salt, ikm)
-        .expand(info, &mut out)
+        .expand(info, &mut key.0)
         .expect("32 bytes is a valid HKDF-SHA256 output length");
-    Key::from_bytes(out)
+    key
 }
 
 #[cfg(test)]

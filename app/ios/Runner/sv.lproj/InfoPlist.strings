@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Lås upp ditt valv med Face ID.";
 "NSLocalNetworkUsageDescription" = "Synka ditt valv med din andra enhet på samma wifi, bara när du startar det. Den andra enheten kan bara ansluta om den har det här valvet och engångskoden du visar den. Allt som skickas är krypterat.";
 "NSMicrophoneUsageDescription" = "Röstmemon du spelar in hamnar direkt i ditt krypterade valv.";
+"NSPhotoLibraryAddUsageDescription" = "Spara foton och videor från ditt valv tillbaka till Bilder när du ber om det.";
 "NSPhotoLibraryUsageDescription" = "Flytta foton och videor till ditt krypterade valv och ta bort originalen från Bilder när du ber om det.";

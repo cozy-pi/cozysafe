@@ -14,13 +14,19 @@ import 'platform.dart';
 /// picker), the vault stays open for a while: 60 seconds unless the caller says how
 /// long ([forPicking], [afterCopy]); docs/security.md, leaving.
 abstract final class LockGuard {
-  static DateTime? _until;
-  static void allowAway([Duration time = const Duration(seconds: 60)]) => _until = DateTime.now().add(time);
-  static bool get away => _until != null && DateTime.now().isBefore(_until!);
-  /// Until when leaving is allowed (null: it is not); read as the app leaves, so coming
-  /// back is measured against the time it was given, not a fixed 60 seconds.
-  static DateTime? get until => _until;
-  static void clear() => _until = null;
+  static (AwayClock, Duration)? _leave;
+  static void allowAway([Duration time = const Duration(seconds: 60)]) => _leave = (AwayClock.start(), time);
+  static bool get away => left != null;
+  /// How much of the leave is left (null: none); read as the app leaves, so coming back is
+  /// measured against the time it was given, not a fixed 60 seconds. On [AwayClock]:
+  /// setting the phone's clock back must not make it longer.
+  static Duration? get left {
+    final leave = _leave;
+    if (leave == null) return null;
+    final rest = leave.$2 - leave.$1.elapsed;
+    return rest > Duration.zero ? rest : null;
+  }
+  static void clear() => _leave = null;
 
   /// A photo or file picker: as long as the person needs to choose, with a cap (2026-11-11
   /// review: past 60 seconds the vault locked and the photos chosen were lost).
@@ -56,17 +62,24 @@ abstract final class LockGuard {
   static void saveOnLock(Future<void> Function() save) => _beforeLock.add(save);
   static void forgetOnLock(Future<void> Function() save) => _beforeLock.remove(save);
 
-  /// Runs every registered save; one that fails is logged (its type only) and does not
-  /// stop the others or the lock.
-  static Future<void> saveBeforeLock() async {
-    for (final save in _beforeLock.toList()) {
+  /// Runs every registered save and [more], all started at once: each takes its text from
+  /// the screen as it starts, before the lock clears it. One that fails is logged (its type
+  /// only) and does not stop the others or the lock.
+  static Future<void> saveBeforeLock([List<Future<void> Function()> more = const []]) async {
+    Future<void> run(Future<void> Function() save) async {
       try {
         await save();
       } catch (e) {
         ErrorLog.failed('lock-save', e);
       }
     }
+
+    await Future.wait([for (final save in [...more, ..._beforeLock]) run(save)]);
   }
+
+  /// Recordings being encrypted as the vault locks: their plain files are still needed, so
+  /// the temporary folder is emptied only after.
+  static int filesSaving = 0;
 
   /// Text copied out of the vault: cleared from the clipboard after 60 s and on lock,
   /// unless something else has been copied since.

@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Flutter
 import ImageIO
 import Photos
@@ -14,6 +15,8 @@ import Vision
   /// shows the dial on the page colour (white or black, as the phone is set) instead of
   /// what was on screen.
   private var covers: [ObjectIdentifier: UIView] = [:]
+  /// When the app last asked iOS to turn on AutoFill ("turnOn", lib/autofill.dart).
+  private var lastTurnOnAsk = Date.distantPast
   /// Set by Dart while the Face ID prompt is up: the prompt makes the app inactive, and a
   /// cover then would hide the vault opening (lib/privacy.dart).
   private var coverSuspended = false
@@ -114,6 +117,15 @@ import Vision
       // and often holds the owner's name.
       let device = FlutterMethodChannel(name: "cozysafe/device", binaryMessenger: registrar.messenger())
       device.setMethodCallHandler { call, result in
+        // The App Group folder shared with the AutoFill extension (lib/app_paths.dart):
+        // "group." and this app's bundle id, so Cozy Safe Beta gets its own.
+        if call.method == "group" {
+          let group = "group." + (Bundle.main.bundleIdentifier ?? "")
+          guard let dir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
+            return result(nil)
+          }
+          return result(["id": group, "dir": dir.path])
+        }
         guard call.method == "model" else { return result(FlutterMethodNotImplemented) }
         if let simulated = ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] {
           return result(simulated)
@@ -194,6 +206,88 @@ import Vision
         case "stopCopy": self.stopCopying(); result(nil)
         case "delete": self.deleteOriginals(args?["ids"] as? [String] ?? [], photos: args?["photos"] as? Bool ?? true, result)
         case "release": self.releaseFiles(); result(nil)
+        case "saveToPhotos": self.saveToPhotos(call.arguments as? [[String: Any]] ?? [], result)
+        default: result(FlutterMethodNotImplemented)
+        }
+      }
+      // Filling passwords into other apps (lib/autofill.dart): whether Cozy Safe is the
+      // password provider in iOS Settings, and that page. The extension (AutoFill/) does
+      // the filling; the app only reports and opens.
+      let autofill = FlutterMethodChannel(name: "cozysafe/autofill", binaryMessenger: registrar.messenger())
+      autofill.setMethodCallHandler { call, result in
+        switch call.method {
+        case "enabled":
+          ASCredentialIdentityStore.shared.getState { state in
+            DispatchQueue.main.async { result(state.isEnabled) }
+          }
+        case "turnOn":
+          // iOS 18: the system's own prompt, in the app. It answers nothing to a second
+          // request within 10 seconds, so a quick second tap opens Settings instead.
+          if #available(iOS 18.0, *), Date().timeIntervalSince(self.lastTurnOnAsk) > 10 {
+            self.lastTurnOnAsk = Date()
+            ASSettingsHelper.requestToTurnOnCredentialProviderExtension { on in
+              DispatchQueue.main.async { result(on) }
+            }
+          } else if #available(iOS 17.0, *) {
+            ASSettingsHelper.openCredentialProviderAppSettings { _ in DispatchQueue.main.async { result(false) } }
+          } else {
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            result(false)
+          }
+        case "openSettings":
+          if #available(iOS 17.0, *) {
+            ASSettingsHelper.openCredentialProviderAppSettings { _ in DispatchQueue.main.async { result(nil) } }
+          } else {
+            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            result(nil)
+          }
+        case "hints":
+          // The keyboard's suggestions: site and account name only, never a password. An
+          // empty list (or hints turned off) clears them.
+          // Passkeys too on iOS 17 and later (site, account name, credential id, user
+          // handle; never the key), and one-time codes on iOS 18 (site and name only).
+          let rows = (call.arguments as? [[String: String]]) ?? []
+          let passwords = rows.compactMap { row -> ASPasswordCredentialIdentity? in
+            guard row["kind"] == nil, let host = row["host"], let id = row["id"], !host.isEmpty else { return nil }
+            return ASPasswordCredentialIdentity(
+              serviceIdentifier: ASCredentialServiceIdentifier(identifier: host, type: .domain),
+              user: row["user"] ?? "", recordIdentifier: id)
+          }
+          let store = ASCredentialIdentityStore.shared
+          store.getState { state in
+            guard state.isEnabled else { return DispatchQueue.main.async { result(nil) } }
+            let done: (Bool, Error?) -> Void = { _, _ in DispatchQueue.main.async { result(nil) } }
+            if #available(iOS 17.0, *) {
+              let passkeys = rows.compactMap { row -> ASPasskeyCredentialIdentity? in
+                guard row["kind"] == "passkey", let rp = row["host"], let id = row["id"],
+                      let cred = AppDelegate.unBase64url(row["cred"] ?? ""),
+                      let handle = AppDelegate.unBase64url(row["handle"] ?? "")
+                else { return nil }
+                return ASPasskeyCredentialIdentity(
+                  relyingPartyIdentifier: rp, userName: row["user"] ?? "", credentialID: cred,
+                  userHandle: handle, recordIdentifier: id)
+              }
+              var codes: [ASCredentialIdentity] = []
+              if #available(iOS 18.0, *) {
+                codes = rows.compactMap { row -> ASOneTimeCodeCredentialIdentity? in
+                  guard row["kind"] == "code", let host = row["host"], let id = row["id"] else { return nil }
+                  return ASOneTimeCodeCredentialIdentity(
+                    serviceIdentifier: ASCredentialServiceIdentifier(identifier: host, type: .domain),
+                    label: row["user"] ?? host, recordIdentifier: id)
+                }
+              }
+              let all: [ASCredentialIdentity] = passwords + passkeys + codes
+              if all.isEmpty {
+                store.removeAllCredentialIdentities(done)
+              } else {
+                store.replaceCredentialIdentities(all, completion: done)
+              }
+            } else if passwords.isEmpty {
+              store.removeAllCredentialIdentities(done)
+            } else {
+              store.replaceCredentialIdentities(with: passwords, completion: done)
+            }
+          }
         default: result(FlutterMethodNotImplemented)
         }
       }
@@ -393,6 +487,13 @@ import Vision
   // anything in Photos is deleted; files are removed from where they were picked.
 
   private var pickResult: FlutterResult?
+  /// Base64url (no padding) to bytes: passkey ids from the vault (lib/autofill.dart).
+  static func unBase64url(_ s: String) -> Data? {
+    var b = s.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+    while b.count % 4 != 0 { b += "=" }
+    return Data(base64Encoded: b)
+  }
+
   private var originalsChannel: FlutterMethodChannel?
   /// Dart's number for the current pick: each copied file is sent back with it.
   private var pickSession = 0
@@ -473,6 +574,43 @@ import Vision
       PHPhotoLibrary.shared().performChanges({ PHAssetChangeRequest.deleteAssets(assets) }) { ok, _ in
         DispatchQueue.main.async {
           result(["deleted": ok ? found : 0, "failed": ids.count - found, "cancelled": !ok])
+        }
+      }
+    }
+  }
+
+  /// Decrypted copies the vault exported, added to Photos (a review on the App Store asked
+  /// for many at once, 2026-12-17). Asks only for leave to add, never to read the library.
+  /// Answers how many were added; `denied` when that leave is refused.
+  private func saveToPhotos(_ files: [[String: Any]], _ result: @escaping FlutterResult) {
+    PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+      guard status == .authorized || status == .limited else {
+        return DispatchQueue.main.async { result(FlutterError(code: "denied", message: nil, details: nil)) }
+      }
+      var saved = 0
+      var lastError: Error?
+      // One change per file: a file Photos cannot read does not stop the others.
+      for f in files {
+        guard let path = f["path"] as? String else { continue }
+        let url = URL(fileURLWithPath: path)
+        let video = f["video"] as? Bool ?? false
+        do {
+          try PHPhotoLibrary.shared().performChangesAndWait {
+            let request = PHAssetCreationRequest.forAsset()
+            let options = PHAssetResourceCreationOptions()
+            options.originalFilename = url.lastPathComponent
+            request.addResource(with: video ? .video : .photo, fileURL: url, options: options)
+          }
+          saved += 1
+        } catch {
+          lastError = error
+        }
+      }
+      DispatchQueue.main.async {
+        if saved == 0, let e = lastError {
+          result(FlutterError(code: "failed", message: e.localizedDescription, details: nil))
+        } else {
+          result(saved)
         }
       }
     }

@@ -18,6 +18,18 @@ abstract final class Originals {
   /// Phones only: computers pick real files, and removing those is the person's business.
   static bool get supported => Device.iOS || Device.android;
 
+  /// Decrypted copies saved into the phone's photo library, many at once (a review on the
+  /// App Store, 2026-12-17). The platform asks for leave to add photos the first time.
+  /// Returns how many were saved; throws `denied` when that leave is refused.
+  static Future<int> saveToPhotos(List<({String path, bool video})> files) async =>
+      await _channel.invokeMethod<int>('saveToPhotos', [for (final f in files) {'path': f.path, 'video': f.video}]) ?? 0;
+
+  /// Phones only, as picking: a computer saves a copy with Send.
+  static bool get canSave => debugSave != null || supported;
+
+  /// Mockups: what [saveToPhotos] answers, without a platform.
+  static Future<int> Function(int count)? debugSave;
+
   static int _session = 0;
   static StreamController<PickedCopy>? _arriving;
   static int _left = 0;

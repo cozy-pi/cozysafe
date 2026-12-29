@@ -1,6 +1,7 @@
 {
   // safe.cozypi.com — the Cozy Safe public site. Static files only, no Worker code
-  // (static requests are free). Deploy: `npx wrangler deploy` from this folder.
+  // (static requests are free). Deployed by website.yml; by hand, from this folder:
+  // `npm ci --ignore-scripts`, then `npx wrangler deploy` (the version in package-lock.json).
   // The custom domain overrides the *.cozypi.com wildcard for this one host only;
   // removing it sends the host back to the wildcard.
   "name": "cozysafe-site",

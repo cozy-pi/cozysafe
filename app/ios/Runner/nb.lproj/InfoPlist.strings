@@ -3,4 +3,5 @@
 "NSFaceIDUsageDescription" = "Lås opp hvelvet ditt med Face ID.";
 "NSLocalNetworkUsageDescription" = "Synkroniser hvelvet ditt med den andre enheten din på samme Wi-Fi, bare når du starter det. Den andre enheten kan bare bli med hvis den har dette hvelvet og kjenner engangskoden du viser den. Alt som sendes, er kryptert.";
 "NSMicrophoneUsageDescription" = "Talenotater du tar opp, går rett inn i det krypterte hvelvet ditt.";
+"NSPhotoLibraryAddUsageDescription" = "Lagre bilder og videoer fra hvelvet ditt tilbake i Bilder når du ber om det.";
 "NSPhotoLibraryUsageDescription" = "Flytt bilder og videoer inn i det krypterte hvelvet ditt, og fjern originalene fra Bilder når du ber om det.";

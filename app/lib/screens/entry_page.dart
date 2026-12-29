@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../entries/entry.dart';
 import '../entries/secure_clipboard.dart';
@@ -425,6 +426,28 @@ class _EntryScreenState extends State<EntryScreen> with WidgetsBindingObserver, 
           ),
         if (totp != null) _codeField(context, l, totp),
       ]),
+      if (e.passkeys.isNotEmpty)
+        EntryGroup(children: [
+          for (final (i, p) in e.passkeys.indexed)
+            EntryField(
+              key: ValueKey('entry-passkey-$i'),
+              label: i == 0 ? l.passkey : null,
+              value: Row(children: [
+                Icon(Icons.vpn_key_rounded, size: 22, color: c.muted),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(p.rp, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: CsType.body)),
+                    Text(
+                      l.passkeyMade(DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
+                          .format(DateTime.fromMillisecondsSinceEpoch(p.createdMs))),
+                      style: TextStyle(fontSize: CsType.footnote, color: c.muted),
+                    ),
+                  ]),
+                ),
+              ]),
+            ),
+        ]),
       if (e.urls.isNotEmpty)
         EntryGroup(children: [
           for (final (i, u) in e.urls.indexed)

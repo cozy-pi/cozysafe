@@ -2,7 +2,7 @@
 
 use cs_vault::history::HistoryLimits;
 
-use super::vault::{with_open, ItemInfo, VaultError};
+use super::vault::{readable_in_app, with_open, ItemInfo, VaultError};
 
 /// One older version of an item.
 pub struct HistoryVersion {
@@ -36,14 +36,12 @@ pub fn item_history(id: String) -> Result<Vec<HistoryVersion>, VaultError> {
     })
 }
 
-/// An older version's content, decrypted in memory. Never a secure item's, nor one of a
-/// kind from a newer version: see [`history_entry_json`].
+/// An older version's content, decrypted in memory, under the same rule as the item as it
+/// is now (`readable_in_app`): never a secure item's nor one of a kind from a newer version
+/// (see [`history_entry_json`]), and in Top Secret Mode only a note's (ADR 0006).
 pub fn history_content(id: String, rev: String) -> Result<Vec<u8>, VaultError> {
     with_open(|v| {
-        let kind = v.record(&id)?.kind;
-        if cs_vault::items::kind::is_entry(&kind) || !cs_vault::items::kind::is_known(&kind) {
-            return Err(VaultError::Storage);
-        }
+        readable_in_app(v, &id)?;
         let mut out = Vec::new();
         v.read_history_item(&id, &rev, &mut out)?;
         Ok(out)

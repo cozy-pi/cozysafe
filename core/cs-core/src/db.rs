@@ -98,19 +98,43 @@ pub struct Index {
     db: Connection,
 }
 
+/// Why [`Index::open_at`] failed.
+enum OpenError {
+    /// The file is no index this version can use: damaged, or from a newer one.
+    Unusable,
+    /// Anything else: the file may be perfectly good.
+    Failed(Error),
+}
+
+impl From<rusqlite::Error> for OpenError {
+    fn from(e: rusqlite::Error) -> Self {
+        use rusqlite::ErrorCode::{DatabaseCorrupt, NotADatabase};
+        match e.sqlite_error_code() {
+            Some(DatabaseCorrupt | NotADatabase) => OpenError::Unusable,
+            _ => OpenError::Failed(sql(e)),
+        }
+    }
+}
+
 impl Index {
     /// Open the vault's index, creating it if missing. A file that is not a usable
     /// index (damaged, or from a future schema) is replaced by an empty one; the caller
-    /// fills it from the `.meta` files.
+    /// fills it from the `.meta` files. Any other failure (busy, no space, a disk error)
+    /// is returned and the file left alone: it also holds what no `.meta` file has, the
+    /// deletions other devices have not heard of and this device's settings.
     pub fn open(vault_dir: &Path) -> Result<Index> {
         let path = vault_dir.join(INDEX_FILE);
         match Self::open_at(&path) {
             Ok(index) => Ok(index),
-            Err(_) => {
+            Err(OpenError::Failed(e)) => Err(e),
+            Err(OpenError::Unusable) => {
                 for suffix in ["", "-wal", "-shm"] {
                     let _ = std::fs::remove_file(format!("{}{suffix}", path.display()));
                 }
-                Self::open_at(&path)
+                Self::open_at(&path).map_err(|e| match e {
+                    OpenError::Failed(e) => e,
+                    OpenError::Unusable => Error::Corrupt("vault index"),
+                })
             }
         }
     }
@@ -134,38 +158,30 @@ impl Index {
         Ok(Index { db })
     }
 
-    fn open_at(path: &Path) -> Result<Index> {
-        let db = Connection::open(path).map_err(sql)?;
+    fn open_at(path: &Path) -> std::result::Result<Index, OpenError> {
+        let db = Connection::open(path)?;
         db.execute_batch(
             "PRAGMA journal_mode = WAL;
              PRAGMA synchronous = NORMAL;
              PRAGMA secure_delete = ON;
              PRAGMA temp_store = MEMORY;",
-        )
-        .map_err(sql)?;
-        let version: i32 = db
-            .query_row("PRAGMA user_version", [], |r| r.get(0))
-            .map_err(sql)?;
+        )?;
+        let version: i32 = db.query_row("PRAGMA user_version", [], |r| r.get(0))?;
         if version > SCHEMA_VERSION {
-            return Err(Error::Corrupt("vault index from a newer version"));
+            return Err(OpenError::Unusable);
         }
-        db.execute_batch(SCHEMA).map_err(sql)?;
+        db.execute_batch(SCHEMA)?;
         // Version 3: an index from before has `sync_gone` without `rev` (CREATE TABLE IF
         // NOT EXISTS leaves it as it is).
-        let has_rev: bool = db
-            .query_row(
-                "SELECT count(*) FROM pragma_table_info('sync_gone') WHERE name = 'rev'",
-                [],
-                |r| r.get::<_, i64>(0),
-            )
-            .map_err(sql)?
-            > 0;
+        let has_rev: bool = db.query_row(
+            "SELECT count(*) FROM pragma_table_info('sync_gone') WHERE name = 'rev'",
+            [],
+            |r| r.get::<_, i64>(0),
+        )? > 0;
         if !has_rev {
-            db.execute_batch("ALTER TABLE sync_gone ADD COLUMN rev TEXT NOT NULL DEFAULT ''")
-                .map_err(sql)?;
+            db.execute_batch("ALTER TABLE sync_gone ADD COLUMN rev TEXT NOT NULL DEFAULT ''")?;
         }
-        db.pragma_update(None, "user_version", SCHEMA_VERSION)
-            .map_err(sql)?;
+        db.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         Ok(Index { db })
     }
 
@@ -296,6 +312,13 @@ impl Index {
         Ok(())
     }
 
+    pub fn meta_del(&self, key: &str) -> Result<()> {
+        self.db
+            .execute("DELETE FROM sync_meta WHERE key = ?1", [key])
+            .map_err(sql)?;
+        Ok(())
+    }
+
     /// Every sync meta entry whose key starts with `prefix`, sorted by key.
     pub fn meta_prefixed(&self, prefix: &str) -> Result<Vec<(String, String)>> {
         let mut st = self
@@ -409,7 +432,28 @@ impl Index {
         Ok(())
     }
 
-    /// Forget what was agreed with `remote` (it is a new, empty place).
+    /// The place behind `remote` was emptied: from here on this device writes a new journal
+    /// there, `journal`, from entry 1. The old one's numbers are never used again, as the
+    /// other devices remember how far they read it. Everything is told again, deletions
+    /// too (`<remote>:resend`, taken away once that is done). What was read there, and the
+    /// revisions last agreed on, stay.
+    pub fn restart_journal(&self, remote: &str, journal: &str) -> Result<()> {
+        self.transaction(|| {
+            for table in ["sync_gone_sent", "sync_rev_clock"] {
+                self.db
+                    .execute(&format!("DELETE FROM {table} WHERE remote = ?1"), [remote])
+                    .map_err(sql)?;
+            }
+            for k in ["seq", "head", "heads-seen", "gc-at", "gone-swept"] {
+                self.meta_del(&format!("{remote}:{k}"))?;
+            }
+            self.meta_set(&format!("{remote}:journal"), journal)?;
+            self.meta_set(&format!("{remote}:resend"), "1")
+        })
+    }
+
+    /// Forget what was agreed with `remote` (it is a new, empty place, which no other
+    /// device has read yet; one that others have read: [`Index::restart_journal`]).
     pub fn forget_remote(&self, remote: &str) -> Result<()> {
         self.db
             .execute("DELETE FROM sync_items WHERE remote = ?1", [remote])
@@ -510,6 +554,34 @@ mod tests {
         std::fs::write(dir.path().join(INDEX_FILE), b"not a database at all").unwrap();
         let ix = Index::open(dir.path()).unwrap();
         assert!(ix.ids().unwrap().is_empty());
+    }
+
+    #[test]
+    fn an_index_that_cannot_be_opened_now_is_kept() {
+        let dir = tempfile::tempdir().unwrap();
+        let gone = "a".repeat(32);
+        Index::open(dir.path())
+            .unwrap()
+            .add_gone(&gone, 7, "r")
+            .unwrap();
+        // Another connection holds it for itself: busy, not damaged.
+        let other = Connection::open(dir.path().join(INDEX_FILE)).unwrap();
+        other
+            .execute_batch(
+                "PRAGMA locking_mode = EXCLUSIVE; BEGIN EXCLUSIVE;
+                 INSERT INTO sync_meta (key, value) VALUES ('k', 'v'); COMMIT;",
+            )
+            .unwrap();
+        assert!(matches!(Index::open(dir.path()), Err(Error::Index(_))));
+        drop(other);
+        let ix = Index::open(dir.path()).unwrap();
+        assert_eq!(ix.all_gone().unwrap().len(), 1);
+        drop(ix);
+        // Something in its place that is no file: an error too, and it stays.
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir(dir.path().join(INDEX_FILE)).unwrap();
+        assert!(matches!(Index::open(dir.path()), Err(Error::Index(_))));
+        assert!(dir.path().join(INDEX_FILE).is_dir());
     }
 
     #[test]

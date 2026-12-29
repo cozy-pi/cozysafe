@@ -76,11 +76,16 @@ const MODE_INTRO: u8 = 4;
 const MODE_INTRO_RESTORE: u8 = 5;
 /// A new device being added (ADR 0003, point 11): neither the vault nor its words; the
 /// two make a key together (X-Wing, ADR 0010), the new device shows the code and the
-/// person types it on the old one, which compares it. The QR invite of 0.2.2–0.2.7
-/// (mode 7) is refused, and so are the X25519-only exchange of 0.2.8–0.2.27
-/// ([`MODE_ADD_X25519`]) and the exchange whose code the new device checked
-/// ([`MODE_ADD_CHECKED_THERE`]).
-const MODE_ADD: u8 = 11;
+/// person types it on the old one, which compares it; then the old device shows a
+/// shorter one, typed and compared on the new one, so each knows the other is the one in
+/// the person's hands. The QR invite of 0.2.2–0.2.7 (mode 7) is refused, and so are the
+/// X25519-only exchange of 0.2.8–0.2.27 ([`MODE_ADD_X25519`]) and the two where only one
+/// device checked ([`MODE_ADD_CHECKED_THERE`], [`MODE_ADD_ONE_WAY`]).
+const MODE_ADD: u8 = 12;
+/// The same exchange in 0.3.1–1.1.8, where only the old device compared a code: the new
+/// one took any device's word that its code matched, so one on the Wi-Fi could stand in
+/// for the old device and be given the vault password. Refused ([`refuse_old_add`]).
+const MODE_ADD_ONE_WAY: u8 = 11;
 /// The same exchange in 0.2.28–0.3.0, where the old device showed the code and trusted
 /// the new device's word that it was typed right: a device on the Wi-Fi could say so
 /// without anyone seeing the old screen, and go on to guess the password. Refused
@@ -99,6 +104,11 @@ pub const ADD_TRIES: u32 = 3;
 /// Digits of the code the new device shows ("1234 - 5678").
 pub const ADD_CODE_DIGITS: usize = 8;
 const ADD_CODE_SPACE: u64 = 100_000_000;
+/// Digits of the code the old device shows back. Fewer are enough: it is only ever shown
+/// once the first code matched, and a device that stands in for the old one has no
+/// screen the person looks at, so nobody types its code.
+pub const ADD_BACK_DIGITS: usize = 4;
+const ADD_BACK_SPACE: u64 = 10_000;
 /// Bytes of the new device's X-Wing public key (ML-KEM-768, then X25519).
 const ADD_PUBLIC_LEN: usize = xwing::PUBLIC_LEN;
 /// Bytes of the old device's X-Wing ciphertext (ML-KEM-768, then X25519).
@@ -128,6 +138,12 @@ pub const CONFIRM_WAIT: Duration = Duration::from_secs(120);
 pub const NAME_MAX: usize = 40;
 /// Time between two looks on the Wi-Fi.
 const LOOK_EVERY: Duration = Duration::from_secs(3);
+/// The whole handshake with a device that has proved nothing yet: a deadline, not a time
+/// per read, so one that sends a byte now and then cannot hold this device.
+const HANDSHAKE: Duration = Duration::from_secs(10);
+/// Largest frame taken before the other device proved anything (the longest of the
+/// protocol is the new device's hello, 1250 bytes).
+const MAX_FIRST: usize = 2048;
 /// Failed handshakes before the waiting device stops.
 const MAX_FAILURES: u32 = 3;
 /// A session with no request for this long ends.
@@ -137,9 +153,10 @@ const HOST_KEY: &str = "p2p-host";
 const JOIN_KEY: &str = "p2p-join";
 /// One person's answer to "Sync with …?", sent to the other: `[OP_CONFIRM, 1 or 0]`.
 const OP_CONFIRM: u8 = 10;
-/// The old device, to the new one being added: the code its person typed here matched
-/// (`1`) or did not, [`ADD_TRIES`] times (`0`). The code itself never crosses, and the
-/// new device has no say in the verdict.
+/// Adding a device: the code typed on this device matched (`1`) or did not,
+/// [`ADD_TRIES`] times (`0`). The old device says it of the new one's code, then the new
+/// device of the old one's. The codes themselves never cross. Each device goes by what
+/// was typed on it: the other's word only says that its own person is done.
 const OP_CODE: u8 = 14;
 
 /// Where a waiting device listens and its id: what the QR code carries.
@@ -276,6 +293,8 @@ pub struct Channel {
     transcript: String,
     /// Adding a device: the 8 digits drawn from this session's key exchange.
     add_code: Option<Zeroizing<String>>,
+    /// Adding a device: the 4 digits the old device shows back, from the same exchange.
+    add_back: Option<Zeroizing<String>>,
 }
 
 fn write_frame(stream: &mut TcpStream, bytes: &[u8]) -> Result<()> {
@@ -285,6 +304,40 @@ fn write_frame(stream: &mut TcpStream, bytes: &[u8]) -> Result<()> {
     stream.write_all(&(bytes.len() as u32).to_be_bytes())?;
     stream.write_all(bytes)?;
     Ok(())
+}
+
+/// One frame from a device that has proved nothing yet: at most [`MAX_FIRST`] bytes, all
+/// of it before `until`. The stream's own read timeout is put back after.
+fn read_first(stream: &mut TcpStream, until: Instant) -> Result<Vec<u8>> {
+    fn fill(stream: &mut TcpStream, buf: &mut [u8], until: Instant) -> Result<()> {
+        let late = || Error::Io(std::io::ErrorKind::TimedOut.into());
+        let mut got = 0;
+        while got < buf.len() {
+            let left = until.saturating_duration_since(Instant::now());
+            if left.is_zero() {
+                return Err(late());
+            }
+            stream.set_read_timeout(Some(left))?;
+            match stream.read(&mut buf[got..]) {
+                Ok(0) => return Err(Error::Io(std::io::ErrorKind::UnexpectedEof.into())),
+                Ok(n) => got += n,
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+                Err(e) => return Err(e.into()),
+            }
+        }
+        Ok(())
+    }
+    let before = stream.read_timeout()?;
+    let mut len = [0u8; 4];
+    fill(stream, &mut len, until)?;
+    let len = u32::from_be_bytes(len) as usize;
+    if len > MAX_FIRST {
+        return Err(Error::Corrupt("p2p frame too large"));
+    }
+    let mut buf = vec![0u8; len];
+    fill(stream, &mut buf, until)?;
+    stream.set_read_timeout(before)?;
+    Ok(buf)
 }
 
 fn read_frame(stream: &mut TcpStream) -> Result<Vec<u8>> {
@@ -396,6 +449,7 @@ fn session(pk: &Key, token: &[u8], nj: &[u8], nh: &[u8], stream: TcpStream, host
             check,
             transcript: tail,
             add_code: None,
+            add_back: None,
         }
     } else {
         Channel {
@@ -409,6 +463,7 @@ fn session(pk: &Key, token: &[u8], nj: &[u8], nh: &[u8], stream: TcpStream, host
             check,
             transcript: tail,
             add_code: None,
+            add_back: None,
         }
     }
 }
@@ -429,7 +484,7 @@ fn handshake_join(pk: &Key, mode: u8, token: &[u8], mut stream: TcpStream) -> Re
     let mut hello = vec![VERSION, mode];
     hello.extend_from_slice(&nj);
     write_frame(&mut stream, &hello)?;
-    let reply = read_frame(&mut stream)?;
+    let reply = read_first(&mut stream, Instant::now() + HANDSHAKE)?;
     if reply.len() < NONCE_LEN {
         return Err(Error::Corrupt("p2p handshake"));
     }
@@ -456,7 +511,9 @@ fn handshake_host(
     if keys.adding {
         match mode {
             MODE_ADD => return Ok((add_host(token, &hello[2..], stream)?, mode)),
-            MODE_ADD_X25519 | MODE_ADD_CHECKED_THERE => return Err(refuse_old_add(mode, stream)),
+            MODE_ADD_X25519 | MODE_ADD_CHECKED_THERE | MODE_ADD_ONE_WAY => {
+                return Err(refuse_old_add(mode, stream))
+            }
             _ => {}
         }
     }
@@ -483,7 +540,7 @@ fn handshake_host(
         let mut reply = nh.to_vec();
         reply.extend(wrap::seal(&hello_key, b"", &proof_aad("host", nj, &nh)));
         write_frame(&mut stream, &reply)?;
-        let proof_j = read_frame(&mut stream)?;
+        let proof_j = read_first(&mut stream, Instant::now() + HANDSHAKE)?;
         wrap::open(&hello_key, &proof_j, &proof_aad("joiner", &nh, nj))
             .map_err(|_| Error::Corrupt("p2p joiner not proven"))?;
         Ok::<_, Error>(())
@@ -509,6 +566,13 @@ fn handshake_host(
 // compares them with its own and goes on only when they match. So the old device knows
 // that the device it is talking to is the one its person is looking at: a device on the
 // Wi-Fi that knocks first has a code no one will type.
+//
+// The new device needs the same proof before it sends the vault password: whoever answers
+// its look first completes the exchange too, and only has to say "matched". So once the
+// first code matched, the old device shows 4 digits of the same exchange, and the person
+// types them on the new one, which compares them. A device standing in for the old one
+// cannot make the old one show them: the code typed there is another session's, which
+// does not match, so there is nothing for the person to type and no password leaves.
 //
 // Someone in the middle holds two exchanges with two different secrets, so the digits the
 // new device shows are not the old device's. No one can steer them to match: towards the
@@ -540,7 +604,15 @@ fn add_half() -> (Zeroizing<[u8; 32]>, [u8; ADD_PUBLIC_LEN]) {
     (seed, public)
 }
 
-/// The session's pairing key and its code, from the X-Wing shared secret and everything
+/// What one exchange gives both devices: the session's pairing key, the code the new
+/// device shows and the one the old device shows back.
+struct AddKeys {
+    key: Key,
+    code: Zeroizing<String>,
+    back: Zeroizing<String>,
+}
+
+/// The session's pairing key and its two codes, from the X-Wing shared secret and everything
 /// both sides sent: the token, the new device's public key, the old device's ciphertext,
 /// both nonces (hashed into one transcript, so the code binds both sides' messages).
 fn add_keys(
@@ -548,7 +620,7 @@ fn add_keys(
     token: &[u8],
     (public, ciphertext): (&[u8], &[u8]),
     (nj, nh): (&[u8], &[u8]),
-) -> (Key, Zeroizing<String>) {
+) -> AddKeys {
     let mut ctx = ring::digest::Context::new(&ring::digest::SHA256);
     ctx.update(b"cozysafe/p2p/v2/add-transcript");
     for part in [token, public, ciphertext, nj, nh] {
@@ -557,11 +629,18 @@ fn add_keys(
     }
     let t = hex::encode(ctx.finish().as_ref());
     let key = kdf::subkey(shared, &format!("p2p-add/v2/key/{t}"));
-    let c = kdf::subkey(shared, &format!("p2p-add/v2/code/{t}"));
-    let mut first = [0u8; 8];
-    first.copy_from_slice(&c.as_bytes()[..8]);
-    let code = u64::from_be_bytes(first) % ADD_CODE_SPACE;
-    (key, Zeroizing::new(format!("{code:0ADD_CODE_DIGITS$}")))
+    let digits = |what: &str, space: u64, len: usize| {
+        let c = kdf::subkey(shared, &format!("p2p-add/v2/{what}/{t}"));
+        let mut first = [0u8; 8];
+        first.copy_from_slice(&c.as_bytes()[..8]);
+        let n = u64::from_be_bytes(first) % space;
+        Zeroizing::new(format!("{n:0len$}"))
+    };
+    AddKeys {
+        key,
+        code: digits("code", ADD_CODE_SPACE, ADD_CODE_DIGITS),
+        back: digits("back", ADD_BACK_SPACE, ADD_BACK_DIGITS),
+    }
 }
 
 /// The new device's side: its public key and a commitment, the old device's ciphertext,
@@ -573,9 +652,9 @@ fn add_join(token: &[u8], mut stream: TcpStream) -> Result<Channel> {
     hello.extend_from_slice(&mine);
     hello.extend_from_slice(&add_commit(&mine, &nj));
     write_frame(&mut stream, &hello)?;
-    let reply = match read_frame(&mut stream) {
+    let reply = match read_first(&mut stream, Instant::now() + HANDSHAKE) {
         Ok(r) => r,
-        // A device of 0.3.0 or older closes on a hello it does not know.
+        // A device of 1.1.8 or older closes on a hello it does not know.
         Err(Error::Io(e))
             if matches!(
                 e.kind(),
@@ -596,9 +675,10 @@ fn add_join(token: &[u8], mut stream: TcpStream) -> Result<Channel> {
     let shared = Key::from_bytes(xwing::decapsulate(&seed, ct));
     drop(seed);
     write_frame(&mut stream, &nj)?;
-    let (key, code) = add_keys(&shared, token, (&mine, ct), (&nj, nh));
-    let mut ch = session(&key, token, &nj, nh, stream, false);
-    ch.add_code = Some(code);
+    let keys = add_keys(&shared, token, (&mine, ct), (&nj, nh));
+    let mut ch = session(&keys.key, token, &nj, nh, stream, false);
+    ch.add_code = Some(keys.code);
+    ch.add_back = Some(keys.back);
     Ok(ch)
 }
 
@@ -621,20 +701,21 @@ fn add_host(token: &[u8], hello: &[u8], mut stream: TcpStream) -> Result<Channel
     let mut reply = ct.to_vec();
     reply.extend_from_slice(&nh);
     write_frame(&mut stream, &reply)?;
-    let nj = read_frame(&mut stream)?;
+    let nj = read_first(&mut stream, Instant::now() + HANDSHAKE)?;
     if nj.len() != NONCE_LEN || !same(&add_commit(theirs, &nj), commit) {
         return Err(Error::Corrupt("p2p add not proven"));
     }
-    let (key, code) = add_keys(&shared, token, (theirs, &ct), (&nj, &nh));
-    let mut ch = session(&key, token, &nj, &nh, stream, true);
-    ch.add_code = Some(code);
+    let keys = add_keys(&shared, token, (theirs, &ct), (&nj, &nh));
+    let mut ch = session(&keys.key, token, &nj, &nh, stream, true);
+    ch.add_code = Some(keys.code);
+    ch.add_back = Some(keys.back);
     Ok(ch)
 }
 
 /// A new device with an older app asked to be added: stop waiting, so the person sees
 /// the failure on both screens rather than a wait. One of 0.2.27 or older (X25519 alone)
 /// is told this device speaks [`MODE_ADD`] (it ends there, the reply not being its
-/// exchange's). One of 0.2.28–0.3.0 gets the connection closed with no reply, which it
+/// exchange's). One of 0.2.28–1.1.8 gets the connection closed with no reply, which it
 /// reads as an old version on the other side ("update the app on both devices").
 fn refuse_old_add(mode: u8, mut stream: TcpStream) -> Error {
     if mode == MODE_ADD_X25519 {
@@ -815,7 +896,7 @@ fn probe(addr: SocketAddrV4, pk: &Key, restoring: bool) -> Option<Peer> {
     let mut hello = vec![VERSION, MODE_PROBE];
     hello.extend_from_slice(&nj);
     write_frame(&mut stream, &hello).ok()?;
-    let reply = read_frame(&mut stream).ok()?;
+    let reply = read_first(&mut stream, Instant::now() + Duration::from_secs(2)).ok()?;
     if reply.len() != NONCE_LEN + 4 * TAG_LEN {
         return None;
     }
@@ -1316,9 +1397,9 @@ pub enum Seen {
 /// person said no. True for Sync.
 pub type Confirm<'a> = dyn Fn(&str, u16, &dyn Fn() -> bool) -> bool + 'a;
 
-/// Adding a device: the 8 digits the new device shows, typed on this one. The first
+/// Adding a device: the digits the other device shows, typed on this one. The first
 /// argument is the tries left ([`ADD_TRIES`] at first, fewer after a wrong one); the
-/// second turns true once the new device went, to stop asking. None: the person stopped.
+/// second turns true once the other device went, to stop asking. None: the person stopped.
 pub type TypedCode<'a> = dyn Fn(u32, &dyn Fn() -> bool) -> Option<Zeroizing<String>> + 'a;
 
 /// What the person sees and says while two devices pair.
@@ -1344,6 +1425,9 @@ pub struct Ask<'a> {
     /// Adding a device: the code the new device shows, typed here (any character that
     /// is not a digit is dropped) and compared here.
     pub code: &'a TypedCode<'a>,
+    /// Adding a device, once that code matched: the 4 digits to show here, for the
+    /// person to type on the new device. Shown until [`Ask::allow`] or the end.
+    pub back: &'a dyn Fn(&str),
     pub progress: &'a dyn Fn(SyncProgress),
 }
 
@@ -1484,7 +1568,7 @@ fn accept_some(
             .and_then(|_| stream.set_read_timeout(Some(Duration::from_secs(3))))
             .and_then(|_| stream.set_write_timeout(Some(Duration::from_secs(3))))
             .map_err(Error::from)
-            .and_then(|_| read_frame(&mut stream));
+            .and_then(|_| read_first(&mut stream, Instant::now() + Duration::from_secs(3)));
         match hello {
             // A device looking for its other device: answer here. Probes and intros do
             // not count as tries (a look knocks every few seconds).
@@ -1597,8 +1681,15 @@ impl Waiting {
             // A device came to sync (or to restore).
             if let Ok((stream, hello)) = came.try_recv() {
                 (ask.seen)(Seen::Knock);
-                stream.set_read_timeout(Some(Duration::from_secs(20)))?;
-                match handshake_host(&keys, &me, &hello, stream) {
+                stream.set_read_timeout(Some(HANDSHAKE))?;
+                // Cancel reaches it from here on, not only once it has proved itself.
+                set_live(stream.try_clone().ok());
+                let shaken = handshake_host(&keys, &me, &hello, stream);
+                set_live(None);
+                match shaken {
+                    Ok(_) if stop.load(Ordering::Relaxed) => {
+                        return Err(Error::Corrupt("p2p cancelled"));
+                    }
                     Ok((ch, mode)) => {
                         drop(listener); // one session
                         return host_side(ch, mode, prepared, vault, ask, stop);
@@ -1752,6 +1843,7 @@ fn host_side(
         // otherwise learn this device's model).
         if invited {
             add_code_host(&mut ch, ask)?;
+            show_back(&mut ch, ask)?;
         }
         let theirs = swap_names_host(&mut ch, &prepared.keys.name)?;
         let restoring = mode == MODE_RESTORE || invited;
@@ -2144,20 +2236,17 @@ pub fn restore_nearby(
     }
 }
 
-/// The old device asks its person for the code the new device shows ([`Ask::code`]) and
-/// compares it here, in constant time, [`ADD_TRIES`] times at most. Only this device
-/// decides: nothing the new device sends is read before the code matched, so a device
-/// that only claims to be the new one (it found this one on the Wi-Fi, no one sees its
-/// code) never reaches the password. The verdict goes to the new device; the code never
-/// crosses.
-fn add_code_host(ch: &mut Channel, ask: &Ask) -> Result<()> {
-    let code = ch.add_code.take().ok_or(Error::Corrupt("p2p hello"))?;
+/// Ask this device's person for the digits the other one shows (`ask`) and compare them
+/// with `code` here, in constant time, [`ADD_TRIES`] times at most. The other device has
+/// to stay silent meanwhile: nothing it sends is read before they matched. The verdict
+/// goes to it; the digits never cross.
+fn typed_here(ch: &mut Channel, code: &str, ask: &TypedCode) -> Result<()> {
     let mut left = ADD_TRIES;
     loop {
         let stream = &ch.stream;
         let gone = || !waits_quietly(stream);
-        let Some(typed) = (ask.code)(left, &gone) else {
-            // The new device went (or spoke out of turn), or this person stopped.
+        let Some(typed) = ask(left, &gone) else {
+            // The other device went (or spoke out of turn), or this person stopped.
             if gone() {
                 return Err(Error::Corrupt("p2p peer stopped"));
             }
@@ -2175,6 +2264,36 @@ fn add_code_host(ch: &mut Channel, ask: &Ask) -> Result<()> {
             return Err(Error::Corrupt("p2p add wrong code"));
         }
     }
+}
+
+/// Wait for the other device's verdict on the code shown here (time for the person to
+/// read it and type it there, [`ADD_TRIES`] times at most).
+fn typed_there(ch: &mut Channel) -> Result<()> {
+    ch.stream
+        .set_read_timeout(Some(ALLOW_WAIT * ADD_TRIES + Duration::from_secs(15)))?;
+    match ch.recv()?.as_slice() {
+        [OP_CODE, 1] => Ok(()),
+        [OP_CODE, 0] => Err(Error::Corrupt("p2p add wrong code")),
+        [OP_ABORT, _] => Err(Error::Corrupt("p2p peer stopped")),
+        _ => Err(Error::Corrupt("p2p request")),
+    }
+}
+
+/// The old device's check of the new one ([`Ask::code`]). Only this device decides, so a
+/// device that only claims to be the new one (it found this one on the Wi-Fi, no one sees
+/// its code) never reaches the password.
+fn add_code_host(ch: &mut Channel, ask: &Ask) -> Result<()> {
+    let code = ch.add_code.take().ok_or(Error::Corrupt("p2p hello"))?;
+    typed_here(ch, &code, ask.code)
+}
+
+/// The old device's side of the new one's check: show the second code ([`Ask::back`]) and
+/// wait until it was typed there. Never before the first one matched here.
+fn show_back(ch: &mut Channel, ask: &Ask) -> Result<()> {
+    let back = ch.add_back.take().ok_or(Error::Corrupt("p2p hello"))?;
+    (ask.back)(&back);
+    drop(back);
+    typed_there(ch)
 }
 
 /// After the code typed on the old device: the person may still cancel; then the new
@@ -2225,9 +2344,12 @@ fn hand_over(
 /// What the person on the new device sees and says while it is added.
 pub struct AddAsk<'a> {
     /// The 8 digits to show, for the person to type on the old device. Shown until
-    /// [`AddAsk::connected`] or the end.
+    /// [`AddAsk::back`] or the end.
     pub code: &'a dyn Fn(&str),
-    /// The old device took the code: connected to it, named so.
+    /// Some device says that code matched: the 4 digits the old device shows now, typed
+    /// here and compared here. Only they tell that it was the old device that said so.
+    pub back: &'a TypedCode<'a>,
+    /// Both codes matched: connected to the old device, named so.
     pub connected: &'a dyn Fn(&str),
     /// The vault's password, typed now; the argument is the tries left after a wrong one
     /// (0 the first time). None: the person stopped.
@@ -2246,7 +2368,7 @@ fn probe_add(addr: SocketAddrV4) -> Option<Peer> {
     let mut hello = vec![VERSION, MODE_PROBE_ADD];
     hello.extend_from_slice(&random::<NONCE_LEN>());
     write_frame(&mut stream, &hello).ok()?;
-    let reply = read_frame(&mut stream).ok()?;
+    let reply = read_first(&mut stream, Instant::now() + Duration::from_secs(2)).ok()?;
     Some(Peer {
         addr,
         token: reply.as_slice().try_into().ok()?,
@@ -2277,8 +2399,8 @@ fn scan_add(permit: Permit) -> Result<Vec<Peer>> {
 }
 
 /// Be added: look on the Wi-Fi (`look` gives a permit for each look) for the device
-/// adding one, then the code (shown here, typed there), the password, and the restore
-/// into `dir` (no vault in it). Some Recovery Key (to keep in the keystore) once the
+/// adding one, then the code (shown here, typed there), the one it shows back (typed
+/// here), the password, and the restore into `dir` (no vault in it). Some Recovery Key (to keep in the keystore) once the
 /// vault is in `dir`; None when the person stopped. Two devices adding at once on this
 /// Wi-Fi: refused (the person closes one), so the password is never typed for the wrong
 /// one.
@@ -2333,21 +2455,18 @@ fn add_inner(
     set_live(stream.try_clone().ok());
     let mut ch = add_join(token, stream)?;
     // The code, shown here and typed on the old device, which compares it: it never
-    // crosses, and this device sends nothing until the old one said it matched.
+    // crosses, and this device sends nothing until it matched.
     let code = ch.add_code.take().ok_or(Error::Corrupt("p2p add key"))?;
     (ask.code)(&code);
     drop(code);
-    // Time for the person to read it and type it there, ADD_TRIES times at most.
-    ch.stream
-        .set_read_timeout(Some(ALLOW_WAIT * ADD_TRIES + Duration::from_secs(15)))?;
-    match ch.recv()?.as_slice() {
-        [OP_CODE, 1] => {}
-        [OP_CODE, 0] => return Err(Error::Corrupt("p2p add wrong code")),
-        [OP_ABORT, _] => return Err(Error::Corrupt("p2p peer stopped")),
-        _ => return Err(Error::Corrupt("p2p request")),
-    }
+    typed_there(&mut ch)?;
+    // Anyone who answered the look can say that. The old device proves it is the one by
+    // showing the second code: no name and no password before it was typed here.
+    let back = ch.add_back.take().ok_or(Error::Corrupt("p2p add key"))?;
+    typed_here(&mut ch, &back, ask.back)?;
+    drop(back);
     ch.stream.set_read_timeout(Some(Duration::from_secs(60)))?;
-    // Names only now, the code having matched.
+    // Names only now, both codes having matched.
     let theirs = swap_names_join(&mut ch, &clean_name(name))?;
     (ask.connected)(&theirs);
     let mut wrong = 0;
@@ -2480,6 +2599,7 @@ mod tests {
             confirm: &confirm,
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|_, _| me.allow,
             progress: &|p| me.told.lock().unwrap().push(p),
         };
@@ -2762,6 +2882,7 @@ mod tests {
             confirm: &confirm,
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|_, _| false,
             progress: &|_| (),
         };
@@ -2815,6 +2936,7 @@ mod tests {
             confirm: &|_, _, _| panic!("not proven"),
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|_, _| false,
             progress: &|_| (),
         };
@@ -2853,6 +2975,7 @@ mod tests {
             confirm: &|_, _, _| true,
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|_, _| false,
             progress: &|_| (),
         };
@@ -3024,6 +3147,7 @@ mod tests {
             confirm: &|_, _, _| true,
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|_, _| false,
             progress: &|_| (),
         };
@@ -3116,6 +3240,7 @@ mod tests {
             confirm: &|_, _, _| true,
             password: &|_| false,
             code: &|_, _| None,
+            back: &|_| (),
             allow: &|n, c| {
                 *asked.lock().unwrap() = Some((n.to_owned(), c));
                 allow
@@ -3287,6 +3412,10 @@ mod tests {
         dir: tempfile::TempDir,
         /// The tries left each time the old device asked for the code.
         codes: Vec<u32>,
+        /// The tries left each time the new device asked for the code shown back.
+        backs: Vec<u32>,
+        /// The code the old device showed back, if it did.
+        back_shown: Option<String>,
         /// The tries left each time the password was asked (0 the first time).
         asked: Vec<u32>,
         /// The old device's name, as the new one was told.
@@ -3299,6 +3428,17 @@ mod tests {
     /// code; the person types `codes` on the old device one after the other, then
     /// `passwords` on the new one (None: they stop).
     fn add_with(t: &Two, codes: Vec<Typed>, passwords: Vec<Option<String>>) -> Added {
+        add_typing(t, codes, vec![Typed::Right], passwords)
+    }
+
+    /// [`add_with`], the person typing `backs` on the new device for the code the old one
+    /// shows back.
+    fn add_typing(
+        t: &Two,
+        codes: Vec<Typed>,
+        backs: Vec<Typed>,
+        passwords: Vec<Option<String>>,
+    ) -> Added {
         let mirror = tempfile::tempdir().unwrap();
         let fresh = tempfile::tempdir().unwrap();
         let prepared = host_add(&t.a, &t.sk, "Old phone", mirror.path()).unwrap();
@@ -3306,13 +3446,28 @@ mod tests {
         let addr = w.code.addr;
         // The digits the new device shows, read by the person and typed on the old one.
         let shown: Arc<Mutex<Option<String>>> = Arc::new(Mutex::new(None));
+        let back_shown: Arc<Mutex<Option<String>>> = Arc::new(Mutex::new(None));
         let stop = Arc::new(AtomicBool::new(false));
         let (dir, s2, seen) = (fresh.path().to_path_buf(), stop.clone(), shown.clone());
+        let back_seen = back_shown.clone();
         let new_device = std::thread::spawn(move || {
             let asked = Mutex::new(Vec::new());
             let left = Mutex::new(passwords.into_iter());
             let name = Mutex::new(None);
+            let backs_asked = Mutex::new(Vec::new());
+            let backs = Mutex::new(backs.into_iter());
             let ask = AddAsk {
+                back: &|tries, gone| {
+                    assert!(name.lock().unwrap().is_none(), "no name before the code");
+                    backs_asked.lock().unwrap().push(tries);
+                    let code = read_shown(&back_seen, gone)?;
+                    assert_eq!(code.len(), ADD_BACK_DIGITS);
+                    match backs.lock().unwrap().next()? {
+                        Typed::Right => Some(Zeroizing::new(code)),
+                        Typed::Wrong => Some(Zeroizing::new(other_code(&code))),
+                        Typed::Stop => None,
+                    }
+                },
                 code: &|c| {
                     assert_eq!(c.len(), ADD_CODE_DIGITS);
                     assert!(c.chars().all(|ch| ch.is_ascii_digit()));
@@ -3335,7 +3490,12 @@ mod tests {
                 &mine,
             );
             s2.store(true, Ordering::Relaxed);
-            (got, asked.into_inner().unwrap(), name.into_inner().unwrap())
+            (
+                got,
+                asked.into_inner().unwrap(),
+                name.into_inner().unwrap(),
+                backs_asked.into_inner().unwrap(),
+            )
         });
         let pw = t.pw.clone();
         let codes_asked = Mutex::new(Vec::new());
@@ -3362,15 +3522,19 @@ mod tests {
                     Typed::Stop => None,
                 }
             },
+            back: &|c| *back_shown.lock().unwrap() = Some(c.to_owned()),
             progress: &|_| (),
         };
         let hosted = w.run(&t.a, &|| None, &ask, &stop);
-        let (got, asked, shown) = new_device.join().unwrap();
+        let (got, asked, shown, backs) = new_device.join().unwrap();
+        let back_shown = back_shown.lock().unwrap().clone();
         Added {
             got,
             hosted,
             dir: fresh,
             codes: codes_asked.into_inner().unwrap(),
+            backs,
+            back_shown,
             asked,
             shown,
             checked: checked.into_inner().unwrap(),
@@ -3393,10 +3557,11 @@ mod tests {
         }
     }
 
-    /// Eight digits that are not `code`.
+    /// As many digits as `code`, and not it.
     fn other_code(code: &str) -> String {
         let n: u64 = code.parse().unwrap();
-        format!("{:08}", (n + 1) % ADD_CODE_SPACE)
+        let len = code.len();
+        format!("{:0len$}", (n + 1) % 10u64.pow(len as u32))
     }
 
     fn served_of(id: &str) -> Vec<String> {
@@ -3454,8 +3619,159 @@ mod tests {
         assert!(r.asked.is_empty(), "no password typed");
         assert!(r.checked.is_empty(), "no password checked");
         assert!(r.shown.is_none(), "not connected");
+        assert!(r.back_shown.is_none() && r.backs.is_empty(), "no code back");
         assert!(served_of(&t.a.id).is_empty());
         assert!(!Library::has_vaults(r.dir.path()));
+    }
+
+    #[test]
+    fn the_code_shown_back_is_typed_before_any_password() {
+        let t = two();
+        // A typo is typed again.
+        let r = add_typing(
+            &t,
+            vec![Typed::Right],
+            vec![Typed::Wrong, Typed::Right],
+            vec![Some(t.pw.clone())],
+        );
+        assert!(r.got.unwrap().is_some());
+        assert_eq!(r.backs, vec![ADD_TRIES, ADD_TRIES - 1]);
+        // Three wrong ones end it on both devices, with nothing said or sent.
+        let r = add_typing(
+            &t,
+            vec![Typed::Right],
+            vec![Typed::Wrong; 5],
+            vec![Some(t.pw.clone())],
+        );
+        for end in [r.got.map(|_| ()), r.hosted.map(|_| ())] {
+            assert!(
+                matches!(end, Err(Error::Corrupt("p2p add wrong code"))),
+                "{end:?}"
+            );
+        }
+        assert_eq!(r.backs.len(), ADD_TRIES as usize);
+        assert!(r.asked.is_empty() && r.checked.is_empty() && r.shown.is_none());
+        // Stopped there: the old device is told.
+        let r = add_typing(&t, vec![Typed::Right], vec![Typed::Stop], vec![]);
+        assert!(
+            matches!(r.got, Err(Error::Corrupt("p2p cancelled"))),
+            "{:?}",
+            r.got
+        );
+        assert!(
+            matches!(r.hosted, Err(Error::Corrupt("p2p peer stopped"))),
+            "{:?}",
+            r.hosted
+        );
+        assert!(r.asked.is_empty() && r.checked.is_empty());
+    }
+
+    /// Someone on the Wi-Fi answers the new device's look in place of the old device,
+    /// makes the key with it and says at once that its code matched. The person has
+    /// nothing to type, or types `typed`. Every frame the stranger was sent after that.
+    fn stand_in_for_the_old_device(typed: Vec<&str>) -> (Result<Option<SecretKey>>, Vec<Vec<u8>>) {
+        let token: Token = random();
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let SocketAddr::V4(at) = l.local_addr().unwrap() else {
+            unreachable!("bound to an IPv4 address")
+        };
+        let stranger = std::thread::spawn(move || {
+            let (mut s, _) = l.accept().unwrap();
+            assert_eq!(read_frame(&mut s).unwrap()[1], MODE_PROBE_ADD);
+            write_frame(&mut s, &token).unwrap();
+            let mut ch = host_once(&l, token).unwrap();
+            assert!(ch.add_back.is_some(), "they hold the code of their session");
+            ch.send(&[OP_CODE, 1]).unwrap();
+            let mut got = Vec::new();
+            while let Ok(frame) = ch.recv() {
+                got.push(frame);
+            }
+            got
+        });
+        let fresh = tempfile::tempdir().unwrap();
+        let typed = Mutex::new(typed.into_iter());
+        let ask = AddAsk {
+            code: &|_| (),
+            back: &|_, _| {
+                let next = typed.lock().unwrap().next();
+                next.map(|c| Zeroizing::new(c.to_owned()))
+            },
+            connected: &|_| panic!("not connected to a stranger"),
+            password: &|_| panic!("no password for a stranger"),
+            progress: &|_| (),
+        };
+        let got = restore_add(
+            fresh.path(),
+            &|| Some(Permit::scan_at(vec![at])),
+            "New phone",
+            &ask,
+            &AtomicBool::new(false),
+        );
+        assert!(!Library::has_vaults(fresh.path()));
+        (got, stranger.join().unwrap())
+    }
+
+    #[test]
+    fn a_stranger_in_place_of_the_old_device_gets_no_password() {
+        // The old device shows nothing, so the person has nothing to type and stops.
+        let (got, sent) = stand_in_for_the_old_device(vec![]);
+        assert!(
+            matches!(got, Err(Error::Corrupt("p2p cancelled"))),
+            "{got:?}"
+        );
+        assert_eq!(sent, vec![vec![OP_ABORT, ABORT_STOPPED]]);
+        // They type what they can think of (no code has three digits, or eight here).
+        let (got, sent) = stand_in_for_the_old_device(vec!["12345678", "", "123"]);
+        assert!(
+            matches!(got, Err(Error::Corrupt("p2p add wrong code"))),
+            "{got:?}"
+        );
+        assert_eq!(sent, vec![vec![OP_CODE, 0]], "not even this device's name");
+    }
+
+    #[test]
+    fn a_stranger_dripping_bytes_cannot_hold_a_wait() {
+        let t = two();
+        for cancel in [true, false] {
+            let mirror = tempfile::tempdir().unwrap();
+            let prepared = host_prepare(&t.a, None, "A", mirror.path()).unwrap();
+            let mut w = wait(prepared, Permit::listen(Ipv4Addr::LOCALHOST), 0).unwrap();
+            w.deadline = Instant::now() + Duration::from_secs(2);
+            let addr = w.code.addr;
+            let stop = Arc::new(AtomicBool::new(false));
+            let s2 = stop.clone();
+            let started = Instant::now();
+            let stranger = std::thread::spawn(move || {
+                let mut s = TcpStream::connect(addr).unwrap();
+                let mut hello = vec![VERSION, MODE_SYNC];
+                hello.extend_from_slice(&random::<NONCE_LEN>());
+                write_frame(&mut s, &hello).unwrap();
+                read_frame(&mut s).unwrap();
+                // A proof that never ends, a byte at a time.
+                s.write_all(&1000u32.to_be_bytes()).unwrap();
+                s2.store(cancel, Ordering::Relaxed);
+                while s.write_all(&[0]).is_ok() {
+                    assert!(started.elapsed() < HANDSHAKE * 3, "still held");
+                    std::thread::sleep(Duration::from_millis(300));
+                }
+            });
+            let r = run_as(w, &t.a, vec![], &Person::says(true), &stop);
+            assert!(r.is_err());
+            assert!(started.elapsed() < HANDSHAKE + Duration::from_secs(3));
+            stranger.join().unwrap();
+        }
+    }
+
+    #[test]
+    fn a_first_frame_is_short() {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut s = TcpStream::connect(l.local_addr().unwrap()).unwrap();
+        let (mut r, _) = l.accept().unwrap();
+        s.write_all(&(MAX_FIRST as u32 + 1).to_be_bytes()).unwrap();
+        assert!(matches!(
+            read_first(&mut r, Instant::now() + HANDSHAKE),
+            Err(Error::Corrupt("p2p frame too large"))
+        ));
     }
 
     #[test]
@@ -3555,6 +3871,7 @@ mod tests {
             picked: &|| None,
             confirm: &|_, _, _| panic!("adding a device asks no question of this kind"),
             allow: &|_, _| true,
+            back: &|_| panic!("no code shown back to a stranger"),
             password: &|p| {
                 checked.lock().unwrap().push(p.to_owned());
                 p == pw
@@ -3637,6 +3954,7 @@ mod tests {
                 confirm: &|_, _, _| false,
                 allow: &|_, _| false,
                 password: &|_| panic!("no password before the code"),
+                back: &|_| (),
                 // The person ignores that the other spoke, and types wrong, then right.
                 code: &|tries, _| {
                     asked.lock().unwrap().push(tries);
@@ -3858,6 +4176,15 @@ mod tests {
 
     #[test]
     fn a_new_device_that_checks_the_code_itself_is_refused_at_once() {
+        refused_at_once(MODE_ADD_CHECKED_THERE);
+    }
+
+    #[test]
+    fn a_new_device_that_takes_the_old_ones_word_is_refused_at_once() {
+        refused_at_once(MODE_ADD_ONE_WAY);
+    }
+
+    fn refused_at_once(mode: u8) {
         let t = two();
         let mirror = tempfile::tempdir().unwrap();
         let prepared = host_add(&t.a, &t.sk, "A", mirror.path()).unwrap();
@@ -3868,11 +4195,11 @@ mod tests {
         let s2 = stop.clone();
         let started = Instant::now();
         let host = std::thread::spawn(move || run_as(w, &a, vec![], &Person::says(true), &s2));
-        // An app of 0.2.28–0.3.0 finds it and sends the same hello under its mode.
+        // An app of 0.2.28–1.1.8 finds it and sends the same hello under its mode.
         assert!(probe_add(addr).is_some());
         let mut s = TcpStream::connect(addr).unwrap();
         let (_, public) = add_half();
-        let mut hello = vec![VERSION, MODE_ADD_CHECKED_THERE];
+        let mut hello = vec![VERSION, mode];
         hello.extend_from_slice(&public);
         hello.extend_from_slice(&add_commit(&public, &random::<NONCE_LEN>()));
         write_frame(&mut s, &hello).unwrap();
@@ -3976,6 +4303,7 @@ mod tests {
             allow: &|_, _| true,
             password: &|_| true,
             code: &|_, _| None,
+            back: &|_| (),
             progress: &|_| (),
         };
         assert!(join_code(

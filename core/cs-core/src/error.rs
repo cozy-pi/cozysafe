@@ -13,6 +13,9 @@ pub enum Error {
     PinInUse,
     NoSuchItem,
     WrongSecretKey,
+    /// A Recovery Key change was started in this run and its end is not known: the device
+    /// may hold the old words or the new ones. The next start of the app tells.
+    KeyChangePending,
     BadBackup,
     LibraryExists,
     /// Content for a login, one-time code or recovery codes that is not an entry
@@ -36,6 +39,9 @@ impl fmt::Display for Error {
             Error::PinInUse => f.write_str("another vault already opens with this PIN"),
             Error::NoSuchItem => f.write_str("no such item"),
             Error::WrongSecretKey => f.write_str("this Secret Key belongs to another library"),
+            Error::KeyChangePending => {
+                f.write_str("a Recovery Key change is not finished: start the app again")
+            }
             Error::BadBackup => f.write_str("not a Cozy Safe backup, or the file is damaged"),
             Error::LibraryExists => f.write_str("a library already exists here"),
             Error::BadEntry => f.write_str("not a secure item document"),

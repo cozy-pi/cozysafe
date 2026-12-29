@@ -28,6 +28,9 @@ class _Fake implements RustLibApi {
       return Future.value(
           KeyChangeResult(step: all.last == right ? KeyChangeStep.changed : KeyChangeStep.wrongPassword));
     }
+    if (name.contains('OpenVaultInfo')) {
+      return const VaultInfo(code: '', libraryDir: '', id: 'v', name: '', icon: 'home', color: 'green', hasPassword: true, topSecret: false);
+    }
     return null;
   }
 }

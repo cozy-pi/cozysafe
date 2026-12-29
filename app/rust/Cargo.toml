@@ -18,6 +18,9 @@ cs-net = { path = "../../core/cs-net" }
 qrcode = { version = "0.14", default-features = false }
 rqrr = { version = "0.11", default-features = false }
 zeroize = "1"
+# Passkeys (src/api/passkey.rs): P-256 keys and signatures. Already in the tree for TLS
+# (cs-net); no new crate.
+ring = { version = "=0.17.14", default-features = false }
 
 # This crate is its own workspace root (the core workspace excludes app/), so the core's
 # profile does not reach it. Argon2 is unbearably slow unoptimised: only it and its hash

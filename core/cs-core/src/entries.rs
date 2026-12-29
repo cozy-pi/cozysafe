@@ -2,7 +2,8 @@
 //! recovery codes. Each is an ordinary item whose content is a small JSON document:
 //!
 //! ```text
-//! login  {"v":1, "username", "password", "urls":[…], "otp":{…}, "notes", "fields":[…]}
+//! login  {"v":1, "username", "password", "urls":[…], "otp":{…}, "notes", "fields":[…],
+//!         "passkeys":[{"id", "rp", "user", "handle", "key", "created"}]}
 //! otp    {"v":1, "issuer", "account", "secret", "algo", "digits", "period", "notes"}
 //! codes  {"v":1, "account", "codes":[{"code", "used"}], "notes"}
 //! ```
@@ -12,7 +13,7 @@
 //! account and the web sites' host names), so lists and search never open the content.
 //! Unknown fields are kept as they are: the app edits the document it read.
 
-use crate::format::Summary;
+use crate::format::{PasskeyRef, Summary};
 use crate::json::{self, Fields, Value};
 use crate::{Error, Result};
 
@@ -54,9 +55,22 @@ pub fn summary_of(kind: &str, content: &[u8]) -> Result<Summary> {
             }
         }
     }
+    let passkeys = (kind == crate::items::kind::LOGIN).then(|| match f.get("passkeys") {
+        Some(Value::Array(list)) => list
+            .iter()
+            .filter_map(Fields::of)
+            .filter_map(|p| PasskeyRef::read(&p))
+            .collect(),
+        _ => Vec::new(),
+    });
+    let otp = kind == crate::items::kind::LOGIN
+        && matches!(f.get("otp"), Some(o @ Value::Object(_))
+            if Fields::of(o).and_then(|o| o.str("secret").ok().flatten()).is_some_and(|s| !s.trim().is_empty()));
     Ok(Summary {
         account,
         hosts,
+        passkeys,
+        otp,
         of: String::new(),
     })
 }

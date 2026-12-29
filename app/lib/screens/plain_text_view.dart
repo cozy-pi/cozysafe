@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../src/rust/api/vault.dart' as rust;
 import '../theme.dart';
+import '../widgets/text_styles.dart';
 import '../widgets/vault_bar.dart' show pushPage;
 import 'file_view.dart' show textExtensions, textNames;
 
@@ -53,9 +54,12 @@ class _PlainText extends StatelessWidget {
         padding: const EdgeInsetsDirectional.fromSTEB(Ui.side, 12, Ui.side, 40),
         child: text.isEmpty
             ? Text(l.plainTextEmpty, style: TextStyle(color: ink.withValues(alpha: .6)))
-            : SelectableText(
-                text,
-                style: TextStyle(fontFamily: 'monospace', fontFamilyFallback: const ['Menlo', 'Courier'], fontSize: CsType.footnote, height: 1.45, color: ink),
+            : CopyAware(
+                child: SelectableText(
+                  text,
+                  contextMenuBuilder: copyAwareMenu,
+                  style: TextStyle(fontFamily: 'monospace', fontFamilyFallback: const ['Menlo', 'Courier'], fontSize: CsType.footnote, height: 1.45, color: ink),
+                ),
               ),
       ),
     );

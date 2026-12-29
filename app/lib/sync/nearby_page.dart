@@ -13,6 +13,7 @@ import 'awake.dart';
 import 'progress.dart';
 import 'qr_view.dart';
 import '../widgets/readable.dart';
+import '../widgets/guide_text.dart';
 
 /// Sync with a nearby device (owner 2026-10-26, like Bluetooth pairing): both devices
 /// open this page and wait. Each listens on this Wi-Fi ([address], already allowed by
@@ -190,7 +191,7 @@ class _NearbyLookingState extends State<NearbyLooking> {
         for (final h in hints)
           Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: Text(h, key: const ValueKey('sync-nearby-hint'), textAlign: TextAlign.center, style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.35)),
+            child: GuideText(h, key: const ValueKey('sync-nearby-hint'), textAlign: TextAlign.center, style: TextStyle(color: c.muted, fontSize: CsType.subhead, height: 1.35)),
           ),
         if (widget.extra != null) ...[const SizedBox(height: 14), widget.extra!],
         const SizedBox(height: 12),

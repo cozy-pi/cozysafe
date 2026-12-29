@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare the Top secret core's copies (third_party/rust/RECORD) with upstream.
 
-  tools/vendor-watch            print the report; exit 1 on a red line (CI, every build)
+  tools/vendor-watch            print the report; exit 1 on a red line (security.yml: every
+                                push to main, pull request and release)
   tools/vendor-watch --issue    print the report as an issue body, exit 0 (weekly job)
 
 The copies are built offline (tools/check-vendor); this is the part that goes online,
@@ -9,13 +10,18 @@ so it runs beside the build, never inside it. For every copy it asks:
 
   - crates.io: is our version still published with the same sha256 as RECORD, is it
     yanked, which newer versions exist;
+  - static.crates.io: the published .crate itself, its sha256 checked against RECORD, then
+    every file of our copy against the file in it. tools/check-vendor alone cannot do this:
+    the list it compares with (.cargo-checksum.json) sits in the same repository, so a
+    change to a file, its list and RECORD together would pass there;
   - RustSec (github.com/rustsec/advisory-db): is there an advisory whose affected
     versions include ours.
 
 and gives one recommendation per crate:
 
-  RED     update now: an advisory affects our version, our version was yanked, or
-          crates.io's sha256 differs from RECORD (fails the build)
+  RED     update now: an advisory affects our version, our version was yanked,
+          crates.io's sha256 differs from RECORD, or a file of our copy is not the
+          published one (fails the run)
   YELLOW  should update: a newer compatible version exists (same major, or same minor
           for 0.x)
   WHITE   no need: up to date, or only incompatible (major) versions are newer
@@ -24,9 +30,12 @@ Updating is never automatic: fetch the new version, compare its sha256 with crat
 read the diff, record the review, then tools/check-vendor --update (docs/supply-chain.md).
 """
 
+import hashlib
 import io
 import json
+import os
 import re
+import stat
 import sys
 import tarfile
 import time
@@ -34,9 +43,14 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORD = ROOT / "third_party" / "rust" / "RECORD"
+VENDOR = ROOT / "third_party" / "rust"
+RECORD = VENDOR / "RECORD"
 UA = {"User-Agent": "cozysafe vendor-watch (https://github.com/cozy-pi/cozysafe)"}
 ADVISORY_DB = "https://codeload.github.com/rustsec/advisory-db/tar.gz/refs/heads/main"
+# What `cargo vendor` leaves out of a copy (nothing here is compiled), and the one file it adds.
+OMITTED = {".gitattributes", ".gitignore"}
+ADDED = {".cargo-checksum.json"}
+MAX_UNPACKED = 256 * 1024 * 1024  # SQLite's crate, the largest, is about 12 MB
 
 
 def get(url, attempts=4):
@@ -139,11 +153,71 @@ def crate_info(name):
     return {v["num"]: v for v in data["versions"]}
 
 
+# --------------------------------------------------------------------------- the files
+
+def published_files(name, ver, crate):
+    """{path: sha256} of the files in a .crate, read in memory: nothing is written to disk.
+    Raises ValueError on anything but plain files and folders under <name>-<ver>/."""
+    top, out, total = f"{name}-{ver}/", {}, 0
+    with tarfile.open(fileobj=io.BytesIO(crate), mode="r:gz") as tar:
+        for member in tar:
+            if member.isdir():
+                continue
+            if not member.isreg():
+                raise ValueError(f"{member.name!r} in the .crate is not a plain file")
+            rel = member.name[len(top):]
+            if not member.name.startswith(top) or any(p in ("", ".", "..") for p in rel.split("/")):
+                raise ValueError(f"unexpected path {member.name!r} in the .crate")
+            if rel in out:
+                raise ValueError(f"{rel!r} is in the .crate twice")
+            total += member.size
+            if total > MAX_UNPACKED:
+                raise ValueError("the .crate is too large unpacked")
+            out[rel] = hashlib.sha256(tar.extractfile(member).read()).hexdigest()
+    return out
+
+
+def copied_files(d):
+    """{path: sha256} of our copy; None for anything that is not a plain file (a link)."""
+    out = {}
+    for folder, dirs, files in os.walk(d):
+        for n in dirs + files:
+            p = Path(folder) / n
+            mode = p.lstat().st_mode
+            if stat.S_ISDIR(mode):
+                continue
+            out[p.relative_to(d).as_posix()] = (
+                hashlib.sha256(p.read_bytes()).hexdigest() if stat.S_ISREG(mode) else None)
+    return out
+
+
+def compare_files(name, ver, sha):
+    """What is wrong with our copy, compared with the .crate RECORD names: [] when nothing."""
+    crate = get(f"https://static.crates.io/crates/{name}/{name}-{ver}.crate")
+    if hashlib.sha256(crate).hexdigest() != sha:
+        return ["the .crate on static.crates.io has another sha256 than RECORD"]
+    try:
+        upstream = published_files(name, ver, crate)
+    except (ValueError, tarfile.TarError) as e:
+        return [f"the .crate cannot be read: {e}"]
+    ours = copied_files(VENDOR / f"{name}-{ver}")
+    bad = [f"`{f}` added" for f in sorted(set(ours) - set(upstream) - ADDED)]
+    bad += [f"`{f}` missing" for f in sorted(set(upstream) - set(ours))
+            if f.rsplit("/", 1)[-1] not in OMITTED]
+    bad += [f"`{f}` changed" for f in sorted(set(upstream) & set(ours)) if ours[f] != upstream[f]]
+    if len(bad) > 5:
+        bad = bad[:5] + [f"and {len(bad) - 5} more"]
+    return ["our copy is not the published crate: " + ", ".join(bad)] if bad else []
+
+
 # --------------------------------------------------------------------------- report
 
 def main():
     issue = "--issue" in sys.argv[1:]
     record = [l.split() for l in RECORD.read_text().splitlines() if l and not l.startswith("#")]
+    folders = {d.name for d in VENDOR.iterdir() if d.is_dir()}
+    if not record or folders != {f"{n}-{v}" for n, v, _ in record}:
+        sys.exit("third_party/rust/RECORD does not name exactly the copies (tools/check-vendor)")
     adv = advisories()
     rows = []
     for name, ver, sha in record:
@@ -159,6 +233,10 @@ def main():
             if mine.get("yanked"):
                 level = "RED"
                 reasons.append("our version was yanked")
+            differs = compare_files(name, ver, sha)
+            if differs:
+                level = "RED"
+                reasons += differs
         for ident, title, patched, unaffected, info in adv.get(name, []):
             if any(matches(ver, r) for r in patched + unaffected):
                 continue

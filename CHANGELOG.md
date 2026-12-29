@@ -4,6 +4,70 @@ Each release has one version name on every platform (iPhone, Android, macOS,
 Windows, Linux); the build number only matters to the stores. Dates are UTC.
 Versions before 1.0.0 were preview builds.
 
+## 1.1.21 (2026-12-29)
+
+A security review of the whole app. Update every device: adding a device needs this version
+on both.
+
+### Added
+- Save to Photos: select photos and videos (Select is back in the vault) and save them all
+  to the phone's photo library at once, or one from its menu. You can have them leave the
+  vault once they are saved. Asked for in an App Store review.
+- Android: fill passwords into other apps and browsers. Choose Cozy Safe as the Autofill
+  service (Settings, Fill passwords); a login field then offers "Cozy Safe", which opens
+  with your fingerprint and fills only the login you pick. Top Secret vaults fill too, and
+  each vault can be left out.
+- iPhone and iPad: fill passwords too. Choose Cozy Safe in Settings, General, AutoFill &
+  Passwords; a login field then offers your passwords behind Face ID, the site's first.
+  The keyboard can suggest the site's login (no password leaves the vault until Face ID).
+- Passkeys (iPhone and iPad with iOS 17, Android 14): when a site offers to make a
+  passkey, pick Cozy Safe and it is kept in your vault, with the password you already have
+  for that site or as a login of its own. Signing in then takes only Face ID or your
+  fingerprint. A login shows its passkeys; the key itself never leaves the vault.
+- iPhone and iPad with iOS 18: verification codes too. In a code field, pick Cozy Safe
+  and the site's two-factor code fills in after Face ID.
+- iPhone and iPad with iOS 26.2: save passwords too. When Safari or an app offers to save
+  a new password, pick Cozy Safe; Face ID opens the vault, and if the site's account is
+  already there you update its password or keep both. The save page shows the site, the
+  account, the password (hidden until you tap the eye) and the vault it goes to, with the
+  Save button at the bottom.
+- Android: save logins from other apps and browsers. After you sign in somewhere, Android
+  asks "Save to Cozy Safe?"; Save opens Cozy Safe, your fingerprint opens the vault, and you
+  check the name and account before saving. If the vault already has that account for the
+  site, you update its password or keep both. Turn it off in Settings, Fill passwords.
+- Adding a device: the old device now shows 4 digits to type on the new one, after the
+  8-digit code. Before, another device on the same Wi-Fi could stand in for the old one and
+  be sent the vault password. The password alone opens nothing, but if you added a device on
+  a Wi-Fi you do not trust, change it.
+
+### Changed
+- Turning on AutoFill: once the vault has its first password, Cozy Safe offers to turn it
+  on, once. On iOS 18 one tap on Turn on shows the system's own question in the app; on
+  iOS 17 it opens the AutoFill page of Settings; on Android the list of Autofill services.
+- Where to go in Settings now stands out in red in every guide, and the steps are written
+  as Settings → Page → Row.
+- Restore on the lock screen asks for the phone's owner (Face ID, fingerprint or passcode).
+  Restoring beside a vault, or giving a new vault or a changed password beside another one,
+  counts as a password try.
+- The vault locks at once even while a sync is running; what you were typing is still saved.
+- The vault also locks if you leave while it is opening, being made or being restored.
+- Top secret vaults always remove their 24 words from iCloud Keychain or the Google account,
+  and turning that copy off says so only once it is gone.
+- Copied passwords stay out of the Windows clipboard history, and text copied with the
+  keyboard is cleared like text copied from the menu.
+
+### Fixed
+- Changing the password after a Recovery Key change that was interrupted: the old password
+  no longer opens the vault, and the vault can no longer be lost.
+- A login being typed when the vault locks is no longer lost.
+- Items and previews are checked each time they are opened, so older content put back in
+  their place is refused. Damaged backups are refused before anything is restored.
+- Sync: a change that Google Drive did not show at first is picked up later instead of being
+  missed; after a vault is deleted from Google Drive and synced again, the other devices get
+  every new change; a device with a badly wrong clock no longer disturbs the others;
+  downloads larger than they should be are stopped.
+- A temporary problem opening a vault's index no longer rebuilds it.
+
 ## 1.1.8 (2026-12-16)
 
 New store pages; the app itself works as in 1.1.7.

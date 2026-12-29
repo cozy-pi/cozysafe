@@ -60,7 +60,7 @@ class _KitPasswordScreenState extends State<KitPasswordScreen> with VaultLockAwa
       final ok = await rust.checkPassword(dir: widget.libraryDir, password: _pw.text);
       if (!mounted) return;
       if (ok) {
-        await PinStore.resetPasswordFails();
+        await PinStore.openVaultProved();
         if (mounted) Navigator.of(context).pop(_pw.text);
         return;
       }

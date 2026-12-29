@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../autofill.dart';
 import '../biometric.dart';
 import '../lock_resume.dart';
 import '../l10n/app_localizations.dart';
@@ -74,6 +75,8 @@ import '../sync/auto_sync.dart';
 import '../sync/sync_screen.dart';
 import '../sync/sync_status.dart';
 import 'history.dart';
+import '../open_guard.dart';
+import '../vault_close.dart';
 import 'wide_home.dart';
 import '../widgets/readable.dart';
 import '../top_secret_mode.dart';
@@ -88,6 +91,7 @@ import 'password_import.dart';
 import 'entry_page.dart';
 import '../widgets/entry_row.dart';
 import '../widgets/code_row.dart';
+import '../widgets/guide_text.dart';
 
 /// Inside an open vault (docs/ui.md, vault bar): a large title, the tags as a row of
 /// chips, the content edge to edge, and floating glass at the bottom: the lock, the four
@@ -303,6 +307,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       if (mounted) setState(() => _canBio = k != null);
     });
     LockGuard.onActivity = _touch;
+    // From here on this page locks the vault; until now that was the guard of the opening.
+    OpenGuard.handedOver();
+    PinStore.vouch();
     // A vault opening here: pages another vault kept under the lock are gone.
     vaultLock.reset();
     // iOS says when a screenshot was taken (it can't stop one): blocked, it came out black,
@@ -492,8 +499,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   }
 
   Duration get _awayLimit => Duration(minutes: Settings.autoLockMinutes);
-  /// Until when the app had allowed leaving, as it left ([LockGuard.until]).
-  DateTime? _awayUntil;
+  /// How long the app had allowed leaving for, as it left ([LockGuard.left]).
+  Duration? _awayAllowed;
+  /// The closing animation is under way: what locks once it covers the vault. Leaving the
+  /// app stops the animation, so leaving runs it at once.
+  VoidCallback? _closing;
 
   /// A computer's window hidden this long counts as leaving (see didChangeAppLifecycleState).
   static const _windowGrace = Duration(seconds: 3);
@@ -501,8 +511,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.hidden || state == AppLifecycleState.paused) {
+      _closing?.call();
       if (_locked || _away != null) return;
-      _awayUntil = LockGuard.away ? LockGuard.until : null;
+      _awayAllowed = LockGuard.left;
       final leaveLocks = Settings.lockOnLeave;
       // Leaving locks at once (the default), unless the app itself sent the person out.
       // On a computer the window reports itself hidden for a moment while it is resized,
@@ -520,11 +531,11 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       }
       // Sent out by the app (a picker, a copy): it locks when that time is up even if the
       // person never comes back, so the vault is not left open in the background.
-      final until = _awayUntil;
-      if (leaveLocks && until != null) {
+      final allowed = _awayAllowed;
+      if (leaveLocks && allowed != null) {
         _idleTimer?.cancel();
         _awayTimer?.cancel();
-        _awayTimer = Timer(until.difference(DateTime.now()), () {
+        _awayTimer = Timer(allowed, () {
           if (mounted && _away != null) _lock(animate: false);
         });
         return;
@@ -546,9 +557,9 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       // Back in time: the vault shows again. Too late: it locks before anything shows.
       // Sent out by the app itself (a picker, a copy): the time it was given counts, on a
       // computer too (its 3-second window grace is for resizing, not for a picker).
-      final allowed = _awayUntil;
-      _awayUntil = null;
-      final late = allowed == null || DateTime.now().isAfter(allowed);
+      final allowed = _awayAllowed;
+      _awayAllowed = null;
+      final late = allowed == null || gone > allowed;
       final tooLong = Settings.lockOnLeave
           ? (allowed != null ? late : gone > (Device.desktop ? _windowGrace : const Duration(seconds: 60)))
           : gone >= _awayLimit && late;
@@ -574,8 +585,10 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         }
       });
       AutoSync.seen(items); // a change here: a sync follows shortly
+      Autofill.syncHints(_vault.id, items); // iOS keyboard suggestions
       _blurTip();
       _wordsTip();
+      _autofillTip();
     } on rust.VaultError catch (e) {
       if (!mounted) return;
       if (e == rust.VaultError.locked) return _lock(animate: false);
@@ -593,31 +606,53 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     _idleTimer?.cancel();
     _awayTimer?.cancel();
     _away = null;
-    _awayUntil = null;
+    _awayAllowed = null;
     // Whatever leave the app had given ends with the lock.
     LockGuard.clear();
     forgetOwnerCheck();
     final nav = Navigator.of(context);
+    var gone = false;
     void go() async {
+      if (gone) return;
+      gone = true;
+      _closing = null;
+      // First of all: nothing in the vault can be read from here on. Unsaved note text and
+      // a recording in progress are still written, behind the lock screen: a sync at work
+      // can hold those up for minutes, and the vault stayed on screen meanwhile. A failed
+      // write is logged; locking goes on.
+      final recorder = _recorder.currentState;
+      final left = NoteScreen.lastSave;
+      final saved = VaultClose.start([
+        if (recorder != null)
+          () async {
+            LockGuard.filesSaving++;
+            try {
+              await recorder.stopAndSave();
+            } finally {
+              LockGuard.filesSaving--;
+            }
+          },
+        // A note left a moment ago, its last words still being written.
+        if (left != null) () => left,
+      ]);
       // The pages kept under the lock let go first: players pause, typed passwords and
       // shown words go. A sync moving items goes on with its own hold on the vault, out of
       // the app's reach, and the lock screen shows how far it is.
       vaultLock.set(true);
-      // Unsaved note text is written before the key is dropped.
-      // A recording in progress is saved before the key goes.
-      try {
-        await _recorder.currentState?.stopAndSave();
-      } catch (_) {}
-      await LockGuard.saveBeforeLock(); // a failed write is logged; locking goes on
-      rust.lock();
       thumbsRevealed.value = false;
       Settings.apply();
       LockGuard.clearCopied();
       closeOpened(); // Quick Look or a share sheet showing a decrypted copy (iPhone), first
-      clearTemp(); // the video being played, and anything else decrypted for a moment
+      // The video being played, and anything else decrypted for a moment; not yet while a
+      // recording is being encrypted from there, then once it is in.
+      if (LockGuard.filesSaving == 0) clearTemp();
+      saved.then((_) {
+        if (_locked) clearTemp();
+      });
       _thumbnails.clear();
       _thumbReady.clear();
       _previews.clear(); // note text, decrypted
+      dropDecodedPictures();
       // The lock covers the pages; what floats over them closes (as Cancel), and the item
       // names go until the vault opens again.
       nav.popUntil(keptOnLock);
@@ -636,6 +671,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         _vault = opened;
         _locked = false;
       });
+      OpenGuard.handedOver();
       vaultLock.set(false);
       Settings.apply();
       _reload();
@@ -648,6 +684,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     }
 
     if (animate) {
+      _closing = go;
       playVaultSpin(context, opening: false, onCovered: go);
     } else {
       go();
@@ -1540,6 +1577,95 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
     _trashed(moved, failed: ids.length - moved.length);
   }
 
+  /// Every chosen item is a photo or video: they can go to the phone's photo library.
+  bool get _selectedMedia =>
+      Originals.canSave &&
+      _selected.isNotEmpty &&
+      (_items ?? const <rust.ItemInfo>[]).where((i) => _selected.contains(i.id)).every((i) => i.kind == ItemKind.photo || i.kind == ItemKind.video);
+
+  /// The chosen photos and videos into the phone's photo library at once (a review on the
+  /// App Store, 2026-12-17, wanted them back in Photos with one tap). One question first:
+  /// the copies there are not encrypted, and the vault can let go of them in the same step
+  /// (to Recently deleted, 30 days, as any deletion).
+  Future<void> _saveSelected() async {
+    final l = AppLocalizations.of(context);
+    final items = (_items ?? const <rust.ItemInfo>[])
+        .where((i) => _selected.contains(i.id) && (i.kind == ItemKind.photo || i.kind == ItemKind.video))
+        .toList();
+    if (items.isEmpty) return;
+    var remove = false;
+    final ok = await askSheet<bool>(
+      context,
+      boxKey: const ValueKey('save-photos-ask'),
+      title: l.saveToPhotosTitle(items.length),
+      body: [l.saveToPhotosBody],
+      content: StatefulBuilder(
+        builder: (context, set) => CsSwitchLine(
+          key: const ValueKey('save-photos-remove'),
+          title: l.saveToPhotosRemove,
+          value: remove,
+          onChanged: (v) => set(() => remove = v),
+        ),
+      ),
+      actions: [AskAction.main(l.saveToPhotos, true, key: const ValueKey('save-photos-go')), AskAction.quiet(l.cancel, false)],
+    );
+    if (ok != true || !mounted) return;
+    final fake = Originals.debugSave;
+    final dir = fake == null ? await (await privateTemp()).createTemp('photos') : null;
+    if (!mounted) return;
+    LockGuard.allowAway(); // the system may ask for leave to add photos
+    var saved = 0;
+    try {
+      final names = sendNames([for (final it in items) (name: it.name, note: false)]);
+      final progress = ValueNotifier(l.savingToPhotos(0, items.length));
+      try {
+        await whileWorking(context, progress.value, live: progress, () async {
+          if (fake != null || dir == null) {
+            saved = await fake!(items.length);
+            return;
+          }
+          final files = <({String path, bool video})>[];
+          for (final (n, it) in items.indexed) {
+            final path = '${dir.path}${Platform.pathSeparator}${names[n]}';
+            await rust.exportItem(id: it.id, path: path);
+            files.add((path: path, video: it.kind == ItemKind.video));
+            progress.value = l.savingToPhotos(n + 1, items.length);
+            LockGuard.activity();
+          }
+          saved = await Originals.saveToPhotos(files);
+        });
+      } finally {
+        progress.dispose();
+      }
+    } on PlatformException catch (e) {
+      if (mounted) _snack(e.code == 'denied' ? l.saveToPhotosDenied : withCode(l, l.errorStorage, e));
+      return;
+    } catch (e) {
+      if (mounted) _snack(withCode(l, l.errorStorage, e));
+      return;
+    } finally {
+      LockGuard.clear();
+      try {
+        dir?.deleteSync(recursive: true);
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    // Only what reached Photos leaves the vault; a part saved keeps everything.
+    if (remove && saved == items.length) {
+      final now = nowMs();
+      for (final it in items) {
+        try {
+          await rust.trashItem(id: it.id, nowMs: now);
+        } catch (_) {}
+      }
+      if (!mounted) return;
+      _reload();
+    }
+    setState(_endSelect);
+    showToast(context, remove && saved == items.length ? l.savedToPhotosRemoved(saved) : l.savedToPhotos(saved),
+        icon: Icons.check_circle_rounded);
+  }
+
   /// Decrypted copies of the selection go to the share sheet, then the copies are wiped.
   Future<void> _sendSelected() async {
     final l = AppLocalizations.of(context);
@@ -1625,7 +1751,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
               Text(blocked ? l.shotBlockedBody : l.shotSavedBody, style: const TextStyle(fontSize: CsType.callout, height: 1.45)),
               if (blocked) ...[
                 const SizedBox(height: 10),
-                Text(l.shotBlockedHow(l.blockScreenshots, settingsPath(l, SettingsSpot.blockScreenshots)), style: TextStyle(fontSize: CsType.subhead, height: 1.45, color: c.muted)),
+                GuideText(l.shotBlockedHow(l.blockScreenshots, settingsPath(l, SettingsSpot.blockScreenshots)), also: [l.blockScreenshots], style: TextStyle(fontSize: CsType.subhead, height: 1.45, color: c.muted)),
               ] else ...[
                 const SizedBox(height: 6),
                 CsSwitchLine(
@@ -1731,6 +1857,8 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
         // A secure item is never handed to another app (ADR 0009).
         if (!secure)
           MenuEntry(Icons.ios_share, l.sendOut, () => _onlyThis(item, _sendSelected), key: const ValueKey('menu-send')),
+        if ((item.kind == ItemKind.photo || item.kind == ItemKind.video) && Originals.canSave)
+          MenuEntry(Icons.download_rounded, l.saveToPhotos, () => _onlyThis(item, _saveSelected), key: const ValueKey('menu-save-photos')),
         delete,
       ],
     ]);
@@ -2788,6 +2916,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                 allSelected: _allShownSelected,
                 onSelectAll: _toggleSelectAll,
                 onSend: _selectedSecure ? null : _sendSelected,
+                onSave: _selectedMedia ? _saveSelected : null,
                 onTag: _tagSelected,
                 onRename: _renamable == null ? null : _renameSelected,
                 onDelete: _deleteSelected)
@@ -3108,7 +3237,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       final l = AppLocalizations.of(context);
       await showCoachTour(context, [
         TourTip(id: 'blur', target: () => _firstItemRect() ?? target, title: l.blurTipTitle,
-            body: l.blurTipBody(l.blurThumbs, settingsPath(l, SettingsSpot.blurThumbs)),
+            body: l.blurTipBody(l.blurThumbs, settingsPath(l, SettingsSpot.blurThumbs)), also: [l.blurThumbs],
             // As the screenshot card: Settings opens on the very row, lit.
             action: (l.settings, () {
               if (mounted && !_locked) _openSettings(focus: SettingsSpot.blurThumbs);
@@ -3150,6 +3279,46 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
       ]);
     } finally {
       _wordsTipBusy = false;
+    }
+  }
+
+  bool _autofillTipBusy = false;
+
+  /// Once, the first time a vault has a login while filling is off (owner 2026-12-24, as
+  /// Bitwarden and Proton Pass ask): an invitation to turn on AutoFill, whose button asks
+  /// the system in one tap where it can (Autofill.turnOn). Not right after a new vault's
+  /// tour, not in a Top Secret vault (its Settings has no Fill passwords row), never again
+  /// once answered; Settings, Fill passwords stays for later.
+  Future<void> _autofillTip() async {
+    if (_autofillTipBusy || widget.tour != null || TopSecretMode.on || !Autofill.supported) return;
+    if (Prefs.read(Autofill.invitePref) == '1') return;
+    bool ready() =>
+        mounted &&
+        !_locked &&
+        !_adding &&
+        !_selecting &&
+        (ModalRoute.of(context)?.isCurrent ?? false) &&
+        (_items ?? const <rust.ItemInfo>[]).any((i) => i.kind == ItemKind.login && i.deletedMs == null);
+    if (!ready()) return;
+    _autofillTipBusy = true;
+    try {
+      if (await TestLogin.isOpen()) return;
+      if (await Autofill.enabled()) {
+        Prefs.write(Autofill.invitePref, '1'); // on already: nothing to invite to
+        return;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      if (!ready() || !mounted) return;
+      Prefs.write(Autofill.invitePref, '1');
+      final l = AppLocalizations.of(context);
+      await showCoachTour(context, [
+        TourTip(id: 'autofill-invite', target: () => null, title: l.autofillTipTitle,
+            body: l.autofillTipBody('${l.settings} → ${l.autofillTitle}'),
+            later: l.biometricOfferNo,
+            action: (l.biometricOfferYes, () => Autofill.turnOn())),
+      ]);
+    } finally {
+      _autofillTipBusy = false;
     }
   }
 
@@ -3367,6 +3536,7 @@ class _VaultHomeScreenState extends State<VaultHomeScreen> with WidgetsBindingOb
                 allSelected: _allShownSelected,
                 onSelectAll: _toggleSelectAll,
                 onSend: _selectedSecure ? null : _sendSelected,
+                onSave: _selectedMedia ? _saveSelected : null,
                 onTag: _tagSelected,
                 onRename: _renamable == null ? null : _renameSelected,
                 onDelete: _deleteSelected)
@@ -3714,6 +3884,7 @@ class _SelectionBar extends StatelessWidget {
     required this.onSelectAll,
     required this.allSelected,
     this.onSend,
+    this.onSave,
     required this.onTag,
     required this.onDelete,
     this.onRename,
@@ -3728,6 +3899,8 @@ class _SelectionBar extends StatelessWidget {
   final bool enabled;
   /// None while a secure item is among the chosen: those never leave the app.
   final VoidCallback? onSend;
+  /// Only when every chosen item is a photo or video, on a phone: into its photo library.
+  final VoidCallback? onSave;
   final VoidCallback onTag;
   /// Only with one item selected that has a name of its own.
   final VoidCallback? onRename;
@@ -3743,6 +3916,7 @@ class _SelectionBar extends StatelessWidget {
       enabled: enabled,
       actions: [
         if (onSend case final send?) SelectionAction(Icons.ios_share, l.sendOut, send),
+        if (onSave case final save?) SelectionAction(Icons.download_rounded, l.saveToPhotos, save, key: const ValueKey('select-save-photos')),
         if (groupsShown) SelectionAction(Icons.sell_rounded, l.tagAction, onTag, key: const ValueKey('select-group')),
         if (onRename case final rename?) SelectionAction(Icons.edit_rounded, l.rename, rename),
         SelectionAction(Icons.delete_rounded, l.delete, onDelete, color: recordRed(context), key: const ValueKey('select-delete')),

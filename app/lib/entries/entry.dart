@@ -71,6 +71,20 @@ class Entry {
     }
   }
 
+  /// A login's passkeys (WebAuthn): each the site it signs in to, the account name the
+  /// site gave and when it was made. The private key (`key`) is read only by Rust; the
+  /// app never shows or copies it.
+  List<Passkey> get passkeys => [
+        for (final p in (doc['passkeys'] is List ? doc['passkeys'] as List : const []))
+          if (p is Map && p['rp'] is String)
+            Passkey(
+              id: p['id'] is String ? p['id'] as String : '',
+              rp: p['rp'] as String,
+              user: p['user'] is String ? p['user'] as String : '',
+              createdMs: p['created'] is int ? p['created'] as int : 0,
+            ),
+      ];
+
   /// Recovery codes, each with whether it has been used.
   List<({String code, bool used})> get codes => [
         for (final c in (doc['codes'] is List ? doc['codes'] as List : const []))
@@ -105,4 +119,16 @@ class Entry {
   /// spaces: some services write a code as two halves ("1234 5678").
   static List<String> splitCodes(String text) =>
       [for (final c in text.split(RegExp(r'[\n\r,;]+'))) if (c.trim().isNotEmpty) c.trim()];
+}
+
+/// One passkey of a login, without its key ([Entry.passkeys]).
+class Passkey {
+  const Passkey({required this.id, required this.rp, required this.user, required this.createdMs});
+
+  /// The credential id the site knows it by (base64url).
+  final String id;
+  /// The site (`github.com`).
+  final String rp;
+  final String user;
+  final int createdMs;
 }
